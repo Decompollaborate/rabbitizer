@@ -20,7 +20,7 @@ jobs:
 
     - name: Check if there are format changes
       id: format_changes
-      uses: tj-actions/verify-changed-files@v14
+      uses: tj-actions/verify-changed-files@bc950d8b56b01c2c024b82bf5b8f93b685713725
 
     - name: format changes
       if: steps.format_changes.outputs.files_changed == 'true'
@@ -45,7 +45,7 @@ jobs:
 
     - name: Check if there are tidy changes
       id: tidy_changes
-      uses: tj-actions/verify-changed-files@v14
+      uses: tj-actions/verify-changed-files@bc950d8b56b01c2c024b82bf5b8f93b685713725
 
     - name: tidy changes
       if: steps.tidy_changes.outputs.files_changed == 'true'
