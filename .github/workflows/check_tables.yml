@@ -20,7 +20,7 @@ jobs:
 
     - name: Check if there are tables changes
       id: tables_changes
-      uses: tj-actions/verify-changed-files@v14
+      uses: tj-actions/verify-changed-files@bc950d8b56b01c2c024b82bf5b8f93b685713725
 
     - name: tables changes
       if: steps.tables_changes.outputs.files_changed == 'true'
