@@ -103,6 +103,15 @@ pub struct Instruction {
 
 /// Constructors
 impl Instruction {
+    /// Bit-width of a MIPS instruction.
+    ///
+    /// Same bit-width as a MIPS `word`.
+    pub const BIT_WIDTH: u32 = 32;
+    /// Byte-width of a MIPS instruction.
+    ///
+    /// Same byte-width as a MIPS `word`.
+    pub const BYTE_WIDTH: u32 = 4;
+
     /// Decodes a 32bits `word` as a MIPS instruction.
     ///
     /// This function does not worry about endianness of the passed `word`. If the user is reading

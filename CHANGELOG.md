@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add `BIT_WIDTH` and `BYTE_WIDTH` associated constants for `Instruction`.
+
 ## [2.0.0-alpha.9] - 2026-05-19
 
 ### Added
