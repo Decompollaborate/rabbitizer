@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: © 2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+paths = [
+    "opcodes/core.toml",
+    "opcodes/rsp.toml",
+    "opcodes/r3000gte.toml",
+    "opcodes/r4000allegrex.toml",
+    "opcodes/r5900ee.toml",
+]

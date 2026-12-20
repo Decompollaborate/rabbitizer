@@ -90,7 +90,6 @@ pub enum Opcode {
     core_beqzl,
     #[cfg(feature = "MIPS_II")]
     core_bnezl,
-
     core_sll,
     core_srl,
     core_sra,
@@ -208,7 +207,6 @@ pub enum Opcode {
     #[cfg(feature = "MIPS_III")]
     core_dmtc0,
     core_ctc0,
-
     core_bc0f,
     core_bc0t,
     #[cfg(feature = "MIPS_II")]
@@ -230,7 +228,6 @@ pub enum Opcode {
     core_dmtc1,
     core_cfc1,
     core_ctc1,
-
     core_bc1f,
     core_bc1t,
     #[cfg(feature = "MIPS_II")]
@@ -345,7 +342,6 @@ pub enum Opcode {
     rsp_cfc2,
     #[cfg(feature = "RSP")]
     rsp_ctc2,
-
     #[cfg(feature = "RSP")]
     rsp_vmulf,
     #[cfg(feature = "RSP")]
@@ -522,12 +518,10 @@ pub enum Opcode {
     rsp_swv,
     #[cfg(feature = "RSP")]
     rsp_stv,
-
     #[cfg(feature = "RSP")]
     rsp_mfc0,
     #[cfg(feature = "RSP")]
     rsp_mtc0,
-
     #[cfg(feature = "R3000GTE")]
     r3000gte_rtps,
     #[cfg(feature = "R3000GTE")]
@@ -580,7 +574,6 @@ pub enum Opcode {
     r4000allegrex_lv_q,
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_sv_q,
-
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_clz,
     #[cfg(feature = "R4000ALLEGREX")]
@@ -601,7 +594,6 @@ pub enum Opcode {
     r4000allegrex_max,
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_min,
-
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_srl,
     #[cfg(feature = "R4000ALLEGREX")]
@@ -610,7 +602,6 @@ pub enum Opcode {
     r4000allegrex_srlv,
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_rotrv,
-
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_sleep,
     #[cfg(feature = "R4000ALLEGREX")]
@@ -621,7 +612,6 @@ pub enum Opcode {
     r4000allegrex_ext,
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_ins,
-
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_wsbh,
     #[cfg(feature = "R4000ALLEGREX")]
@@ -632,7 +622,6 @@ pub enum Opcode {
     r4000allegrex_seh,
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_bitrev,
-
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_bvf,
     #[cfg(feature = "R4000ALLEGREX")]
@@ -643,10 +632,8 @@ pub enum Opcode {
     r4000allegrex_bvtl,
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_mfv,
-
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_mfvc,
-
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vsync2,
     #[cfg(feature = "R4000ALLEGREX")]
@@ -759,7 +746,6 @@ pub enum Opcode {
     r4000allegrex_vslt_q,
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vwbn_s,
-
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vmov_s,
     #[cfg(feature = "R4000ALLEGREX")]
@@ -1074,7 +1060,6 @@ pub enum Opcode {
     r4000allegrex_vi2f_t,
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vi2f_q,
-
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vcmovt_s,
     #[cfg(feature = "R4000ALLEGREX")]
@@ -1133,14 +1118,12 @@ pub enum Opcode {
     r4000allegrex_vcrsp_t,
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vqmul_q,
-
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vrot_p,
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vrot_t,
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vrot_q,
-
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vmmov_p,
     #[cfg(feature = "R4000ALLEGREX")]
@@ -1183,7 +1166,6 @@ pub enum Opcode {
     r5900ee_lqc2,
     #[cfg(feature = "R5900EE")]
     r5900ee_sqc2,
-
     #[cfg(feature = "R5900EE")]
     r5900ee_sync_p,
     #[cfg(feature = "R5900EE")]
@@ -1192,12 +1174,10 @@ pub enum Opcode {
     r5900ee_mfsa,
     #[cfg(feature = "R5900EE")]
     r5900ee_mtsa,
-
     #[cfg(feature = "R5900EE")]
     r5900ee_mtsab,
     #[cfg(feature = "R5900EE")]
     r5900ee_mtsah,
-
     #[cfg(feature = "R5900EE")]
     r5900ee_madd,
     #[cfg(feature = "R5900EE")]
@@ -1236,7 +1216,6 @@ pub enum Opcode {
     r5900ee_psrlw,
     #[cfg(feature = "R5900EE")]
     r5900ee_psraw,
-
     #[cfg(feature = "R5900EE")]
     r5900ee_paddw,
     #[cfg(feature = "R5900EE")]
@@ -1405,12 +1384,10 @@ pub enum Opcode {
     r5900ee_pmfhl_sh,
     #[cfg(feature = "R5900EE")]
     r5900ee_pmthl_lw,
-
     #[cfg(feature = "R5900EE")]
     r5900ee_ei,
     #[cfg(feature = "R5900EE")]
     r5900ee_di,
-
     #[cfg(feature = "R5900EE")]
     r5900ee_c1__sqrt_s,
     #[cfg(feature = "R5900EE")]
@@ -1437,7 +1414,6 @@ pub enum Opcode {
     r5900ee_c_lt_s,
     #[cfg(feature = "R5900EE")]
     r5900ee_c_le_s,
-
     #[cfg(feature = "R5900EE")]
     r5900ee_qmfc2_ni,
     #[cfg(feature = "R5900EE")]
@@ -1446,7 +1422,6 @@ pub enum Opcode {
     r5900ee_qmtc2_ni,
     #[cfg(feature = "R5900EE")]
     r5900ee_ctc2_ni,
-
     #[cfg(feature = "R5900EE")]
     r5900ee_qmfc2_i,
     #[cfg(feature = "R5900EE")]
@@ -1455,7 +1430,6 @@ pub enum Opcode {
     r5900ee_qmtc2_i,
     #[cfg(feature = "R5900EE")]
     r5900ee_ctc2_i,
-
     #[cfg(feature = "R5900EE")]
     r5900ee_bc2f,
     #[cfg(feature = "R5900EE")]
@@ -1574,7 +1548,6 @@ pub enum Opcode {
     r5900ee_vcallms,
     #[cfg(feature = "R5900EE")]
     r5900ee_vcallmsr,
-
     #[cfg(feature = "R5900EE")]
     r5900ee_vaddax,
     #[cfg(feature = "R5900EE")]
@@ -1701,7 +1674,6 @@ pub enum Opcode {
     r5900ee_vrinit,
     #[cfg(feature = "R5900EE")]
     r5900ee_vrxor,
-
     #[cfg(feature = "R5900EE")]
     r5900ee_vilwr_w,
     #[cfg(feature = "R5900EE")]
