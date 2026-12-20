@@ -4,12 +4,36 @@
 extension = "core"
 
 
+#####
+# core normal
+#####
+
+#     31---------26---------------------------------------------------0
+#     |  opcode   |                                                   |
+#     ------6----------------------------------------------------------
+#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
+# 000 | *1    | *2    | J     | JAL   | BEQ   | BNE   | BLEZ  | BGTZ  |
+# 001 | ADDI  | ADDIU | SLTI  | SLTIU | ANDI  | ORI   | XORI  | LUI   |
+# 010 | *3    | *4    | *5    | ---   | BEQL  | BNEL  | BLEZL | BGTZL |
+# 011 | DADDI | DADDIU| LDL   | LDR   | ---   | ---   | ---   | ---   |
+# 100 | LB    | LH    | LWL   | LW    | LBU   | LHU   | LWR   | LWU   |
+# 101 | SB    | SH    | SWL   | SW    | SDL   | SDR   | SWR   | CACHE |
+# 110 | LL    | LWC1  | LWC2  | PREF  | LLD   | LDC1  | LDC2  | LD    |
+# 111 | SC    | SWC1  | SWC2  | ---   | SCD   | SDC1  | SDC2  | SD    |
+#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
+#      *1 = SPECIAL, see SPECIAL list
+#      *2 = REGIMM, see REGIMM list
+#      *3 = COP0
+#      *4 = COP1
+#      *5 = COP2
+
 [[opcodes.normal]]
 name = "j"
 human_name = "Jump"
 case_bits = "0x02"
 isa_version = "MIPS_I"
 operands = ["core_label"]
+[opcodes.normal.extra_fields]
 instr_type = "J"
 is_jump = true
 is_jump_with_address = true
@@ -20,6 +44,7 @@ human_name = "Jump And Link"
 case_bits = "0x03"
 isa_version = "MIPS_I"
 operands = ["core_label"]
+[opcodes.normal.extra_fields]
 instr_type = "J"
 is_jump = true
 is_jump_with_address = true
@@ -31,6 +56,7 @@ human_name = "Branch on EQual"
 case_bits = "0x04"
 isa_version = "MIPS_I"
 operands = ["core_rs", "core_rt", "core_branch_target_label"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_branch = true
 reads_rs = true
@@ -42,6 +68,7 @@ human_name = "Branch on Not Equal"
 case_bits = "0x05"
 isa_version = "MIPS_I"
 operands = ["core_rs", "core_rt", "core_branch_target_label"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_branch = true
 reads_rs = true
@@ -53,6 +80,7 @@ human_name = "Branch on EQual Likely"
 case_bits = "0x14"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_rt", "core_branch_target_label"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_branch = true
 is_branch_likely = true
@@ -65,6 +93,7 @@ human_name = "Branch on Not Equal Likely"
 case_bits = "0x15"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_rt", "core_branch_target_label"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_branch = true
 is_branch_likely = true
@@ -77,6 +106,7 @@ human_name = "Branch on Less than or Equal to Zero"
 case_bits = "0x06"
 isa_version = "MIPS_I"
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_branch = true
 reads_rs = true
@@ -87,6 +117,7 @@ human_name = "Branch on Less than or Equal to Zero Likely"
 case_bits = "0x16"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_branch = true
 is_branch_likely = true
@@ -98,6 +129,7 @@ human_name = "Branch on Greater Than Zero"
 case_bits = "0x07"
 isa_version = "MIPS_I"
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_branch = true
 reads_rs = true
@@ -108,6 +140,7 @@ human_name = "Branch on Greater Than Zero Likely"
 case_bits = "0x17"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_branch = true
 is_branch_likely = true
@@ -119,6 +152,7 @@ human_name = "Add Immediate"
 case_bits = "0x08"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_rs", "core_imm_i16"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -131,6 +165,7 @@ human_name = "Add Immediate Unsigned Word"
 case_bits = "0x09"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_rs", "core_imm_i16"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -142,6 +177,7 @@ human_name = "Set on Less Than Immediate"
 case_bits = "0x0A"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_rs", "core_imm_i16"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -152,6 +188,7 @@ human_name = "Set on Less Than Immediate Unsigned"
 case_bits = "0x0B"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_rs", "core_imm_i16"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -162,6 +199,7 @@ human_name = "And Immediate"
 case_bits = "0x0C"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_rs", "core_imm_u16"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -172,6 +210,7 @@ human_name = "Or Immediate"
 case_bits = "0x0D"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_rs", "core_imm_u16"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -183,6 +222,7 @@ human_name = "eXclusive OR Immediate"
 case_bits = "0x0E"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_rs", "core_imm_u16"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -193,6 +233,7 @@ human_name = "Doubleword add Immediate"
 case_bits = "0x18"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_rs", "core_imm_i16"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -204,6 +245,7 @@ human_name = "Doubleword add Immediate Unsigned"
 case_bits = "0x19"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_rs", "core_imm_i16"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -215,6 +257,7 @@ human_name = "Load Upper Immediate"
 case_bits = "0x0F"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_imm_u16"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 can_be_hi = true
@@ -225,6 +268,7 @@ human_name = "Load Doubleword Left"
 case_bits = "0x1A"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -239,6 +283,7 @@ human_name = "Load Doubleword Right"
 case_bits = "0x1B"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -253,6 +298,7 @@ human_name = "Load Byte"
 case_bits = "0x20"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -267,6 +313,7 @@ human_name = "Load Halfword"
 case_bits = "0x21"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -281,6 +328,7 @@ human_name = "Load Word Left"
 case_bits = "0x22"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -295,6 +343,7 @@ human_name = "Load Word"
 case_bits = "0x23"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -309,6 +358,7 @@ human_name = "Load Byte Insigned"
 case_bits = "0x24"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -324,6 +374,7 @@ human_name = "Load Halfword Unsigned"
 case_bits = "0x25"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -339,6 +390,7 @@ human_name = "Load Word Right"
 case_bits = "0x26"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -353,6 +405,7 @@ human_name = "Load Word Unsigned"
 case_bits = "0x27"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -368,6 +421,7 @@ human_name = "Store Byte"
 case_bits = "0x28"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 reads_rt = true
@@ -382,6 +436,7 @@ human_name = "Store Halfword"
 case_bits = "0x29"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 reads_rt = true
@@ -396,6 +451,7 @@ human_name = "Store Word Left"
 case_bits = "0x2A"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 reads_rt = true
@@ -410,6 +466,7 @@ human_name = "Store Word"
 case_bits = "0x2B"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 reads_rt = true
@@ -424,6 +481,7 @@ human_name = "Store Doubleword Left"
 case_bits = "0x2C"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 reads_rt = true
@@ -438,6 +496,7 @@ human_name = "Store Doubleword Right"
 case_bits = "0x2D"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 reads_rt = true
@@ -452,6 +511,7 @@ human_name = "Store Word Right"
 case_bits = "0x2E"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 reads_rt = true
@@ -466,6 +526,7 @@ human_name = "Load Linked word"
 case_bits = "0x30"
 isa_version = "MIPS_II"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -481,6 +542,7 @@ human_name = "Prefetch"
 case_bits = "0x33"
 isa_version = "MIPS_IV"
 operands = ["core_hint", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 
@@ -490,6 +552,7 @@ human_name = "Load Linked Doubleword"
 case_bits = "0x34"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -505,6 +568,7 @@ human_name = "Load Doubleword"
 case_bits = "0x37"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 modifies_rt = true
 reads_rs = true
@@ -519,6 +583,7 @@ human_name = "Store Conditional word"
 case_bits = "0x38"
 isa_version = "MIPS_II"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 reads_rt = true
@@ -534,6 +599,7 @@ human_name = "Store Conditional Doubleword"
 case_bits = "0x3C"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 reads_rt = true
@@ -549,6 +615,7 @@ human_name = "Store Doubleword"
 case_bits = "0x3F"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 reads_rt = true
@@ -563,6 +630,7 @@ human_name = "Cache"
 case_bits = "0x2F"
 isa_version = "MIPS_II"
 operands = ["core_op", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 not_emitted_by_compilers = true
@@ -573,6 +641,7 @@ human_name = "Load Word to Coprocessor z"
 case_bits = "0x31"
 isa_version = "MIPS_I"
 operands = ["core_ft", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_float = true
 reads_rs = true
@@ -588,6 +657,7 @@ human_name = "Load Doubleword to Coprocessor z"
 case_bits = "0x35"
 isa_version = "MIPS_II"
 operands = ["core_ft", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_float = true
 is_double = true
@@ -604,6 +674,7 @@ human_name = "Store Word from Coprocessor z"
 case_bits = "0x39"
 isa_version = "MIPS_I"
 operands = ["core_ft", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_float = true
 reads_rs = true
@@ -619,6 +690,7 @@ human_name = "Store Doubleword from Coprocessor z"
 case_bits = "0x3D"
 isa_version = "MIPS_II"
 operands = ["core_ft", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_float = true
 is_double = true
@@ -635,6 +707,7 @@ human_name = "Load Word to Coprocessor z"
 case_bits = "0x32"
 isa_version = "MIPS_I"
 operands = ["core_cop2t", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 not_emitted_by_compilers = true
@@ -649,6 +722,7 @@ human_name = "Load Doubleword to Coprocessor z"
 case_bits = "0x36"
 isa_version = "MIPS_II"
 operands = ["core_cop2t", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 not_emitted_by_compilers = true
@@ -663,6 +737,7 @@ human_name = "Store Word from Coprocessor z"
 case_bits = "0x3A"
 isa_version = "MIPS_I"
 operands = ["core_cop2t", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 not_emitted_by_compilers = true
@@ -677,6 +752,7 @@ human_name = "Store Doubleword from Coprocessor z"
 case_bits = "0x3E"
 isa_version = "MIPS_II"
 operands = ["core_cop2t", "core_imm_rs"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 not_emitted_by_compilers = true
@@ -692,6 +768,7 @@ case_bits = "0x04"
 isa_version = "MIPS_I"
 is_pseudo = true
 operands = ["core_branch_target_label"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_branch = true
 
@@ -702,6 +779,7 @@ case_bits = "0x04"
 isa_version = "MIPS_I"
 is_pseudo = true
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 is_branch = true
@@ -713,6 +791,7 @@ case_bits = "0x05"
 isa_version = "MIPS_I"
 is_pseudo = true
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 reads_rs = true
 is_branch = true
@@ -724,6 +803,7 @@ case_bits = "0x14"
 isa_version = "MIPS_II"
 is_pseudo = true
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_branch = true
 is_branch_likely = true
@@ -736,12 +816,29 @@ case_bits = "0x15"
 isa_version = "MIPS_II"
 is_pseudo = true
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.normal.extra_fields]
 instr_type = "I"
 is_branch = true
 is_branch_likely = true
 reads_rs = true
 
+#####
+# core special
+#####
 
+#     31---------26------------------------------------------5--------0
+#     | = SPECIAL |                                         | function|
+#     ------6----------------------------------------------------6-----
+#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
+# 000 | SLL   | ---   | SRL   | SRA   | SLLV  | ---   | SRLV  | SRAV  |
+# 001 | JR    | JALR  | MOVZ  | MOVN  |SYSCALL| BREAK | ---   | SYNC  |
+# 010 | MFHI  | MTHI  | MFLO  | MTLO  | DSLLV | ---   | DSRLV | DSRAV |
+# 011 | MULT  | MULTU | DIV   | DIVU  | DMULT | DMULTU| DDIV  | DDIVU |
+# 100 | ADD   | ADDU  | SUB   | SUBU  | AND   | OR    | XOR   | NOR   |
+# 101 | ---   | ---   | SLT   | SLTU  | DADD  | DADDU | DSUB  | DSUBU |
+# 110 | TGE   | TGEU  | TLT   | TLTU  | TEQ   | ---   | TNE   | ---   |
+# 111 | DSLL  | ---   | DSRL  | DSRA  | DSLL32| ---   | DSRL32| DSRA32|
+#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
 
 [[opcodes.special]]
 name = "sll"
@@ -749,6 +846,7 @@ human_name = "Shift word Left Logical"
 case_bits = "0x00"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rt = true
@@ -759,6 +857,7 @@ human_name = "Shift word Right Logical"
 case_bits = "0x02"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rt = true
@@ -769,6 +868,7 @@ human_name = "Shift word Right Arithmetic"
 case_bits = "0x03"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rt = true
@@ -779,6 +879,7 @@ human_name = "Doubleword Shift Left Logical"
 case_bits = "0x38"
 isa_version = "MIPS_III"
 operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rt = true
@@ -789,6 +890,7 @@ human_name = "Doubleword Shift Right Logical"
 case_bits = "0x3A"
 isa_version = "MIPS_III"
 operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rt = true
@@ -799,6 +901,7 @@ human_name = "Doubleword Shift Right Arithmetic"
 case_bits = "0x3B"
 isa_version = "MIPS_III"
 operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rt = true
@@ -809,6 +912,7 @@ human_name = "Doubleword Shift Left Logical plus 32"
 case_bits = "0x3C"
 isa_version = "MIPS_III"
 operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rt = true
@@ -819,6 +923,7 @@ human_name = "Doubleword Shift Right Logical plus 32"
 case_bits = "0x3E"
 isa_version = "MIPS_III"
 operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rt = true
@@ -829,6 +934,7 @@ human_name = "Doubleword Shift Right Arithmetic plus 32"
 case_bits = "0x3F"
 isa_version = "MIPS_III"
 operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rt = true
@@ -839,6 +945,7 @@ human_name = "Doubleword Shift Left Logical Variable"
 case_bits = "0x14"
 isa_version = "MIPS_III"
 operands = ["core_rd", "core_rt", "core_rs"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -850,6 +957,7 @@ human_name = "Doubleword Shift Right Logical Variable"
 case_bits = "0x16"
 isa_version = "MIPS_III"
 operands = ["core_rd", "core_rt", "core_rs"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -861,6 +969,7 @@ human_name = "Doubleword Shift Right Arithmetic Variable"
 case_bits = "0x17"
 isa_version = "MIPS_III"
 operands = ["core_rd", "core_rt", "core_rs"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -872,6 +981,7 @@ human_name = "Shift word Left Logical Variable"
 case_bits = "0x04"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rt", "core_rs"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -883,6 +993,7 @@ human_name = "Shift word Right Logical Variable"
 case_bits = "0x06"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rt", "core_rs"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -894,6 +1005,7 @@ human_name = "Shift word Right Arithmetic Variable"
 case_bits = "0x07"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rt", "core_rs"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -905,6 +1017,7 @@ human_name = "Move To HI register"
 case_bits = "0x11"
 isa_version = "MIPS_I"
 operands = ["core_rs"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 reads_rs = true
 modifies_hi = true
@@ -915,6 +1028,7 @@ human_name = "Move To LO register"
 case_bits = "0x13"
 isa_version = "MIPS_I"
 operands = ["core_rs"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 reads_rs = true
 modifies_lo = true
@@ -925,6 +1039,7 @@ human_name = "Jump Register"
 case_bits = "0x08"
 isa_version = "MIPS_I"
 operands = ["core_rs"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 is_jump = true
 jumps_to_register = true
@@ -936,6 +1051,7 @@ human_name = "Jump And Link Register"
 case_bits = "0x09"
 isa_version = "MIPS_I"
 operands = ["core_maybe_rd_rs"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 is_jump = true
 jumps_to_register = true
@@ -949,6 +1065,7 @@ human_name = "Move From HI register"
 case_bits = "0x10"
 isa_version = "MIPS_I"
 operands = ["core_rd"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_hi = true
@@ -959,6 +1076,7 @@ human_name = "Move From LO register"
 case_bits = "0x12"
 isa_version = "MIPS_I"
 operands = ["core_rd"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_lo = true
@@ -969,6 +1087,7 @@ human_name = "MOVe conditional on Zero"
 case_bits = "0x0A"
 isa_version = "MIPS_IV"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -980,6 +1099,7 @@ human_name = "MOVe conditional on Not zero"
 case_bits = "0x0B"
 isa_version = "MIPS_IV"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -991,6 +1111,7 @@ human_name = "DIVide word"
 case_bits = "0x1A"
 isa_version = "MIPS_I"
 operands = ["core_maybe_zero_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 reads_rs = true
 reads_rt = true
@@ -1003,6 +1124,7 @@ human_name = "DIVide Unsigned word"
 case_bits = "0x1B"
 isa_version = "MIPS_I"
 operands = ["core_maybe_zero_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 reads_rs = true
 reads_rt = true
@@ -1015,6 +1137,7 @@ human_name = "Doubleword DIVide"
 case_bits = "0x1E"
 isa_version = "MIPS_III"
 operands = ["core_maybe_zero_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 reads_rs = true
 reads_rt = true
@@ -1027,6 +1150,7 @@ human_name = "Doubleword DIVide Unsigned"
 case_bits = "0x1F"
 isa_version = "MIPS_III"
 operands = ["core_maybe_zero_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 reads_rs = true
 reads_rt = true
@@ -1039,6 +1163,7 @@ human_name = "ADD word"
 case_bits = "0x20"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -1052,6 +1177,7 @@ human_name = "ADD Unsigned word"
 case_bits = "0x21"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -1064,6 +1190,7 @@ human_name = "Subtract word"
 case_bits = "0x22"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 not_emitted_by_compilers = true
@@ -1077,6 +1204,7 @@ human_name = "SUBtract Unsigned word"
 case_bits = "0x23"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -1089,6 +1217,7 @@ human_name = "AND"
 case_bits = "0x24"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -1101,6 +1230,7 @@ human_name = "OR"
 case_bits = "0x25"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 ors_registers = true
@@ -1113,6 +1243,7 @@ human_name = "eXclusive OR"
 case_bits = "0x26"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -1124,6 +1255,7 @@ human_name = "Not OR"
 case_bits = "0x27"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -1135,6 +1267,7 @@ human_name = "Set on Less Than"
 case_bits = "0x2A"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -1146,6 +1279,7 @@ human_name = "Set on Less Than Unsigned"
 case_bits = "0x2B"
 isa_version = "MIPS_I"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -1157,6 +1291,7 @@ human_name = "Doubleword Add"
 case_bits = "0x2C"
 isa_version = "MIPS_III"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -1169,6 +1304,7 @@ human_name = "Doubleword Add Unsigned"
 case_bits = "0x2D"
 isa_version = "MIPS_III"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -1181,6 +1317,7 @@ human_name = "Doubleword SUBtract"
 case_bits = "0x2E"
 isa_version = "MIPS_III"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -1193,6 +1330,7 @@ human_name = "Doubleword SUBtract Unsigned"
 case_bits = "0x2F"
 isa_version = "MIPS_III"
 operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -1205,6 +1343,7 @@ human_name = "SYStem CALL"
 case_bits = "0x0C"
 isa_version = "MIPS_I"
 operands = ["core_code_lower"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 causes_exception = true
 causes_unconditional_exception = true
@@ -1217,6 +1356,7 @@ human_name = "Break"
 case_bits = "0x0D"
 isa_version = "MIPS_I"
 operands = ["core_code"]
+[opcodes.special.extra_fields]
 causes_exception = true
 causes_unconditional_exception = true
 instr_type = "R"
@@ -1227,6 +1367,7 @@ human_name = "Sync"
 case_bits = "0x0F"
 isa_version = "MIPS_II"
 operands = []
+[opcodes.special.extra_fields]
 instr_type = "R"
 
 [[opcodes.special]]
@@ -1235,6 +1376,7 @@ human_name = "MULTtiply word"
 case_bits = "0x18"
 isa_version = "MIPS_I"
 operands = ["core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 reads_rs = true
 reads_rt = true
@@ -1247,6 +1389,7 @@ human_name = "MULTtiply Unsigned word"
 case_bits = "0x19"
 isa_version = "MIPS_I"
 operands = ["core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 reads_rs = true
 reads_rt = true
@@ -1259,6 +1402,7 @@ human_name = "Doubleword MULTiply"
 case_bits = "0x1C"
 isa_version = "MIPS_III"
 operands = ["core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 reads_rs = true
 reads_rt = true
@@ -1271,6 +1415,7 @@ human_name = "Doubleword MULTiply Unsigned"
 case_bits = "0x1D"
 isa_version = "MIPS_III"
 operands = ["core_rs", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 reads_rs = true
 reads_rt = true
@@ -1283,6 +1428,7 @@ human_name = "Trap if Greater or Equal"
 case_bits = "0x30"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_rt", "core_code_lower"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 is_trap = true
 causes_exception = true
@@ -1297,6 +1443,7 @@ human_name = "Trap if Greater or Equal Unsigned"
 case_bits = "0x31"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_rt", "core_code_lower"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 is_trap = true
 causes_exception = true
@@ -1311,6 +1458,7 @@ human_name = "Trap if Less Than"
 case_bits = "0x32"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_rt", "core_code_lower"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 is_trap = true
 causes_exception = true
@@ -1325,6 +1473,7 @@ human_name = "Trap if Less Than Unsigned"
 case_bits = "0x33"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_rt", "core_code_lower"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 is_trap = true
 causes_exception = true
@@ -1339,6 +1488,7 @@ human_name = "Trap if EQual"
 case_bits = "0x34"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_rt", "core_code_lower"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 is_trap = true
 causes_exception = true
@@ -1353,6 +1503,7 @@ human_name = "Trap if Not Equal"
 case_bits = "0x36"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_rt", "core_code_lower"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 is_trap = true
 causes_exception = true
@@ -1368,6 +1519,7 @@ case_bits = "0x00"
 isa_version = "MIPS_I"
 is_pseudo = true
 operands = []
+[opcodes.special.extra_fields]
 instr_type = "R"
 
 [[opcodes.special]]
@@ -1377,6 +1529,7 @@ case_bits = "0x27"
 isa_version = "MIPS_I"
 is_pseudo = true
 operands = ["core_rd", "core_rs"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rs = true
@@ -1387,6 +1540,7 @@ case_bits = "0x22"
 isa_version = "MIPS_I"
 is_pseudo = true
 operands = ["core_rd", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 not_emitted_by_compilers = true
 modifies_rd = true
@@ -1398,11 +1552,24 @@ case_bits = "0x23"
 isa_version = "MIPS_I"
 is_pseudo = true
 operands = ["core_rd", "core_rt"]
+[opcodes.special.extra_fields]
 instr_type = "R"
 modifies_rd = true
 reads_rt = true
 
+#####
+# core regimm
+#####
 
+#     31---------26----------20-------16------------------------------0
+#     | = REGIMM  |          |   rt    |                              |
+#     ------6---------------------5------------------------------------
+#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
+#  00 | BLTZ  | BGEZ  | BLTZL | BGEZL | ---   | ---   | ---   | ---   |
+#  01 | TGEI  | TGEIU | TLTI  | TLTIU | TEQI  | ---   | TNEI  | ---   |
+#  10 | BLTZAL| BGEZAL|BLTZALL|BGEZALL| ---   | ---   | ---   | ---   |
+#  11 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
 
 [[opcodes.regimm]]
 name = "bltz"
@@ -1410,6 +1577,7 @@ human_name = "Branch on Less Than Zero"
 case_bits = "0x00"
 isa_version = "MIPS_I"
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_branch = true
 reads_rs = true
@@ -1420,6 +1588,7 @@ human_name = "Branch on Greater than or Equal to Zero"
 case_bits = "0x01"
 isa_version = "MIPS_I"
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_branch = true
 reads_rs = true
@@ -1430,6 +1599,7 @@ human_name = "Branch on Less Than Zero Likely"
 case_bits = "0x02"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_branch = true
 is_branch_likely = true
@@ -1441,6 +1611,7 @@ human_name = "Branch on Greater than or Equal to Zero Likely"
 case_bits = "0x03"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_branch = true
 is_branch_likely = true
@@ -1451,6 +1622,7 @@ name = "tgei"
 case_bits = "0x08"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_imm_i16"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_trap = true
 causes_exception = true
@@ -1463,6 +1635,7 @@ name = "tgeiu"
 case_bits = "0x09"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_imm_i16"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_trap = true
 causes_exception = true
@@ -1475,6 +1648,7 @@ name = "tlti"
 case_bits = "0x0A"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_imm_i16"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_trap = true
 causes_exception = true
@@ -1487,6 +1661,7 @@ name = "tltiu"
 case_bits = "0x0B"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_imm_i16"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_trap = true
 causes_exception = true
@@ -1499,6 +1674,7 @@ name = "teqi"
 case_bits = "0x0C"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_imm_i16"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_trap = true
 causes_exception = true
@@ -1511,6 +1687,7 @@ name = "tnei"
 case_bits = "0x0E"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_imm_i16"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_trap = true
 causes_exception = true
@@ -1524,6 +1701,7 @@ human_name = "Branch on Less Than Zero and Link"
 case_bits = "0x10"
 isa_version = "MIPS_I"
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_branch = true
 reads_rs = true
@@ -1535,6 +1713,7 @@ human_name = "Branch on Greater Than or Equal to Zero and Link"
 case_bits = "0x11"
 isa_version = "MIPS_I"
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_branch = true
 reads_rs = true
@@ -1546,6 +1725,7 @@ human_name = "Branch on Less Than Zero and Link Likely"
 case_bits = "0x12"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_branch = true
 is_branch_likely = true
@@ -1558,6 +1738,7 @@ human_name = "Branch on Greater Than or Equal to Zero and Link Likely"
 case_bits = "0x13"
 isa_version = "MIPS_II"
 operands = ["core_rs", "core_branch_target_label"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_branch = true
 is_branch_likely = true
@@ -1572,12 +1753,27 @@ case_bits = "0x11"
 isa_version = "MIPS_I"
 is_pseudo = true
 operands = ["core_branch_target_label"]
+[opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
 is_branch = true
 not_emitted_by_compilers = true
 does_link = true
 
+#####
+# core cop0
+#####
 
+#     31--------26-25------21 ----------------------------------------0
+#     |  = COP0   |   fmt   |                                         |
+#     ------6----------5-----------------------------------------------
+#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
+#  00 | MFC0  | DMFC0 | CFC0  | ---   | MTC0  | DMTC0 | CTC0  | ---   |
+#  01 | *1    | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  10 | *2    | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  11 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
+#        *1 = BC See BC0 list
+#        *2 = TLB instr, see TLB list
 
 [[opcodes.cop0]]
 name = "mfc0"
@@ -1585,6 +1781,7 @@ human_name = "Move word From CP0"
 case_bits = "0x00"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_cop0d"]
+[opcodes.cop0.extra_fields]
 instr_type = "UNKNOWN"
 modifies_rt = true
 not_emitted_by_compilers = true
@@ -1595,6 +1792,7 @@ human_name = "Doubleword Move From CP0"
 case_bits = "0x01"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_cop0d"]
+[opcodes.cop0.extra_fields]
 instr_type = "UNKNOWN"
 modifies_rt = true
 not_emitted_by_compilers = true
@@ -1605,6 +1803,7 @@ human_name = "Move control word From CP0"
 case_bits = "0x02"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_cop0cd"]
+[opcodes.cop0.extra_fields]
 instr_type = "UNKNOWN"
 modifies_rt = true
 not_emitted_by_compilers = true
@@ -1615,6 +1814,7 @@ human_name = "Move word to CP0"
 case_bits = "0x04"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_cop0d"]
+[opcodes.cop0.extra_fields]
 instr_type = "UNKNOWN"
 reads_rt = true
 not_emitted_by_compilers = true
@@ -1625,6 +1825,7 @@ human_name = "Doubleword Move To CP0"
 case_bits = "0x05"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_cop0d"]
+[opcodes.cop0.extra_fields]
 instr_type = "UNKNOWN"
 reads_rt = true
 not_emitted_by_compilers = true
@@ -1635,11 +1836,24 @@ human_name = "Move control word To CP0"
 case_bits = "0x06"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_cop0cd"]
+[opcodes.cop0.extra_fields]
 instr_type = "UNKNOWN"
 reads_rt = true
 not_emitted_by_compilers = true
 
+#####
+# core cop0_bc0
+#####
 
+#     31--------26-25------21-20------16------------------------------0
+#     |  = COP0   |   BC0   |   fmt   |                               |
+#     ------6----------5----------5------------------------------------
+#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
+#  00 | BC0F  | BC0T  | BC0FL | BC0TL | ---   | ---   | ---   | ---   |
+#  01 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  10 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  11 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
 
 [[opcodes.cop0_bc0]]
 name = "bc0f"
@@ -1647,6 +1861,7 @@ human_name = "Branch on FP False"
 case_bits = "0x00"
 isa_version = "MIPS_I"
 operands = ["core_branch_target_label"]
+[opcodes.cop0_bc0.extra_fields]
 instr_type = "UNKNOWN"
 is_branch = true
 
@@ -1656,6 +1871,7 @@ human_name = "Branch on FP True"
 case_bits = "0x01"
 isa_version = "MIPS_I"
 operands = ["core_branch_target_label"]
+[opcodes.cop0_bc0.extra_fields]
 instr_type = "UNKNOWN"
 is_branch = true
 
@@ -1665,6 +1881,7 @@ human_name = "Branch on FP False Likely"
 case_bits = "0x02"
 isa_version = "MIPS_II"
 operands = ["core_branch_target_label"]
+[opcodes.cop0_bc0.extra_fields]
 instr_type = "UNKNOWN"
 is_branch = true
 is_branch_likely = true
@@ -1675,11 +1892,28 @@ human_name = "Branch on FP True Likely"
 case_bits = "0x03"
 isa_version = "MIPS_II"
 operands = ["core_branch_target_label"]
+[opcodes.cop0_bc0.extra_fields]
 instr_type = "UNKNOWN"
 is_branch = true
 is_branch_likely = true
 
+#####
+# core cop0_tlb
+#####
 
+#     31--------26-25------21--------------------------------5--------0
+#     |  = COP0   |   TLB   |                                |  fmt   |
+#     ------6----------5-----------------------------------------------
+#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
+# 000 | ---   | TLBR  | TLBWI | ---   | ---   | ---   | TLBWR | ---   |
+# 001 | TLBP  | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+# 010 | RFE   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+# 011 | ERET  | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+# 100 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+# 101 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+# 110 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+# 111 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  hi |-------|-------|-------|-------|-------|-------|-------|-------| 
 
 [[opcodes.cop0_tlb]]
 name = "tlbr"
@@ -1687,6 +1921,7 @@ human_name = "Read Indexed TLB Entry"
 case_bits = "0x01"
 isa_version = "MIPS_I"
 operands = []
+[opcodes.cop0_tlb.extra_fields]
 instr_type = "UNKNOWN"
 not_emitted_by_compilers = true
 
@@ -1696,6 +1931,7 @@ human_name = "Write Indexed TLB Entry"
 case_bits = "0x02"
 isa_version = "MIPS_I"
 operands = []
+[opcodes.cop0_tlb.extra_fields]
 instr_type = "UNKNOWN"
 not_emitted_by_compilers = true
 
@@ -1705,6 +1941,7 @@ human_name = "Write Random TLB Entry"
 case_bits = "0x06"
 isa_version = "MIPS_I"
 operands = []
+[opcodes.cop0_tlb.extra_fields]
 instr_type = "UNKNOWN"
 
 [[opcodes.cop0_tlb]]
@@ -1713,6 +1950,7 @@ human_name = "Probe TLB for Matching Entry"
 case_bits = "0x08"
 isa_version = "MIPS_I"
 operands = []
+[opcodes.cop0_tlb.extra_fields]
 instr_type = "UNKNOWN"
 not_emitted_by_compilers = true
 
@@ -1722,6 +1960,7 @@ human_name = "Restore From Exception"
 case_bits = "0x10"
 isa_version = "MIPS_I"
 operands = []
+[opcodes.cop0_tlb.extra_fields]
 instr_type = "UNKNOWN"
 not_emitted_by_compilers = true
 
@@ -1731,12 +1970,30 @@ human_name = "Return from Exception"
 case_bits = "0x18"
 isa_version = "MIPS_III"
 operands = []
+[opcodes.cop0_tlb.extra_fields]
 instr_type = "UNKNOWN"
 causes_exception = true
 causes_unconditional_exception = true
 not_emitted_by_compilers = true
 
+#####
+# core cop1
+#####
 
+#     31--------26-25------21 ----------------------------------------0
+#     |  = COP1   |   fmt   |                                         |
+#     ------6----------5-----------------------------------------------
+#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
+#  00 | MFC1  | DMFC1 | CFC1  | ---   | MTC1  | DMTC1 | CTC1  | ---   |
+#  01 | *1    | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  10 | *2    | *3    | ---   | ---   | *4    | *5    | ---   | ---   |
+#  11 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
+#      *1 = BC instructions, see BC1 list
+#      *2 = S instr, see FPU S list
+#      *3 = D instr, see FPU D list
+#      *4 = W instr, see FPU W list
+#      *5 = L instr, see FPU L list
 
 [[opcodes.cop1]]
 name = "mfc1"
@@ -1744,6 +2001,7 @@ human_name = "Move Word From Floating-Point"
 case_bits = "0x00"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_fs"]
+[opcodes.cop1.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_rt = true
@@ -1755,6 +2013,7 @@ human_name = "Doubleword Move From Floating-Point"
 case_bits = "0x01"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_fs"]
+[opcodes.cop1.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_rt = true
@@ -1766,6 +2025,7 @@ human_name = "Move Word to Floating-Point"
 case_bits = "0x04"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_fs"]
+[opcodes.cop1.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_rt = true
@@ -1777,6 +2037,7 @@ human_name = "Doubleword Move To Floating-Point"
 case_bits = "0x05"
 isa_version = "MIPS_III"
 operands = ["core_rt", "core_fs"]
+[opcodes.cop1.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_rt = true
@@ -1788,6 +2049,7 @@ human_name = "Move Control Word from Floating-Point"
 case_bits = "0x02"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_cop1cs"]
+[opcodes.cop1.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_rt = true
@@ -1798,17 +2060,31 @@ human_name = "Move Control Word to Floating-Point"
 case_bits = "0x06"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_cop1cs"]
+[opcodes.cop1.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_rt = true
 
+#####
+# core cop1_bc1
+#####
 
+#     31--------26-25------21-20------16------------------------------0
+#     |  = COP1   |   BC1   |   fmt   |                               |
+#     ------6----------5----------5------------------------------------
+#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
+#  00 | BC1F  | BC1T  | BC1FL | BC1TL | ---   | ---   | ---   | ---   |
+#  01 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  10 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  11 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
 
 [[opcodes.cop1_bc1]]
 name = "bc1f"
 case_bits = "0x00"
 isa_version = "MIPS_I"
 operands = ["core_branch_target_label"]
+[opcodes.cop1_bc1.extra_fields]
 instr_type = "UNKNOWN"
 is_branch = true
 
@@ -1817,6 +2093,7 @@ name = "bc1t"
 case_bits = "0x01"
 isa_version = "MIPS_I"
 operands = ["core_branch_target_label"]
+[opcodes.cop1_bc1.extra_fields]
 instr_type = "UNKNOWN"
 is_branch = true
 
@@ -1825,6 +2102,7 @@ name = "bc1fl"
 case_bits = "0x02"
 isa_version = "MIPS_II"
 operands = ["core_branch_target_label"]
+[opcodes.cop1_bc1.extra_fields]
 instr_type = "UNKNOWN"
 is_branch = true
 is_branch_likely = true
@@ -1834,11 +2112,28 @@ name = "bc1tl"
 case_bits = "0x03"
 isa_version = "MIPS_II"
 operands = ["core_branch_target_label"]
+[opcodes.cop1_bc1.extra_fields]
 instr_type = "UNKNOWN"
 is_branch = true
 is_branch_likely = true
 
+#####
+# core cop1_fpu_s
+#####
 
+#     31----------26-25--------21 -----------------------------------------5----------0
+#     |   = COP1    |   = S     |                                         | function  |
+#     -------6------------5-----------------------------------------------------6------
+#     |---000---|---001---|---010---|---011---|---100---|---101---|---110---|---111---| lo
+# 000 | ADD.S   | SUB.S   | MUL.S   | DIV.S   | SQRT.S  | ABS.S   | MOV.S   | NEG.S   |
+# 001 |ROUND.L.S|TRUNC.L.S| CEIL.L.S|FLOOR.L.S|ROUND.W.S|TRUNC.W.S| CEIL.W.S|FLOOR.W.S|
+# 010 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 011 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 100 | ---     | CVT.D.S | ---     | ---     | CVT.W.S | CVT.L.S | ---     | ---     |
+# 101 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 110 | C.F.S   | C.UN.S  | C.EQ.S  | C.UEQ.S | C.OLT.S | C.ULT.S | C.OLE.S | C.ULE.S |
+# 111 | C.SF.S  | C.NGLE.S| C.SEQ.S | C.NGL.S | C.LT.S  | C.NGE.S | C.LE.S  | C.NGT.S |
+#  hi |---------|---------|---------|---------|---------|---------|---------|---------|
 
 [[opcodes.cop1_fpu_s]]
 name = "add.s"
@@ -1846,6 +2141,7 @@ human_name = "Floating-Point Add"
 case_bits = "0x00"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -1858,6 +2154,7 @@ human_name = "Floating-Point Sub"
 case_bits = "0x01"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -1870,6 +2167,7 @@ human_name = "Floating-Point Multiply"
 case_bits = "0x02"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -1882,6 +2180,7 @@ human_name = "Floating-Point Divide"
 case_bits = "0x03"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -1894,6 +2193,7 @@ human_name = "Floating-Point Square Root"
 case_bits = "0x04"
 isa_version = "MIPS_II"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -1905,6 +2205,7 @@ human_name = "Floating-Point Absolute Value"
 case_bits = "0x05"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -1916,6 +2217,7 @@ human_name = "Floating-Point Move"
 case_bits = "0x06"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -1927,6 +2229,7 @@ human_name = "Floating-Point Negate"
 case_bits = "0x07"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -1938,6 +2241,7 @@ human_name = "Floating-Point Round to Long Fixed-Point"
 case_bits = "0x08"
 isa_version = "MIPS_III"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -1949,6 +2253,7 @@ human_name = "Floating-Point Truncate to Long Fixed-Point"
 case_bits = "0x09"
 isa_version = "MIPS_III"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -1960,6 +2265,7 @@ human_name = "Floating-Point Ceiling Convert to Long Fixed-Point"
 case_bits = "0x0A"
 isa_version = "MIPS_III"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -1971,6 +2277,7 @@ human_name = "Floating-Point Floor Convert to Long Fixed-Point"
 case_bits = "0x0B"
 isa_version = "MIPS_III"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -1982,6 +2289,7 @@ human_name = "Floating-Point Round to Word Fixed-Point"
 case_bits = "0x0C"
 isa_version = "MIPS_II"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -1993,6 +2301,7 @@ human_name = "Floating-Point Truncate to Word Fixed-Point"
 case_bits = "0x0D"
 isa_version = "MIPS_II"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2004,6 +2313,7 @@ human_name = "Floating-Point Ceiling Convert to Word Fixed-Point"
 case_bits = "0x0E"
 isa_version = "MIPS_II"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2015,6 +2325,7 @@ human_name = "Floating-Point Floor Convert to Word Fixed-Point"
 case_bits = "0x0F"
 isa_version = "MIPS_II"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2025,6 +2336,7 @@ name = "cvt.d.s"
 case_bits = "0x21"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 is_double = true
@@ -2036,6 +2348,7 @@ name = "cvt.w.s"
 case_bits = "0x24"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2046,6 +2359,7 @@ name = "cvt.l.s"
 case_bits = "0x25"
 isa_version = "MIPS_III"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2056,6 +2370,7 @@ name = "c.f.s"
 case_bits = "0x30"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2066,6 +2381,7 @@ name = "c.un.s"
 case_bits = "0x31"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2076,6 +2392,7 @@ name = "c.eq.s"
 case_bits = "0x32"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2086,6 +2403,7 @@ name = "c.ueq.s"
 case_bits = "0x33"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2096,6 +2414,7 @@ name = "c.olt.s"
 case_bits = "0x34"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2106,6 +2425,7 @@ name = "c.ult.s"
 case_bits = "0x35"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2116,6 +2436,7 @@ name = "c.ole.s"
 case_bits = "0x36"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2126,6 +2447,7 @@ name = "c.ule.s"
 case_bits = "0x37"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2136,6 +2458,7 @@ name = "c.sf.s"
 case_bits = "0x38"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2146,6 +2469,7 @@ name = "c.ngle.s"
 case_bits = "0x39"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2156,6 +2480,7 @@ name = "c.seq.s"
 case_bits = "0x3A"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2166,6 +2491,7 @@ name = "c.ngl.s"
 case_bits = "0x3B"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2176,6 +2502,7 @@ name = "c.lt.s"
 case_bits = "0x3C"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2186,6 +2513,7 @@ name = "c.nge.s"
 case_bits = "0x3D"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2196,6 +2524,7 @@ name = "c.le.s"
 case_bits = "0x3E"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2206,12 +2535,29 @@ name = "c.ngt.s"
 case_bits = "0x3F"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_s.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
 reads_ft = true
 
+#####
+# core cop1_fpu_d
+#####
 
+#     31----------26-25--------21 -----------------------------------------5----------0
+#     |   = COP1    |   = D     |                                         | function  |
+#     -------6------------5-----------------------------------------------------6------
+#     |---000---|---001---|---010---|---011---|---100---|---101---|---110---|---111---| lo
+# 000 | ADD.D   | SUB.D   | MUL.D   | DIV.D   | SQRT.D  | ABS.D   | MOV.D   | NEG.D   |
+# 001 |ROUND.L.D|TRUNC.L.D| CEIL.L.D|FLOOR.L.D|ROUND.W.D|TRUNC.W.D| CEIL.W.D|FLOOR.W.D|
+# 010 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 011 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 100 | CVT.S.D | ---     | ---     | ---     | CVT.W.D | CVT.L.D | ---     | ---     |
+# 101 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 110 | C.F.D   | C.UN.D  | C.EQ.D  | C.UEQ.D | C.OLT.D | C.ULT.D | C.OLE.D | C.ULE.D |
+# 111 | C.DF.D  | C.NGLE.D| C.SEQ.D | C.NGL.D | C.LT.D  | C.NGE.D | C.LE.D  | C.NGT.D |
+#  hi |---------|---------|---------|---------|---------|---------|---------|---------|
 
 [[opcodes.cop1_fpu_d]]
 name = "add.d"
@@ -2219,6 +2565,7 @@ human_name = "Floating-Point Add"
 case_bits = "0x00"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2231,6 +2578,7 @@ human_name = "Floating-Point Sub"
 case_bits = "0x01"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2243,6 +2591,7 @@ human_name = "Floating-Point Multiply"
 case_bits = "0x02"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2255,6 +2604,7 @@ human_name = "Floating-Point Divide"
 case_bits = "0x03"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2267,6 +2617,7 @@ human_name = "Floating-Point Square Root"
 case_bits = "0x04"
 isa_version = "MIPS_II"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2278,6 +2629,7 @@ human_name = "Floating-Point Absolute Value"
 case_bits = "0x05"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2289,6 +2641,7 @@ human_name = "Floating-Point Move"
 case_bits = "0x06"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2300,6 +2653,7 @@ human_name = "Floating-Point Negate"
 case_bits = "0x07"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2311,6 +2665,7 @@ human_name = "Floating-Point Round to Long Fixed-Point"
 case_bits = "0x08"
 isa_version = "MIPS_III"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2322,6 +2677,7 @@ human_name = "Floating-Point Truncate to Long Fixed-Point"
 case_bits = "0x09"
 isa_version = "MIPS_III"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2333,6 +2689,7 @@ human_name = "Floating-Point Ceiling Convert to Long Fixed-Point"
 case_bits = "0x0A"
 isa_version = "MIPS_III"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2344,6 +2701,7 @@ human_name = "Floating-Point Floor Convert to Long Fixed-Point"
 case_bits = "0x0B"
 isa_version = "MIPS_III"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2355,6 +2713,7 @@ human_name = "Floating-Point Round to Word Fixed-Point"
 case_bits = "0x0C"
 isa_version = "MIPS_II"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2366,6 +2725,7 @@ human_name = "Floating-Point Truncate to Word Fixed-Point"
 case_bits = "0x0D"
 isa_version = "MIPS_II"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2377,6 +2737,7 @@ human_name = "Floating-Point Ceiling Convert to Word Fixed-Point"
 case_bits = "0x0E"
 isa_version = "MIPS_II"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2388,6 +2749,7 @@ human_name = "Floating-Point Floor Convert to Word Fixed-Point"
 case_bits = "0x0F"
 isa_version = "MIPS_II"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2398,6 +2760,7 @@ name = "cvt.s.d"
 case_bits = "0x20"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 is_double = true
@@ -2409,6 +2772,7 @@ name = "cvt.w.d"
 case_bits = "0x24"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 is_double = true
@@ -2420,6 +2784,7 @@ name = "cvt.l.d"
 case_bits = "0x25"
 isa_version = "MIPS_III"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 is_double = true
@@ -2431,6 +2796,7 @@ name = "c.f.d"
 case_bits = "0x30"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2441,6 +2807,7 @@ name = "c.un.d"
 case_bits = "0x31"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2451,6 +2818,7 @@ name = "c.eq.d"
 case_bits = "0x32"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2461,6 +2829,7 @@ name = "c.ueq.d"
 case_bits = "0x33"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2471,6 +2840,7 @@ name = "c.olt.d"
 case_bits = "0x34"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2481,6 +2851,7 @@ name = "c.ult.d"
 case_bits = "0x35"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2491,6 +2862,7 @@ name = "c.ole.d"
 case_bits = "0x36"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2501,6 +2873,7 @@ name = "c.ule.d"
 case_bits = "0x37"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2511,6 +2884,7 @@ name = "c.df.d"
 case_bits = "0x38"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2521,6 +2895,7 @@ name = "c.ngle.d"
 case_bits = "0x39"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2531,6 +2906,7 @@ name = "c.seq.d"
 case_bits = "0x3A"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2541,6 +2917,7 @@ name = "c.ngl.d"
 case_bits = "0x3B"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2551,6 +2928,7 @@ name = "c.lt.d"
 case_bits = "0x3C"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2561,6 +2939,7 @@ name = "c.nge.d"
 case_bits = "0x3D"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2571,6 +2950,7 @@ name = "c.le.d"
 case_bits = "0x3E"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
@@ -2581,18 +2961,36 @@ name = "c.ngt.d"
 case_bits = "0x3F"
 isa_version = "MIPS_I"
 operands = ["core_fs", "core_ft"]
+[opcodes.cop1_fpu_d.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 reads_fs = true
 reads_ft = true
 
+#####
+# core cop1_fpu_w
+#####
 
+#     31----------26-25--------21 -----------------------------------------5----------0
+#     |   = COP1    |   = W     |                                         | function  |
+#     -------6------------5-----------------------------------------------------6------
+#     |---000---|---001---|---010---|---011---|---100---|---101---|---110---|---111---| lo
+# 000 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 001 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 010 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 011 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 100 | CVT.S.W | CVT.D.W | ---     | ---     | ---     | ---     | ---     | ---     |
+# 101 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 110 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 111 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+#  hi |---------|---------|---------|---------|---------|---------|---------|---------|
 
 [[opcodes.cop1_fpu_w]]
 name = "cvt.s.w"
 case_bits = "0x20"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_w.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2603,19 +3001,37 @@ name = "cvt.d.w"
 case_bits = "0x21"
 isa_version = "MIPS_I"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_w.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 is_double = true
 modifies_fd = true
 reads_fs = true
 
+#####
+# core cop1_fpu_l
+#####
 
+#     31----------26-25--------21 -----------------------------------------5----------0
+#     |   = COP1    |   = L     |                                         | function  |
+#     -------6------------5-----------------------------------------------------6------
+#     |---000---|---001---|---010---|---011---|---100---|---101---|---110---|---111---| lo
+# 000 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 001 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 010 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 011 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 100 | CVT.S.L | CVT.D.L | ---     | ---     | ---     | ---     | ---     | ---     |
+# 101 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 110 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+# 111 | ---     | ---     | ---     | ---     | ---     | ---     | ---     | ---     |
+#  hi |---------|---------|---------|---------|---------|---------|---------|---------|
 
 [[opcodes.cop1_fpu_l]]
 name = "cvt.s.l"
 case_bits = "0x20"
 isa_version = "MIPS_III"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_l.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 modifies_fd = true
@@ -2626,19 +3042,33 @@ name = "cvt.d.l"
 case_bits = "0x21"
 isa_version = "MIPS_III"
 operands = ["core_fd", "core_fs"]
+[opcodes.cop1_fpu_l.extra_fields]
 instr_type = "UNKNOWN"
 is_float = true
 is_double = true
 modifies_fd = true
 reads_fs = true
 
+#####
+# core cop2
+#####
 
+#     31--------26-25------21 ----------------------------------------0
+#     |  = COP0   |   fmt   |                                         |
+#     ------6----------5-----------------------------------------------
+#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
+#  00 | MFC2  | ---   | CFC2  | ---   | MTC2  | ---   | CTC2  | ---   |
+#  01 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  10 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  11 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
 
 [[opcodes.cop2]]
 name = "mfc2"
 case_bits = "0x00"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_cop2d"]
+[opcodes.cop2.extra_fields]
 modifies_rt = true
 
 [[opcodes.cop2]]
@@ -2646,6 +3076,7 @@ name = "mtc2"
 case_bits = "0x04"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_cop2d"]
+[opcodes.cop2.extra_fields]
 reads_rt = true
 
 [[opcodes.cop2]]
@@ -2653,6 +3084,7 @@ name = "cfc2"
 case_bits = "0x02"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_cop2cd"]
+[opcodes.cop2.extra_fields]
 modifies_rt = true
 
 [[opcodes.cop2]]
@@ -2660,4 +3092,5 @@ name = "ctc2"
 case_bits = "0x06"
 isa_version = "MIPS_I"
 operands = ["core_rt", "core_cop2cd"]
+[opcodes.cop2.extra_fields]
 reads_rt = true

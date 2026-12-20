@@ -17,6 +17,7 @@ use crate::isa::IsaExtension;
 use crate::isa::IsaVersion;
 use crate::opcodes::{Opcode, OpcodeCategory, OpcodeDescriptor, OPCODE_COUNT};
 use crate::operands::Operand;
+
 pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
     let mut table = [OpcodeDescriptor::default(); OPCODE_COUNT];
     {
@@ -1090,8 +1091,8 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
         table[Opcode::core_beqz as usize] = OpcodeDescriptor {
             operands: Operand::arr2(Operand::core_rs, Operand::core_branch_target_label),
             instr_type: InstrType::I,
-            reads_rs: true,
             is_branch: true,
+            reads_rs: true,
             is_pseudo: true,
             ..OpcodeDescriptor::new(
                 Opcode::core_beqz,
@@ -1107,8 +1108,8 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
         table[Opcode::core_bnez as usize] = OpcodeDescriptor {
             operands: Operand::arr2(Operand::core_rs, Operand::core_branch_target_label),
             instr_type: InstrType::I,
-            reads_rs: true,
             is_branch: true,
+            reads_rs: true,
             is_pseudo: true,
             ..OpcodeDescriptor::new(
                 Opcode::core_bnez,
@@ -1158,7 +1159,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     {
         table[Opcode::core_sll as usize] = OpcodeDescriptor {
             operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_sa),
@@ -1631,8 +1631,8 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             modifies_rd: true,
             reads_rs: true,
             reads_rt: true,
-            adds_registers: true,
             not_emitted_by_compilers: true,
+            adds_registers: true,
             ..OpcodeDescriptor::new(
                 Opcode::core_add,
                 OpcodeCategory::CORE_SPECIAL,
@@ -1666,9 +1666,9 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
             instr_type: InstrType::R,
             modifies_rd: true,
-            not_emitted_by_compilers: true,
             reads_rs: true,
             reads_rt: true,
+            not_emitted_by_compilers: true,
             subs_registers: true,
             ..OpcodeDescriptor::new(
                 Opcode::core_sub,
@@ -1721,9 +1721,9 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
             instr_type: InstrType::R,
             modifies_rd: true,
-            ors_registers: true,
             reads_rs: true,
             reads_rt: true,
+            ors_registers: true,
             ..OpcodeDescriptor::new(
                 Opcode::core_or,
                 OpcodeCategory::CORE_SPECIAL,
@@ -1899,9 +1899,9 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
     {
         table[Opcode::core_break as usize] = OpcodeDescriptor {
             operands: Operand::arr1(Operand::core_code),
+            instr_type: InstrType::R,
             causes_exception: true,
             causes_unconditional_exception: true,
-            instr_type: InstrType::R,
             ..OpcodeDescriptor::new(
                 Opcode::core_break,
                 OpcodeCategory::CORE_SPECIAL,
@@ -2163,9 +2163,9 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
         table[Opcode::core_neg as usize] = OpcodeDescriptor {
             operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
             instr_type: InstrType::R,
-            not_emitted_by_compilers: true,
             modifies_rd: true,
             reads_rt: true,
+            not_emitted_by_compilers: true,
             is_pseudo: true,
             ..OpcodeDescriptor::new(
                 Opcode::core_neg,
@@ -2571,7 +2571,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     {
         table[Opcode::core_bc0f as usize] = OpcodeDescriptor {
             operands: Operand::arr1(Operand::core_branch_target_label),
@@ -2830,7 +2829,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     {
         table[Opcode::core_bc1f as usize] = OpcodeDescriptor {
             operands: Operand::arr1(Operand::core_branch_target_label),
@@ -4305,7 +4303,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "RSP")]
     {
         table[Opcode::rsp_vmulf as usize] = OpcodeDescriptor {
@@ -5782,7 +5779,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "RSP")]
     {
         table[Opcode::rsp_mfc0 as usize] = OpcodeDescriptor {
@@ -5817,7 +5813,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R3000GTE")]
     {
         table[Opcode::r3000gte_rtps as usize] = OpcodeDescriptor {
@@ -6208,7 +6203,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Opcode::r4000allegrex_clz as usize] = OpcodeDescriptor {
@@ -6391,7 +6385,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Opcode::r4000allegrex_srl as usize] = OpcodeDescriptor {
@@ -6462,7 +6455,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Opcode::r4000allegrex_sleep as usize] = OpcodeDescriptor {
@@ -6554,7 +6546,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Opcode::r4000allegrex_wsbh as usize] = OpcodeDescriptor {
@@ -6640,7 +6631,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Opcode::r4000allegrex_bvf as usize] = OpcodeDescriptor {
@@ -6735,7 +6725,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Opcode::r4000allegrex_mfvc as usize] = OpcodeDescriptor {
@@ -6752,7 +6741,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Opcode::r4000allegrex_vsync2 as usize] = OpcodeDescriptor {
@@ -7791,7 +7779,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Opcode::r4000allegrex_vmov_s as usize] = OpcodeDescriptor {
@@ -10239,7 +10226,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Opcode::r4000allegrex_vcmovt_s as usize] = OpcodeDescriptor {
@@ -10786,7 +10772,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Opcode::r4000allegrex_vrot_p as usize] = OpcodeDescriptor {
@@ -10844,7 +10829,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Opcode::r4000allegrex_vmmov_p as usize] = OpcodeDescriptor {
@@ -11188,7 +11172,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R5900EE")]
     {
         table[Opcode::r5900ee_sync_p as usize] = OpcodeDescriptor {
@@ -11252,7 +11235,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R5900EE")]
     {
         table[Opcode::r5900ee_mtsab as usize] = OpcodeDescriptor {
@@ -11285,7 +11267,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R5900EE")]
     {
         table[Opcode::r5900ee_madd as usize] = OpcodeDescriptor {
@@ -11592,7 +11573,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R5900EE")]
     {
         table[Opcode::r5900ee_paddw as usize] = OpcodeDescriptor {
@@ -12988,7 +12968,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R5900EE")]
     {
         table[Opcode::r5900ee_ei as usize] = OpcodeDescriptor {
@@ -13017,7 +12996,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R5900EE")]
     {
         table[Opcode::r5900ee_c1__sqrt_s as usize] = OpcodeDescriptor {
@@ -13241,7 +13219,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R5900EE")]
     {
         table[Opcode::r5900ee_qmfc2_ni as usize] = OpcodeDescriptor {
@@ -13302,7 +13279,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R5900EE")]
     {
         table[Opcode::r5900ee_qmfc2_i as usize] = OpcodeDescriptor {
@@ -13363,7 +13339,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R5900EE")]
     {
         table[Opcode::r5900ee_bc2f as usize] = OpcodeDescriptor {
@@ -14504,7 +14479,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R5900EE")]
     {
         table[Opcode::r5900ee_vaddax as usize] = OpcodeDescriptor {
@@ -15638,7 +15612,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
-
     #[cfg(feature = "R5900EE")]
     {
         table[Opcode::r5900ee_vilwr_w as usize] = OpcodeDescriptor {
@@ -15785,6 +15758,7 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
     }
     table
 };
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -4,6 +4,18 @@
 extension = "r3000gte"
 
 
+#####
+# r3000gte normal
+#####
+
+#####
+# r3000gte cop2
+#####
+
+#####
+# r3000gte cop2_gte
+#####
+
 [[opcodes.cop2_gte]]
 name = "rtps"
 case_bits = "0x01"
