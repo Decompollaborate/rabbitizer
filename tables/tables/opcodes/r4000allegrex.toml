@@ -1,0 +1,2874 @@
+# SPDX-FileCopyrightText: © 2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+extension = "r4000allegrex"
+
+
+[[opcodes.normal]]
+name = "lv.s"
+human_name = "Load Single word to Vfpu"
+case_bits = "0x32"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vt_imm", "r4000allegrex_offset14_rs"]
+instr_type = "I"
+reads_rs = true
+
+[[opcodes.normal]]
+name = "sv.s"
+human_name = "Store Single word to Vfpu"
+case_bits = "0x3A"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vt_imm", "r4000allegrex_offset14_rs"]
+instr_type = "I"
+reads_rs = true
+
+[[opcodes.normal]]
+name = "lv.q"
+human_name = "Load Single word to Vfpu"
+case_bits = "0x36"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vt_imm", "r4000allegrex_offset14_rs"]
+instr_type = "I"
+reads_rs = true
+
+[[opcodes.normal]]
+name = "sv.q"
+human_name = "Store Single word to Vfpu"
+case_bits = "0x3E"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vt_imm", "r4000allegrex_offset14_rs_maybe_wb"]
+instr_type = "I"
+reads_rs = true
+
+
+
+[[opcodes.special]]
+name = "clz"
+human_name = "Count Leading Zero"
+case_bits = "0x16"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rs"]
+instr_type = "R"
+modifies_rd = true
+reads_rs = true
+
+[[opcodes.special]]
+name = "clo"
+human_name = "Count Leading One"
+case_bits = "0x17"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rs"]
+instr_type = "R"
+modifies_rd = true
+reads_rs = true
+
+[[opcodes.special]]
+name = "madd"
+human_name = "Multiply ADD"
+case_bits = "0x1C"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rs", "core_rt"]
+instr_type = "R"
+reads_rs = true
+reads_rt = true
+modifies_hi = true
+modifies_lo = true
+
+[[opcodes.special]]
+name = "maddu"
+human_name = "Multiply ADD Unsigned"
+case_bits = "0x1D"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rs", "core_rt"]
+instr_type = "R"
+reads_rs = true
+reads_rt = true
+modifies_hi = true
+modifies_lo = true
+
+[[opcodes.special]]
+name = "msub"
+human_name = "Multiply SUBtract"
+case_bits = "0x2E"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rs", "core_rt"]
+instr_type = "R"
+reads_rs = true
+reads_rt = true
+modifies_hi = true
+modifies_lo = true
+
+[[opcodes.special]]
+name = "msubu"
+human_name = "Multiply SUBtract Unsigned"
+case_bits = "0x2F"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rs", "core_rt"]
+instr_type = "R"
+reads_rs = true
+reads_rt = true
+modifies_hi = true
+modifies_lo = true
+
+[[opcodes.special]]
+name = "movz"
+human_name = "MOVe conditional on Zero"
+case_bits = "0x0A"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rs", "core_rt"]
+instr_type = "R"
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.special]]
+name = "movn"
+human_name = "MOVe conditional on Not zero"
+case_bits = "0x0B"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rs", "core_rt"]
+instr_type = "R"
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.special]]
+name = "max"
+human_name = "select MAX"
+case_bits = "0x2C"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rs", "core_rt"]
+instr_type = "R"
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.special]]
+name = "min"
+human_name = "select MIN"
+case_bits = "0x2D"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rs", "core_rt"]
+instr_type = "R"
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+
+
+[[opcodes.special_rs]]
+name = "srl"
+human_name = "Shift word Right Logical"
+case_bits = "0x00"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rt", "core_sa"]
+instr_type = "R"
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.special_rs]]
+name = "rotr"
+human_name = "ROTate word Right"
+case_bits = "0x01"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rt", "core_sa"]
+instr_type = "R"
+modifies_rd = true
+reads_rt = true
+
+
+
+[[opcodes.special_sa]]
+name = "srlv"
+human_name = "Shift word Right Logical Variable"
+case_bits = "0x00"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rt", "core_rs"]
+instr_type = "R"
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.special_sa]]
+name = "rotrv"
+human_name = "ROTate word Right Variable"
+case_bits = "0x01"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rt", "core_rs"]
+instr_type = "R"
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+
+
+
+
+[[opcodes.special2]]
+name = "sleep"
+case_bits = "0x00"
+isa_extension = "R4000ALLEGREX"
+operands = []
+instr_type = "R"
+
+[[opcodes.special2]]
+name = "mfie"
+case_bits = "0x24"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rt"]
+instr_type = "R"
+modifies_rt = true
+
+[[opcodes.special2]]
+name = "mtie"
+case_bits = "0x26"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rt"]
+instr_type = "R"
+reads_rt = true
+
+
+
+[[opcodes.special3]]
+name = "ext"
+human_name = "EXTract bit field"
+case_bits = "0x00"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rt", "core_rs", "r4000allegrex_pos", "r4000allegrex_size"]
+instr_type = "R"
+modifies_rt = true
+reads_rs = true
+
+[[opcodes.special3]]
+name = "ins"
+human_name = "INSert bit field"
+case_bits = "0x04"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rt", "core_rs", "r4000allegrex_pos", "r4000allegrex_size_plus_pos"]
+instr_type = "R"
+modifies_rt = true
+reads_rs = true
+
+
+
+[[opcodes.special3_bshfl]]
+name = "wsbh"
+human_name = "Word Swap Bytes within Halfword"
+case_bits = "0x02"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rt"]
+instr_type = "R"
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.special3_bshfl]]
+name = "wsbw"
+human_name = "Word Swap Bytes within Word"
+case_bits = "0x03"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rt"]
+instr_type = "R"
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.special3_bshfl]]
+name = "seb"
+human_name = "Sign-Extend Byte"
+case_bits = "0x10"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rt"]
+instr_type = "R"
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.special3_bshfl]]
+name = "seh"
+human_name = "Sign-Extend Halfword"
+case_bits = "0x18"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rt"]
+instr_type = "R"
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.special3_bshfl]]
+name = "bitrev"
+human_name = "BIT REVerse"
+case_bits = "0x14"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rd", "core_rt"]
+instr_type = "R"
+modifies_rd = true
+reads_rt = true
+
+
+
+[[opcodes.cop0]]
+removed = true
+name = "dmfc0"
+case_bits = "0x01"
+isa_extension = "R4000ALLEGREX"
+
+[[opcodes.cop0]]
+removed = true
+name = "cfc0"
+case_bits = "0x02"
+isa_extension = "R4000ALLEGREX"
+
+[[opcodes.cop0]]
+removed = true
+name = "dmtc0"
+case_bits = "0x05"
+isa_extension = "R4000ALLEGREX"
+
+[[opcodes.cop0]]
+removed = true
+name = "ctc0"
+case_bits = "0x06"
+isa_extension = "R4000ALLEGREX"
+
+
+
+
+
+
+
+
+[[opcodes.cop1]]
+removed = true
+name = ""
+case_bits = "0x11"
+isa_extension = "R4000ALLEGREX"
+
+[[opcodes.cop1]]
+removed = true
+name = ""
+case_bits = "0x15"
+isa_extension = "R4000ALLEGREX"
+
+
+
+
+
+[[opcodes.cop1_fpu_s]]
+removed = true
+name = "round_l_s"
+case_bits = "0x08"
+isa_extension = "R4000ALLEGREX"
+
+[[opcodes.cop1_fpu_s]]
+removed = true
+name = "trunc_l_s"
+case_bits = "0x09"
+isa_extension = "R4000ALLEGREX"
+
+[[opcodes.cop1_fpu_s]]
+removed = true
+name = "ceil_l_s"
+case_bits = "0x0A"
+isa_extension = "R4000ALLEGREX"
+
+[[opcodes.cop1_fpu_s]]
+removed = true
+name = "floor_l_s"
+case_bits = "0x0B"
+isa_extension = "R4000ALLEGREX"
+
+[[opcodes.cop1_fpu_s]]
+removed = true
+name = "cvt_d_s"
+case_bits = "0x21"
+isa_extension = "R4000ALLEGREX"
+
+[[opcodes.cop1_fpu_s]]
+removed = true
+name = "cvt_l_s"
+case_bits = "0x25"
+isa_extension = "R4000ALLEGREX"
+
+
+
+[[opcodes.cop1_fpu_w]]
+removed = true
+name = "cvt_d_w"
+case_bits = "0x21"
+isa_extension = "R4000ALLEGREX"
+
+
+
+
+
+[[opcodes.cop2_bc2]]
+name = "bvf"
+human_name = "Branch on Vfpu False"
+case_bits = "0x00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_imm3", "core_branch_target_label"]
+instr_type = "UNKNOWN"
+is_branch = true
+
+[[opcodes.cop2_bc2]]
+name = "bvt"
+human_name = "Branch on Vfpu True"
+case_bits = "0x01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_imm3", "core_branch_target_label"]
+instr_type = "UNKNOWN"
+is_branch = true
+
+[[opcodes.cop2_bc2]]
+name = "bvfl"
+human_name = "Branch on Vfpu False Likely"
+case_bits = "0x02"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_imm3", "core_branch_target_label"]
+instr_type = "UNKNOWN"
+is_branch = true
+is_branch_likely = true
+
+[[opcodes.cop2_bc2]]
+name = "bvtl"
+human_name = "Branch on Vfpu True Likely"
+case_bits = "0x03"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_imm3", "core_branch_target_label"]
+instr_type = "UNKNOWN"
+is_branch = true
+is_branch_likely = true
+
+
+
+
+[[opcodes.cop2_mfhc2]]
+name = "mfv"
+human_name = "Move word From Vfpu"
+case_bits = "0x0"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rt", "r4000allegrex_s_vd"]
+instr_type = "R"
+modifies_rt = true
+
+
+
+
+[[opcodes.cop2_mfhc2_p]]
+name = "mfvc"
+human_name = "Move word From Vfpu Control"
+case_bits = "0x0"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rt", "r4000allegrex_cop2cd"]
+instr_type = "R"
+modifies_rt = true
+
+
+
+
+[[opcodes.cop2_mfhc2_p_s]]
+name = "vsync2"
+human_name = "SYNChronize2"
+case_bits = "0xF"
+isa_extension = "R4000ALLEGREX"
+operands = []
+instr_type = "R"
+
+
+
+
+[[opcodes.cop2_mthc2]]
+name = "mtv"
+human_name = "Move word To Vfpu"
+case_bits = "0x0"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rt", "r4000allegrex_s_vd"]
+instr_type = "R"
+reads_rt = true
+
+
+[[opcodes.cop2_mthc2]]
+name = "mtvc"
+human_name = "Move word To Vfpu Control"
+case_bits = "0x1"
+isa_extension = "R4000ALLEGREX"
+operands = ["core_rt", "r4000allegrex_cop2cd"]
+instr_type = "R"
+reads_rt = true
+
+
+
+
+[[opcodes.vfpu0]]
+name = "vadd.s"
+human_name = "ADD Single word"
+case_bits = "0x00000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu0]]
+name = "vadd.p"
+human_name = "ADD Pair word"
+case_bits = "0x00001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu0]]
+name = "vadd.t"
+human_name = "ADD Triple word"
+case_bits = "0x00100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu0]]
+name = "vadd.q"
+human_name = "ADD Quad word"
+case_bits = "0x00101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu0]]
+name = "vsub.s"
+human_name = "SUBtract Single word"
+case_bits = "0x10000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu0]]
+name = "vsub.p"
+human_name = "ADD Pair word"
+case_bits = "0x10001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu0]]
+name = "vsub.t"
+human_name = "ADD Triple word"
+case_bits = "0x10100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu0]]
+name = "vsub.q"
+human_name = "ADD Quad word"
+case_bits = "0x10101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu0]]
+name = "vsbn.s"
+human_name = "ScaleBN Single word"
+case_bits = "0x20000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu0]]
+name = "vdiv.s"
+human_name = "DIVide Single word"
+case_bits = "0x70000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu0]]
+name = "vdiv.p"
+human_name = "DIVide Single word"
+case_bits = "0x70001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu0]]
+name = "vdiv.t"
+human_name = "DIVide Single word"
+case_bits = "0x70100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu0]]
+name = "vdiv.q"
+human_name = "DIVide Single word"
+case_bits = "0x70101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu1]]
+name = "vmul.s"
+human_name = "MULtiply Single word"
+case_bits = "0x00000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vmul.p"
+human_name = "MULtiply Pair word"
+case_bits = "0x00001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vmul.t"
+human_name = "MULtiply Triple word"
+case_bits = "0x00100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vmul.q"
+human_name = "MULtiply Quad word"
+case_bits = "0x00101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vdot.p"
+human_name = "DOT Product Pair word"
+case_bits = "0x10001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_p_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vdot.t"
+human_name = "DOT Product Triple word"
+case_bits = "0x10100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_t_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vdot.q"
+human_name = "DOT Product Quad word"
+case_bits = "0x10101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_q_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vscl.p"
+human_name = "DOT Product Pair word"
+case_bits = "0x20001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vscl.t"
+human_name = "DOT Product Triple word"
+case_bits = "0x20100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vscl.q"
+human_name = "SCaLe Quad word"
+case_bits = "0x20101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vhdp.p"
+human_name = "Homogeneous Dot Product Pair word"
+case_bits = "0x40001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_p_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vhdp.t"
+human_name = "Homogeneous Dot Product Pair word"
+case_bits = "0x40100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_t_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vhdp.q"
+human_name = "Homogeneous Dot Product Pair word"
+case_bits = "0x40101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_q_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vcrs.t"
+human_name = "Cross Triple Word"
+case_bits = "0x50100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu1]]
+name = "vdet.p"
+human_name = "2x2 matrix DETerminant"
+case_bits = "0x60001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_p_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu3]]
+name = "vcmp.s"
+human_name = "CoMPare Single word"
+case_bits = "0x00000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_vcmp_cond_s_maybe_vs_maybe_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vcmp.p"
+human_name = "CoMPare Pair word"
+case_bits = "0x00001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_vcmp_cond_p_maybe_vs_maybe_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vcmp.t"
+human_name = "CoMPare Triple word"
+case_bits = "0x00100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_vcmp_cond_t_maybe_vs_maybe_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vcmp.q"
+human_name = "CoMPare Quad word"
+case_bits = "0x00101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_vcmp_cond_q_maybe_vs_maybe_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vmin.s"
+human_name = "MINimum Single word"
+case_bits = "0x20000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vmin.p"
+human_name = "MINimum Pair word"
+case_bits = "0x20001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vmin.t"
+human_name = "MINimum Triple word"
+case_bits = "0x20100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vmin.q"
+human_name = "MINimum Quad word"
+case_bits = "0x20101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vmax.s"
+human_name = "MAXimum Single word"
+case_bits = "0x30000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vmax.p"
+human_name = "MAXimum Pair word"
+case_bits = "0x30001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vmax.t"
+human_name = "MAXimum Triple word"
+case_bits = "0x30100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vmax.q"
+human_name = "MAXimum Quad word"
+case_bits = "0x30101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vscmp.s"
+human_name = "Set ComPare Single word"
+case_bits = "0x50000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vscmp.p"
+human_name = "Set ComPare Pair word"
+case_bits = "0x50001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vscmp.t"
+human_name = "Set ComPare Triple word"
+case_bits = "0x50100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vscmp.q"
+human_name = "Set ComPare Quad word"
+case_bits = "0x50101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vsge.s"
+human_name = "Greater Equal Single word to value"
+case_bits = "0x60000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vsge.p"
+human_name = "Greater Equal Pair word to value"
+case_bits = "0x60001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vsge.t"
+human_name = "Greater Equal Triple word to value"
+case_bits = "0x60100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vsge.q"
+human_name = "CGreater Equal Quad word to value"
+case_bits = "0x60101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vslt.s"
+human_name = "Less Than Single word to value"
+case_bits = "0x70000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vslt.p"
+human_name = "Less Than Pair word to value"
+case_bits = "0x70001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vslt.t"
+human_name = "Less Than Triple word to value"
+case_bits = "0x70100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu3]]
+name = "vslt.q"
+human_name = "Less Than Quad word to value"
+case_bits = "0x70101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu4]]
+name = "vwbn.s"
+human_name = "WrapBN Single word"
+case_bits = "0x60000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_bn"]
+instr_type = "R"
+
+
+
+
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vmov.s"
+human_name = "MOVe Single word"
+case_bits = "0x0000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vmov.p"
+human_name = "MOVe Pair word"
+case_bits = "0x0001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vmov.t"
+human_name = "MOVe Triple word"
+case_bits = "0x0100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vmov.q"
+human_name = "MOVe Quad word"
+case_bits = "0x0101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vabs.s"
+human_name = "ABSolute value Single word"
+case_bits = "0x0200"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vabs.p"
+human_name = "ABSolute value Pair word"
+case_bits = "0x0201"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vabs.t"
+human_name = "ABSolute value Triple word"
+case_bits = "0x0300"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vabs.q"
+human_name = "ABSolute value Quad word"
+case_bits = "0x0301"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vneg.s"
+human_name = "NEGate Single word"
+case_bits = "0x0400"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vneg.p"
+human_name = "NEGate Pair word"
+case_bits = "0x0401"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vneg.t"
+human_name = "NEGate Triple word"
+case_bits = "0x0500"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vneg.q"
+human_name = "NEGate Quad word"
+case_bits = "0x0501"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vidt.p"
+human_name = "IDenTity Pair word"
+case_bits = "0x0601"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vidt.q"
+human_name = "IDenTity Quad word"
+case_bits = "0x0701"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vsat0.s"
+human_name = "SATurate to [0.0:1.0] Single word"
+case_bits = "0x0800"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vsat0.p"
+human_name = "SATurate to [0.0:1.0] Pair word"
+case_bits = "0x0801"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vsat0.t"
+human_name = "SATurate to [0.0:1.0] Triple word"
+case_bits = "0x0900"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vsat0.q"
+human_name = "SATurate to [0.0:1.0] Quad word"
+case_bits = "0x0901"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vsat1.s"
+human_name = "SATurate to [-1.0:1.0] Single word"
+case_bits = "0x0A00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vsat1.p"
+human_name = "SATurate to [-1.0:1.0] Pair word"
+case_bits = "0x0A01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vsat1.t"
+human_name = "SATurate to [-1.0:1.0] Triple word"
+case_bits = "0x0B00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vsat1.q"
+human_name = "SATurate to [-1.0:1.0] Quad word"
+case_bits = "0x0B01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vzero.s"
+human_name = "set ZERO Single word"
+case_bits = "0x0C00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vzero.p"
+human_name = "set ZERO Pair word"
+case_bits = "0x0C01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vzero.t"
+human_name = "set ZERO Triple word"
+case_bits = "0x0D00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vzero.q"
+human_name = "set ZERO Quad word"
+case_bits = "0x0D01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vone.s"
+human_name = "One's ComPlement Single word"
+case_bits = "0x0E00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vone.p"
+human_name = "One's ComPlement Pair word"
+case_bits = "0x0E01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vone.t"
+human_name = "One's ComPlement Triple word"
+case_bits = "0x0F00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt0]]
+name = "vone.q"
+human_name = "One's ComPlement Quad word"
+case_bits = "0x0F01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vrcp.s"
+human_name = "ReCiProcal Single word"
+case_bits = "0x0000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vrcp.p"
+human_name = "ReCiProcal Pair word"
+case_bits = "0x0001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vrcp.t"
+human_name = "ReCiProcal Triple word"
+case_bits = "0x0100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vrcp.q"
+human_name = "ReCiProcal Quad word"
+case_bits = "0x0101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vrsq.s"
+human_name = "Reciprocal Square Root value Single word"
+case_bits = "0x0200"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vrsq.p"
+human_name = "Reciprocal Square Root value Pair word"
+case_bits = "0x0201"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vrsq.t"
+human_name = "Reciprocal Square Root value Triple word"
+case_bits = "0x0300"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vrsq.q"
+human_name = "Reciprocal Square Root value Quad word"
+case_bits = "0x0301"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vsin.s"
+human_name = "SINe Single word"
+case_bits = "0x0400"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vsin.p"
+human_name = "SINe Pair word"
+case_bits = "0x0401"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vsin.t"
+human_name = "SINe Triple word"
+case_bits = "0x0500"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vsin.q"
+human_name = "SINe Quad word"
+case_bits = "0x0501"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vcos.s"
+human_name = "COSine Pair word"
+case_bits = "0x0600"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vcos.p"
+human_name = "COSine Pair word"
+case_bits = "0x0601"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vcos.t"
+human_name = "COSine Quad word"
+case_bits = "0x0700"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vcos.q"
+human_name = "COSine Quad word"
+case_bits = "0x0701"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vexp2.s"
+human_name = "EXPonential base 2 Single word"
+case_bits = "0x0800"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vexp2.p"
+human_name = "EXPonential base 2 Pair word"
+case_bits = "0x0801"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vexp2.t"
+human_name = "EXPonential base 2 Triple word"
+case_bits = "0x0900"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vexp2.q"
+human_name = "EXPonential base 2 Quad word"
+case_bits = "0x0901"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vlog2.s"
+human_name = "LOGarithm base 2 Single word"
+case_bits = "0x0A00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vlog2.p"
+human_name = "LOGarithm base 2 Pair word"
+case_bits = "0x0A01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vlog2.t"
+human_name = "LOGarithm base 2 Triple word"
+case_bits = "0x0B00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vlog2.q"
+human_name = "LOGarithm base 2 Quad word"
+case_bits = "0x0B01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vsqrt.s"
+human_name = "SQuare RooT Single word"
+case_bits = "0x0C00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vsqrt.p"
+human_name = "SQuare RooT Pair word"
+case_bits = "0x0C01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vsqrt.t"
+human_name = "SQuare RooT Triple word"
+case_bits = "0x0D00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vsqrt.q"
+human_name = "SQuare RooT Quad word"
+case_bits = "0x0D01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vasin.s"
+human_name = "Arc SINe Single word"
+case_bits = "0x0E00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vasin.p"
+human_name = "Arc SINe Pair word"
+case_bits = "0x0E01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vasin.t"
+human_name = "Arc SINe Triple word"
+case_bits = "0x0F00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt2]]
+name = "vasin.q"
+human_name = "Arc SINe Quad word"
+case_bits = "0x0F01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu4_fmt0_fmt3]]
+name = "vnrcp.s"
+human_name = "Negative ReCiProcal Single word"
+case_bits = "0x0000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt3]]
+name = "vnrcp.p"
+human_name = "Negative ReCiProcal Pair word"
+case_bits = "0x0001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt3]]
+name = "vnrcp.t"
+human_name = "Negative ReCiProcal Triple word"
+case_bits = "0x0100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt3]]
+name = "vnrcp.q"
+human_name = "Negative ReCiProcal Quad word"
+case_bits = "0x0101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt3]]
+name = "vnsin.s"
+human_name = "Negative SINe Single word"
+case_bits = "0x0400"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt3]]
+name = "vnsin.p"
+human_name = "Negative SINe Pair word"
+case_bits = "0x0401"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt3]]
+name = "vnsin.t"
+human_name = "Negative SINe Triple word"
+case_bits = "0x0500"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt3]]
+name = "vnsin.q"
+human_name = "Negative SINe Quad word"
+case_bits = "0x0501"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt3]]
+name = "vrexp2.s"
+human_name = "Reciprocal EXPonential base 2 Single word"
+case_bits = "0x0800"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt3]]
+name = "vrexp2.p"
+human_name = "Reciprocal EXPonential base 2 Pair word"
+case_bits = "0x0801"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt3]]
+name = "vrexp2.t"
+human_name = "Reciprocal EXPonential base 2 Triple word"
+case_bits = "0x0900"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt3]]
+name = "vrexp2.q"
+human_name = "Reciprocal EXPonential base 2 Quad word"
+case_bits = "0x0901"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu4_fmt0_rnd]]
+name = "vrnds.s"
+human_name = "RaNDom Seed Single word"
+case_bits = "0x0000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_rnd]]
+name = "vrndi.s"
+human_name = "RaNDom Integer Single word"
+case_bits = "0x0200"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_rnd]]
+name = "vrndi.p"
+human_name = "RaNDom Integer Pair word"
+case_bits = "0x0201"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_rnd]]
+name = "vrndi.t"
+human_name = "RaNDom Integer Triple word"
+case_bits = "0x0300"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_rnd]]
+name = "vrndi.q"
+human_name = "RaNDom Integer Quad word"
+case_bits = "0x0301"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_rnd]]
+name = "vrndf1.s"
+human_name = "RaNDom Floating Single word"
+case_bits = "0x0400"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_rnd]]
+name = "vrndf1.p"
+human_name = "RaNDom Floating Pair word"
+case_bits = "0x0401"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_rnd]]
+name = "vrndf1.t"
+human_name = "RaNDom Floating Triple word"
+case_bits = "0x0500"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_rnd]]
+name = "vrndf1.q"
+human_name = "RaNDom Floating Quad word"
+case_bits = "0x0501"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_rnd]]
+name = "vrndf2.s"
+human_name = "RaNDom Floating Pair word"
+case_bits = "0x0600"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_rnd]]
+name = "vrndf2.p"
+human_name = "RaNDom Floating Pair word"
+case_bits = "0x0601"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_rnd]]
+name = "vrndf2.t"
+human_name = "RaNDom Floating Quad word"
+case_bits = "0x0700"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_rnd]]
+name = "vrndf2.q"
+human_name = "RaNDom Floating Quad word"
+case_bits = "0x0701"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu4_fmt0_cvtflt]]
+name = "vf2h.p"
+human_name = "Convert float to float16 Pair word"
+case_bits = "0x0401"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtflt]]
+name = "vf2h.q"
+human_name = "Convert float to float16 Quad word"
+case_bits = "0x0501"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtflt]]
+name = "vh2f.s"
+human_name = "Convert float16 to float Pair word"
+case_bits = "0x0600"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtflt]]
+name = "vh2f.p"
+human_name = "Convert float16 to float Pair word"
+case_bits = "0x0601"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtflt]]
+name = "vsbz.s"
+human_name = "ScaleBZ Pair word"
+case_bits = "0x0C00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtflt]]
+name = "vlgb.s"
+human_name = "LoGB Pair word"
+case_bits = "0x0E00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu4_fmt0_cvtint]]
+name = "vuc2ifs.s"
+human_name = "convert Unsigned Char single word to Integer"
+case_bits = "0x0000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtint]]
+name = "vc2i.s"
+human_name = "Convert signed char single word to integer"
+case_bits = "0x0200"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtint]]
+name = "vus2i.s"
+human_name = "Convert unsigned short to integer Single Word"
+case_bits = "0x0400"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtint]]
+name = "vus2i.p"
+human_name = "Convert unsigned short to integer Pair Word"
+case_bits = "0x0401"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtint]]
+name = "vs2i.s"
+human_name = "Convert signed short to integer Single Word"
+case_bits = "0x0600"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtint]]
+name = "vs2i.p"
+human_name = "Convert signed short to integer Single Word"
+case_bits = "0x0601"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtint]]
+name = "vi2uc.q"
+human_name = "Convert integer to unsigned char Quad Word"
+case_bits = "0x0901"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtint]]
+name = "vi2c.q"
+human_name = "Convert integer to signed char Quad Word"
+case_bits = "0x0B01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtint]]
+name = "vi2us.p"
+human_name = "Convert integer to unsigned short Pair Word"
+case_bits = "0x0C01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtint]]
+name = "vi2us.q"
+human_name = "Convert integer to unsigned short Quad Word"
+case_bits = "0x0D01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtint]]
+name = "vi2s.p"
+human_name = "Convert integer to signed short Pair Word"
+case_bits = "0x0E01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cvtint]]
+name = "vi2s.q"
+human_name = "Convert integer to signed short Quad Word"
+case_bits = "0x0F01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vsrt1.q"
+human_name = "SoRT 1 Quad word"
+case_bits = "0x0101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vsrt2.q"
+human_name = "SoRT 2 Quad word"
+case_bits = "0x0301"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vbfy1.p"
+human_name = "ButterFlY 1 Pair word"
+case_bits = "0x0401"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vbfy1.q"
+human_name = "ButterFlY 1 Quad word"
+case_bits = "0x0501"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vbfy2.q"
+human_name = "ButterFlY 2 Quad word"
+case_bits = "0x0701"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vocp.s"
+human_name = "One's Complement Single word"
+case_bits = "0x0800"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vocp.p"
+human_name = "One's Complement Pair word"
+case_bits = "0x0801"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vocp.t"
+human_name = "One's Complement Triple word"
+case_bits = "0x0900"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vocp.q"
+human_name = "One's Complement Quad word"
+case_bits = "0x0901"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vsocp.s"
+human_name = "Saturate and One's Complement Single word"
+case_bits = "0x0A00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vsocp.p"
+human_name = "Saturate and One's Complement Pair word"
+case_bits = "0x0A01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vfad.p"
+human_name = "Funnel Add Pair word"
+case_bits = "0x0C01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vfad.t"
+human_name = "Funnel Add Triple word"
+case_bits = "0x0D00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vfad.q"
+human_name = "Funnel Add Quad word"
+case_bits = "0x0D01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vavg.p"
+human_name = "Average Pair word"
+case_bits = "0x0E01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vavg.t"
+human_name = "Average Triple word"
+case_bits = "0x0F00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt8]]
+name = "vavg.q"
+human_name = "Average Quad word"
+case_bits = "0x0F01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu4_fmt0_fmt9]]
+name = "vsrt3.q"
+human_name = "SoRT 3 Quad word"
+case_bits = "0x0101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt9]]
+name = "vsrt4.q"
+human_name = "SoRT 4 Quad word"
+case_bits = "0x0301"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt9]]
+name = "vsgn.s"
+human_name = "SiGN Single word"
+case_bits = "0x0400"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt9]]
+name = "vsgn.p"
+human_name = "SiGN Pair word"
+case_bits = "0x0401"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt9]]
+name = "vsgn.t"
+human_name = "SiGN Triple word"
+case_bits = "0x0500"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_fmt9]]
+name = "vsgn.q"
+human_name = "SiGN Quad word"
+case_bits = "0x0501"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu4_fmt0_control]]
+name = "vmfvc"
+human_name = "VFPU Move Word from VFPU Control"
+case_bits = "0x0100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_cop2cs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_control]]
+name = "vmtvc"
+human_name = "VFPU Move Word to VFPU Control"
+case_bits = "0x0201"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_cop2cd", "r4000allegrex_s_vs"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu4_fmt0_color]]
+name = "vt4444.q"
+human_name = "Convert to color4444 from packed unsigned chars Quad Word"
+case_bits = "0x0301"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_color]]
+name = "vt5551.q"
+human_name = "Convert to color5551 from packed unsigned chars Quad Word"
+case_bits = "0x0501"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_color]]
+name = "vt5650.q"
+human_name = "Convert to color5650 from packed unsigned chars Quad Word"
+case_bits = "0x0701"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_q_vs"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu4_fmt0_cst]]
+name = "vcst.s"
+human_name = "Set ConsTant Single word"
+case_bits = "0x0"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_vconstant"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cst]]
+name = "vcst.p"
+human_name = "Set ConsTant Pair word"
+case_bits = "0x1"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_vconstant"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cst]]
+name = "vcst.t"
+human_name = "Set ConsTant Triple word"
+case_bits = "0x100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_vconstant"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt0_cst]]
+name = "vcst.q"
+human_name = "Set ConsTant Quad word"
+case_bits = "0x101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_vconstant"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2in.s"
+human_name = "Round to nearest integer from float with Scaling Single Word"
+case_bits = "0x00000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2in.p"
+human_name = "Round to nearest integer from float with Scaling Single Pair"
+case_bits = "0x00001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2in.t"
+human_name = "Round to nearest integer from float with Scaling Single Triple"
+case_bits = "0x00100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2in.q"
+human_name = "Round to nearest integer from float with Scaling Single Quad"
+case_bits = "0x00101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2iz.s"
+human_name = "Round to zero integer from float with Scaling Single Word"
+case_bits = "0x04000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2iz.p"
+human_name = "Round to zero integer from float with Scaling Single Pair"
+case_bits = "0x04001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2iz.t"
+human_name = "Round to zero integer from float with Scaling Single Triple"
+case_bits = "0x04100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2iz.q"
+human_name = "Round to zero integer from float with Scaling Single Quad"
+case_bits = "0x04101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2iu.s"
+human_name = "Round to smallest integer from float with Scaling Single Word"
+case_bits = "0x08000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2iu.p"
+human_name = "Round to smallest integer from float with Scaling Single Pair"
+case_bits = "0x08001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2iu.t"
+human_name = "Round to smallest integer from float with Scaling Single Triple"
+case_bits = "0x08100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2iu.q"
+human_name = "Round to smallest integer from float with Scaling Single Quad"
+case_bits = "0x08101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2id.s"
+human_name = "Round to largest integer from float with Scaling Single Word"
+case_bits = "0x0C000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2id.p"
+human_name = "Round to largest integer from float with Scaling Single Pair"
+case_bits = "0x0C001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2id.t"
+human_name = "Round to largest integer from float with Scaling Single Triple"
+case_bits = "0x0C100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vf2id.q"
+human_name = "Round to largest integer from float with Scaling Single Quad"
+case_bits = "0x0C101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vi2f.s"
+human_name = "Convert integer to float with Scaling Single Word"
+case_bits = "0x10000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vi2f.p"
+human_name = "Convert integer to float with Scaling Single Pair"
+case_bits = "0x10001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vi2f.t"
+human_name = "Convert integer to float with Scaling Single Triple"
+case_bits = "0x10100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2]]
+name = "vi2f.q"
+human_name = "Convert integer to float with Scaling Single Quad"
+case_bits = "0x10101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_power_of_two"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu4_fmt2_cndmove]]
+name = "vcmovt.s"
+human_name = "Conditional Move on True Single Word"
+case_bits = "0x00000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_vfpu_cc_bit"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2_cndmove]]
+name = "vcmovt.p"
+human_name = "Conditional Move on True Single Pair"
+case_bits = "0x00001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_vfpu_cc_bit"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2_cndmove]]
+name = "vcmovt.t"
+human_name = "Conditional Move on True Single Triple"
+case_bits = "0x00100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_vfpu_cc_bit"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2_cndmove]]
+name = "vcmovt.q"
+human_name = "Conditional Move on True Single Quad"
+case_bits = "0x00101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_vfpu_cc_bit"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2_cndmove]]
+name = "vcmovf.s"
+human_name = "Conditional Move on False Single Word"
+case_bits = "0x01000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vd", "r4000allegrex_s_vs", "r4000allegrex_vfpu_cc_bit"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2_cndmove]]
+name = "vcmovf.p"
+human_name = "Conditional Move on False Single Pair"
+case_bits = "0x01001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_p_vs", "r4000allegrex_vfpu_cc_bit"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2_cndmove]]
+name = "vcmovf.t"
+human_name = "Conditional Move on False Single Triple"
+case_bits = "0x01100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_vfpu_cc_bit"]
+instr_type = "R"
+
+
+[[opcodes.vfpu4_fmt2_cndmove]]
+name = "vcmovf.q"
+human_name = "Conditional Move on False Single Quad"
+case_bits = "0x01101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_vfpu_cc_bit"]
+instr_type = "R"
+
+
+
+
+[[opcodes.lvl]]
+name = "lvl.q"
+case_bits = "0x0"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vt_imm", "r4000allegrex_offset14_rs"]
+instr_type = "I"
+reads_rs = true
+
+
+[[opcodes.lvl]]
+name = "lvr.q"
+case_bits = "0x1"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vt_imm", "r4000allegrex_offset14_rs"]
+instr_type = "I"
+reads_rs = true
+
+
+
+
+[[opcodes.vfpu5]]
+name = "vpfxs"
+human_name = "Source Prefix"
+case_bits = "0x00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_rpx", "r4000allegrex_rpy", "r4000allegrex_rpz", "r4000allegrex_rpw"]
+instr_type = "UNKNOWN"
+
+
+[[opcodes.vfpu5]]
+name = "vpfxt"
+human_name = "Target Prefix"
+case_bits = "0x02"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_rpx", "r4000allegrex_rpy", "r4000allegrex_rpz", "r4000allegrex_rpw"]
+instr_type = "UNKNOWN"
+
+
+[[opcodes.vfpu5]]
+name = "vpfxd"
+human_name = "Destination Prefix"
+case_bits = "0x04"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_wpx", "r4000allegrex_wpy", "r4000allegrex_wpz", "r4000allegrex_wpw"]
+instr_type = "UNKNOWN"
+
+
+[[opcodes.vfpu5]]
+name = "viim.s"
+human_name = "Convert integer immediate to float Single Word"
+case_bits = "0x6"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vt", "r4000allegrex_int16"]
+instr_type = "R"
+
+
+[[opcodes.vfpu5]]
+name = "vfim.s"
+human_name = "Convert integer immediate to float Single Word"
+case_bits = "0x7"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_s_vt", "r4000allegrex_float16"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu6]]
+name = "vmmul.p"
+human_name = "Multiply Pair x Pair Matrix"
+case_bits = "0x00001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mp_vd", "r4000allegrex_mp_vs_transpose", "r4000allegrex_mp_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6]]
+name = "vmmul.t"
+human_name = "Multiply Triple x Triple Matrix"
+case_bits = "0x00100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mt_vd", "r4000allegrex_mt_vs_transpose", "r4000allegrex_mt_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6]]
+name = "vmmul.q"
+human_name = "Multiply Quad x Quad Matrix"
+case_bits = "0x00101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mq_vd", "r4000allegrex_mq_vs_transpose", "r4000allegrex_mq_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6]]
+name = "vhtfm2.p"
+human_name = "Homogeneous Transform 2 Pair Word"
+case_bits = "0x10000"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_mp_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6]]
+name = "vtfm2.p"
+human_name = "Transform 2 Pair Word"
+case_bits = "0x10001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_mp_vs", "r4000allegrex_p_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6]]
+name = "vhtfm3.t"
+human_name = "Homogeneous Transform 3 Triple Word"
+case_bits = "0x20001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_mt_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6]]
+name = "vtfm3.t"
+human_name = "Transform 3 Triple Word"
+case_bits = "0x20100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_mt_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6]]
+name = "vhtfm4.q"
+human_name = "Homogeneous Transform 4 Quad Word"
+case_bits = "0x30100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_mq_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6]]
+name = "vtfm4.q"
+human_name = "Transform 4 Quad Word"
+case_bits = "0x30101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_mq_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6]]
+name = "vmscl.p"
+human_name = "Scale Pair x Pair Matrix"
+case_bits = "0x40001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mp_vd", "r4000allegrex_mp_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6]]
+name = "vmscl.t"
+human_name = "Scale Triple x Triple Matrix"
+case_bits = "0x40100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mt_vd", "r4000allegrex_mt_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6]]
+name = "vmscl.q"
+human_name = "Scale Quad x Quad Matrix"
+case_bits = "0x40101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mq_vd", "r4000allegrex_mq_vs", "r4000allegrex_s_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6]]
+name = "vcrsp.t"
+human_name = "Cross Product Triple Word"
+case_bits = "0x50100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_t_vs", "r4000allegrex_t_vt"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6]]
+name = "vqmul.q"
+human_name = "Quaternion Multiply Quad Word"
+case_bits = "0x50101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_q_vs", "r4000allegrex_q_vt"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu6_fmt7]]
+name = "vrot.p"
+human_name = "Rotator Pair word"
+case_bits = "0x04001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_p_vd", "r4000allegrex_s_vs", "r4000allegrex_p_vrot_code"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6_fmt7]]
+name = "vrot.t"
+human_name = "Rotator Triple word"
+case_bits = "0x04100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_t_vd", "r4000allegrex_s_vs", "r4000allegrex_t_vrot_code"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6_fmt7]]
+name = "vrot.q"
+human_name = "Rotator Quad word"
+case_bits = "0x04101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vd", "r4000allegrex_s_vs", "r4000allegrex_q_vrot_code"]
+instr_type = "R"
+
+
+
+
+[[opcodes.vfpu6_fmt7_fmt0]]
+name = "vmmov.p"
+human_name = "Move Pair x Pair Matrix"
+case_bits = "0x0001"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mp_vd", "r4000allegrex_mp_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6_fmt7_fmt0]]
+name = "vmmov.t"
+human_name = "Move Triple x Triple Matrix"
+case_bits = "0x0100"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mt_vd", "r4000allegrex_mt_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6_fmt7_fmt0]]
+name = "vmmov.q"
+human_name = "Move Quad x Quad Matrix"
+case_bits = "0x0101"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mq_vd", "r4000allegrex_mq_vs"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6_fmt7_fmt0]]
+name = "vmidt.p"
+human_name = "Identity Pair x Pair Matrix"
+case_bits = "0x0601"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mp_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6_fmt7_fmt0]]
+name = "vmidt.t"
+human_name = "Identity Triple x Triple Matrix"
+case_bits = "0x0700"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mt_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6_fmt7_fmt0]]
+name = "vmidt.q"
+human_name = "Identity Quad x Quad Matrix"
+case_bits = "0x0701"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mq_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6_fmt7_fmt0]]
+name = "vmzero.p"
+human_name = "Zero Pair x Pair Matrix"
+case_bits = "0x0C01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mp_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6_fmt7_fmt0]]
+name = "vmzero.t"
+human_name = "Zero Triple x Triple Matrix"
+case_bits = "0x0D00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mt_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6_fmt7_fmt0]]
+name = "vmzero.q"
+human_name = "Zero Quad x Quad Matrix"
+case_bits = "0x0D01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mq_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6_fmt7_fmt0]]
+name = "vmone.p"
+human_name = "One Pair x Pair Matrix"
+case_bits = "0x0E01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mp_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6_fmt7_fmt0]]
+name = "vmone.t"
+human_name = "One Triple x Triple Matrix"
+case_bits = "0x0F00"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mt_vd"]
+instr_type = "R"
+
+
+[[opcodes.vfpu6_fmt7_fmt0]]
+name = "vmone.q"
+human_name = "One Quad x Quad Matrix"
+case_bits = "0x0F01"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_mq_vd"]
+instr_type = "R"
+
+
+
+[[opcodes.vfpu7]]
+name = "vnop"
+human_name = "Nop"
+case_bits = "0x3FF0000"
+isa_extension = "R4000ALLEGREX"
+operands = []
+instr_type = "UNKNOWN"
+
+
+[[opcodes.vfpu7]]
+name = "vsync"
+human_name = "Synchronize"
+case_bits = "0x3FF0320"
+isa_extension = "R4000ALLEGREX"
+operands = []
+instr_type = "UNKNOWN"
+
+
+[[opcodes.vfpu7]]
+name = "vflush"
+human_name = "Flush Write Buffer"
+case_bits = "0x3FF040D"
+isa_extension = "R4000ALLEGREX"
+operands = []
+instr_type = "UNKNOWN"
+
+
+
+[[opcodes.quadlr]]
+name = "svl.q"
+human_name = "Store Quad word Left from Vfpu"
+case_bits = "0x0"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vt_imm", "r4000allegrex_offset14_rs"]
+instr_type = "I"
+reads_rs = true
+
+[[opcodes.quadlr]]
+name = "svr.q"
+human_name = "Store Quad word Right from Vfpu"
+case_bits = "0x1"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vt_imm", "r4000allegrex_offset14_rs"]
+instr_type = "I"
+reads_rs = true

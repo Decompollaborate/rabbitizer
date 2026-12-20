@@ -356,7 +356,7 @@
     )
     RAB_DEF_OPCODE_EXT(
         r5900ee, R5900EE_COP2_SPECIAL2, 0x382, vrsqrt, R5900EE,
-        operands: Operand::arr3(Operand::r5900ee_Q, Operand::r5900ee_vfsl,Operand::r5900ee_vftm)
+        operands: Operand::arr3(Operand::r5900ee_Q, Operand::r5900ee_vfsl, Operand::r5900ee_vftm)
     )
 
     RAB_DEF_OPCODE_EXT(

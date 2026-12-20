@@ -1,0 +1,2449 @@
+# SPDX-FileCopyrightText: © 2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+extension = "r5900ee"
+
+
+[[opcodes.normal]]
+name = "lq"
+human_name = "Load Quadword"
+case_bits = "0x1E"
+isa_extension = "R5900EE"
+operands = ["core_rt", "core_imm_rs"]
+instr_type = "I"
+modifies_rt = true
+reads_rs = true
+can_be_lo = true
+does_dereference = true
+does_load = true
+access_type = "QUADWORD"
+
+[[opcodes.normal]]
+name = "sq"
+human_name = "Store Quadword"
+case_bits = "0x1F"
+isa_extension = "R5900EE"
+operands = ["core_rt", "core_imm_rs"]
+instr_type = "I"
+reads_rs = true
+reads_rt = true
+can_be_lo = true
+does_dereference = true
+does_store = true
+access_type = "QUADWORD"
+
+[[opcodes.normal]]
+name = "lqc2"
+case_bits = "0x36"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vft", "core_imm_rs"]
+reads_rs = true
+can_be_lo = true
+does_dereference = true
+does_load = true
+access_type = "QUADWORD"
+
+[[opcodes.normal]]
+name = "sqc2"
+case_bits = "0x3E"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vft", "core_imm_rs"]
+reads_rs = true
+can_be_lo = true
+does_dereference = true
+does_store = true
+access_type = "QUADWORD"
+
+
+
+[[opcodes.special]]
+name = "sync.p"
+human_name = "Sync"
+case_bits = "0x0F"
+isa_extension = "R5900EE"
+operands = []
+instr_type = "R"
+
+[[opcodes.special]]
+name = "mult"
+human_name = "MULTtiply word"
+case_bits = "0x18"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+instr_type = "R"
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.special]]
+name = "mfsa"
+human_name = "Move From Shift Amount register"
+case_bits = "0x28"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+modifies_rd = true
+
+[[opcodes.special]]
+name = "mtsa"
+human_name = "Move To Shift Amount register"
+case_bits = "0x29"
+isa_extension = "R5900EE"
+operands = ["core_rs"]
+reads_rs = true
+
+
+
+[[opcodes.regimm]]
+name = "mtsab"
+case_bits = "0x18"
+isa_extension = "R5900EE"
+operands = ["core_rs", "core_imm_i16"]
+instr_type = "REGIMM"
+reads_rs = true
+
+[[opcodes.regimm]]
+name = "mtsah"
+case_bits = "0x19"
+isa_extension = "R5900EE"
+operands = ["core_rs", "core_imm_i16"]
+instr_type = "REGIMM"
+reads_rs = true
+
+
+
+[[opcodes.mmi]]
+name = "madd"
+human_name = "Multiply-ADD word"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "maddu"
+human_name = "Multiply-ADD Unsigned word"
+case_bits = "0x01"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "plzcw"
+human_name = "Parallel Leading Zero or one Count Word"
+case_bits = "0x04"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs"]
+modifies_rd = true
+reads_rs = true
+
+[[opcodes.mmi]]
+name = "mfhi1"
+human_name = "Move From HI1 register"
+case_bits = "0x10"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+modifies_rd = true
+
+[[opcodes.mmi]]
+name = "mthi1"
+human_name = "Move To HI1 register"
+case_bits = "0x11"
+isa_extension = "R5900EE"
+operands = ["core_rs"]
+reads_rs = true
+
+[[opcodes.mmi]]
+name = "mflo1"
+human_name = "Move From LO1 register"
+case_bits = "0x12"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+reads_rd = true
+
+[[opcodes.mmi]]
+name = "mtlo1"
+human_name = "Move To LO1 register"
+case_bits = "0x13"
+isa_extension = "R5900EE"
+operands = ["core_rs"]
+reads_rs = true
+
+[[opcodes.mmi]]
+name = "mult1"
+human_name = "MULTiply word pipeline 1"
+case_bits = "0x18"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "multu1"
+human_name = "MULTiply Unsigned word pipeline 1"
+case_bits = "0x19"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "div1"
+human_name = "DIVide word pipeline 1"
+case_bits = "0x1A"
+isa_extension = "R5900EE"
+operands = ["core_zero", "core_rs", "core_rt"]
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "divu1"
+human_name = "DIVide Unsigned word pipeline 1"
+case_bits = "0x1B"
+isa_extension = "R5900EE"
+operands = ["core_zero", "core_rs", "core_rt"]
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "madd1"
+human_name = "Multiply-ADD word pipeline 1"
+case_bits = "0x20"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "maddu1"
+human_name = "Multiply-ADD Unsigned word pipeline 1"
+case_bits = "0x21"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "psllh"
+human_name = "Parallel Shift Left Logical Halfword"
+case_bits = "0x34"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_sa"]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "psrlh"
+human_name = "Parallel Shift Right Logical Halfword"
+case_bits = "0x36"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_sa"]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "psrah"
+human_name = "Parallel Shift Right Arithmetic Halfword"
+case_bits = "0x37"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_sa"]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "psllw"
+human_name = "Parallel Shift Left Logical Word"
+case_bits = "0x3C"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_sa"]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "psrlw"
+human_name = "Parallel Shift Right Logical Word"
+case_bits = "0x3E"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_sa"]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "psraw"
+human_name = "Parallel Shift Right Arithmetic Word"
+case_bits = "0x3F"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_sa"]
+modifies_rd = true
+reads_rt = true
+
+
+
+[[opcodes.mmi_0]]
+name = "paddw"
+human_name = "Parallel ADD Word"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "psubw"
+human_name = "Parallel SUBtract Word"
+case_bits = "0x01"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pcgtw"
+human_name = "Parallel Compare for Greater Than Word"
+case_bits = "0x02"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pmaxw"
+human_name = "Parallel MAXimum Word"
+case_bits = "0x03"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "paddh"
+human_name = "Parallel ADD Halfword"
+case_bits = "0x04"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "psubh"
+human_name = "Parallel SUBtract Halfword"
+case_bits = "0x05"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pcgth"
+human_name = "Parallel Compare for Greater Than Halfword"
+case_bits = "0x06"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pmaxh"
+human_name = "Parallel MAXimum Halfword"
+case_bits = "0x07"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "paddb"
+human_name = "Parallel ADD Byte"
+case_bits = "0x08"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "psubb"
+human_name = "Parallel SUBtract Byte"
+case_bits = "0x09"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pcgtb"
+human_name = "Parallel Compare for Greater Than Byte"
+case_bits = "0x0A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "paddsw"
+human_name = "Parallel ADD with Signed saturation Word"
+case_bits = "0x10"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "psubsw"
+human_name = "Parallel SUBtract with Signed saturation Word"
+case_bits = "0x11"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pextlw"
+human_name = "Parallel EXTend Lower from Word"
+case_bits = "0x12"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "ppacw"
+human_name = "Parallel PACk to Word"
+case_bits = "0x13"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "paddsh"
+human_name = "Parallel ADD with Signed saturation Halfword"
+case_bits = "0x14"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "psubsh"
+human_name = "Parallel SUBtract with Signed saturation Halfword"
+case_bits = "0x15"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pextlh"
+human_name = "Parallel EXTend Lower from Halfword"
+case_bits = "0x16"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "ppach"
+human_name = "Parallel PACk to Halfword"
+case_bits = "0x17"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "paddsb"
+human_name = "Parallel ADD with Signed saturation Bytes"
+case_bits = "0x18"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "psubsb"
+human_name = "Parallel SUBtract with Signed saturation Bytes"
+case_bits = "0x19"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pextlb"
+human_name = "Parallel EXTend Lower from Bytes"
+case_bits = "0x1A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "ppacb"
+human_name = "Parallel PACk to Bytes"
+case_bits = "0x1B"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pext5"
+human_name = "Parallel EXTend from 5-bits"
+case_bits = "0x1E"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "ppac5"
+human_name = "Parallel PACk to 5-bits"
+case_bits = "0x1F"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+modifies_rd = true
+reads_rt = true
+
+
+
+[[opcodes.mmi_1]]
+name = "pabsw"
+human_name = "Parallel ABSolute Word"
+case_bits = "0x01"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pceqw"
+human_name = "Parallel Compare for EQual Word"
+case_bits = "0x02"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pminw"
+human_name = "Parallel MINimum Word"
+case_bits = "0x03"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "padsbh"
+human_name = "Parallel ADd/SuBtract Halfword"
+case_bits = "0x04"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pabsh"
+human_name = "Parallel ABSolute Halfword"
+case_bits = "0x05"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pceqh"
+human_name = "Parallel Compare for EQual Halfword"
+case_bits = "0x06"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pminh"
+human_name = "Parallel MINimum Halfword"
+case_bits = "0x07"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pceqb"
+human_name = "Parallel Compare for EQual Byte"
+case_bits = "0x0A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "padduw"
+human_name = "Parallel ADD Unsigned saturation Word"
+case_bits = "0x10"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "psubuw"
+human_name = "Parallel SUBtract Unsigned saturation Word"
+case_bits = "0x11"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pextuw"
+human_name = "Parallel EXTend Upper from Word"
+case_bits = "0x12"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "padduh"
+human_name = "Parallel ADD Unsigned saturation Halfword"
+case_bits = "0x14"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "psubuh"
+human_name = "Parallel SUBtract Unsigned saturation Halfword"
+case_bits = "0x15"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pextuh"
+human_name = "Parallel EXTend Upper from Halfword"
+case_bits = "0x16"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "paddub"
+human_name = "Parallel ADD Unsigned saturation Byte"
+case_bits = "0x18"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+adds_registers = true
+
+[[opcodes.mmi_1]]
+name = "psubub"
+human_name = "Parallel SUBtract Unsigned saturation Byte"
+case_bits = "0x19"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pextub"
+human_name = "Parallel EXTend Upper from Byte"
+case_bits = "0x1A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "qfsrv"
+human_name = "Quadword Funnel Shift Right Variable"
+case_bits = "0x1B"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+
+
+[[opcodes.mmi_2]]
+name = "pmaddw"
+human_name = "Parallel Multiply-ADD Word"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "psllvw"
+human_name = "Parallel Shift Left Logical Variable Word"
+case_bits = "0x02"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_rs"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "psrlvw"
+human_name = "Parallel Shift Right Logical Variable Word"
+case_bits = "0x03"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_rs"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pmsubw"
+human_name = "Parallel Multiply-SUBtract Word"
+case_bits = "0x04"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pmfhi"
+human_name = "Parallel Move From HI register"
+case_bits = "0x08"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+modifies_rd = true
+
+[[opcodes.mmi_2]]
+name = "pmflo"
+human_name = "Parallel Move From LO register"
+case_bits = "0x09"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+modifies_rd = true
+
+[[opcodes.mmi_2]]
+name = "pinth"
+human_name = "Parallel INTerleave Halfword"
+case_bits = "0x0A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pmultw"
+human_name = "Parallel MULTiply Word"
+case_bits = "0x0C"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pdivw"
+human_name = "Parallel DIVide Word"
+case_bits = "0x0D"
+isa_extension = "R5900EE"
+operands = ["core_rs", "core_rt"]
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pcpyld"
+human_name = "Parallel CoPY Lower Doubleword"
+case_bits = "0x0E"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pmaddh"
+human_name = "Parallel Multiply-ADD Halfword"
+case_bits = "0x10"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "phmadh"
+human_name = "Parallel Horizontal Multiply-ADd Halfword"
+case_bits = "0x11"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pand"
+human_name = "Parallel AND"
+case_bits = "0x12"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pxor"
+human_name = "Parallel eXclusive OR"
+case_bits = "0x13"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pmsubh"
+human_name = "Parallel Multiply-SUBtract Halfword"
+case_bits = "0x14"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "phmsbh"
+human_name = "Parallel Horizontal Multiply-Subtract Halfword"
+case_bits = "0x15"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pexeh"
+human_name = "Parallel EXchange Even Halfword"
+case_bits = "0x1A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "prevh"
+human_name = "Parallel REVerse Halfword"
+case_bits = "0x1B"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pmulth"
+human_name = "Parallel Multiply Halfword"
+case_bits = "0x1C"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pdivbw"
+human_name = "Parallel DIVide Broadcast Word"
+case_bits = "0x1D"
+isa_extension = "R5900EE"
+operands = ["core_rs", "core_rt"]
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pexew"
+human_name = "Parallel EXchange Even Word"
+case_bits = "0x1E"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "prot3w"
+human_name = "Parallel ROTate 3 Words left"
+case_bits = "0x1F"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+modifies_rd = true
+reads_rt = true
+
+
+
+[[opcodes.mmi_3]]
+name = "pmadduw"
+human_name = "Parallel Multiply-ADD Unsigned Word"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "psravw"
+human_name = "Parallel Shift Right Arithmetic Variable Word"
+case_bits = "0x03"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_rs"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pmthi"
+human_name = "Parallel Move To HI register"
+case_bits = "0x08"
+isa_extension = "R5900EE"
+operands = ["core_rs"]
+reads_rs = true
+
+[[opcodes.mmi_3]]
+name = "pmtlo"
+human_name = "Parallel Move To LO register"
+case_bits = "0x09"
+isa_extension = "R5900EE"
+operands = ["core_rs"]
+reads_rs = true
+
+[[opcodes.mmi_3]]
+name = "pinteh"
+human_name = "Parallel INTerleave Even Halfword"
+case_bits = "0x0A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pmultuw"
+human_name = "Parallel MULTiply Unsigned Word"
+case_bits = "0x0C"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pdivuw"
+human_name = "Prallel DIVide Unsigned Word"
+case_bits = "0x0D"
+isa_extension = "R5900EE"
+operands = ["core_rs", "core_rt"]
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pcpyud"
+human_name = "Parallel CoPY Upper Doubleword"
+case_bits = "0x0E"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "por"
+human_name = "Parallel OR"
+case_bits = "0x12"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pnor"
+human_name = "Parallel Not OR"
+case_bits = "0x13"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pexch"
+human_name = "Parallel EXchange Center Halfword"
+case_bits = "0x1A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pcpyh"
+human_name = "Parallel CoPY Halfword"
+case_bits = "0x1B"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pexcw"
+human_name = "Parallel EXchange Center Word"
+case_bits = "0x1E"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+modifies_rd = true
+reads_rt = true
+
+
+
+[[opcodes.mmi_pmfhl]]
+name = "pmfhl.lw"
+human_name = "Parallel Move From Hi/Lo register"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+modifies_rd = true
+
+[[opcodes.mmi_pmfhl]]
+name = "pmfhl.uw"
+human_name = "Parallel Move From Hi/Lo register"
+case_bits = "0x01"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+modifies_rd = true
+
+[[opcodes.mmi_pmfhl]]
+name = "pmfhl.slw"
+human_name = "Parallel Move From Hi/Lo register"
+case_bits = "0x02"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+modifies_rd = true
+
+[[opcodes.mmi_pmfhl]]
+name = "pmfhl.lh"
+human_name = "Parallel Move From Hi/Lo register"
+case_bits = "0x03"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+modifies_rd = true
+
+[[opcodes.mmi_pmfhl]]
+name = "pmfhl.sh"
+human_name = "Parallel Move From Hi/Lo register"
+case_bits = "0x04"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+modifies_rd = true
+
+
+
+[[opcodes.mmi_pmthl]]
+name = "pmthl.lw"
+human_name = "Parallel Move To Hi/Lo register"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["core_rs"]
+reads_rs = true
+
+
+
+
+
+[[opcodes.cop0_tlb]]
+name = "ei"
+human_name = "Enable Interrupt"
+case_bits = "0x38"
+isa_extension = "R5900EE"
+operands = []
+
+[[opcodes.cop0_tlb]]
+name = "di"
+human_name = "Disable Interrupt"
+case_bits = "0x39"
+isa_extension = "R5900EE"
+operands = []
+
+
+
+
+
+[[opcodes.cop1_fpu_s]]
+name = "c1"
+identifier_name = "c1__sqrt_s"
+case_bits = "0x04"
+isa_extension = "R5900EE"
+operands = ["core_copraw"]
+
+[[opcodes.cop1_fpu_s]]
+name = "rsqrt.s"
+human_name = "floating point Reciprocal SQuare RooT"
+case_bits = "0x16"
+isa_extension = "R5900EE"
+operands = ["core_fd", "core_fs", "core_ft"]
+is_float = true
+modifies_fd = true
+reads_fs = true
+reads_ft = true
+
+[[opcodes.cop1_fpu_s]]
+name = "adda.s"
+human_name = "floating point ADD to Accumulator"
+case_bits = "0x18"
+isa_extension = "R5900EE"
+operands = ["core_fs", "core_ft"]
+is_float = true
+modifies_fs = true
+reads_ft = true
+
+[[opcodes.cop1_fpu_s]]
+name = "suba.s"
+human_name = "floating point SUBtract to Accumulator"
+case_bits = "0x19"
+isa_extension = "R5900EE"
+operands = ["core_fs", "core_ft"]
+is_float = true
+modifies_fs = true
+reads_ft = true
+
+[[opcodes.cop1_fpu_s]]
+name = "mula.s"
+human_name = "floating point MULtiply to Accumulator"
+case_bits = "0x1A"
+isa_extension = "R5900EE"
+operands = ["core_fs", "core_ft"]
+is_float = true
+modifies_fs = true
+reads_ft = true
+
+[[opcodes.cop1_fpu_s]]
+name = "madd.s"
+human_name = "floating point Multiply-ADD"
+case_bits = "0x1C"
+isa_extension = "R5900EE"
+operands = ["core_fd", "core_fs", "core_ft"]
+is_float = true
+modifies_fd = true
+reads_fs = true
+reads_ft = true
+
+[[opcodes.cop1_fpu_s]]
+name = "msub.s"
+human_name = "floating point Multiply abd SUBtract"
+case_bits = "0x1D"
+isa_extension = "R5900EE"
+operands = ["core_fd", "core_fs", "core_ft"]
+is_float = true
+modifies_fd = true
+reads_fs = true
+reads_ft = true
+
+[[opcodes.cop1_fpu_s]]
+name = "madda.s"
+human_name = "floating point Multiply-ADD Accumulator"
+case_bits = "0x1E"
+isa_extension = "R5900EE"
+operands = ["core_fs", "core_ft"]
+is_float = true
+reads_fs = true
+reads_ft = true
+
+[[opcodes.cop1_fpu_s]]
+name = "msuba.s"
+human_name = "floating point Multiply SUBtract from Accumulator"
+case_bits = "0x1F"
+isa_extension = "R5900EE"
+operands = ["core_fs", "core_ft"]
+is_float = true
+reads_fs = true
+reads_ft = true
+
+[[opcodes.cop1_fpu_s]]
+name = "max.s"
+human_name = "floating point MAXimum"
+case_bits = "0x28"
+isa_extension = "R5900EE"
+operands = ["core_fd", "core_fs", "core_ft"]
+is_float = true
+modifies_fd = true
+reads_fs = true
+reads_ft = true
+
+[[opcodes.cop1_fpu_s]]
+name = "min.s"
+human_name = "floating point MINimum"
+case_bits = "0x29"
+isa_extension = "R5900EE"
+operands = ["core_fd", "core_fs", "core_ft"]
+is_float = true
+modifies_fd = true
+reads_fs = true
+reads_ft = true
+
+[[opcodes.cop1_fpu_s]]
+name = "c.lt.s"
+case_bits = "0x34"
+isa_extension = "R5900EE"
+operands = ["core_fs", "core_ft"]
+is_float = true
+reads_fs = true
+reads_ft = true
+
+[[opcodes.cop1_fpu_s]]
+name = "c.le.s"
+case_bits = "0x36"
+isa_extension = "R5900EE"
+operands = ["core_fs", "core_ft"]
+is_float = true
+reads_fs = true
+reads_ft = true
+
+
+
+
+
+[[opcodes.cop2_ni]]
+name = "qmfc2.ni"
+case_bits = "0x01"
+isa_extension = "R5900EE"
+operands = ["core_rt", "r5900ee_vfs"]
+modifies_rt = true
+
+[[opcodes.cop2_ni]]
+name = "cfc2.ni"
+case_bits = "0x02"
+isa_extension = "R5900EE"
+operands = ["core_rt", "r5900ee_vis"]
+modifies_rt = true
+
+[[opcodes.cop2_ni]]
+name = "qmtc2.ni"
+case_bits = "0x05"
+isa_extension = "R5900EE"
+operands = ["core_rt", "r5900ee_vfs"]
+reads_rt = true
+
+[[opcodes.cop2_ni]]
+name = "ctc2.ni"
+case_bits = "0x06"
+isa_extension = "R5900EE"
+operands = ["core_rt", "r5900ee_vis"]
+reads_rt = true
+
+
+
+[[opcodes.cop2_i]]
+name = "qmfc2.i"
+case_bits = "0x01"
+isa_extension = "R5900EE"
+operands = ["core_rt", "r5900ee_vfs"]
+modifies_rt = true
+
+[[opcodes.cop2_i]]
+name = "cfc2.i"
+case_bits = "0x02"
+isa_extension = "R5900EE"
+operands = ["core_rt", "r5900ee_vis"]
+modifies_rt = true
+
+[[opcodes.cop2_i]]
+name = "qmtc2.i"
+case_bits = "0x05"
+isa_extension = "R5900EE"
+operands = ["core_rt", "r5900ee_vfs"]
+reads_rt = true
+
+[[opcodes.cop2_i]]
+name = "ctc2.i"
+case_bits = "0x06"
+isa_extension = "R5900EE"
+operands = ["core_rt", "r5900ee_vis"]
+reads_rt = true
+
+
+
+[[opcodes.cop2_bc2]]
+name = "bc2f"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["core_branch_target_label"]
+is_branch = true
+
+[[opcodes.cop2_bc2]]
+name = "bc2t"
+case_bits = "0x01"
+isa_extension = "R5900EE"
+operands = ["core_branch_target_label"]
+is_branch = true
+
+[[opcodes.cop2_bc2]]
+name = "bc2fl"
+case_bits = "0x02"
+isa_extension = "R5900EE"
+operands = ["core_branch_target_label"]
+is_branch = true
+is_branch_likely = true
+
+[[opcodes.cop2_bc2]]
+name = "bc2tl"
+case_bits = "0x03"
+isa_extension = "R5900EE"
+operands = ["core_branch_target_label"]
+is_branch = true
+is_branch_likely = true
+
+
+
+[[opcodes.cop2_special1]]
+name = "vaddx"
+human_name = "ADD broadcast"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vaddy"
+human_name = "ADD broadcast"
+case_bits = "0x01"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vaddz"
+human_name = "ADD broadcast"
+case_bits = "0x02"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vaddw"
+human_name = "ADD broadcast"
+case_bits = "0x03"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vsubx"
+human_name = "SUBtract broadcast"
+case_bits = "0x04"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vsuby"
+human_name = "SUBtract broadcast"
+case_bits = "0x05"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vsubz"
+human_name = "SUBtract broadcast"
+case_bits = "0x06"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vsubw"
+human_name = "SUBtract broadcast"
+case_bits = "0x07"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmaddx"
+human_name = "Multiply-ADD broadcast"
+case_bits = "0x08"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmaddy"
+human_name = "Multiply-ADD broadcast"
+case_bits = "0x09"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmaddz"
+human_name = "Multiply-ADD broadcast"
+case_bits = "0x0A"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmaddw"
+human_name = "Multiply-ADD broadcast"
+case_bits = "0x0B"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmsubx"
+human_name = "Multiply-SUBtract broadcast"
+case_bits = "0x0C"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmsuby"
+human_name = "Multiply-SUBtract broadcast"
+case_bits = "0x0D"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmsubz"
+human_name = "Multiply-SUBtract broadcast"
+case_bits = "0x0E"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmsubw"
+human_name = "Multiply-SUBtract broadcast"
+case_bits = "0x0F"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmaxx"
+human_name = "MAXimum broadcast"
+case_bits = "0x10"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmaxy"
+human_name = "MAXimum broadcast"
+case_bits = "0x11"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmaxz"
+human_name = "MAXimum broadcast"
+case_bits = "0x12"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmaxw"
+human_name = "MAXimum broadcast"
+case_bits = "0x13"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vminix"
+human_name = "MINimum broadcast"
+case_bits = "0x14"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vminiy"
+human_name = "MINimum broadcast"
+case_bits = "0x15"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vminiz"
+human_name = "MINimum broadcast"
+case_bits = "0x16"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vminiw"
+human_name = "MINimum broadcast"
+case_bits = "0x17"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmulx"
+human_name = "MULtiply broadcast"
+case_bits = "0x18"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmuly"
+human_name = "MULtiply broadcast"
+case_bits = "0x19"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmulz"
+human_name = "MULtiply broadcast"
+case_bits = "0x1A"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmulw"
+human_name = "MULtiply broadcast"
+case_bits = "0x1B"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmulq"
+human_name = "MULtiply Q"
+case_bits = "0x1C"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmaxi"
+human_name = "MAXimum I"
+case_bits = "0x1D"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmuli"
+human_name = "MULtiply I"
+case_bits = "0x1E"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vminii"
+human_name = "MINImum I"
+case_bits = "0x1F"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vaddq"
+human_name = "ADD Q"
+case_bits = "0x20"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmaddq"
+human_name = "Multiply-ADD Q"
+case_bits = "0x21"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vaddi"
+human_name = "ADD I"
+case_bits = "0x22"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmaddi"
+human_name = "Multiply-ADD I"
+case_bits = "0x23"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vsubq"
+human_name = "SUBtract Q"
+case_bits = "0x24"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmsubq"
+human_name = "Multiply-SUBtract Q"
+case_bits = "0x25"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vsubi"
+human_name = "SUBtract I"
+case_bits = "0x26"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmsubi"
+human_name = "Multiply-SUBtract I"
+case_bits = "0x27"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vadd"
+human_name = "ADD"
+case_bits = "0x28"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmadd"
+human_name = "Multiply-ADD"
+case_bits = "0x29"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmul"
+human_name = "MULtiply"
+case_bits = "0x2A"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmax"
+human_name = "MAXimum"
+case_bits = "0x2B"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vsub"
+human_name = "SUBtract"
+case_bits = "0x2C"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmsub"
+human_name = "Multiply-SUBtract"
+case_bits = "0x2D"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vopmsub"
+human_name = "Outer product post decrement"
+case_bits = "0x2E"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "vmini"
+human_name = "MINImum"
+case_bits = "0x2F"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special1]]
+name = "viadd"
+human_name = "Integer ADD"
+case_bits = "0x30"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vid", "r5900ee_vis", "r5900ee_vit"]
+
+[[opcodes.cop2_special1]]
+name = "visub"
+human_name = "Integer SUBtract"
+case_bits = "0x31"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vid", "r5900ee_vis", "r5900ee_vit"]
+
+[[opcodes.cop2_special1]]
+name = "viaddi"
+human_name = "Integer ADD Immediate"
+case_bits = "0x32"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vit", "r5900ee_vis", "r5900ee_imm5"]
+
+[[opcodes.cop2_special1]]
+name = "viand"
+human_name = "Integer AND"
+case_bits = "0x34"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vid", "r5900ee_vis", "r5900ee_vit"]
+
+[[opcodes.cop2_special1]]
+name = "vior"
+human_name = "Integer OR"
+case_bits = "0x35"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vid", "r5900ee_vis", "r5900ee_vit"]
+
+[[opcodes.cop2_special1]]
+name = "vcallms"
+case_bits = "0x38"
+isa_extension = "R5900EE"
+operands = ["r5900ee_imm15"]
+
+[[opcodes.cop2_special1]]
+name = "vcallmsr"
+case_bits = "0x39"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vis"]
+
+
+
+[[opcodes.cop2_special2]]
+name = "vaddax"
+human_name = "Add accumulator broadcast"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vadday"
+human_name = "Add accumulator broadcast"
+case_bits = "0x01"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vaddaz"
+human_name = "Add accumulator broadcast"
+case_bits = "0x02"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vaddaw"
+human_name = "Add accumulator broadcast"
+case_bits = "0x03"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vsubax"
+human_name = "Multiply and substract accumulator broadcast"
+case_bits = "0x40"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vsubay"
+human_name = "Multiply and substract accumulator broadcast"
+case_bits = "0x41"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vsubaz"
+human_name = "Multiply and substract accumulator broadcast"
+case_bits = "0x42"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vsubaw"
+human_name = "Multiply and substract accumulator broadcast"
+case_bits = "0x43"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmaddax"
+human_name = "Multiply and add accumulator broadcast"
+case_bits = "0x80"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+
+[[opcodes.cop2_special2]]
+name = "vmadday"
+human_name = "Multiply and add accumulator broadcast"
+case_bits = "0x81"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+
+[[opcodes.cop2_special2]]
+name = "vmaddaz"
+human_name = "Multiply and add accumulator broadcast"
+case_bits = "0x82"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+
+[[opcodes.cop2_special2]]
+name = "vmaddaw"
+human_name = "Multiply and add accumulator broadcast"
+case_bits = "0x83"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+
+[[opcodes.cop2_special2]]
+name = "vmsubax"
+human_name = "Multiply and substract accumulator broadcast"
+case_bits = "0xC0"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmsubay"
+human_name = "Multiply and substract accumulator broadcast"
+case_bits = "0xC1"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmsubaz"
+human_name = "Multiply and substract accumulator broadcast"
+case_bits = "0xC2"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmsubaw"
+human_name = "Multiply and substract accumulator broadcast"
+case_bits = "0xC3"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vitof0"
+human_name = "Integer to floating point"
+case_bits = "0x100"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vitof4"
+human_name = "Integer to floating point"
+case_bits = "0x101"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vitof12"
+human_name = "Integer to floating point"
+case_bits = "0x102"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vitof15"
+human_name = "Integer to floating point"
+case_bits = "0x103"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vftoi0"
+human_name = "Floating to integer"
+case_bits = "0x140"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vftoi4"
+human_name = "Floating to integer"
+case_bits = "0x141"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vftoi12"
+human_name = "Floating to integer"
+case_bits = "0x142"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vftoi15"
+human_name = "Floating to integer"
+case_bits = "0x143"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmulax"
+case_bits = "0x180"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+
+[[opcodes.cop2_special2]]
+name = "vmulay"
+case_bits = "0x181"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+
+[[opcodes.cop2_special2]]
+name = "vmulaz"
+case_bits = "0x182"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+
+[[opcodes.cop2_special2]]
+name = "vmulaw"
+case_bits = "0x183"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+
+[[opcodes.cop2_special2]]
+name = "vmulaq"
+case_bits = "0x1C0"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
+instr_suffix = "r5900ee_xyzw"
+
+[[opcodes.cop2_special2]]
+name = "vabs"
+human_name = "Absolute"
+case_bits = "0x1C1"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmulai"
+case_bits = "0x1C2"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
+instr_suffix = "r5900ee_xyzw"
+
+[[opcodes.cop2_special2]]
+name = "vclipw"
+human_name = "Clip"
+case_bits = "0x1C3"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfsxyzw", "r5900ee_vftn"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vaddaq"
+human_name = "Add accumulator Q"
+case_bits = "0x200"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmaddaq"
+human_name = "Multiply and add accumulator Q"
+case_bits = "0x201"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vaddai"
+human_name = "Add accumulator I"
+case_bits = "0x202"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmaddai"
+human_name = "Multiply and add accumulator I"
+case_bits = "0x203"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vsubaq"
+human_name = "Subtract accumulator Q"
+case_bits = "0x240"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmsubaq"
+human_name = "Multiply and Subtract accumulator Q"
+case_bits = "0x241"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vsubai"
+human_name = "Subtract accumulator I"
+case_bits = "0x242"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmsubai"
+human_name = "Multiply and Subtract accumulator I"
+case_bits = "0x243"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vadda"
+human_name = "Add accumulator"
+case_bits = "0x280"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vftxyzw_inv_vfs", "r5900ee_vfsxyzw_inv_vft"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmadda"
+human_name = "Multiply and add accumulator"
+case_bits = "0x281"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmula"
+case_bits = "0x282"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
+instr_suffix = "r5900ee_xyzw"
+
+[[opcodes.cop2_special2]]
+name = "vsuba"
+case_bits = "0x2C0"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmsuba"
+human_name = "Multiply and substract accumulator"
+case_bits = "0x2C1"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vftxyzw_inv_vfs", "r5900ee_vfsxyzw_inv_vft"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vopmula"
+human_name = "Outer product pre increment"
+case_bits = "0x2C2"
+isa_extension = "R5900EE"
+operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vnop"
+human_name = "No operation"
+case_bits = "0x2C3"
+isa_extension = "R5900EE"
+operands = []
+
+[[opcodes.cop2_special2]]
+name = "vmove"
+human_name = "Move floating point registers"
+case_bits = "0x300"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vmr32"
+human_name = "Move and rotate per word"
+case_bits = "0x301"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vlqi"
+human_name = "Load quadraword post increment"
+case_bits = "0x340"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vis_postincr"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vsqi"
+human_name = "Store quadraword post increment"
+case_bits = "0x341"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfsxyzw", "r5900ee_vit_postincr"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vlqd"
+human_name = "Load quadraword pre decrement"
+case_bits = "0x342"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vis_predecr"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vsqd"
+human_name = "Store quadraword pre decrement"
+case_bits = "0x343"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vfsxyzw", "r5900ee_vit_predecr"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vdiv"
+case_bits = "0x380"
+isa_extension = "R5900EE"
+operands = ["r5900ee_Q", "r5900ee_vfsl", "r5900ee_vftm"]
+
+[[opcodes.cop2_special2]]
+name = "vsqrt"
+case_bits = "0x381"
+isa_extension = "R5900EE"
+operands = ["r5900ee_Q", "r5900ee_vftm"]
+
+[[opcodes.cop2_special2]]
+name = "vrsqrt"
+case_bits = "0x382"
+isa_extension = "R5900EE"
+operands = ["r5900ee_Q", "r5900ee_vfsl", "r5900ee_vftm"]
+
+[[opcodes.cop2_special2]]
+name = "vwaitq"
+human_name = "Wait Q operation"
+case_bits = "0x383"
+isa_extension = "R5900EE"
+operands = []
+
+[[opcodes.cop2_special2]]
+name = "vmtir"
+case_bits = "0x3C0"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vit", "r5900ee_vfsl"]
+
+[[opcodes.cop2_special2]]
+name = "vmfir"
+human_name = "Move from integer register"
+case_bits = "0x3C1"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_vis"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vrnext"
+human_name = "R next"
+case_bits = "0x400"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_R"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vrget"
+human_name = "R move"
+case_bits = "0x401"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vftxyzw", "r5900ee_R"]
+instr_suffix = "r5900ee_xyzw"
+is_float = true
+
+[[opcodes.cop2_special2]]
+name = "vrinit"
+case_bits = "0x402"
+isa_extension = "R5900EE"
+operands = ["r5900ee_R", "r5900ee_vfsl"]
+
+[[opcodes.cop2_special2]]
+name = "vrxor"
+case_bits = "0x403"
+isa_extension = "R5900EE"
+operands = ["r5900ee_R", "r5900ee_vfsl"]
+
+
+
+[[opcodes.cop2_viwr]]
+name = "vilwr.w"
+human_name = "Integer load word register"
+case_bits = "0x0200002"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
+is_float = true
+does_dereference = true
+does_load = true
+access_type = "WORD"
+
+[[opcodes.cop2_viwr]]
+name = "vilwr.z"
+human_name = "Integer load word register"
+case_bits = "0x0400002"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
+is_float = true
+does_dereference = true
+does_load = true
+access_type = "WORD"
+
+[[opcodes.cop2_viwr]]
+name = "vilwr.y"
+human_name = "Integer load word register"
+case_bits = "0x0800002"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
+is_float = true
+does_dereference = true
+does_load = true
+access_type = "WORD"
+
+[[opcodes.cop2_viwr]]
+name = "vilwr.x"
+human_name = "Integer load word register"
+case_bits = "0x1000002"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
+is_float = true
+does_dereference = true
+does_load = true
+access_type = "WORD"
+
+[[opcodes.cop2_viwr]]
+name = "viswr.w"
+human_name = "Integer store word register"
+case_bits = "0x0200003"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
+is_float = true
+does_dereference = true
+does_load = true
+access_type = "WORD"
+
+[[opcodes.cop2_viwr]]
+name = "viswr.z"
+human_name = "Integer store word register"
+case_bits = "0x0400003"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
+is_float = true
+does_dereference = true
+does_load = true
+access_type = "WORD"
+
+[[opcodes.cop2_viwr]]
+name = "viswr.y"
+human_name = "Integer store word register"
+case_bits = "0x0800003"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
+is_float = true
+does_dereference = true
+does_load = true
+access_type = "WORD"
+
+[[opcodes.cop2_viwr]]
+name = "viswr.x"
+human_name = "Integer store word register"
+case_bits = "0x1000003"
+isa_extension = "R5900EE"
+operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
+is_float = true
+does_dereference = true
+does_load = true
+access_type = "WORD"
