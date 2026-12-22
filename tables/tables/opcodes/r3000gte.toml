@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 extension = "r3000gte"
+isa_extension = "R3000GTE"
 
 categories = [
     "normal",
@@ -76,131 +77,109 @@ redirects = [
 [[opcodes.cop2_gte]]
 name = "rtps"
 case_bits = "0x01"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "rtpt"
 case_bits = "0x30"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "dpcl"
 case_bits = "0x29"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "dpcs"
 case_bits = "0x10"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "dpct"
 case_bits = "0x2A"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "intpl"
 case_bits = "0x11"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "ncs"
 case_bits = "0x1E"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "nct"
 case_bits = "0x20"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "ncds"
 case_bits = "0x13"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "ncdt"
 case_bits = "0x16"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "nccs"
 case_bits = "0x1B"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "ncct"
 case_bits = "0x3F"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "cdp"
 case_bits = "0x14"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "cc"
 case_bits = "0x1C"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "nclip"
 case_bits = "0x06"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "avsz3"
 case_bits = "0x2D"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "avsz4"
 case_bits = "0x2E"
-isa_extension = "R3000GTE"
 operands = []
 
 [[opcodes.cop2_gte]]
 name = "mvmva"
 case_bits = "0x12"
-isa_extension = "R3000GTE"
 operands = ["r3000gte_sf", "r3000gte_mx", "r3000gte_v", "r3000gte_cv", "r3000gte_lm"]
 
 [[opcodes.cop2_gte]]
 name = "sqr"
 case_bits = "0x28"
-isa_extension = "R3000GTE"
 operands = ["r3000gte_sf"]
 
 [[opcodes.cop2_gte]]
 name = "op"
 case_bits = "0x0C"
-isa_extension = "R3000GTE"
 operands = ["r3000gte_sf"]
 
 [[opcodes.cop2_gte]]
 name = "gpf"
 case_bits = "0x3D"
-isa_extension = "R3000GTE"
 operands = ["r3000gte_sf"]
 
 [[opcodes.cop2_gte]]
 name = "gpl"
 case_bits = "0x3E"
-isa_extension = "R3000GTE"
 operands = ["r3000gte_sf"]

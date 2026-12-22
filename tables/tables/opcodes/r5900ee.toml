@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 extension = "r5900ee"
+isa_extension = "R5900EE"
 
 categories = [
     "normal",
@@ -238,7 +239,6 @@ redirects = [
 name = "lq"
 human_name = "Load Quadword"
 case_bits = "0x1E"
-isa_extension = "R5900EE"
 operands = ["core_rt", "core_imm_rs"]
 [opcodes.normal.extra_fields]
 instr_type = "I"
@@ -253,7 +253,6 @@ access_type = "QUADWORD"
 name = "sq"
 human_name = "Store Quadword"
 case_bits = "0x1F"
-isa_extension = "R5900EE"
 operands = ["core_rt", "core_imm_rs"]
 [opcodes.normal.extra_fields]
 instr_type = "I"
@@ -267,7 +266,6 @@ access_type = "QUADWORD"
 [[opcodes.normal]]
 name = "lqc2"
 case_bits = "0x36"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vft", "core_imm_rs"]
 [opcodes.normal.extra_fields]
 reads_rs = true
@@ -279,7 +277,6 @@ access_type = "QUADWORD"
 [[opcodes.normal]]
 name = "sqc2"
 case_bits = "0x3E"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vft", "core_imm_rs"]
 [opcodes.normal.extra_fields]
 reads_rs = true
@@ -310,7 +307,6 @@ access_type = "QUADWORD"
 name = "sync.p"
 human_name = "Sync"
 case_bits = "0x0F"
-isa_extension = "R5900EE"
 operands = []
 [opcodes.special.extra_fields]
 instr_type = "R"
@@ -319,7 +315,6 @@ instr_type = "R"
 name = "mult"
 human_name = "MULTtiply word"
 case_bits = "0x18"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.special.extra_fields]
 instr_type = "R"
@@ -331,7 +326,6 @@ reads_rt = true
 name = "mfsa"
 human_name = "Move From Shift Amount register"
 case_bits = "0x28"
-isa_extension = "R5900EE"
 operands = ["core_rd"]
 [opcodes.special.extra_fields]
 modifies_rd = true
@@ -340,7 +334,6 @@ modifies_rd = true
 name = "mtsa"
 human_name = "Move To Shift Amount register"
 case_bits = "0x29"
-isa_extension = "R5900EE"
 operands = ["core_rs"]
 [opcodes.special.extra_fields]
 reads_rs = true
@@ -362,7 +355,6 @@ reads_rs = true
 [[opcodes.regimm]]
 name = "mtsab"
 case_bits = "0x18"
-isa_extension = "R5900EE"
 operands = ["core_rs", "core_imm_i16"]
 [opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
@@ -371,7 +363,6 @@ reads_rs = true
 [[opcodes.regimm]]
 name = "mtsah"
 case_bits = "0x19"
-isa_extension = "R5900EE"
 operands = ["core_rs", "core_imm_i16"]
 [opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
@@ -415,14 +406,12 @@ reads_rs = true
 name = "ei"
 human_name = "Enable Interrupt"
 case_bits = "0x38"
-isa_extension = "R5900EE"
 operands = []
 
 [[opcodes.cop0_tlb]]
 name = "di"
 human_name = "Disable Interrupt"
 case_bits = "0x39"
-isa_extension = "R5900EE"
 operands = []
 
 #####
@@ -468,14 +457,12 @@ operands = []
 name = "c1"
 identifier_name = "c1__sqrt_s"
 case_bits = "0x04"
-isa_extension = "R5900EE"
 operands = ["core_copraw"]
 
 [[opcodes.cop1_fpu_s]]
 name = "rsqrt.s"
 human_name = "floating point Reciprocal SQuare RooT"
 case_bits = "0x16"
-isa_extension = "R5900EE"
 operands = ["core_fd", "core_fs", "core_ft"]
 [opcodes.cop1_fpu_s.extra_fields]
 is_float = true
@@ -487,7 +474,6 @@ reads_ft = true
 name = "adda.s"
 human_name = "floating point ADD to Accumulator"
 case_bits = "0x18"
-isa_extension = "R5900EE"
 operands = ["core_fs", "core_ft"]
 [opcodes.cop1_fpu_s.extra_fields]
 is_float = true
@@ -498,7 +484,6 @@ reads_ft = true
 name = "suba.s"
 human_name = "floating point SUBtract to Accumulator"
 case_bits = "0x19"
-isa_extension = "R5900EE"
 operands = ["core_fs", "core_ft"]
 [opcodes.cop1_fpu_s.extra_fields]
 is_float = true
@@ -509,7 +494,6 @@ reads_ft = true
 name = "mula.s"
 human_name = "floating point MULtiply to Accumulator"
 case_bits = "0x1A"
-isa_extension = "R5900EE"
 operands = ["core_fs", "core_ft"]
 [opcodes.cop1_fpu_s.extra_fields]
 is_float = true
@@ -520,7 +504,6 @@ reads_ft = true
 name = "madd.s"
 human_name = "floating point Multiply-ADD"
 case_bits = "0x1C"
-isa_extension = "R5900EE"
 operands = ["core_fd", "core_fs", "core_ft"]
 [opcodes.cop1_fpu_s.extra_fields]
 is_float = true
@@ -532,7 +515,6 @@ reads_ft = true
 name = "msub.s"
 human_name = "floating point Multiply abd SUBtract"
 case_bits = "0x1D"
-isa_extension = "R5900EE"
 operands = ["core_fd", "core_fs", "core_ft"]
 [opcodes.cop1_fpu_s.extra_fields]
 is_float = true
@@ -544,7 +526,6 @@ reads_ft = true
 name = "madda.s"
 human_name = "floating point Multiply-ADD Accumulator"
 case_bits = "0x1E"
-isa_extension = "R5900EE"
 operands = ["core_fs", "core_ft"]
 [opcodes.cop1_fpu_s.extra_fields]
 is_float = true
@@ -555,7 +536,6 @@ reads_ft = true
 name = "msuba.s"
 human_name = "floating point Multiply SUBtract from Accumulator"
 case_bits = "0x1F"
-isa_extension = "R5900EE"
 operands = ["core_fs", "core_ft"]
 [opcodes.cop1_fpu_s.extra_fields]
 is_float = true
@@ -566,7 +546,6 @@ reads_ft = true
 name = "max.s"
 human_name = "floating point MAXimum"
 case_bits = "0x28"
-isa_extension = "R5900EE"
 operands = ["core_fd", "core_fs", "core_ft"]
 [opcodes.cop1_fpu_s.extra_fields]
 is_float = true
@@ -578,7 +557,6 @@ reads_ft = true
 name = "min.s"
 human_name = "floating point MINimum"
 case_bits = "0x29"
-isa_extension = "R5900EE"
 operands = ["core_fd", "core_fs", "core_ft"]
 [opcodes.cop1_fpu_s.extra_fields]
 is_float = true
@@ -589,7 +567,6 @@ reads_ft = true
 [[opcodes.cop1_fpu_s]]
 name = "c.lt.s"
 case_bits = "0x34"
-isa_extension = "R5900EE"
 operands = ["core_fs", "core_ft"]
 [opcodes.cop1_fpu_s.extra_fields]
 is_float = true
@@ -599,7 +576,6 @@ reads_ft = true
 [[opcodes.cop1_fpu_s]]
 name = "c.le.s"
 case_bits = "0x36"
-isa_extension = "R5900EE"
 operands = ["core_fs", "core_ft"]
 [opcodes.cop1_fpu_s.extra_fields]
 is_float = true
@@ -641,7 +617,6 @@ reads_ft = true
 [[opcodes.cop2_ni]]
 name = "qmfc2.ni"
 case_bits = "0x01"
-isa_extension = "R5900EE"
 operands = ["core_rt", "r5900ee_vfs"]
 [opcodes.cop2_ni.extra_fields]
 modifies_rt = true
@@ -649,7 +624,6 @@ modifies_rt = true
 [[opcodes.cop2_ni]]
 name = "cfc2.ni"
 case_bits = "0x02"
-isa_extension = "R5900EE"
 operands = ["core_rt", "r5900ee_vis"]
 [opcodes.cop2_ni.extra_fields]
 modifies_rt = true
@@ -657,7 +631,6 @@ modifies_rt = true
 [[opcodes.cop2_ni]]
 name = "qmtc2.ni"
 case_bits = "0x05"
-isa_extension = "R5900EE"
 operands = ["core_rt", "r5900ee_vfs"]
 [opcodes.cop2_ni.extra_fields]
 reads_rt = true
@@ -665,7 +638,6 @@ reads_rt = true
 [[opcodes.cop2_ni]]
 name = "ctc2.ni"
 case_bits = "0x06"
-isa_extension = "R5900EE"
 operands = ["core_rt", "r5900ee_vis"]
 [opcodes.cop2_ni.extra_fields]
 reads_rt = true
@@ -689,7 +661,6 @@ reads_rt = true
 [[opcodes.cop2_i]]
 name = "qmfc2.i"
 case_bits = "0x01"
-isa_extension = "R5900EE"
 operands = ["core_rt", "r5900ee_vfs"]
 [opcodes.cop2_i.extra_fields]
 modifies_rt = true
@@ -697,7 +668,6 @@ modifies_rt = true
 [[opcodes.cop2_i]]
 name = "cfc2.i"
 case_bits = "0x02"
-isa_extension = "R5900EE"
 operands = ["core_rt", "r5900ee_vis"]
 [opcodes.cop2_i.extra_fields]
 modifies_rt = true
@@ -705,7 +675,6 @@ modifies_rt = true
 [[opcodes.cop2_i]]
 name = "qmtc2.i"
 case_bits = "0x05"
-isa_extension = "R5900EE"
 operands = ["core_rt", "r5900ee_vfs"]
 [opcodes.cop2_i.extra_fields]
 reads_rt = true
@@ -713,7 +682,6 @@ reads_rt = true
 [[opcodes.cop2_i]]
 name = "ctc2.i"
 case_bits = "0x06"
-isa_extension = "R5900EE"
 operands = ["core_rt", "r5900ee_vis"]
 [opcodes.cop2_i.extra_fields]
 reads_rt = true
@@ -735,7 +703,6 @@ reads_rt = true
 [[opcodes.cop2_bc2]]
 name = "bc2f"
 case_bits = "0x00"
-isa_extension = "R5900EE"
 operands = ["core_branch_target_label"]
 [opcodes.cop2_bc2.extra_fields]
 is_branch = true
@@ -743,7 +710,6 @@ is_branch = true
 [[opcodes.cop2_bc2]]
 name = "bc2t"
 case_bits = "0x01"
-isa_extension = "R5900EE"
 operands = ["core_branch_target_label"]
 [opcodes.cop2_bc2.extra_fields]
 is_branch = true
@@ -751,7 +717,6 @@ is_branch = true
 [[opcodes.cop2_bc2]]
 name = "bc2fl"
 case_bits = "0x02"
-isa_extension = "R5900EE"
 operands = ["core_branch_target_label"]
 [opcodes.cop2_bc2.extra_fields]
 is_branch = true
@@ -760,7 +725,6 @@ is_branch_likely = true
 [[opcodes.cop2_bc2]]
 name = "bc2tl"
 case_bits = "0x03"
-isa_extension = "R5900EE"
 operands = ["core_branch_target_label"]
 [opcodes.cop2_bc2.extra_fields]
 is_branch = true
@@ -789,7 +753,6 @@ is_branch_likely = true
 name = "vaddx"
 human_name = "ADD broadcast"
 case_bits = "0x00"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -799,7 +762,6 @@ is_float = true
 name = "vaddy"
 human_name = "ADD broadcast"
 case_bits = "0x01"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -809,7 +771,6 @@ is_float = true
 name = "vaddz"
 human_name = "ADD broadcast"
 case_bits = "0x02"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -819,7 +780,6 @@ is_float = true
 name = "vaddw"
 human_name = "ADD broadcast"
 case_bits = "0x03"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -829,7 +789,6 @@ is_float = true
 name = "vsubx"
 human_name = "SUBtract broadcast"
 case_bits = "0x04"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -839,7 +798,6 @@ is_float = true
 name = "vsuby"
 human_name = "SUBtract broadcast"
 case_bits = "0x05"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -849,7 +807,6 @@ is_float = true
 name = "vsubz"
 human_name = "SUBtract broadcast"
 case_bits = "0x06"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -859,7 +816,6 @@ is_float = true
 name = "vsubw"
 human_name = "SUBtract broadcast"
 case_bits = "0x07"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -869,7 +825,6 @@ is_float = true
 name = "vmaddx"
 human_name = "Multiply-ADD broadcast"
 case_bits = "0x08"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -879,7 +834,6 @@ is_float = true
 name = "vmaddy"
 human_name = "Multiply-ADD broadcast"
 case_bits = "0x09"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -889,7 +843,6 @@ is_float = true
 name = "vmaddz"
 human_name = "Multiply-ADD broadcast"
 case_bits = "0x0A"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -899,7 +852,6 @@ is_float = true
 name = "vmaddw"
 human_name = "Multiply-ADD broadcast"
 case_bits = "0x0B"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -909,7 +861,6 @@ is_float = true
 name = "vmsubx"
 human_name = "Multiply-SUBtract broadcast"
 case_bits = "0x0C"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -919,7 +870,6 @@ is_float = true
 name = "vmsuby"
 human_name = "Multiply-SUBtract broadcast"
 case_bits = "0x0D"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -929,7 +879,6 @@ is_float = true
 name = "vmsubz"
 human_name = "Multiply-SUBtract broadcast"
 case_bits = "0x0E"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -939,7 +888,6 @@ is_float = true
 name = "vmsubw"
 human_name = "Multiply-SUBtract broadcast"
 case_bits = "0x0F"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -949,7 +897,6 @@ is_float = true
 name = "vmaxx"
 human_name = "MAXimum broadcast"
 case_bits = "0x10"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -959,7 +906,6 @@ is_float = true
 name = "vmaxy"
 human_name = "MAXimum broadcast"
 case_bits = "0x11"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -969,7 +915,6 @@ is_float = true
 name = "vmaxz"
 human_name = "MAXimum broadcast"
 case_bits = "0x12"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -979,7 +924,6 @@ is_float = true
 name = "vmaxw"
 human_name = "MAXimum broadcast"
 case_bits = "0x13"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -989,7 +933,6 @@ is_float = true
 name = "vminix"
 human_name = "MINimum broadcast"
 case_bits = "0x14"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -999,7 +942,6 @@ is_float = true
 name = "vminiy"
 human_name = "MINimum broadcast"
 case_bits = "0x15"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1009,7 +951,6 @@ is_float = true
 name = "vminiz"
 human_name = "MINimum broadcast"
 case_bits = "0x16"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1019,7 +960,6 @@ is_float = true
 name = "vminiw"
 human_name = "MINimum broadcast"
 case_bits = "0x17"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1029,7 +969,6 @@ is_float = true
 name = "vmulx"
 human_name = "MULtiply broadcast"
 case_bits = "0x18"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1039,7 +978,6 @@ is_float = true
 name = "vmuly"
 human_name = "MULtiply broadcast"
 case_bits = "0x19"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1049,7 +987,6 @@ is_float = true
 name = "vmulz"
 human_name = "MULtiply broadcast"
 case_bits = "0x1A"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1059,7 +996,6 @@ is_float = true
 name = "vmulw"
 human_name = "MULtiply broadcast"
 case_bits = "0x1B"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1069,7 +1005,6 @@ is_float = true
 name = "vmulq"
 human_name = "MULtiply Q"
 case_bits = "0x1C"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1079,7 +1014,6 @@ is_float = true
 name = "vmaxi"
 human_name = "MAXimum I"
 case_bits = "0x1D"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1089,7 +1023,6 @@ is_float = true
 name = "vmuli"
 human_name = "MULtiply I"
 case_bits = "0x1E"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1099,7 +1032,6 @@ is_float = true
 name = "vminii"
 human_name = "MINImum I"
 case_bits = "0x1F"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1109,7 +1041,6 @@ is_float = true
 name = "vaddq"
 human_name = "ADD Q"
 case_bits = "0x20"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1119,7 +1050,6 @@ is_float = true
 name = "vmaddq"
 human_name = "Multiply-ADD Q"
 case_bits = "0x21"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1129,7 +1059,6 @@ is_float = true
 name = "vaddi"
 human_name = "ADD I"
 case_bits = "0x22"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1139,7 +1068,6 @@ is_float = true
 name = "vmaddi"
 human_name = "Multiply-ADD I"
 case_bits = "0x23"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1149,7 +1077,6 @@ is_float = true
 name = "vsubq"
 human_name = "SUBtract Q"
 case_bits = "0x24"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1159,7 +1086,6 @@ is_float = true
 name = "vmsubq"
 human_name = "Multiply-SUBtract Q"
 case_bits = "0x25"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1169,7 +1095,6 @@ is_float = true
 name = "vsubi"
 human_name = "SUBtract I"
 case_bits = "0x26"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1179,7 +1104,6 @@ is_float = true
 name = "vmsubi"
 human_name = "Multiply-SUBtract I"
 case_bits = "0x27"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1189,7 +1113,6 @@ is_float = true
 name = "vadd"
 human_name = "ADD"
 case_bits = "0x28"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1199,7 +1122,6 @@ is_float = true
 name = "vmadd"
 human_name = "Multiply-ADD"
 case_bits = "0x29"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1209,7 +1131,6 @@ is_float = true
 name = "vmul"
 human_name = "MULtiply"
 case_bits = "0x2A"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1219,7 +1140,6 @@ is_float = true
 name = "vmax"
 human_name = "MAXimum"
 case_bits = "0x2B"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1229,7 +1149,6 @@ is_float = true
 name = "vsub"
 human_name = "SUBtract"
 case_bits = "0x2C"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1239,7 +1158,6 @@ is_float = true
 name = "vmsub"
 human_name = "Multiply-SUBtract"
 case_bits = "0x2D"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1249,7 +1167,6 @@ is_float = true
 name = "vopmsub"
 human_name = "Outer product post decrement"
 case_bits = "0x2E"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1259,7 +1176,6 @@ is_float = true
 name = "vmini"
 human_name = "MINImum"
 case_bits = "0x2F"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfdxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
 [opcodes.cop2_special1.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1269,47 +1185,40 @@ is_float = true
 name = "viadd"
 human_name = "Integer ADD"
 case_bits = "0x30"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vid", "r5900ee_vis", "r5900ee_vit"]
 
 [[opcodes.cop2_special1]]
 name = "visub"
 human_name = "Integer SUBtract"
 case_bits = "0x31"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vid", "r5900ee_vis", "r5900ee_vit"]
 
 [[opcodes.cop2_special1]]
 name = "viaddi"
 human_name = "Integer ADD Immediate"
 case_bits = "0x32"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vit", "r5900ee_vis", "r5900ee_imm5"]
 
 [[opcodes.cop2_special1]]
 name = "viand"
 human_name = "Integer AND"
 case_bits = "0x34"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vid", "r5900ee_vis", "r5900ee_vit"]
 
 [[opcodes.cop2_special1]]
 name = "vior"
 human_name = "Integer OR"
 case_bits = "0x35"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vid", "r5900ee_vis", "r5900ee_vit"]
 
 [[opcodes.cop2_special1]]
 name = "vcallms"
 case_bits = "0x38"
-isa_extension = "R5900EE"
 operands = ["r5900ee_imm15"]
 
 [[opcodes.cop2_special1]]
 name = "vcallmsr"
 case_bits = "0x39"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vis"]
 
 #####
@@ -1343,7 +1252,6 @@ operands = ["r5900ee_vis"]
 name = "vaddax"
 human_name = "Add accumulator broadcast"
 case_bits = "0x00"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1353,7 +1261,6 @@ is_float = true
 name = "vadday"
 human_name = "Add accumulator broadcast"
 case_bits = "0x01"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1363,7 +1270,6 @@ is_float = true
 name = "vaddaz"
 human_name = "Add accumulator broadcast"
 case_bits = "0x02"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1373,7 +1279,6 @@ is_float = true
 name = "vaddaw"
 human_name = "Add accumulator broadcast"
 case_bits = "0x03"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1383,7 +1288,6 @@ is_float = true
 name = "vsubax"
 human_name = "Multiply and substract accumulator broadcast"
 case_bits = "0x40"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1393,7 +1297,6 @@ is_float = true
 name = "vsubay"
 human_name = "Multiply and substract accumulator broadcast"
 case_bits = "0x41"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1403,7 +1306,6 @@ is_float = true
 name = "vsubaz"
 human_name = "Multiply and substract accumulator broadcast"
 case_bits = "0x42"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1413,7 +1315,6 @@ is_float = true
 name = "vsubaw"
 human_name = "Multiply and substract accumulator broadcast"
 case_bits = "0x43"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1423,7 +1324,6 @@ is_float = true
 name = "vmaddax"
 human_name = "Multiply and add accumulator broadcast"
 case_bits = "0x80"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1432,7 +1332,6 @@ instr_suffix = "r5900ee_xyzw"
 name = "vmadday"
 human_name = "Multiply and add accumulator broadcast"
 case_bits = "0x81"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1441,7 +1340,6 @@ instr_suffix = "r5900ee_xyzw"
 name = "vmaddaz"
 human_name = "Multiply and add accumulator broadcast"
 case_bits = "0x82"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1450,7 +1348,6 @@ instr_suffix = "r5900ee_xyzw"
 name = "vmaddaw"
 human_name = "Multiply and add accumulator broadcast"
 case_bits = "0x83"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1459,7 +1356,6 @@ instr_suffix = "r5900ee_xyzw"
 name = "vmsubax"
 human_name = "Multiply and substract accumulator broadcast"
 case_bits = "0xC0"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1469,7 +1365,6 @@ is_float = true
 name = "vmsubay"
 human_name = "Multiply and substract accumulator broadcast"
 case_bits = "0xC1"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1479,7 +1374,6 @@ is_float = true
 name = "vmsubaz"
 human_name = "Multiply and substract accumulator broadcast"
 case_bits = "0xC2"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1489,7 +1383,6 @@ is_float = true
 name = "vmsubaw"
 human_name = "Multiply and substract accumulator broadcast"
 case_bits = "0xC3"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1499,7 +1392,6 @@ is_float = true
 name = "vitof0"
 human_name = "Integer to floating point"
 case_bits = "0x100"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1509,7 +1401,6 @@ is_float = true
 name = "vitof4"
 human_name = "Integer to floating point"
 case_bits = "0x101"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1519,7 +1410,6 @@ is_float = true
 name = "vitof12"
 human_name = "Integer to floating point"
 case_bits = "0x102"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1529,7 +1419,6 @@ is_float = true
 name = "vitof15"
 human_name = "Integer to floating point"
 case_bits = "0x103"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1539,7 +1428,6 @@ is_float = true
 name = "vftoi0"
 human_name = "Floating to integer"
 case_bits = "0x140"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1549,7 +1437,6 @@ is_float = true
 name = "vftoi4"
 human_name = "Floating to integer"
 case_bits = "0x141"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1559,7 +1446,6 @@ is_float = true
 name = "vftoi12"
 human_name = "Floating to integer"
 case_bits = "0x142"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1569,7 +1455,6 @@ is_float = true
 name = "vftoi15"
 human_name = "Floating to integer"
 case_bits = "0x143"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1578,7 +1463,6 @@ is_float = true
 [[opcodes.cop2_special2]]
 name = "vmulax"
 case_bits = "0x180"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1586,7 +1470,6 @@ instr_suffix = "r5900ee_xyzw"
 [[opcodes.cop2_special2]]
 name = "vmulay"
 case_bits = "0x181"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1594,7 +1477,6 @@ instr_suffix = "r5900ee_xyzw"
 [[opcodes.cop2_special2]]
 name = "vmulaz"
 case_bits = "0x182"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1602,7 +1484,6 @@ instr_suffix = "r5900ee_xyzw"
 [[opcodes.cop2_special2]]
 name = "vmulaw"
 case_bits = "0x183"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1610,7 +1491,6 @@ instr_suffix = "r5900ee_xyzw"
 [[opcodes.cop2_special2]]
 name = "vmulaq"
 case_bits = "0x1C0"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1619,7 +1499,6 @@ instr_suffix = "r5900ee_xyzw"
 name = "vabs"
 human_name = "Absolute"
 case_bits = "0x1C1"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1628,7 +1507,6 @@ is_float = true
 [[opcodes.cop2_special2]]
 name = "vmulai"
 case_bits = "0x1C2"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1637,7 +1515,6 @@ instr_suffix = "r5900ee_xyzw"
 name = "vclipw"
 human_name = "Clip"
 case_bits = "0x1C3"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfsxyzw", "r5900ee_vftn"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1647,7 +1524,6 @@ is_float = true
 name = "vaddaq"
 human_name = "Add accumulator Q"
 case_bits = "0x200"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1657,7 +1533,6 @@ is_float = true
 name = "vmaddaq"
 human_name = "Multiply and add accumulator Q"
 case_bits = "0x201"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1667,7 +1542,6 @@ is_float = true
 name = "vaddai"
 human_name = "Add accumulator I"
 case_bits = "0x202"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1677,7 +1551,6 @@ is_float = true
 name = "vmaddai"
 human_name = "Multiply and add accumulator I"
 case_bits = "0x203"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1687,7 +1560,6 @@ is_float = true
 name = "vsubaq"
 human_name = "Subtract accumulator Q"
 case_bits = "0x240"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1697,7 +1569,6 @@ is_float = true
 name = "vmsubaq"
 human_name = "Multiply and Subtract accumulator Q"
 case_bits = "0x241"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_Q"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1707,7 +1578,6 @@ is_float = true
 name = "vsubai"
 human_name = "Subtract accumulator I"
 case_bits = "0x242"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1717,7 +1587,6 @@ is_float = true
 name = "vmsubai"
 human_name = "Multiply and Subtract accumulator I"
 case_bits = "0x243"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_I"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1727,7 +1596,6 @@ is_float = true
 name = "vadda"
 human_name = "Add accumulator"
 case_bits = "0x280"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vftxyzw_inv_vfs", "r5900ee_vfsxyzw_inv_vft"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1737,7 +1605,6 @@ is_float = true
 name = "vmadda"
 human_name = "Multiply and add accumulator"
 case_bits = "0x281"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1746,7 +1613,6 @@ is_float = true
 [[opcodes.cop2_special2]]
 name = "vmula"
 case_bits = "0x282"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1754,7 +1620,6 @@ instr_suffix = "r5900ee_xyzw"
 [[opcodes.cop2_special2]]
 name = "vsuba"
 case_bits = "0x2C0"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1764,7 +1629,6 @@ is_float = true
 name = "vmsuba"
 human_name = "Multiply and substract accumulator"
 case_bits = "0x2C1"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vftxyzw_inv_vfs", "r5900ee_vfsxyzw_inv_vft"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1774,7 +1638,6 @@ is_float = true
 name = "vopmula"
 human_name = "Outer product pre increment"
 case_bits = "0x2C2"
-isa_extension = "R5900EE"
 operands = ["r5900ee_ACCxyzw", "r5900ee_vfsxyzw", "r5900ee_vftxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1784,14 +1647,12 @@ is_float = true
 name = "vnop"
 human_name = "No operation"
 case_bits = "0x2C3"
-isa_extension = "R5900EE"
 operands = []
 
 [[opcodes.cop2_special2]]
 name = "vmove"
 human_name = "Move floating point registers"
 case_bits = "0x300"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1801,7 +1662,6 @@ is_float = true
 name = "vmr32"
 human_name = "Move and rotate per word"
 case_bits = "0x301"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vfsxyzw"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1811,7 +1671,6 @@ is_float = true
 name = "vlqi"
 human_name = "Load quadraword post increment"
 case_bits = "0x340"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vis_postincr"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1821,7 +1680,6 @@ is_float = true
 name = "vsqi"
 human_name = "Store quadraword post increment"
 case_bits = "0x341"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfsxyzw", "r5900ee_vit_postincr"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1831,7 +1689,6 @@ is_float = true
 name = "vlqd"
 human_name = "Load quadraword pre decrement"
 case_bits = "0x342"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vis_predecr"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1841,7 +1698,6 @@ is_float = true
 name = "vsqd"
 human_name = "Store quadraword pre decrement"
 case_bits = "0x343"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vfsxyzw", "r5900ee_vit_predecr"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1850,39 +1706,33 @@ is_float = true
 [[opcodes.cop2_special2]]
 name = "vdiv"
 case_bits = "0x380"
-isa_extension = "R5900EE"
 operands = ["r5900ee_Q", "r5900ee_vfsl", "r5900ee_vftm"]
 
 [[opcodes.cop2_special2]]
 name = "vsqrt"
 case_bits = "0x381"
-isa_extension = "R5900EE"
 operands = ["r5900ee_Q", "r5900ee_vftm"]
 
 [[opcodes.cop2_special2]]
 name = "vrsqrt"
 case_bits = "0x382"
-isa_extension = "R5900EE"
 operands = ["r5900ee_Q", "r5900ee_vfsl", "r5900ee_vftm"]
 
 [[opcodes.cop2_special2]]
 name = "vwaitq"
 human_name = "Wait Q operation"
 case_bits = "0x383"
-isa_extension = "R5900EE"
 operands = []
 
 [[opcodes.cop2_special2]]
 name = "vmtir"
 case_bits = "0x3C0"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vit", "r5900ee_vfsl"]
 
 [[opcodes.cop2_special2]]
 name = "vmfir"
 human_name = "Move from integer register"
 case_bits = "0x3C1"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_vis"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1892,7 +1742,6 @@ is_float = true
 name = "vrnext"
 human_name = "R next"
 case_bits = "0x400"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_R"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1902,7 +1751,6 @@ is_float = true
 name = "vrget"
 human_name = "R move"
 case_bits = "0x401"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vftxyzw", "r5900ee_R"]
 [opcodes.cop2_special2.extra_fields]
 instr_suffix = "r5900ee_xyzw"
@@ -1911,13 +1759,11 @@ is_float = true
 [[opcodes.cop2_special2]]
 name = "vrinit"
 case_bits = "0x402"
-isa_extension = "R5900EE"
 operands = ["r5900ee_R", "r5900ee_vfsl"]
 
 [[opcodes.cop2_special2]]
 name = "vrxor"
 case_bits = "0x403"
-isa_extension = "R5900EE"
 operands = ["r5900ee_R", "r5900ee_vfsl"]
 
 #####
@@ -1950,7 +1796,6 @@ operands = ["r5900ee_R", "r5900ee_vfsl"]
 name = "vilwr.w"
 human_name = "Integer load word register"
 case_bits = "0x0200002"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
 [opcodes.cop2_viwr.extra_fields]
 is_float = true
@@ -1962,7 +1807,6 @@ access_type = "WORD"
 name = "vilwr.z"
 human_name = "Integer load word register"
 case_bits = "0x0400002"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
 [opcodes.cop2_viwr.extra_fields]
 is_float = true
@@ -1974,7 +1818,6 @@ access_type = "WORD"
 name = "vilwr.y"
 human_name = "Integer load word register"
 case_bits = "0x0800002"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
 [opcodes.cop2_viwr.extra_fields]
 is_float = true
@@ -1986,7 +1829,6 @@ access_type = "WORD"
 name = "vilwr.x"
 human_name = "Integer load word register"
 case_bits = "0x1000002"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
 [opcodes.cop2_viwr.extra_fields]
 is_float = true
@@ -1998,7 +1840,6 @@ access_type = "WORD"
 name = "viswr.w"
 human_name = "Integer store word register"
 case_bits = "0x0200003"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
 [opcodes.cop2_viwr.extra_fields]
 is_float = true
@@ -2010,7 +1851,6 @@ access_type = "WORD"
 name = "viswr.z"
 human_name = "Integer store word register"
 case_bits = "0x0400003"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
 [opcodes.cop2_viwr.extra_fields]
 is_float = true
@@ -2022,7 +1862,6 @@ access_type = "WORD"
 name = "viswr.y"
 human_name = "Integer store word register"
 case_bits = "0x0800003"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
 [opcodes.cop2_viwr.extra_fields]
 is_float = true
@@ -2034,7 +1873,6 @@ access_type = "WORD"
 name = "viswr.x"
 human_name = "Integer store word register"
 case_bits = "0x1000003"
-isa_extension = "R5900EE"
 operands = ["r5900ee_vit", "r5900ee_vis_parenthesis"]
 [opcodes.cop2_viwr.extra_fields]
 is_float = true
@@ -2070,7 +1908,6 @@ access_type = "WORD"
 name = "madd"
 human_name = "Multiply-ADD word"
 case_bits = "0x00"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2081,7 +1918,6 @@ reads_rt = true
 name = "maddu"
 human_name = "Multiply-ADD Unsigned word"
 case_bits = "0x01"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2092,7 +1928,6 @@ reads_rt = true
 name = "plzcw"
 human_name = "Parallel Leading Zero or one Count Word"
 case_bits = "0x04"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2102,7 +1937,6 @@ reads_rs = true
 name = "mfhi1"
 human_name = "Move From HI1 register"
 case_bits = "0x10"
-isa_extension = "R5900EE"
 operands = ["core_rd"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2111,7 +1945,6 @@ modifies_rd = true
 name = "mthi1"
 human_name = "Move To HI1 register"
 case_bits = "0x11"
-isa_extension = "R5900EE"
 operands = ["core_rs"]
 [opcodes.mmi.extra_fields]
 reads_rs = true
@@ -2120,7 +1953,6 @@ reads_rs = true
 name = "mflo1"
 human_name = "Move From LO1 register"
 case_bits = "0x12"
-isa_extension = "R5900EE"
 operands = ["core_rd"]
 [opcodes.mmi.extra_fields]
 reads_rd = true
@@ -2129,7 +1961,6 @@ reads_rd = true
 name = "mtlo1"
 human_name = "Move To LO1 register"
 case_bits = "0x13"
-isa_extension = "R5900EE"
 operands = ["core_rs"]
 [opcodes.mmi.extra_fields]
 reads_rs = true
@@ -2138,7 +1969,6 @@ reads_rs = true
 name = "mult1"
 human_name = "MULTiply word pipeline 1"
 case_bits = "0x18"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2149,7 +1979,6 @@ reads_rt = true
 name = "multu1"
 human_name = "MULTiply Unsigned word pipeline 1"
 case_bits = "0x19"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2160,7 +1989,6 @@ reads_rt = true
 name = "div1"
 human_name = "DIVide word pipeline 1"
 case_bits = "0x1A"
-isa_extension = "R5900EE"
 operands = ["core_zero", "core_rs", "core_rt"]
 [opcodes.mmi.extra_fields]
 reads_rs = true
@@ -2170,7 +1998,6 @@ reads_rt = true
 name = "divu1"
 human_name = "DIVide Unsigned word pipeline 1"
 case_bits = "0x1B"
-isa_extension = "R5900EE"
 operands = ["core_zero", "core_rs", "core_rt"]
 [opcodes.mmi.extra_fields]
 reads_rs = true
@@ -2180,7 +2007,6 @@ reads_rt = true
 name = "madd1"
 human_name = "Multiply-ADD word pipeline 1"
 case_bits = "0x20"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2191,7 +2017,6 @@ reads_rt = true
 name = "maddu1"
 human_name = "Multiply-ADD Unsigned word pipeline 1"
 case_bits = "0x21"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2202,7 +2027,6 @@ reads_rt = true
 name = "psllh"
 human_name = "Parallel Shift Left Logical Halfword"
 case_bits = "0x34"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt", "core_sa"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2212,7 +2036,6 @@ reads_rt = true
 name = "psrlh"
 human_name = "Parallel Shift Right Logical Halfword"
 case_bits = "0x36"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt", "core_sa"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2222,7 +2045,6 @@ reads_rt = true
 name = "psrah"
 human_name = "Parallel Shift Right Arithmetic Halfword"
 case_bits = "0x37"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt", "core_sa"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2232,7 +2054,6 @@ reads_rt = true
 name = "psllw"
 human_name = "Parallel Shift Left Logical Word"
 case_bits = "0x3C"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt", "core_sa"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2242,7 +2063,6 @@ reads_rt = true
 name = "psrlw"
 human_name = "Parallel Shift Right Logical Word"
 case_bits = "0x3E"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt", "core_sa"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2252,7 +2072,6 @@ reads_rt = true
 name = "psraw"
 human_name = "Parallel Shift Right Arithmetic Word"
 case_bits = "0x3F"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt", "core_sa"]
 [opcodes.mmi.extra_fields]
 modifies_rd = true
@@ -2280,7 +2099,6 @@ reads_rt = true
 name = "paddw"
 human_name = "Parallel ADD Word"
 case_bits = "0x00"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2291,7 +2109,6 @@ reads_rt = true
 name = "psubw"
 human_name = "Parallel SUBtract Word"
 case_bits = "0x01"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2302,7 +2119,6 @@ reads_rt = true
 name = "pcgtw"
 human_name = "Parallel Compare for Greater Than Word"
 case_bits = "0x02"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2313,7 +2129,6 @@ reads_rt = true
 name = "pmaxw"
 human_name = "Parallel MAXimum Word"
 case_bits = "0x03"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2324,7 +2139,6 @@ reads_rt = true
 name = "paddh"
 human_name = "Parallel ADD Halfword"
 case_bits = "0x04"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2335,7 +2149,6 @@ reads_rt = true
 name = "psubh"
 human_name = "Parallel SUBtract Halfword"
 case_bits = "0x05"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2346,7 +2159,6 @@ reads_rt = true
 name = "pcgth"
 human_name = "Parallel Compare for Greater Than Halfword"
 case_bits = "0x06"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2357,7 +2169,6 @@ reads_rt = true
 name = "pmaxh"
 human_name = "Parallel MAXimum Halfword"
 case_bits = "0x07"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2368,7 +2179,6 @@ reads_rt = true
 name = "paddb"
 human_name = "Parallel ADD Byte"
 case_bits = "0x08"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2379,7 +2189,6 @@ reads_rt = true
 name = "psubb"
 human_name = "Parallel SUBtract Byte"
 case_bits = "0x09"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2390,7 +2199,6 @@ reads_rt = true
 name = "pcgtb"
 human_name = "Parallel Compare for Greater Than Byte"
 case_bits = "0x0A"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2401,7 +2209,6 @@ reads_rt = true
 name = "paddsw"
 human_name = "Parallel ADD with Signed saturation Word"
 case_bits = "0x10"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2412,7 +2219,6 @@ reads_rt = true
 name = "psubsw"
 human_name = "Parallel SUBtract with Signed saturation Word"
 case_bits = "0x11"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2423,7 +2229,6 @@ reads_rt = true
 name = "pextlw"
 human_name = "Parallel EXTend Lower from Word"
 case_bits = "0x12"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2434,7 +2239,6 @@ reads_rt = true
 name = "ppacw"
 human_name = "Parallel PACk to Word"
 case_bits = "0x13"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2445,7 +2249,6 @@ reads_rt = true
 name = "paddsh"
 human_name = "Parallel ADD with Signed saturation Halfword"
 case_bits = "0x14"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2456,7 +2259,6 @@ reads_rt = true
 name = "psubsh"
 human_name = "Parallel SUBtract with Signed saturation Halfword"
 case_bits = "0x15"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2467,7 +2269,6 @@ reads_rt = true
 name = "pextlh"
 human_name = "Parallel EXTend Lower from Halfword"
 case_bits = "0x16"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2478,7 +2279,6 @@ reads_rt = true
 name = "ppach"
 human_name = "Parallel PACk to Halfword"
 case_bits = "0x17"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2489,7 +2289,6 @@ reads_rt = true
 name = "paddsb"
 human_name = "Parallel ADD with Signed saturation Bytes"
 case_bits = "0x18"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2500,7 +2299,6 @@ reads_rt = true
 name = "psubsb"
 human_name = "Parallel SUBtract with Signed saturation Bytes"
 case_bits = "0x19"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2511,7 +2309,6 @@ reads_rt = true
 name = "pextlb"
 human_name = "Parallel EXTend Lower from Bytes"
 case_bits = "0x1A"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2522,7 +2319,6 @@ reads_rt = true
 name = "ppacb"
 human_name = "Parallel PACk to Bytes"
 case_bits = "0x1B"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2533,7 +2329,6 @@ reads_rt = true
 name = "pext5"
 human_name = "Parallel EXTend from 5-bits"
 case_bits = "0x1E"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2543,7 +2338,6 @@ reads_rt = true
 name = "ppac5"
 human_name = "Parallel PACk to 5-bits"
 case_bits = "0x1F"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt"]
 [opcodes.mmi_0.extra_fields]
 modifies_rd = true
@@ -2571,7 +2365,6 @@ reads_rt = true
 name = "pabsw"
 human_name = "Parallel ABSolute Word"
 case_bits = "0x01"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2581,7 +2374,6 @@ reads_rt = true
 name = "pceqw"
 human_name = "Parallel Compare for EQual Word"
 case_bits = "0x02"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2592,7 +2384,6 @@ reads_rt = true
 name = "pminw"
 human_name = "Parallel MINimum Word"
 case_bits = "0x03"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2603,7 +2394,6 @@ reads_rt = true
 name = "padsbh"
 human_name = "Parallel ADd/SuBtract Halfword"
 case_bits = "0x04"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2614,7 +2404,6 @@ reads_rt = true
 name = "pabsh"
 human_name = "Parallel ABSolute Halfword"
 case_bits = "0x05"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2624,7 +2413,6 @@ reads_rt = true
 name = "pceqh"
 human_name = "Parallel Compare for EQual Halfword"
 case_bits = "0x06"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2635,7 +2423,6 @@ reads_rt = true
 name = "pminh"
 human_name = "Parallel MINimum Halfword"
 case_bits = "0x07"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2646,7 +2433,6 @@ reads_rt = true
 name = "pceqb"
 human_name = "Parallel Compare for EQual Byte"
 case_bits = "0x0A"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2657,7 +2443,6 @@ reads_rt = true
 name = "padduw"
 human_name = "Parallel ADD Unsigned saturation Word"
 case_bits = "0x10"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2668,7 +2453,6 @@ reads_rt = true
 name = "psubuw"
 human_name = "Parallel SUBtract Unsigned saturation Word"
 case_bits = "0x11"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2679,7 +2463,6 @@ reads_rt = true
 name = "pextuw"
 human_name = "Parallel EXTend Upper from Word"
 case_bits = "0x12"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2690,7 +2473,6 @@ reads_rt = true
 name = "padduh"
 human_name = "Parallel ADD Unsigned saturation Halfword"
 case_bits = "0x14"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2701,7 +2483,6 @@ reads_rt = true
 name = "psubuh"
 human_name = "Parallel SUBtract Unsigned saturation Halfword"
 case_bits = "0x15"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2712,7 +2493,6 @@ reads_rt = true
 name = "pextuh"
 human_name = "Parallel EXTend Upper from Halfword"
 case_bits = "0x16"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2723,7 +2503,6 @@ reads_rt = true
 name = "paddub"
 human_name = "Parallel ADD Unsigned saturation Byte"
 case_bits = "0x18"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2735,7 +2514,6 @@ adds_registers = true
 name = "psubub"
 human_name = "Parallel SUBtract Unsigned saturation Byte"
 case_bits = "0x19"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2746,7 +2524,6 @@ reads_rt = true
 name = "pextub"
 human_name = "Parallel EXTend Upper from Byte"
 case_bits = "0x1A"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2757,7 +2534,6 @@ reads_rt = true
 name = "qfsrv"
 human_name = "Quadword Funnel Shift Right Variable"
 case_bits = "0x1B"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_1.extra_fields]
 modifies_rd = true
@@ -2786,7 +2562,6 @@ reads_rt = true
 name = "pmaddw"
 human_name = "Parallel Multiply-ADD Word"
 case_bits = "0x00"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2797,7 +2572,6 @@ reads_rt = true
 name = "psllvw"
 human_name = "Parallel Shift Left Logical Variable Word"
 case_bits = "0x02"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt", "core_rs"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2808,7 +2582,6 @@ reads_rt = true
 name = "psrlvw"
 human_name = "Parallel Shift Right Logical Variable Word"
 case_bits = "0x03"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt", "core_rs"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2819,7 +2592,6 @@ reads_rt = true
 name = "pmsubw"
 human_name = "Parallel Multiply-SUBtract Word"
 case_bits = "0x04"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2830,7 +2602,6 @@ reads_rt = true
 name = "pmfhi"
 human_name = "Parallel Move From HI register"
 case_bits = "0x08"
-isa_extension = "R5900EE"
 operands = ["core_rd"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2839,7 +2610,6 @@ modifies_rd = true
 name = "pmflo"
 human_name = "Parallel Move From LO register"
 case_bits = "0x09"
-isa_extension = "R5900EE"
 operands = ["core_rd"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2848,7 +2618,6 @@ modifies_rd = true
 name = "pinth"
 human_name = "Parallel INTerleave Halfword"
 case_bits = "0x0A"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2859,7 +2628,6 @@ reads_rt = true
 name = "pmultw"
 human_name = "Parallel MULTiply Word"
 case_bits = "0x0C"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2870,7 +2638,6 @@ reads_rt = true
 name = "pdivw"
 human_name = "Parallel DIVide Word"
 case_bits = "0x0D"
-isa_extension = "R5900EE"
 operands = ["core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 reads_rs = true
@@ -2880,7 +2647,6 @@ reads_rt = true
 name = "pcpyld"
 human_name = "Parallel CoPY Lower Doubleword"
 case_bits = "0x0E"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2891,7 +2657,6 @@ reads_rt = true
 name = "pmaddh"
 human_name = "Parallel Multiply-ADD Halfword"
 case_bits = "0x10"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2902,7 +2667,6 @@ reads_rt = true
 name = "phmadh"
 human_name = "Parallel Horizontal Multiply-ADd Halfword"
 case_bits = "0x11"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2913,7 +2677,6 @@ reads_rt = true
 name = "pand"
 human_name = "Parallel AND"
 case_bits = "0x12"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2924,7 +2687,6 @@ reads_rt = true
 name = "pxor"
 human_name = "Parallel eXclusive OR"
 case_bits = "0x13"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2935,7 +2697,6 @@ reads_rt = true
 name = "pmsubh"
 human_name = "Parallel Multiply-SUBtract Halfword"
 case_bits = "0x14"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2946,7 +2707,6 @@ reads_rt = true
 name = "phmsbh"
 human_name = "Parallel Horizontal Multiply-Subtract Halfword"
 case_bits = "0x15"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2957,7 +2717,6 @@ reads_rt = true
 name = "pexeh"
 human_name = "Parallel EXchange Even Halfword"
 case_bits = "0x1A"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2967,7 +2726,6 @@ reads_rt = true
 name = "prevh"
 human_name = "Parallel REVerse Halfword"
 case_bits = "0x1B"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2977,7 +2735,6 @@ reads_rt = true
 name = "pmulth"
 human_name = "Parallel Multiply Halfword"
 case_bits = "0x1C"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -2988,7 +2745,6 @@ reads_rt = true
 name = "pdivbw"
 human_name = "Parallel DIVide Broadcast Word"
 case_bits = "0x1D"
-isa_extension = "R5900EE"
 operands = ["core_rs", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 reads_rs = true
@@ -2998,7 +2754,6 @@ reads_rt = true
 name = "pexew"
 human_name = "Parallel EXchange Even Word"
 case_bits = "0x1E"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -3008,7 +2763,6 @@ reads_rt = true
 name = "prot3w"
 human_name = "Parallel ROTate 3 Words left"
 case_bits = "0x1F"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt"]
 [opcodes.mmi_2.extra_fields]
 modifies_rd = true
@@ -3036,7 +2790,6 @@ reads_rt = true
 name = "pmadduw"
 human_name = "Parallel Multiply-ADD Unsigned Word"
 case_bits = "0x00"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_3.extra_fields]
 modifies_rd = true
@@ -3047,7 +2800,6 @@ reads_rt = true
 name = "psravw"
 human_name = "Parallel Shift Right Arithmetic Variable Word"
 case_bits = "0x03"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt", "core_rs"]
 [opcodes.mmi_3.extra_fields]
 modifies_rd = true
@@ -3058,7 +2810,6 @@ reads_rt = true
 name = "pmthi"
 human_name = "Parallel Move To HI register"
 case_bits = "0x08"
-isa_extension = "R5900EE"
 operands = ["core_rs"]
 [opcodes.mmi_3.extra_fields]
 reads_rs = true
@@ -3067,7 +2818,6 @@ reads_rs = true
 name = "pmtlo"
 human_name = "Parallel Move To LO register"
 case_bits = "0x09"
-isa_extension = "R5900EE"
 operands = ["core_rs"]
 [opcodes.mmi_3.extra_fields]
 reads_rs = true
@@ -3076,7 +2826,6 @@ reads_rs = true
 name = "pinteh"
 human_name = "Parallel INTerleave Even Halfword"
 case_bits = "0x0A"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_3.extra_fields]
 modifies_rd = true
@@ -3087,7 +2836,6 @@ reads_rt = true
 name = "pmultuw"
 human_name = "Parallel MULTiply Unsigned Word"
 case_bits = "0x0C"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_3.extra_fields]
 modifies_rd = true
@@ -3098,7 +2846,6 @@ reads_rt = true
 name = "pdivuw"
 human_name = "Prallel DIVide Unsigned Word"
 case_bits = "0x0D"
-isa_extension = "R5900EE"
 operands = ["core_rs", "core_rt"]
 [opcodes.mmi_3.extra_fields]
 reads_rs = true
@@ -3108,7 +2855,6 @@ reads_rt = true
 name = "pcpyud"
 human_name = "Parallel CoPY Upper Doubleword"
 case_bits = "0x0E"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_3.extra_fields]
 modifies_rd = true
@@ -3119,7 +2865,6 @@ reads_rt = true
 name = "por"
 human_name = "Parallel OR"
 case_bits = "0x12"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_3.extra_fields]
 modifies_rd = true
@@ -3130,7 +2875,6 @@ reads_rt = true
 name = "pnor"
 human_name = "Parallel Not OR"
 case_bits = "0x13"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rs", "core_rt"]
 [opcodes.mmi_3.extra_fields]
 modifies_rd = true
@@ -3141,7 +2885,6 @@ reads_rt = true
 name = "pexch"
 human_name = "Parallel EXchange Center Halfword"
 case_bits = "0x1A"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt"]
 [opcodes.mmi_3.extra_fields]
 modifies_rd = true
@@ -3151,7 +2894,6 @@ reads_rt = true
 name = "pcpyh"
 human_name = "Parallel CoPY Halfword"
 case_bits = "0x1B"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt"]
 [opcodes.mmi_3.extra_fields]
 modifies_rd = true
@@ -3161,7 +2903,6 @@ reads_rt = true
 name = "pexcw"
 human_name = "Parallel EXchange Center Word"
 case_bits = "0x1E"
-isa_extension = "R5900EE"
 operands = ["core_rd", "core_rt"]
 [opcodes.mmi_3.extra_fields]
 modifies_rd = true
@@ -3189,7 +2930,6 @@ reads_rt = true
 name = "pmfhl.lw"
 human_name = "Parallel Move From Hi/Lo register"
 case_bits = "0x00"
-isa_extension = "R5900EE"
 operands = ["core_rd"]
 [opcodes.mmi_pmfhl.extra_fields]
 modifies_rd = true
@@ -3198,7 +2938,6 @@ modifies_rd = true
 name = "pmfhl.uw"
 human_name = "Parallel Move From Hi/Lo register"
 case_bits = "0x01"
-isa_extension = "R5900EE"
 operands = ["core_rd"]
 [opcodes.mmi_pmfhl.extra_fields]
 modifies_rd = true
@@ -3207,7 +2946,6 @@ modifies_rd = true
 name = "pmfhl.slw"
 human_name = "Parallel Move From Hi/Lo register"
 case_bits = "0x02"
-isa_extension = "R5900EE"
 operands = ["core_rd"]
 [opcodes.mmi_pmfhl.extra_fields]
 modifies_rd = true
@@ -3216,7 +2954,6 @@ modifies_rd = true
 name = "pmfhl.lh"
 human_name = "Parallel Move From Hi/Lo register"
 case_bits = "0x03"
-isa_extension = "R5900EE"
 operands = ["core_rd"]
 [opcodes.mmi_pmfhl.extra_fields]
 modifies_rd = true
@@ -3225,7 +2962,6 @@ modifies_rd = true
 name = "pmfhl.sh"
 human_name = "Parallel Move From Hi/Lo register"
 case_bits = "0x04"
-isa_extension = "R5900EE"
 operands = ["core_rd"]
 [opcodes.mmi_pmfhl.extra_fields]
 modifies_rd = true
@@ -3252,7 +2988,6 @@ modifies_rd = true
 name = "pmthl.lw"
 human_name = "Parallel Move To Hi/Lo register"
 case_bits = "0x00"
-isa_extension = "R5900EE"
 operands = ["core_rs"]
 [opcodes.mmi_pmthl.extra_fields]
 reads_rs = true

@@ -99,22 +99,12 @@ class OpcodeInfo(BaseModel):
     human_name: str|None = None
     case_bits: str
     isa_version: str|None = None
-    isa_extension: str|None = None
     extension_gate: str|None = None
     is_pseudo: bool = False
     is_invalid: bool = False
     operands: list[str] | None = None
 
     extra_fields: OpcodeInfoExtra = OpcodeInfoExtra()
-
-    @model_validator(mode='after')
-    def chekc_isa(self) -> Self:
-        if self.isa_version is None and self.isa_extension is None:
-            raise ValueError("Must define either the isa_version or the isa_extension")
-        if self.isa_version is not None and self.isa_extension is not None:
-            raise ValueError("Can't define both isa_version and the isa_extension for an opcode")
-
-        return self
 
     @model_validator(mode='after')
     def check_operands(self) -> Self:
@@ -134,8 +124,6 @@ class OpcodeInfo(BaseModel):
                 raise ValueError("Invalid field 'human_name' for removed Opcode")
             if self.isa_version is not None:
                 raise ValueError("Invalid field 'isa_version' for removed Opcode")
-            if self.isa_extension is None:
-                raise ValueError("Missing 'isa_extension' for removed Opcode")
             if "is_pseudo" in raw:
                 raise ValueError("Invalid field 'is_pseudo' for removed Opcode")
             if "is_invalid" in raw:
@@ -152,13 +140,11 @@ class OpcodeInfo(BaseModel):
             return self.identifier_name
         return self.name.replace(".", "_")
 
-    def cfg_feature(self, *, include_ext: bool = True) -> str | None:
+    def cfg_feature(self, isa_extension: str|None) -> str | None:
         if self.extension_gate is not None:
             return f"#[cfg(feature = {wrap(self.extension_gate, '"')})]"
-        elif self.isa_extension is not None:
-            if include_ext:
-                return f"#[cfg(feature = {wrap(self.isa_extension, '"')})]"
-            return None
+        elif isa_extension is not None:
+            return f"#[cfg(feature = {wrap(isa_extension, '"')})]"
         elif self.isa_version is not None and self.isa_version != "MIPS_I":
             return f"#[cfg(feature = {wrap(self.isa_version, '"')})]"
         return None
@@ -168,11 +154,12 @@ class OpcodeInfo(BaseModel):
         f: TextIO,
         prefix: str,
         category: str,
+        isa_extension: str|None,
     ) -> None:
         if self.removed:
             return
 
-        cfg_feature = self.cfg_feature()
+        cfg_feature = self.cfg_feature(isa_extension)
         if cfg_feature is not None:
             f.write(f"    {cfg_feature}\n")
 
@@ -225,9 +212,9 @@ class OpcodeInfo(BaseModel):
         case_bits = self.case_bits
         name = self.name
 
-        if self.isa_extension is not None:
+        if isa_extension is not None:
             isa_version = "IsaVersion::EXTENSION"
-            isa_extension = f"Some(IsaExtension::{self.isa_extension})"
+            isa_extension = f"Some(IsaExtension::{isa_extension})"
         else:
             isa_version = f"IsaVersion::{self.isa_version}"
             isa_extension = "None"
@@ -252,7 +239,7 @@ class OpcodeInfo(BaseModel):
 
         out = ""
 
-        cfg_feature = self.cfg_feature(include_ext=False)
+        cfg_feature = self.cfg_feature(None)
         if cfg_feature is not None:
             out += f"            {cfg_feature}\n"
 
@@ -281,6 +268,7 @@ class OpcodeToml(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
     extension: str
+    isa_extension: str | None = None
     categories: list[str]
     metadata: dict[str, CategoryMetadata]
     opcodes: dict[str, list[OpcodeInfo]]
@@ -362,7 +350,7 @@ pub enum Opcode {
                     if info.removed:
                         continue
 
-                    cfg_feature = info.cfg_feature()
+                    cfg_feature = info.cfg_feature(extension_group.isa_extension)
                     if cfg_feature is not None:
                         f.write(f"    {cfg_feature}\n")
                     f.write(f"    {prefix}_{info.name_as_identifier()},\n")
@@ -402,14 +390,14 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
 """
         )
 
-        INVALID.emit_array_entry(f, "ALL", "CORE_NORMAL")
+        INVALID.emit_array_entry(f, "ALL", "CORE_NORMAL", None)
 
         for prefix in order:
             extension_group = groups[prefix]
             for category in extension_group.categories:
                 opcodes = extension_group.opcodes[category]
                 for info in opcodes:
-                    info.emit_array_entry(f, prefix, category)
+                    info.emit_array_entry(f, prefix, category, extension_group.isa_extension)
         f.write(
             """\
     table
