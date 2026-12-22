@@ -24,6 +24,23 @@ class MainToml(BaseModel):
     paths: list[Path]
 
 
+class OpcodeRedirects(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    case_bits: str
+    extension: str
+    category: str
+
+class CategoryMetadata(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    category: str
+    opcode_category: str
+    mask: str
+    extra_masks: list[str] = []
+    redirects: list[OpcodeRedirects]
+
+
 class OpcodeInfoExtra(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
@@ -106,21 +123,47 @@ class OpcodeInfo(BaseModel):
 
         return self
 
+    @model_validator(mode='after')
+    def validate_removed(self) -> Self:
+        # Removed must has pretty much nothing
+        if self.removed:
+            raw = self.model_dump(exclude_unset=True)
+            if self.identifier_name is not None:
+                raise ValueError("Invalid field 'identifier_name' for removed Opcode")
+            if self.human_name is not None:
+                raise ValueError("Invalid field 'human_name' for removed Opcode")
+            if self.isa_version is not None:
+                raise ValueError("Invalid field 'isa_version' for removed Opcode")
+            if self.isa_extension is None:
+                raise ValueError("Missing 'isa_extension' for removed Opcode")
+            if "is_pseudo" in raw:
+                raise ValueError("Invalid field 'is_pseudo' for removed Opcode")
+            if "is_invalid" in raw:
+                raise ValueError("Invalid field 'is_invalid' for removed Opcode")
+            if self.operands is not None:
+                raise ValueError("Invalid field 'operands' for removed Opcode")
+            if "extra_fields" in raw:
+                raise ValueError("Invalid field 'extra_fields' for removed Opcode")
+
+        return self
+
     def name_as_identifier(self) -> str:
         if self.identifier_name is not None:
             return self.identifier_name
         return self.name.replace(".", "_")
 
-    def cfg_feature(self) -> str | None:
+    def cfg_feature(self, *, include_ext: bool = True) -> str | None:
         if self.extension_gate is not None:
             return f"#[cfg(feature = {wrap(self.extension_gate, '"')})]"
         elif self.isa_extension is not None:
-            return f"#[cfg(feature = {wrap(self.isa_extension, '"')})]"
+            if include_ext:
+                return f"#[cfg(feature = {wrap(self.isa_extension, '"')})]"
+            return None
         elif self.isa_version is not None and self.isa_version != "MIPS_I":
             return f"#[cfg(feature = {wrap(self.isa_version, '"')})]"
         return None
 
-    def opcodes_emit_array_entry(
+    def emit_array_entry(
         self,
         f: TextIO,
         prefix: str,
@@ -202,13 +245,51 @@ class OpcodeInfo(BaseModel):
         )
         f.write(formatted)
 
+    def emit_decoder_case_entry(self, extension: str) -> str:
+        if self.removed:
+            out = f"            {self.case_bits} => Opcode::ALL_INVALID,\n"
+            return out
+
+        out = ""
+
+        cfg_feature = self.cfg_feature(include_ext=False)
+        if cfg_feature is not None:
+            out += f"            {cfg_feature}\n"
+
+        name_identifier = self.name_as_identifier()
+        if self.isa_version is not None:
+            isa_check = f"if isa_version as u32 >= IsaVersion::{self.isa_version} as u32 "
+        else:
+            isa_check = ""
+
+        opcode_identifier = f"Opcode::{extension}_{name_identifier}"
+        if self.extension_gate is not None:
+            case_body = f"""{{
+                gated_behind = Some(OpcodeValidityGate::{self.extension_gate});
+                {opcode_identifier}
+            }}\
+"""
+        else:
+            case_body = f"{opcode_identifier},\n"
+
+        out += f"            {self.case_bits} {isa_check}=> {case_body}"
+
+        return out
+
 
 class OpcodeToml(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
     extension: str
+    categories: list[str]
+    metadata: dict[str, CategoryMetadata]
     opcodes: dict[str, list[OpcodeInfo]]
 
+    def get_metadata(self, category: str) -> CategoryMetadata:
+        for cat, metadata in self.metadata.items():
+            if cat == category:
+                return metadata
+        raise ValueError(f"Category '{category}' not found")
 
 
 INVALID = OpcodeInfo(
@@ -244,7 +325,16 @@ def opcodes_parse() -> tuple[list[str], dict[str, OpcodeToml]]:
         #     print(x, y)
         # print()
 
+        for cat in extension.categories:
+            # An extension may not have opcodes for a given category when it is
+            # only used for redirections.
+            if cat not in extension.opcodes:
+                extension.opcodes[cat] = []
         groups[opcode_subpath.stem] = extension
+
+    # TODO: add redirection validation: check the extension and category fields
+    # reference existing stuff.
+    # TODO: add a check to ensure every category has a metadata entry listed
 
     return order, groups
 
@@ -266,8 +356,9 @@ pub enum Opcode {
         )
         for prefix in order:
             extension_group = groups[prefix]
-            for category, opcode_info_list in extension_group.opcodes.items():
-                for info in opcode_info_list:
+            for category in extension_group.categories:
+                opcodes = extension_group.opcodes[category]
+                for info in opcodes:
                     if info.removed:
                         continue
 
@@ -311,13 +402,14 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
 """
         )
 
-        INVALID.opcodes_emit_array_entry(f, "ALL", "CORE_NORMAL")
+        INVALID.emit_array_entry(f, "ALL", "CORE_NORMAL")
 
         for prefix in order:
             extension_group = groups[prefix]
-            for category, opcode_info_list in extension_group.opcodes.items():
-                for info in opcode_info_list:
-                    info.opcodes_emit_array_entry(f, prefix, category)
+            for category in extension_group.categories:
+                opcodes = extension_group.opcodes[category]
+                for info in opcodes:
+                    info.emit_array_entry(f, prefix, category)
         f.write(
             """\
     table
@@ -337,12 +429,197 @@ mod tests {
         )
 
 
+def opcodes_generate_extension_decoder_method(
+    f: TextIO,
+    extension: str,
+    category: str,
+    opcodes: list[OpcodeInfo],
+    category_metadata: CategoryMetadata,
+) -> None:
+    extra_masks = ""
+    for extra_mask in category_metadata.extra_masks:
+        extra_masks += f"mandatory_bits = mandatory_bits.union(EncodedFieldMask::{extra_mask}.mask_value(word));\n"
+
+    match_body = ""
+
+    has_pseudos = False
+    has_fallback_case = False
+    has_opcodes = bool(len(opcodes))
+    has_redirections = bool(len(category_metadata.redirects))
+    has_extension_gate = False
+    is_base_isa = False
+    for info in opcodes:
+        if info.extension_gate is not None:
+            has_extension_gate = True
+
+        if info.is_pseudo:
+            has_pseudos = True
+            continue
+
+        if info.case_bits == "_":
+            has_fallback_case = True
+
+        if info.isa_version is not None:
+            is_base_isa = True
+
+        entry = info.emit_decoder_case_entry(extension)
+        match_body += entry
+
+    match_body += "\n"
+
+    for redi in category_metadata.redirects:
+        if redi.case_bits == "_":
+            has_fallback_case = True
+
+        entry = f"""\
+            {redi.case_bits} => {{
+                return Self::decode_isa_extension_{redi.extension}_{redi.category}(
+                    word,
+                    mandatory_bits,
+                    flags,
+                    isa_version,
+                )
+            }}
+"""
+        match_body += entry
+
+    if not has_fallback_case:
+        match_body += """\
+            _ => Opcode::ALL_INVALID,
+"""
+
+    maybe_unused_args = ""
+    if has_redirections or has_pseudos:
+        maybe_unused_args += """        flags: &DecodingFlags,\n"""
+    else:
+        maybe_unused_args += """        _flags: &DecodingFlags,\n"""
+    if has_redirections or has_pseudos or is_base_isa:
+        maybe_unused_args += """        isa_version: IsaVersion,\n"""
+    else:
+        maybe_unused_args += """        _isa_version: IsaVersion,\n"""
+
+    let_gated_behind = ""
+    opcode_fixup = ""
+    opcode_object = ""
+    let_opcode_match = ""
+    unused_opcode_category = "_"
+
+    if has_opcodes or not has_fallback_case:
+        if has_pseudos:
+            opcode_fixup = f"\n        let opcode = Self::fixups_decode_isa_extension_{extension}_{category}(word, opcode, flags, isa_version);\n"
+
+        if has_extension_gate:
+            gated_behind = "gated_behind"
+            let_gated_behind = """\
+        #[allow(unused_mut)]
+        let mut gated_behind = None;
+"""
+        else:
+            gated_behind = "gated_behind: None"
+
+        unused_opcode_category = ""
+        let_opcode_match = "let opcode = "
+        opcode_object = f"""
+        Self {{
+            opcode,
+            opcode_category,
+            mandatory_bits,
+            {gated_behind},
+        }}
+"""
+        # HACK
+        if extension == "r5900ee" and category == "special":
+            opcode_object += "        .fixups_decode_isa_extension_r5900ee_special(word, flags, isa_version)"
+
+    f.write(
+        f"""\
+    #[must_use]
+    pub(crate) const fn decode_isa_extension_{extension}_{category}(
+        word: u32,
+        mut mandatory_bits: EncodedFieldMask,
+{maybe_unused_args}
+    ) -> Self {{
+        let mask = EncodedFieldMask::{category_metadata.mask};
+        let {unused_opcode_category}opcode_category = OpcodeCategory::{category_metadata.opcode_category};
+{let_gated_behind}\
+        mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+{extra_masks}
+
+        {let_opcode_match}match mask.get_shifted(word) {{
+{match_body}
+        }};
+{opcode_fixup}
+{opcode_object}
+    }}
+"""
+    )
+
+
+def opcodes_generate_extension_decoder_file(
+    prefix: str,
+    extension_group: OpcodeToml,
+) -> None:
+    out_path = GENERATED_PATH / f"code_decode_isa_extension_{prefix}.rs"
+
+    extension_gate = next((op.extension_gate for opcodes in extension_group.opcodes.values() for op in opcodes if op.extension_gate is not None), None)
+    gate_include = ""
+    if extension_gate is not None:
+        gate_include = f"""\
+#[cfg(feature = "{extension_gate}")]
+use crate::opcodes::OpcodeValidityGate;
+"""
+
+    with out_path.open("w") as f:
+        f.write(FILE_HEADER)
+        f.write(
+            f"""\
+use crate::encoded_field_mask::EncodedFieldMask;
+use crate::isa::IsaVersion;
+use crate::opcodes::{{DecodingFlags, Opcode, OpcodeCategory, OpcodeDecoder}};
+{gate_include}\
+
+impl OpcodeDecoder {{
+"""
+        )
+        for category in extension_group.categories:
+            opcodes = extension_group.opcodes[category]
+            cat_metadata = extension_group.get_metadata(category)
+
+            opcodes_generate_extension_decoder_method(f, prefix, category, opcodes, cat_metadata)
+        f.write(
+            """\
+}
+"""
+        )
+
+
+def opcodes_generate_decoders(
+    order: list[str],
+    groups: dict[str, OpcodeToml],
+) -> None:
+
+    for prefix in order:
+        extension_group = groups[prefix]
+        opcodes_generate_extension_decoder_file(prefix, extension_group)
+
+
 def opcodes_process(
     order: list[str],
     groups: dict[str, OpcodeToml],
 ) -> None:
+    print("Opcode generation")
+    print()
+
+    print("Generating Opcode enum")
     opcodes_generate_enum(order, groups)
+    print("Generating Opcode arrays")
     opcodes_generate_array(order, groups)
+    print("Generating Opcode decoders")
+    opcodes_generate_decoders(order, groups)
+
+    print()
+    print("Opcode generation: Done")
+    print()
 
 
 order, groups = opcodes_parse()

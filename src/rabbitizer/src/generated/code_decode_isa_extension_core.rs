@@ -6,9 +6,10 @@
 use crate::encoded_field_mask::EncodedFieldMask;
 use crate::isa::IsaVersion;
 use crate::opcodes::{DecodingFlags, Opcode, OpcodeCategory, OpcodeDecoder};
+
 impl OpcodeDecoder {
     #[must_use]
-    pub(crate) const fn decode_isa_extension_none_normal(
+    pub(crate) const fn decode_isa_extension_core_normal(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -17,6 +18,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::opcode;
         let opcode_category = OpcodeCategory::CORE_NORMAL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x02 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_j,
             0x03 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_jal,
@@ -96,7 +98,7 @@ impl OpcodeDecoder {
             0x3E if isa_version as u32 >= IsaVersion::MIPS_II as u32 => Opcode::core_sdc2,
 
             0x00 => {
-                return Self::decode_isa_extension_none_special(
+                return Self::decode_isa_extension_core_special(
                     word,
                     mandatory_bits,
                     flags,
@@ -104,7 +106,7 @@ impl OpcodeDecoder {
                 )
             }
             0x01 => {
-                return Self::decode_isa_extension_none_regimm(
+                return Self::decode_isa_extension_core_regimm(
                     word,
                     mandatory_bits,
                     flags,
@@ -112,7 +114,7 @@ impl OpcodeDecoder {
                 )
             }
             0x10 => {
-                return Self::decode_isa_extension_none_coprocessor0(
+                return Self::decode_isa_extension_core_cop0(
                     word,
                     mandatory_bits,
                     flags,
@@ -120,7 +122,7 @@ impl OpcodeDecoder {
                 )
             }
             0x11 => {
-                return Self::decode_isa_extension_none_coprocessor1(
+                return Self::decode_isa_extension_core_cop1(
                     word,
                     mandatory_bits,
                     flags,
@@ -128,7 +130,7 @@ impl OpcodeDecoder {
                 )
             }
             0x12 => {
-                return Self::decode_isa_extension_none_coprocessor2(
+                return Self::decode_isa_extension_core_cop2(
                     word,
                     mandatory_bits,
                     flags,
@@ -137,15 +139,19 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
+        let opcode =
+            Self::fixups_decode_isa_extension_core_normal(word, opcode, flags, isa_version);
+
         Self {
-            opcode: Self::fixups_decode_isa_extension_none_normal(word, opcode, flags, isa_version),
+            opcode,
             opcode_category,
             mandatory_bits,
             gated_behind: None,
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_none_special(
+    pub(crate) const fn decode_isa_extension_core_special(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -154,6 +160,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::CORE_SPECIAL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_sll,
             0x02 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_srl,
@@ -238,20 +245,19 @@ impl OpcodeDecoder {
 
             _ => Opcode::ALL_INVALID,
         };
+
+        let opcode =
+            Self::fixups_decode_isa_extension_core_special(word, opcode, flags, isa_version);
+
         Self {
-            opcode: Self::fixups_decode_isa_extension_none_special(
-                word,
-                opcode,
-                flags,
-                isa_version,
-            ),
+            opcode,
             opcode_category,
             mandatory_bits,
             gated_behind: None,
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_none_regimm(
+    pub(crate) const fn decode_isa_extension_core_regimm(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -260,6 +266,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::rt;
         let opcode_category = OpcodeCategory::CORE_REGIMM;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_bltz,
             0x01 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_bgez,
@@ -288,15 +295,19 @@ impl OpcodeDecoder {
 
             _ => Opcode::ALL_INVALID,
         };
+
+        let opcode =
+            Self::fixups_decode_isa_extension_core_regimm(word, opcode, flags, isa_version);
+
         Self {
-            opcode: Self::fixups_decode_isa_extension_none_regimm(word, opcode, flags, isa_version),
+            opcode,
             opcode_category,
             mandatory_bits,
             gated_behind: None,
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_none_coprocessor0(
+    pub(crate) const fn decode_isa_extension_core_cop0(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -305,6 +316,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::fmt;
         let opcode_category = OpcodeCategory::CORE_COP0;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_mfc0,
             #[cfg(feature = "MIPS_III")]
@@ -314,8 +326,9 @@ impl OpcodeDecoder {
             #[cfg(feature = "MIPS_III")]
             0x05 if isa_version as u32 >= IsaVersion::MIPS_III as u32 => Opcode::core_dmtc0,
             0x06 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_ctc0,
+
             0x08 => {
-                return Self::decode_isa_extension_none_coprocessor0_bc0(
+                return Self::decode_isa_extension_core_cop0_bc0(
                     word,
                     mandatory_bits,
                     flags,
@@ -323,7 +336,7 @@ impl OpcodeDecoder {
                 )
             }
             0x10 => {
-                return Self::decode_isa_extension_none_coprocessor0_tlb(
+                return Self::decode_isa_extension_core_cop0_tlb(
                     word,
                     mandatory_bits,
                     flags,
@@ -332,6 +345,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -340,7 +354,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_none_coprocessor0_bc0(
+    pub(crate) const fn decode_isa_extension_core_cop0_bc0(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -349,6 +363,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::bc_fmt;
         let opcode_category = OpcodeCategory::CORE_COP0_BC0;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_bc0f,
             0x01 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_bc0t,
@@ -356,8 +371,10 @@ impl OpcodeDecoder {
             0x02 if isa_version as u32 >= IsaVersion::MIPS_II as u32 => Opcode::core_bc0fl,
             #[cfg(feature = "MIPS_II")]
             0x03 if isa_version as u32 >= IsaVersion::MIPS_II as u32 => Opcode::core_bc0tl,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -366,7 +383,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_none_coprocessor0_tlb(
+    pub(crate) const fn decode_isa_extension_core_cop0_tlb(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -375,6 +392,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::CORE_COP0_TLB;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x01 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_tlbr,
             0x02 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_tlbwi,
@@ -383,8 +401,10 @@ impl OpcodeDecoder {
             0x10 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_rfe,
             #[cfg(feature = "MIPS_III")]
             0x18 if isa_version as u32 >= IsaVersion::MIPS_III as u32 => Opcode::core_eret,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -393,7 +413,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_none_coprocessor1(
+    pub(crate) const fn decode_isa_extension_core_cop1(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -402,6 +422,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::fmt;
         let opcode_category = OpcodeCategory::CORE_COP1;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_mfc1,
             #[cfg(feature = "MIPS_III")]
@@ -411,8 +432,9 @@ impl OpcodeDecoder {
             0x05 if isa_version as u32 >= IsaVersion::MIPS_III as u32 => Opcode::core_dmtc1,
             0x02 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_cfc1,
             0x06 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_ctc1,
+
             0x08 => {
-                return Self::decode_isa_extension_none_coprocessor1_bc1(
+                return Self::decode_isa_extension_core_cop1_bc1(
                     word,
                     mandatory_bits,
                     flags,
@@ -420,7 +442,7 @@ impl OpcodeDecoder {
                 )
             }
             0x10 => {
-                return Self::decode_isa_extension_none_coprocessor1_fpu_s(
+                return Self::decode_isa_extension_core_cop1_fpu_s(
                     word,
                     mandatory_bits,
                     flags,
@@ -428,7 +450,7 @@ impl OpcodeDecoder {
                 )
             }
             0x11 => {
-                return Self::decode_isa_extension_none_coprocessor1_fpu_d(
+                return Self::decode_isa_extension_core_cop1_fpu_d(
                     word,
                     mandatory_bits,
                     flags,
@@ -436,7 +458,7 @@ impl OpcodeDecoder {
                 )
             }
             0x14 => {
-                return Self::decode_isa_extension_none_coprocessor1_fpu_w(
+                return Self::decode_isa_extension_core_cop1_fpu_w(
                     word,
                     mandatory_bits,
                     flags,
@@ -444,7 +466,7 @@ impl OpcodeDecoder {
                 )
             }
             0x15 => {
-                return Self::decode_isa_extension_none_coprocessor1_fpu_l(
+                return Self::decode_isa_extension_core_cop1_fpu_l(
                     word,
                     mandatory_bits,
                     flags,
@@ -453,6 +475,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -461,7 +484,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_none_coprocessor1_bc1(
+    pub(crate) const fn decode_isa_extension_core_cop1_bc1(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -470,6 +493,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::bc_fmt;
         let opcode_category = OpcodeCategory::CORE_COP1_BC1;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_bc1f,
             0x01 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_bc1t,
@@ -477,8 +501,10 @@ impl OpcodeDecoder {
             0x02 if isa_version as u32 >= IsaVersion::MIPS_II as u32 => Opcode::core_bc1fl,
             #[cfg(feature = "MIPS_II")]
             0x03 if isa_version as u32 >= IsaVersion::MIPS_II as u32 => Opcode::core_bc1tl,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -487,7 +513,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_none_coprocessor1_fpu_s(
+    pub(crate) const fn decode_isa_extension_core_cop1_fpu_s(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -496,6 +522,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::CORE_COP1_FPUS;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_add_s,
             0x01 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_sub_s,
@@ -542,8 +569,10 @@ impl OpcodeDecoder {
             0x3D if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_c_nge_s,
             0x3E if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_c_le_s,
             0x3F if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_c_ngt_s,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -552,7 +581,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_none_coprocessor1_fpu_d(
+    pub(crate) const fn decode_isa_extension_core_cop1_fpu_d(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -561,6 +590,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::CORE_COP1_FPUD;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_add_d,
             0x01 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_sub_d,
@@ -607,8 +637,10 @@ impl OpcodeDecoder {
             0x3D if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_c_nge_d,
             0x3E if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_c_le_d,
             0x3F if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_c_ngt_d,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -617,7 +649,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_none_coprocessor1_fpu_w(
+    pub(crate) const fn decode_isa_extension_core_cop1_fpu_w(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -626,11 +658,14 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::CORE_COP1_FPUW;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x20 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_cvt_s_w,
             0x21 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_cvt_d_w,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -639,7 +674,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_none_coprocessor1_fpu_l(
+    pub(crate) const fn decode_isa_extension_core_cop1_fpu_l(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -647,15 +682,17 @@ impl OpcodeDecoder {
     ) -> Self {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::CORE_COP1_FPUL;
-        let _avoid_unused_warning = isa_version;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             #[cfg(feature = "MIPS_III")]
             0x20 if isa_version as u32 >= IsaVersion::MIPS_III as u32 => Opcode::core_cvt_s_l,
             #[cfg(feature = "MIPS_III")]
             0x21 if isa_version as u32 >= IsaVersion::MIPS_III as u32 => Opcode::core_cvt_d_l,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -664,7 +701,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_none_coprocessor2(
+    pub(crate) const fn decode_isa_extension_core_cop2(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -673,13 +710,16 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::fmt;
         let opcode_category = OpcodeCategory::CORE_COP2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_mfc2,
             0x04 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_mtc2,
             0x02 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_cfc2,
             0x06 if isa_version as u32 >= IsaVersion::MIPS_I as u32 => Opcode::core_ctc2,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,

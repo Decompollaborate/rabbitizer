@@ -6,6 +6,7 @@
 use crate::encoded_field_mask::EncodedFieldMask;
 use crate::isa::IsaVersion;
 use crate::opcodes::{DecodingFlags, Opcode, OpcodeCategory, OpcodeDecoder};
+
 impl OpcodeDecoder {
     #[must_use]
     pub(crate) const fn decode_isa_extension_r5900ee_normal(
@@ -17,11 +18,13 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::opcode;
         let opcode_category = OpcodeCategory::R5900EE_NORMAL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x1E => Opcode::r5900ee_lq,
             0x1F => Opcode::r5900ee_sq,
             0x36 => Opcode::r5900ee_lqc2,
             0x3E => Opcode::r5900ee_sqc2,
+
             0x00 => {
                 return Self::decode_isa_extension_r5900ee_special(
                     word,
@@ -39,7 +42,7 @@ impl OpcodeDecoder {
                 )
             }
             0x10 => {
-                return Self::decode_isa_extension_r5900ee_coprocessor0(
+                return Self::decode_isa_extension_r5900ee_cop0(
                     word,
                     mandatory_bits,
                     flags,
@@ -47,7 +50,7 @@ impl OpcodeDecoder {
                 )
             }
             0x11 => {
-                return Self::decode_isa_extension_r5900ee_coprocessor1(
+                return Self::decode_isa_extension_r5900ee_cop1(
                     word,
                     mandatory_bits,
                     flags,
@@ -55,7 +58,7 @@ impl OpcodeDecoder {
                 )
             }
             0x12 => {
-                return Self::decode_isa_extension_r5900ee_coprocessor2(
+                return Self::decode_isa_extension_r5900ee_cop2(
                     word,
                     mandatory_bits,
                     flags,
@@ -71,7 +74,7 @@ impl OpcodeDecoder {
                 )
             }
             _ => {
-                return Self::decode_isa_extension_none_normal(
+                return Self::decode_isa_extension_core_normal(
                     word,
                     mandatory_bits,
                     flags,
@@ -79,6 +82,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -96,13 +100,15 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::R5900EE_SPECIAL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0F => Opcode::r5900ee_sync_p,
             0x18 => Opcode::r5900ee_mult,
             0x28 => Opcode::r5900ee_mfsa,
             0x29 => Opcode::r5900ee_mtsa,
+
             _ => {
-                return Self::decode_isa_extension_none_special(
+                return Self::decode_isa_extension_core_special(
                     word,
                     mandatory_bits,
                     flags,
@@ -110,6 +116,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -128,11 +135,13 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::rt;
         let opcode_category = OpcodeCategory::R5900EE_REGIMM;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x18 => Opcode::r5900ee_mtsab,
             0x19 => Opcode::r5900ee_mtsah,
+
             _ => {
-                return Self::decode_isa_extension_none_regimm(
+                return Self::decode_isa_extension_core_regimm(
                     word,
                     mandatory_bits,
                     flags,
@@ -140,6 +149,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -148,7 +158,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r5900ee_coprocessor0(
+    pub(crate) const fn decode_isa_extension_r5900ee_cop0(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -157,9 +167,10 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::fmt;
         let _opcode_category = OpcodeCategory::R5900EE_COP0;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         match mask.get_shifted(word) {
             0x8 => {
-                return Self::decode_isa_extension_none_coprocessor0_bc0(
+                return Self::decode_isa_extension_core_cop0_bc0(
                     word,
                     mandatory_bits,
                     flags,
@@ -167,7 +178,7 @@ impl OpcodeDecoder {
                 )
             }
             0x10 => {
-                return Self::decode_isa_extension_r5900ee_coprocessor0_tlb(
+                return Self::decode_isa_extension_r5900ee_cop0_tlb(
                     word,
                     mandatory_bits,
                     flags,
@@ -175,17 +186,17 @@ impl OpcodeDecoder {
                 )
             }
             _ => {
-                return Self::decode_isa_extension_none_coprocessor0(
+                return Self::decode_isa_extension_core_cop0(
                     word,
                     mandatory_bits,
                     flags,
                     isa_version,
                 )
             }
-        }
+        };
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r5900ee_coprocessor0_tlb(
+    pub(crate) const fn decode_isa_extension_r5900ee_cop0_tlb(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -194,11 +205,13 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::R5900EE_COP0_TLB;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x38 => Opcode::r5900ee_ei,
             0x39 => Opcode::r5900ee_di,
+
             _ => {
-                return Self::decode_isa_extension_none_coprocessor0_tlb(
+                return Self::decode_isa_extension_core_cop0_tlb(
                     word,
                     mandatory_bits,
                     flags,
@@ -206,6 +219,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -214,7 +228,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r5900ee_coprocessor1(
+    pub(crate) const fn decode_isa_extension_r5900ee_cop1(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -223,9 +237,10 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::fmt;
         let _opcode_category = OpcodeCategory::R5900EE_COP1;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         match mask.get_shifted(word) {
             0x8 => {
-                return Self::decode_isa_extension_none_coprocessor1_bc1(
+                return Self::decode_isa_extension_core_cop1_bc1(
                     word,
                     mandatory_bits,
                     flags,
@@ -233,7 +248,7 @@ impl OpcodeDecoder {
                 )
             }
             0x10 => {
-                return Self::decode_isa_extension_r5900ee_coprocessor1_fpu_s(
+                return Self::decode_isa_extension_r5900ee_cop1_fpu_s(
                     word,
                     mandatory_bits,
                     flags,
@@ -241,7 +256,7 @@ impl OpcodeDecoder {
                 )
             }
             0x11 => {
-                return Self::decode_isa_extension_none_coprocessor1_fpu_d(
+                return Self::decode_isa_extension_core_cop1_fpu_d(
                     word,
                     mandatory_bits,
                     flags,
@@ -249,7 +264,7 @@ impl OpcodeDecoder {
                 )
             }
             0x14 => {
-                return Self::decode_isa_extension_none_coprocessor1_fpu_w(
+                return Self::decode_isa_extension_core_cop1_fpu_w(
                     word,
                     mandatory_bits,
                     flags,
@@ -257,7 +272,7 @@ impl OpcodeDecoder {
                 )
             }
             0x15 => {
-                return Self::decode_isa_extension_none_coprocessor1_fpu_l(
+                return Self::decode_isa_extension_core_cop1_fpu_l(
                     word,
                     mandatory_bits,
                     flags,
@@ -265,17 +280,17 @@ impl OpcodeDecoder {
                 )
             }
             _ => {
-                return Self::decode_isa_extension_none_coprocessor1(
+                return Self::decode_isa_extension_core_cop1(
                     word,
                     mandatory_bits,
                     flags,
                     isa_version,
                 )
             }
-        }
+        };
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r5900ee_coprocessor1_fpu_s(
+    pub(crate) const fn decode_isa_extension_r5900ee_cop1_fpu_s(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -284,6 +299,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::R5900EE_COP1_FPUS;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x04 => Opcode::r5900ee_c1__sqrt_s,
             0x16 => Opcode::r5900ee_rsqrt_s,
@@ -298,8 +314,9 @@ impl OpcodeDecoder {
             0x29 => Opcode::r5900ee_min_s,
             0x34 => Opcode::r5900ee_c_lt_s,
             0x36 => Opcode::r5900ee_c_le_s,
+
             _ => {
-                return Self::decode_isa_extension_none_coprocessor1_fpu_s(
+                return Self::decode_isa_extension_core_cop1_fpu_s(
                     word,
                     mandatory_bits,
                     flags,
@@ -307,6 +324,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -315,7 +333,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r5900ee_coprocessor2(
+    pub(crate) const fn decode_isa_extension_r5900ee_cop2(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -324,9 +342,10 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r5900ee_cop2_discriminant;
         let opcode_category = OpcodeCategory::R5900EE_COP2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0000000 => {
-                return Self::decode_isa_extension_r5900ee_coprocessor2_ni(
+                return Self::decode_isa_extension_r5900ee_cop2_ni(
                     word,
                     mandatory_bits,
                     flags,
@@ -334,7 +353,7 @@ impl OpcodeDecoder {
                 )
             }
             0x0000001 => {
-                return Self::decode_isa_extension_r5900ee_coprocessor2_i(
+                return Self::decode_isa_extension_r5900ee_cop2_i(
                     word,
                     mandatory_bits,
                     flags,
@@ -342,7 +361,7 @@ impl OpcodeDecoder {
                 )
             }
             0x2000000 => {
-                return Self::decode_isa_extension_r5900ee_coprocessor2_special1(
+                return Self::decode_isa_extension_r5900ee_cop2_special1(
                     word,
                     mandatory_bits,
                     flags,
@@ -350,7 +369,7 @@ impl OpcodeDecoder {
                 )
             }
             0x2000001 => {
-                return Self::decode_isa_extension_r5900ee_coprocessor2_special1(
+                return Self::decode_isa_extension_r5900ee_cop2_special1(
                     word,
                     mandatory_bits,
                     flags,
@@ -359,6 +378,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -367,7 +387,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r5900ee_coprocessor2_ni(
+    pub(crate) const fn decode_isa_extension_r5900ee_cop2_ni(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -376,13 +396,15 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r5900ee_cop2_ini_fmt;
         let opcode_category = OpcodeCategory::R5900EE_COP2_NI;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x01 => Opcode::r5900ee_qmfc2_ni,
             0x02 => Opcode::r5900ee_cfc2_ni,
             0x05 => Opcode::r5900ee_qmtc2_ni,
             0x06 => Opcode::r5900ee_ctc2_ni,
+
             0x08 => {
-                return Self::decode_isa_extension_r5900ee_coprocessor2_bc2(
+                return Self::decode_isa_extension_r5900ee_cop2_bc2(
                     word,
                     mandatory_bits,
                     flags,
@@ -391,6 +413,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -399,7 +422,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r5900ee_coprocessor2_i(
+    pub(crate) const fn decode_isa_extension_r5900ee_cop2_i(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -408,13 +431,15 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r5900ee_cop2_ini_fmt;
         let opcode_category = OpcodeCategory::R5900EE_COP2_I;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x01 => Opcode::r5900ee_qmfc2_i,
             0x02 => Opcode::r5900ee_cfc2_i,
             0x05 => Opcode::r5900ee_qmtc2_i,
             0x06 => Opcode::r5900ee_ctc2_i,
+
             0x08 => {
-                return Self::decode_isa_extension_r5900ee_coprocessor2_bc2(
+                return Self::decode_isa_extension_r5900ee_cop2_bc2(
                     word,
                     mandatory_bits,
                     flags,
@@ -423,6 +448,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -431,7 +457,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r5900ee_coprocessor2_bc2(
+    pub(crate) const fn decode_isa_extension_r5900ee_cop2_bc2(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -440,13 +466,16 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::bc_fmt;
         let opcode_category = OpcodeCategory::R5900EE_COP2_BC2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r5900ee_bc2f,
             0x01 => Opcode::r5900ee_bc2t,
             0x02 => Opcode::r5900ee_bc2fl,
             0x03 => Opcode::r5900ee_bc2tl,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -455,7 +484,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r5900ee_coprocessor2_special1(
+    pub(crate) const fn decode_isa_extension_r5900ee_cop2_special1(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -464,6 +493,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::R5900EE_COP2_SPECIAL1;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r5900ee_vaddx,
             0x01 => Opcode::r5900ee_vaddy,
@@ -520,8 +550,9 @@ impl OpcodeDecoder {
             0x35 => Opcode::r5900ee_vior,
             0x38 => Opcode::r5900ee_vcallms,
             0x39 => Opcode::r5900ee_vcallmsr,
+
             0x3C => {
-                return Self::decode_isa_extension_r5900ee_coprocessor2_special2(
+                return Self::decode_isa_extension_r5900ee_cop2_special2(
                     word,
                     mandatory_bits,
                     flags,
@@ -529,7 +560,7 @@ impl OpcodeDecoder {
                 )
             }
             0x3D => {
-                return Self::decode_isa_extension_r5900ee_coprocessor2_special2(
+                return Self::decode_isa_extension_r5900ee_cop2_special2(
                     word,
                     mandatory_bits,
                     flags,
@@ -537,7 +568,7 @@ impl OpcodeDecoder {
                 )
             }
             0x3E => {
-                return Self::decode_isa_extension_r5900ee_coprocessor2_special2(
+                return Self::decode_isa_extension_r5900ee_cop2_special2(
                     word,
                     mandatory_bits,
                     flags,
@@ -545,7 +576,7 @@ impl OpcodeDecoder {
                 )
             }
             0x3F => {
-                return Self::decode_isa_extension_r5900ee_coprocessor2_special2(
+                return Self::decode_isa_extension_r5900ee_cop2_special2(
                     word,
                     mandatory_bits,
                     flags,
@@ -554,6 +585,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -562,7 +594,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r5900ee_coprocessor2_special2(
+    pub(crate) const fn decode_isa_extension_r5900ee_cop2_special2(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -571,6 +603,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r5900ee_fhi_flo;
         let opcode_category = OpcodeCategory::R5900EE_COP2_SPECIAL2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r5900ee_vaddax,
             0x01 => Opcode::r5900ee_vadday,
@@ -635,8 +668,9 @@ impl OpcodeDecoder {
             0x401 => Opcode::r5900ee_vrget,
             0x402 => Opcode::r5900ee_vrinit,
             0x403 => Opcode::r5900ee_vrxor,
+
             0x3C2 => {
-                return Self::decode_isa_extension_r5900ee_coprocessor2_viwr(
+                return Self::decode_isa_extension_r5900ee_cop2_viwr(
                     word,
                     mandatory_bits,
                     flags,
@@ -644,7 +678,7 @@ impl OpcodeDecoder {
                 )
             }
             0x3C3 => {
-                return Self::decode_isa_extension_r5900ee_coprocessor2_viwr(
+                return Self::decode_isa_extension_r5900ee_cop2_viwr(
                     word,
                     mandatory_bits,
                     flags,
@@ -653,6 +687,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -661,7 +696,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r5900ee_coprocessor2_viwr(
+    pub(crate) const fn decode_isa_extension_r5900ee_cop2_viwr(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -670,6 +705,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r5900ee_viwr_fhilo;
         let opcode_category = OpcodeCategory::R5900EE_COP2_VIWR;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0200002 => Opcode::r5900ee_vilwr_w,
             0x0400002 => Opcode::r5900ee_vilwr_z,
@@ -679,8 +715,10 @@ impl OpcodeDecoder {
             0x0400003 => Opcode::r5900ee_viswr_z,
             0x0800003 => Opcode::r5900ee_viswr_y,
             0x1000003 => Opcode::r5900ee_viswr_x,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -698,6 +736,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::R5900EE_MMI;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r5900ee_madd,
             0x01 => Opcode::r5900ee_maddu,
@@ -718,6 +757,7 @@ impl OpcodeDecoder {
             0x3C => Opcode::r5900ee_psllw,
             0x3E => Opcode::r5900ee_psrlw,
             0x3F => Opcode::r5900ee_psraw,
+
             0x08 => {
                 return Self::decode_isa_extension_r5900ee_mmi_0(
                     word,
@@ -768,6 +808,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -785,6 +826,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r5900ee_mmi_function;
         let opcode_category = OpcodeCategory::R5900EE_MMI_0;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r5900ee_paddw,
             0x01 => Opcode::r5900ee_psubw,
@@ -811,8 +853,10 @@ impl OpcodeDecoder {
             0x1B => Opcode::r5900ee_ppacb,
             0x1E => Opcode::r5900ee_pext5,
             0x1F => Opcode::r5900ee_ppac5,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -830,6 +874,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r5900ee_mmi_function;
         let opcode_category = OpcodeCategory::R5900EE_MMI_1;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x01 => Opcode::r5900ee_pabsw,
             0x02 => Opcode::r5900ee_pceqw,
@@ -849,8 +894,10 @@ impl OpcodeDecoder {
             0x19 => Opcode::r5900ee_psubub,
             0x1A => Opcode::r5900ee_pextub,
             0x1B => Opcode::r5900ee_qfsrv,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -868,6 +915,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r5900ee_mmi_function;
         let opcode_category = OpcodeCategory::R5900EE_MMI_2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r5900ee_pmaddw,
             0x02 => Opcode::r5900ee_psllvw,
@@ -891,8 +939,10 @@ impl OpcodeDecoder {
             0x1D => Opcode::r5900ee_pdivbw,
             0x1E => Opcode::r5900ee_pexew,
             0x1F => Opcode::r5900ee_prot3w,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -910,6 +960,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r5900ee_mmi_function;
         let opcode_category = OpcodeCategory::R5900EE_MMI_3;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r5900ee_pmadduw,
             0x03 => Opcode::r5900ee_psravw,
@@ -924,8 +975,10 @@ impl OpcodeDecoder {
             0x1A => Opcode::r5900ee_pexch,
             0x1B => Opcode::r5900ee_pcpyh,
             0x1E => Opcode::r5900ee_pexcw,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -943,14 +996,17 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r5900ee_mmi_function;
         let opcode_category = OpcodeCategory::R5900EE_MMI_PMFHL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r5900ee_pmfhl_lw,
             0x01 => Opcode::r5900ee_pmfhl_uw,
             0x02 => Opcode::r5900ee_pmfhl_slw,
             0x03 => Opcode::r5900ee_pmfhl_lh,
             0x04 => Opcode::r5900ee_pmfhl_sh,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -968,10 +1024,13 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r5900ee_mmi_function;
         let opcode_category = OpcodeCategory::R5900EE_MMI_PMTHL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r5900ee_pmthl_lw,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,

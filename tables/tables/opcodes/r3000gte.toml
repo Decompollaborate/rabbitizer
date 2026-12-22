@@ -3,6 +3,63 @@
 
 extension = "r3000gte"
 
+categories = [
+    "normal",
+    "cop2",
+    "cop2_gte",
+]
+
+[metadata.normal]
+category = "normal"
+opcode_category = "CORE_NORMAL"
+mask = "opcode"
+redirects = [
+    { case_bits = "0x00", extension = "core", category = "special" },
+    { case_bits = "0x01", extension = "core", category = "regimm" },
+    { case_bits = "0x10", extension = "core", category = "cop0" },
+    { case_bits = "0x11", extension = "core", category = "cop1" },
+    { case_bits = "0x12", extension = "r3000gte", category = "cop2" },
+    { case_bits = "_", extension = "core", category = "normal" },
+]
+
+[metadata.cop2]
+category = "cop2"
+opcode_category = "CORE_COP2"
+mask = "fmt"
+redirects = [
+    { case_bits = "0x10", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "0x11", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "0x12", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "0x13", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "0x14", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "0x15", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "0x16", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "0x17", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "0x18", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "0x19", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "0x1A", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "0x1B", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "0x1C", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "0x1D", extension = "r3000gte", category = "cop2_gte" },
+    { case_bits = "_", extension = "core", category = "cop2" },
+]
+
+[metadata.cop2_gte]
+category = "cop2_gte"
+opcode_category = "R3000GTE_COP2_GTE"
+mask = "function"
+extra_masks = [
+    "r3000gte_gbg",
+    "r3000gte_sf",
+    "r3000gte_mx",
+    "r3000gte_v",
+    "r3000gte_cv",
+    "r3000gte_lm",
+]
+redirects = [
+]
+
+
 
 #####
 # r3000gte normal

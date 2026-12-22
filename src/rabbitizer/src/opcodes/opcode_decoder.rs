@@ -29,7 +29,7 @@ impl OpcodeDecoder {
 
         match isa_extension {
             None => {
-                Self::decode_isa_extension_none_normal(word, mandatory_bits, flags, isa_version)
+                Self::decode_isa_extension_core_normal(word, mandatory_bits, flags, isa_version)
             }
             #[cfg(feature = "RSP")]
             Some(IsaExtension::RSP) => {
@@ -125,7 +125,7 @@ impl OpcodeDecoder {
 // IsaExtension::NONE
 impl OpcodeDecoder {
     #[must_use]
-    pub(crate) const fn fixups_decode_isa_extension_none_normal(
+    pub(crate) const fn fixups_decode_isa_extension_core_normal(
         word: u32,
         mut opcode: Opcode,
         flags: &DecodingFlags,
@@ -180,7 +180,7 @@ impl OpcodeDecoder {
     }
 
     #[must_use]
-    pub(crate) const fn fixups_decode_isa_extension_none_special(
+    pub(crate) const fn fixups_decode_isa_extension_core_special(
         word: u32,
         mut opcode: Opcode,
         flags: &DecodingFlags,
@@ -223,7 +223,7 @@ impl OpcodeDecoder {
     }
 
     #[must_use]
-    pub(crate) const fn fixups_decode_isa_extension_none_regimm(
+    pub(crate) const fn fixups_decode_isa_extension_core_regimm(
         word: u32,
         opcode: Opcode,
         flags: &DecodingFlags,

@@ -3,532 +3,98 @@
 
 extension = "rsp"
 
+# TODO: Consider reordering these categories
+
+categories = [
+    "normal",
+    "normal_lwc2",
+    "normal_swc2",
+    "special",
+    "regimm",
+    "cop0",
+    "cop1",
+    "cop2",
+    "cop2_vu",
+]
+
+[metadata.normal]
+category = "normal"
+opcode_category = "RSP_NORMAL"
+mask = "opcode"
+redirects = [
+    { case_bits = "0x00", extension = "rsp", category = "special" },
+    { case_bits = "0x01", extension = "rsp", category = "regimm" },
+    { case_bits = "0x10", extension = "rsp", category = "cop0" },
+    { case_bits = "0x11", extension = "rsp", category = "cop1" },
+    { case_bits = "0x12", extension = "rsp", category = "cop2" },
+    { case_bits = "0x32", extension = "rsp", category = "normal_lwc2" },
+    { case_bits = "0x3A", extension = "rsp", category = "normal_swc2" },
+    { case_bits = "_", extension = "core", category = "normal" },
+]
+
+[metadata.normal_lwc2]
+category = "normal_lwc2"
+opcode_category = "RSP_NORMAL_LWC2"
+mask = "rd"
+redirects = [
+]
+
+[metadata.normal_swc2]
+category = "normal_swc2"
+opcode_category = "RSP_NORMAL_SWC2"
+mask = "rd"
+redirects = [
+]
+
+[metadata.special]
+category = "special"
+opcode_category = "RSP_SPECIAL"
+mask = "function"
+redirects = [
+    { case_bits = "_", extension = "core", category = "special" },
+]
+
+[metadata.regimm]
+category = "regimm"
+opcode_category = "RSP_REGIMM"
+mask = "rt"
+redirects = [
+    { case_bits = "_", extension = "core", category = "regimm" },
+]
+
+[metadata.cop0]
+category = "cop0"
+opcode_category = "RSP_COP0"
+mask = "fmt"
+redirects = [
+]
+
+[metadata.cop1]
+category = "cop1"
+opcode_category = "RSP_COP1"
+mask = "fmt"
+redirects = [
+]
+
+[metadata.cop2]
+category = "cop2"
+opcode_category = "RSP_COP2"
+mask = "fmt"
+extra_masks = [
+    "rsp_vu",
+]
+redirects = [
+    { case_bits = "0x10..=0x1F", extension = "rsp", category = "cop2_vu" },
+]
+
+[metadata.cop2_vu]
+category = "cop2_vu"
+opcode_category = "RSP_COP2_VU"
+mask = "function"
+redirects = [
+]
 
-#####
-# rsp cop2
-#####
 
-#     31--------26-25------21-----------------------------------------0
-#     |  = COP2   |   fmt   |                                         |
-#     ------6----------5-----------------------------------------------
-#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
-#  00 | MFC2  | ---   | CFC2  | ---   | MTC2  | ---   | CTC2  | ---   |
-#  01 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
-#  10 | *1    | *1    | *1    | *1    | *1    | *1    | *1    | *1    |
-#  11 | *1    | *1    | *1    | *1    | *1    | *1    | *1    | *1    |
-#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
-#        *1 = COP2 VU
-
-[[opcodes.cop2]]
-name = "mfc2"
-case_bits = "0x00"
-isa_extension = "RSP"
-operands = ["core_rt", "rsp_vs_index"]
-[opcodes.cop2.extra_fields]
-modifies_rt = true
-
-[[opcodes.cop2]]
-name = "mtc2"
-case_bits = "0x04"
-isa_extension = "RSP"
-operands = ["core_rt", "rsp_vs_index"]
-[opcodes.cop2.extra_fields]
-reads_rt = true
-
-[[opcodes.cop2]]
-name = "cfc2"
-case_bits = "0x02"
-isa_extension = "RSP"
-operands = ["core_rt", "rsp_cop2cd"]
-[opcodes.cop2.extra_fields]
-modifies_rt = true
-
-[[opcodes.cop2]]
-name = "ctc2"
-case_bits = "0x06"
-isa_extension = "RSP"
-operands = ["core_rt", "rsp_cop2cd"]
-[opcodes.cop2.extra_fields]
-reads_rt = true
-
-#####
-# rsp cop2_vu
-#####
-
-#     31--------26-25--------------------------------------5----------0
-#     |  = COP2   |1|                                     | function  |
-#     ------6------1--------------------------------------------6------
-#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
-# 000 | vmulf | vmulu | vrndp | vmulq | vmudl | vmudm | vmudn | vmudh |
-# 001 | vmacf | vmacu | vrndn | vmacq | vmadl | vmadm | vmadn | vmadh |
-# 010 | vadd  | vsub  |!vsut  | vabs  | vaddc | vsubc |!vaddb |!vsubb |
-# 011 |!vaccb |!vsucb |!vsad  |!vsac  |!vsum  | vsar  |!vacc  |!vsuc  |
-# 100 | vlt   | veq   | vne   | vge   | vcl   | vch   | vcr   | vmrg  |
-# 101 | vand  | vnand | vor   | vnor  | vxor  | vnxor |!v056  |!v057  |
-# 110 | vrcp  | vrcpl | vrcph | vmov  | vrsq  | vrsql | vrsqh | vnop  |
-# 111 |!vextt |!vextq |!vextn |!v073  |!vinst |!vinsq |!vinsn |!vnull |
-#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
-
-[[opcodes.cop2_vu]]
-name = "vmulf"
-human_name = "vector (frac) multiply"
-case_bits = "0x00"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmulu"
-human_name = "vector (uns. frac) multiply"
-case_bits = "0x01"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vrndp"
-human_name = "vector DCT round (+)"
-case_bits = "0x02"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmulq"
-human_name = "vector (int) multiply"
-case_bits = "0x03"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmudl"
-human_name = "vector (low) multiply"
-case_bits = "0x04"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmudm"
-human_name = "vector (mid-m) multiply"
-case_bits = "0x05"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmudn"
-human_name = "vector (mid-n) multiply"
-case_bits = "0x06"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmudh"
-human_name = "vector (high) multiply"
-case_bits = "0x07"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmacf"
-human_name = "vector (frac) multiply accumulate"
-case_bits = "0x08"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmacu"
-human_name = "vector (uns. frac) multiply accumulate"
-case_bits = "0x09"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vrndn"
-human_name = "vector DCT round (-)"
-case_bits = "0x0A"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmacq"
-human_name = "vector (int) multiply accumulate"
-case_bits = "0x0B"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmadl"
-human_name = "vector (low) multiply accumulate"
-case_bits = "0x0C"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmadm"
-human_name = "vector (mid-m) multiply accumulate"
-case_bits = "0x0D"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmadn"
-human_name = "vector (mid-n) multiply accumulate"
-case_bits = "0x0E"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmadh"
-human_name = "vector (high) multiply accumulate"
-case_bits = "0x0F"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vadd"
-human_name = "vector add"
-case_bits = "0x10"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vsub"
-human_name = "vector sub"
-case_bits = "0x11"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vsut"
-human_name = "vector sut (vt - vs)"
-case_bits = "0x12"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vabs"
-human_name = "vector abs"
-case_bits = "0x13"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vaddc"
-human_name = "vector addc"
-case_bits = "0x14"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vsubc"
-human_name = "vector subc"
-case_bits = "0x15"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vaddb"
-human_name = "vector add byte"
-case_bits = "0x16"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vsubb"
-human_name = "vector sub byte"
-case_bits = "0x17"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vaccb"
-human_name = "vector add byte/add acc"
-case_bits = "0x18"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vsucb"
-human_name = "vector sub byte/add acc"
-case_bits = "0x19"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vsad"
-human_name = "vector sad"
-case_bits = "0x1A"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vsac"
-human_name = "vector sac"
-case_bits = "0x1B"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vsum"
-human_name = "vector sum"
-case_bits = "0x1C"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vsar"
-case_bits = "0x1D"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vacc"
-case_bits = "0x1E"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vsuc"
-case_bits = "0x1F"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vlt"
-human_name = "vector select, <"
-case_bits = "0x20"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "veq"
-human_name = "vector select, =="
-case_bits = "0x21"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vne"
-human_name = "vector select, !="
-case_bits = "0x22"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vge"
-human_name = "vector select, >="
-case_bits = "0x23"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vcl"
-human_name = "vector select, clip low"
-case_bits = "0x24"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vch"
-human_name = "vector select, clip high"
-case_bits = "0x25"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vcr"
-human_name = "vector select, 1's comp clip"
-case_bits = "0x26"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmrg"
-human_name = "vector select, merge"
-case_bits = "0x27"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vand"
-human_name = "vector logical op, and"
-case_bits = "0x28"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vnand"
-human_name = "vector logical op, nand"
-case_bits = "0x29"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vor"
-human_name = "vector logical op, or"
-case_bits = "0x2A"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vnor"
-human_name = "vector logical op, nor"
-case_bits = "0x2B"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vxor"
-human_name = "vector logical op, xor"
-case_bits = "0x2C"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vnxor"
-human_name = "vector logical op, nxor"
-case_bits = "0x2D"
-isa_extension = "RSP"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "v056"
-case_bits = "0x2E"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "v057"
-case_bits = "0x2F"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vrcp"
-human_name = "single precision, lookup source, write result"
-case_bits = "0x30"
-isa_extension = "RSP"
-operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vrcpl"
-human_name = "lookup source and previous, write result"
-case_bits = "0x31"
-isa_extension = "RSP"
-operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vrcph"
-human_name = "set source, write previous result"
-case_bits = "0x32"
-isa_extension = "RSP"
-operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vmov"
-human_name = "vector scalar-element move"
-case_bits = "0x33"
-isa_extension = "RSP"
-operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vrsq"
-human_name = "single precision, lookup source, write result"
-case_bits = "0x34"
-isa_extension = "RSP"
-operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vrsql"
-human_name = "lookup source and previous, write result"
-case_bits = "0x35"
-isa_extension = "RSP"
-operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vrsqh"
-human_name = "set source, write previous result"
-case_bits = "0x36"
-isa_extension = "RSP"
-operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vnop"
-human_name = "vector no-op"
-case_bits = "0x37"
-isa_extension = "RSP"
-operands = []
-
-[[opcodes.cop2_vu]]
-name = "vextt"
-human_name = "vector extract triple (5/5/5/1)"
-case_bits = "0x38"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vextq"
-human_name = "vector extract quad (4/4/4/4)"
-case_bits = "0x39"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vextn"
-human_name = "vector extract nibble (4/4/4/4) sign-extend"
-case_bits = "0x3A"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "v073"
-case_bits = "0x3B"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vinst"
-human_name = "vector insert triple (5/5/5/1)"
-case_bits = "0x3C"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vinsq"
-human_name = "vector insert quad (4/4/4/4)"
-case_bits = "0x3D"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vinsn"
-human_name = "vector insert nibble (4/4/4/4) sign-extend"
-case_bits = "0x3E"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
-
-[[opcodes.cop2_vu]]
-name = "vnull"
-case_bits = "0x3F"
-isa_extension = "RSP"
-extension_gate = "RspViceMsp"
-operands = []
 
 #####
 # rsp normal_lwc2
@@ -1293,3 +859,529 @@ operands = ["core_rt", "rsp_cop0d"]
 instr_type = "UNKNOWN"
 reads_rt = true
 not_emitted_by_compilers = true
+
+#####
+# rsp cop2
+#####
+
+#     31--------26-25------21-----------------------------------------0
+#     |  = COP2   |   fmt   |                                         |
+#     ------6----------5-----------------------------------------------
+#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
+#  00 | MFC2  | ---   | CFC2  | ---   | MTC2  | ---   | CTC2  | ---   |
+#  01 | ---   | ---   | ---   | ---   | ---   | ---   | ---   | ---   |
+#  10 | *1    | *1    | *1    | *1    | *1    | *1    | *1    | *1    |
+#  11 | *1    | *1    | *1    | *1    | *1    | *1    | *1    | *1    |
+#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
+#        *1 = COP2 VU
+
+[[opcodes.cop2]]
+name = "mfc2"
+case_bits = "0x00"
+isa_extension = "RSP"
+operands = ["core_rt", "rsp_vs_index"]
+[opcodes.cop2.extra_fields]
+modifies_rt = true
+
+[[opcodes.cop2]]
+name = "mtc2"
+case_bits = "0x04"
+isa_extension = "RSP"
+operands = ["core_rt", "rsp_vs_index"]
+[opcodes.cop2.extra_fields]
+reads_rt = true
+
+[[opcodes.cop2]]
+name = "cfc2"
+case_bits = "0x02"
+isa_extension = "RSP"
+operands = ["core_rt", "rsp_cop2cd"]
+[opcodes.cop2.extra_fields]
+modifies_rt = true
+
+[[opcodes.cop2]]
+name = "ctc2"
+case_bits = "0x06"
+isa_extension = "RSP"
+operands = ["core_rt", "rsp_cop2cd"]
+[opcodes.cop2.extra_fields]
+reads_rt = true
+
+#####
+# rsp cop2_vu
+#####
+
+#     31--------26-25--------------------------------------5----------0
+#     |  = COP2   |1|                                     | function  |
+#     ------6------1--------------------------------------------6------
+#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
+# 000 | vmulf | vmulu | vrndp | vmulq | vmudl | vmudm | vmudn | vmudh |
+# 001 | vmacf | vmacu | vrndn | vmacq | vmadl | vmadm | vmadn | vmadh |
+# 010 | vadd  | vsub  |!vsut  | vabs  | vaddc | vsubc |!vaddb |!vsubb |
+# 011 |!vaccb |!vsucb |!vsad  |!vsac  |!vsum  | vsar  |!vacc  |!vsuc  |
+# 100 | vlt   | veq   | vne   | vge   | vcl   | vch   | vcr   | vmrg  |
+# 101 | vand  | vnand | vor   | vnor  | vxor  | vnxor |!v056  |!v057  |
+# 110 | vrcp  | vrcpl | vrcph | vmov  | vrsq  | vrsql | vrsqh | vnop  |
+# 111 |!vextt |!vextq |!vextn |!v073  |!vinst |!vinsq |!vinsn |!vnull |
+#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
+
+[[opcodes.cop2_vu]]
+name = "vmulf"
+human_name = "vector (frac) multiply"
+case_bits = "0x00"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmulu"
+human_name = "vector (uns. frac) multiply"
+case_bits = "0x01"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vrndp"
+human_name = "vector DCT round (+)"
+case_bits = "0x02"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmulq"
+human_name = "vector (int) multiply"
+case_bits = "0x03"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmudl"
+human_name = "vector (low) multiply"
+case_bits = "0x04"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmudm"
+human_name = "vector (mid-m) multiply"
+case_bits = "0x05"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmudn"
+human_name = "vector (mid-n) multiply"
+case_bits = "0x06"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmudh"
+human_name = "vector (high) multiply"
+case_bits = "0x07"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmacf"
+human_name = "vector (frac) multiply accumulate"
+case_bits = "0x08"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmacu"
+human_name = "vector (uns. frac) multiply accumulate"
+case_bits = "0x09"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vrndn"
+human_name = "vector DCT round (-)"
+case_bits = "0x0A"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmacq"
+human_name = "vector (int) multiply accumulate"
+case_bits = "0x0B"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmadl"
+human_name = "vector (low) multiply accumulate"
+case_bits = "0x0C"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmadm"
+human_name = "vector (mid-m) multiply accumulate"
+case_bits = "0x0D"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmadn"
+human_name = "vector (mid-n) multiply accumulate"
+case_bits = "0x0E"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmadh"
+human_name = "vector (high) multiply accumulate"
+case_bits = "0x0F"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vadd"
+human_name = "vector add"
+case_bits = "0x10"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vsub"
+human_name = "vector sub"
+case_bits = "0x11"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vsut"
+human_name = "vector sut (vt - vs)"
+case_bits = "0x12"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vabs"
+human_name = "vector abs"
+case_bits = "0x13"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vaddc"
+human_name = "vector addc"
+case_bits = "0x14"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vsubc"
+human_name = "vector subc"
+case_bits = "0x15"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vaddb"
+human_name = "vector add byte"
+case_bits = "0x16"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vsubb"
+human_name = "vector sub byte"
+case_bits = "0x17"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vaccb"
+human_name = "vector add byte/add acc"
+case_bits = "0x18"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vsucb"
+human_name = "vector sub byte/add acc"
+case_bits = "0x19"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vsad"
+human_name = "vector sad"
+case_bits = "0x1A"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vsac"
+human_name = "vector sac"
+case_bits = "0x1B"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vsum"
+human_name = "vector sum"
+case_bits = "0x1C"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vsar"
+case_bits = "0x1D"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vacc"
+case_bits = "0x1E"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vsuc"
+case_bits = "0x1F"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vlt"
+human_name = "vector select, <"
+case_bits = "0x20"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "veq"
+human_name = "vector select, =="
+case_bits = "0x21"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vne"
+human_name = "vector select, !="
+case_bits = "0x22"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vge"
+human_name = "vector select, >="
+case_bits = "0x23"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vcl"
+human_name = "vector select, clip low"
+case_bits = "0x24"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vch"
+human_name = "vector select, clip high"
+case_bits = "0x25"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vcr"
+human_name = "vector select, 1's comp clip"
+case_bits = "0x26"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmrg"
+human_name = "vector select, merge"
+case_bits = "0x27"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vand"
+human_name = "vector logical op, and"
+case_bits = "0x28"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vnand"
+human_name = "vector logical op, nand"
+case_bits = "0x29"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vor"
+human_name = "vector logical op, or"
+case_bits = "0x2A"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vnor"
+human_name = "vector logical op, nor"
+case_bits = "0x2B"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vxor"
+human_name = "vector logical op, xor"
+case_bits = "0x2C"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vnxor"
+human_name = "vector logical op, nxor"
+case_bits = "0x2D"
+isa_extension = "RSP"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "v056"
+case_bits = "0x2E"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "v057"
+case_bits = "0x2F"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vrcp"
+human_name = "single precision, lookup source, write result"
+case_bits = "0x30"
+isa_extension = "RSP"
+operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vrcpl"
+human_name = "lookup source and previous, write result"
+case_bits = "0x31"
+isa_extension = "RSP"
+operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vrcph"
+human_name = "set source, write previous result"
+case_bits = "0x32"
+isa_extension = "RSP"
+operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vmov"
+human_name = "vector scalar-element move"
+case_bits = "0x33"
+isa_extension = "RSP"
+operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vrsq"
+human_name = "single precision, lookup source, write result"
+case_bits = "0x34"
+isa_extension = "RSP"
+operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vrsql"
+human_name = "lookup source and previous, write result"
+case_bits = "0x35"
+isa_extension = "RSP"
+operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vrsqh"
+human_name = "set source, write previous result"
+case_bits = "0x36"
+isa_extension = "RSP"
+operands = ["rsp_vd_de", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vnop"
+human_name = "vector no-op"
+case_bits = "0x37"
+isa_extension = "RSP"
+operands = []
+
+[[opcodes.cop2_vu]]
+name = "vextt"
+human_name = "vector extract triple (5/5/5/1)"
+case_bits = "0x38"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vextq"
+human_name = "vector extract quad (4/4/4/4)"
+case_bits = "0x39"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vextn"
+human_name = "vector extract nibble (4/4/4/4) sign-extend"
+case_bits = "0x3A"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "v073"
+case_bits = "0x3B"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vinst"
+human_name = "vector insert triple (5/5/5/1)"
+case_bits = "0x3C"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vinsq"
+human_name = "vector insert quad (4/4/4/4)"
+case_bits = "0x3D"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vinsn"
+human_name = "vector insert nibble (4/4/4/4) sign-extend"
+case_bits = "0x3E"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = ["rsp_vd", "rsp_vs", "rsp_vt_elementhigh"]
+
+[[opcodes.cop2_vu]]
+name = "vnull"
+case_bits = "0x3F"
+isa_extension = "RSP"
+extension_gate = "RspViceMsp"
+operands = []

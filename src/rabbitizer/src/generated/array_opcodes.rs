@@ -4245,6 +4245,400 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
     }
     #[cfg(feature = "RSP")]
     {
+        table[Opcode::rsp_lbv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset7_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_lbv,
+                OpcodeCategory::RSP_NORMAL_LWC2,
+                0x00,
+                "lbv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_lsv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset8_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_lsv,
+                OpcodeCategory::RSP_NORMAL_LWC2,
+                0x01,
+                "lsv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_llv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset9_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_llv,
+                OpcodeCategory::RSP_NORMAL_LWC2,
+                0x02,
+                "llv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_ldv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset10_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_ldv,
+                OpcodeCategory::RSP_NORMAL_LWC2,
+                0x03,
+                "ldv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_lqv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_lqv,
+                OpcodeCategory::RSP_NORMAL_LWC2,
+                0x04,
+                "lqv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_lrv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_lrv,
+                OpcodeCategory::RSP_NORMAL_LWC2,
+                0x05,
+                "lrv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_lpv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset10_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_lpv,
+                OpcodeCategory::RSP_NORMAL_LWC2,
+                0x06,
+                "lpv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_luv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset10_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_luv,
+                OpcodeCategory::RSP_NORMAL_LWC2,
+                0x07,
+                "luv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_lhv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_lhv,
+                OpcodeCategory::RSP_NORMAL_LWC2,
+                0x08,
+                "lhv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_lfv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_lfv,
+                OpcodeCategory::RSP_NORMAL_LWC2,
+                0x09,
+                "lfv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RspViceMsp")]
+    {
+        table[Opcode::rsp_lwv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_lwv,
+                OpcodeCategory::RSP_NORMAL_LWC2,
+                0x0A,
+                "lwv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_ltv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_ltv,
+                OpcodeCategory::RSP_NORMAL_LWC2,
+                0x0B,
+                "ltv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_sbv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset7_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_sbv,
+                OpcodeCategory::RSP_NORMAL_SWC2,
+                0x00,
+                "sbv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_ssv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset8_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_ssv,
+                OpcodeCategory::RSP_NORMAL_SWC2,
+                0x01,
+                "ssv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_slv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset9_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_slv,
+                OpcodeCategory::RSP_NORMAL_SWC2,
+                0x02,
+                "slv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_sdv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset10_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_sdv,
+                OpcodeCategory::RSP_NORMAL_SWC2,
+                0x03,
+                "sdv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_sqv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_sqv,
+                OpcodeCategory::RSP_NORMAL_SWC2,
+                0x04,
+                "sqv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_srv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_srv,
+                OpcodeCategory::RSP_NORMAL_SWC2,
+                0x05,
+                "srv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_spv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset10_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_spv,
+                OpcodeCategory::RSP_NORMAL_SWC2,
+                0x06,
+                "spv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_suv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset10_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_suv,
+                OpcodeCategory::RSP_NORMAL_SWC2,
+                0x07,
+                "suv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_shv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_shv,
+                OpcodeCategory::RSP_NORMAL_SWC2,
+                0x08,
+                "shv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_sfv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_sfv,
+                OpcodeCategory::RSP_NORMAL_SWC2,
+                0x09,
+                "sfv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_swv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_swv,
+                OpcodeCategory::RSP_NORMAL_SWC2,
+                0x0A,
+                "swv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_stv as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_stv,
+                OpcodeCategory::RSP_NORMAL_SWC2,
+                0x0B,
+                "stv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_mfc0 as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rt, Operand::rsp_cop0d),
+            instr_type: InstrType::UNKNOWN,
+            modifies_rt: true,
+            not_emitted_by_compilers: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_mfc0,
+                OpcodeCategory::RSP_COP0,
+                0x00,
+                "mfc0",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
+        table[Opcode::rsp_mtc0 as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rt, Operand::rsp_cop0d),
+            instr_type: InstrType::UNKNOWN,
+            reads_rt: true,
+            not_emitted_by_compilers: true,
+            ..OpcodeDescriptor::new(
+                Opcode::rsp_mtc0,
+                OpcodeCategory::RSP_COP0,
+                0x04,
+                "mtc0",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::RSP),
+            )
+        };
+    }
+    #[cfg(feature = "RSP")]
+    {
         table[Opcode::rsp_mfc2 as usize] = OpcodeDescriptor {
             operands: Operand::arr2(Operand::core_rt, Operand::rsp_vs_index),
             modifies_rt: true,
@@ -5414,400 +5808,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
                 OpcodeCategory::RSP_COP2_VU,
                 0x3F,
                 "vnull",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_lbv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset7_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_lbv,
-                OpcodeCategory::RSP_NORMAL_LWC2,
-                0x00,
-                "lbv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_lsv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset8_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_lsv,
-                OpcodeCategory::RSP_NORMAL_LWC2,
-                0x01,
-                "lsv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_llv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset9_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_llv,
-                OpcodeCategory::RSP_NORMAL_LWC2,
-                0x02,
-                "llv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_ldv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset10_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_ldv,
-                OpcodeCategory::RSP_NORMAL_LWC2,
-                0x03,
-                "ldv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_lqv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_lqv,
-                OpcodeCategory::RSP_NORMAL_LWC2,
-                0x04,
-                "lqv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_lrv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_lrv,
-                OpcodeCategory::RSP_NORMAL_LWC2,
-                0x05,
-                "lrv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_lpv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset10_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_lpv,
-                OpcodeCategory::RSP_NORMAL_LWC2,
-                0x06,
-                "lpv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_luv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset10_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_luv,
-                OpcodeCategory::RSP_NORMAL_LWC2,
-                0x07,
-                "luv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_lhv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_lhv,
-                OpcodeCategory::RSP_NORMAL_LWC2,
-                0x08,
-                "lhv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_lfv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_lfv,
-                OpcodeCategory::RSP_NORMAL_LWC2,
-                0x09,
-                "lfv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RspViceMsp")]
-    {
-        table[Opcode::rsp_lwv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_lwv,
-                OpcodeCategory::RSP_NORMAL_LWC2,
-                0x0A,
-                "lwv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_ltv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_ltv,
-                OpcodeCategory::RSP_NORMAL_LWC2,
-                0x0B,
-                "ltv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_sbv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset7_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_sbv,
-                OpcodeCategory::RSP_NORMAL_SWC2,
-                0x00,
-                "sbv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_ssv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset8_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_ssv,
-                OpcodeCategory::RSP_NORMAL_SWC2,
-                0x01,
-                "ssv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_slv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset9_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_slv,
-                OpcodeCategory::RSP_NORMAL_SWC2,
-                0x02,
-                "slv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_sdv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset10_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_sdv,
-                OpcodeCategory::RSP_NORMAL_SWC2,
-                0x03,
-                "sdv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_sqv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_sqv,
-                OpcodeCategory::RSP_NORMAL_SWC2,
-                0x04,
-                "sqv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_srv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_srv,
-                OpcodeCategory::RSP_NORMAL_SWC2,
-                0x05,
-                "srv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_spv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset10_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_spv,
-                OpcodeCategory::RSP_NORMAL_SWC2,
-                0x06,
-                "spv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_suv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset10_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_suv,
-                OpcodeCategory::RSP_NORMAL_SWC2,
-                0x07,
-                "suv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_shv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_shv,
-                OpcodeCategory::RSP_NORMAL_SWC2,
-                0x08,
-                "shv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_sfv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_sfv,
-                OpcodeCategory::RSP_NORMAL_SWC2,
-                0x09,
-                "sfv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_swv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_swv,
-                OpcodeCategory::RSP_NORMAL_SWC2,
-                0x0A,
-                "swv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_stv as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::rsp_vt_elementlow, Operand::rsp_offset11_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_stv,
-                OpcodeCategory::RSP_NORMAL_SWC2,
-                0x0B,
-                "stv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_mfc0 as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rt, Operand::rsp_cop0d),
-            instr_type: InstrType::UNKNOWN,
-            modifies_rt: true,
-            not_emitted_by_compilers: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_mfc0,
-                OpcodeCategory::RSP_COP0,
-                0x00,
-                "mfc0",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::RSP),
-            )
-        };
-    }
-    #[cfg(feature = "RSP")]
-    {
-        table[Opcode::rsp_mtc0 as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rt, Operand::rsp_cop0d),
-            instr_type: InstrType::UNKNOWN,
-            reads_rt: true,
-            not_emitted_by_compilers: true,
-            ..OpcodeDescriptor::new(
-                Opcode::rsp_mtc0,
-                OpcodeCategory::RSP_COP0,
-                0x04,
-                "mtc0",
                 IsaVersion::EXTENSION,
                 Some(IsaExtension::RSP),
             )
@@ -11011,6 +11011,44 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
+        table[Opcode::r4000allegrex_svl_q as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(
+                Operand::r4000allegrex_q_vt_imm,
+                Operand::r4000allegrex_offset14_rs,
+            ),
+            instr_type: InstrType::I,
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r4000allegrex_svl_q,
+                OpcodeCategory::R4000ALLEGREX_QUADLR,
+                0x0,
+                "svl.q",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R4000ALLEGREX),
+            )
+        };
+    }
+    #[cfg(feature = "R4000ALLEGREX")]
+    {
+        table[Opcode::r4000allegrex_svr_q as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(
+                Operand::r4000allegrex_q_vt_imm,
+                Operand::r4000allegrex_offset14_rs,
+            ),
+            instr_type: InstrType::I,
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r4000allegrex_svr_q,
+                OpcodeCategory::R4000ALLEGREX_QUADLR,
+                0x1,
+                "svr.q",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R4000ALLEGREX),
+            )
+        };
+    }
+    #[cfg(feature = "R4000ALLEGREX")]
+    {
         table[Opcode::r4000allegrex_vnop as usize] = OpcodeDescriptor {
             operands: Operand::arr0(),
             instr_type: InstrType::UNKNOWN,
@@ -11049,44 +11087,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
                 OpcodeCategory::R4000ALLEGREX_VFPU7,
                 0x3FF040D,
                 "vflush",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R4000ALLEGREX),
-            )
-        };
-    }
-    #[cfg(feature = "R4000ALLEGREX")]
-    {
-        table[Opcode::r4000allegrex_svl_q as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(
-                Operand::r4000allegrex_q_vt_imm,
-                Operand::r4000allegrex_offset14_rs,
-            ),
-            instr_type: InstrType::I,
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r4000allegrex_svl_q,
-                OpcodeCategory::R4000ALLEGREX_QUADLR,
-                0x0,
-                "svl.q",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R4000ALLEGREX),
-            )
-        };
-    }
-    #[cfg(feature = "R4000ALLEGREX")]
-    {
-        table[Opcode::r4000allegrex_svr_q as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(
-                Operand::r4000allegrex_q_vt_imm,
-                Operand::r4000allegrex_offset14_rs,
-            ),
-            instr_type: InstrType::I,
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r4000allegrex_svr_q,
-                OpcodeCategory::R4000ALLEGREX_QUADLR,
-                0x1,
-                "svr.q",
                 IsaVersion::EXTENSION,
                 Some(IsaExtension::R4000ALLEGREX),
             )
@@ -11262,1707 +11262,6 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
                 OpcodeCategory::R5900EE_REGIMM,
                 0x19,
                 "mtsah",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_madd as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_madd,
-                OpcodeCategory::R5900EE_MMI,
-                0x00,
-                "madd",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_maddu as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_maddu,
-                OpcodeCategory::R5900EE_MMI,
-                0x01,
-                "maddu",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_plzcw as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rd, Operand::core_rs),
-            modifies_rd: true,
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_plzcw,
-                OpcodeCategory::R5900EE_MMI,
-                0x04,
-                "plzcw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_mfhi1 as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rd),
-            modifies_rd: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_mfhi1,
-                OpcodeCategory::R5900EE_MMI,
-                0x10,
-                "mfhi1",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_mthi1 as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_mthi1,
-                OpcodeCategory::R5900EE_MMI,
-                0x11,
-                "mthi1",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_mflo1 as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rd),
-            reads_rd: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_mflo1,
-                OpcodeCategory::R5900EE_MMI,
-                0x12,
-                "mflo1",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_mtlo1 as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_mtlo1,
-                OpcodeCategory::R5900EE_MMI,
-                0x13,
-                "mtlo1",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_mult1 as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_mult1,
-                OpcodeCategory::R5900EE_MMI,
-                0x18,
-                "mult1",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_multu1 as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_multu1,
-                OpcodeCategory::R5900EE_MMI,
-                0x19,
-                "multu1",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_div1 as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_zero, Operand::core_rs, Operand::core_rt),
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_div1,
-                OpcodeCategory::R5900EE_MMI,
-                0x1A,
-                "div1",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_divu1 as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_zero, Operand::core_rs, Operand::core_rt),
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_divu1,
-                OpcodeCategory::R5900EE_MMI,
-                0x1B,
-                "divu1",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_madd1 as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_madd1,
-                OpcodeCategory::R5900EE_MMI,
-                0x20,
-                "madd1",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_maddu1 as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_maddu1,
-                OpcodeCategory::R5900EE_MMI,
-                0x21,
-                "maddu1",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psllh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_sa),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psllh,
-                OpcodeCategory::R5900EE_MMI,
-                0x34,
-                "psllh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psrlh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_sa),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psrlh,
-                OpcodeCategory::R5900EE_MMI,
-                0x36,
-                "psrlh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psrah as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_sa),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psrah,
-                OpcodeCategory::R5900EE_MMI,
-                0x37,
-                "psrah",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psllw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_sa),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psllw,
-                OpcodeCategory::R5900EE_MMI,
-                0x3C,
-                "psllw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psrlw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_sa),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psrlw,
-                OpcodeCategory::R5900EE_MMI,
-                0x3E,
-                "psrlw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psraw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_sa),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psraw,
-                OpcodeCategory::R5900EE_MMI,
-                0x3F,
-                "psraw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_paddw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_paddw,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x00,
-                "paddw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psubw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psubw,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x01,
-                "psubw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pcgtw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pcgtw,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x02,
-                "pcgtw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmaxw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmaxw,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x03,
-                "pmaxw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_paddh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_paddh,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x04,
-                "paddh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psubh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psubh,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x05,
-                "psubh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pcgth as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pcgth,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x06,
-                "pcgth",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmaxh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmaxh,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x07,
-                "pmaxh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_paddb as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_paddb,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x08,
-                "paddb",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psubb as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psubb,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x09,
-                "psubb",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pcgtb as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pcgtb,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x0A,
-                "pcgtb",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_paddsw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_paddsw,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x10,
-                "paddsw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psubsw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psubsw,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x11,
-                "psubsw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pextlw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pextlw,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x12,
-                "pextlw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_ppacw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_ppacw,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x13,
-                "ppacw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_paddsh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_paddsh,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x14,
-                "paddsh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psubsh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psubsh,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x15,
-                "psubsh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pextlh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pextlh,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x16,
-                "pextlh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_ppach as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_ppach,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x17,
-                "ppach",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_paddsb as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_paddsb,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x18,
-                "paddsb",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psubsb as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psubsb,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x19,
-                "psubsb",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pextlb as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pextlb,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x1A,
-                "pextlb",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_ppacb as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_ppacb,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x1B,
-                "ppacb",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pext5 as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pext5,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x1E,
-                "pext5",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_ppac5 as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_ppac5,
-                OpcodeCategory::R5900EE_MMI_0,
-                0x1F,
-                "ppac5",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pabsw as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pabsw,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x01,
-                "pabsw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pceqw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pceqw,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x02,
-                "pceqw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pminw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pminw,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x03,
-                "pminw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_padsbh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_padsbh,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x04,
-                "padsbh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pabsh as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pabsh,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x05,
-                "pabsh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pceqh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pceqh,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x06,
-                "pceqh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pminh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pminh,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x07,
-                "pminh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pceqb as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pceqb,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x0A,
-                "pceqb",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_padduw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_padduw,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x10,
-                "padduw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psubuw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psubuw,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x11,
-                "psubuw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pextuw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pextuw,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x12,
-                "pextuw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_padduh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_padduh,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x14,
-                "padduh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psubuh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psubuh,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x15,
-                "psubuh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pextuh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pextuh,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x16,
-                "pextuh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_paddub as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            adds_registers: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_paddub,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x18,
-                "paddub",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psubub as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psubub,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x19,
-                "psubub",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pextub as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pextub,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x1A,
-                "pextub",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_qfsrv as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_qfsrv,
-                OpcodeCategory::R5900EE_MMI_1,
-                0x1B,
-                "qfsrv",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmaddw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmaddw,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x00,
-                "pmaddw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psllvw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_rs),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psllvw,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x02,
-                "psllvw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psrlvw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_rs),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psrlvw,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x03,
-                "psrlvw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmsubw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmsubw,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x04,
-                "pmsubw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmfhi as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rd),
-            modifies_rd: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmfhi,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x08,
-                "pmfhi",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmflo as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rd),
-            modifies_rd: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmflo,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x09,
-                "pmflo",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pinth as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pinth,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x0A,
-                "pinth",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmultw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmultw,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x0C,
-                "pmultw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pdivw as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rs, Operand::core_rt),
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pdivw,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x0D,
-                "pdivw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pcpyld as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pcpyld,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x0E,
-                "pcpyld",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmaddh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmaddh,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x10,
-                "pmaddh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_phmadh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_phmadh,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x11,
-                "phmadh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pand as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pand,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x12,
-                "pand",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pxor as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pxor,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x13,
-                "pxor",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmsubh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmsubh,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x14,
-                "pmsubh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_phmsbh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_phmsbh,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x15,
-                "phmsbh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pexeh as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pexeh,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x1A,
-                "pexeh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_prevh as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_prevh,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x1B,
-                "prevh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmulth as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmulth,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x1C,
-                "pmulth",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pdivbw as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rs, Operand::core_rt),
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pdivbw,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x1D,
-                "pdivbw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pexew as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pexew,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x1E,
-                "pexew",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_prot3w as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_prot3w,
-                OpcodeCategory::R5900EE_MMI_2,
-                0x1F,
-                "prot3w",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmadduw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmadduw,
-                OpcodeCategory::R5900EE_MMI_3,
-                0x00,
-                "pmadduw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_psravw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_rs),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_psravw,
-                OpcodeCategory::R5900EE_MMI_3,
-                0x03,
-                "psravw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmthi as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmthi,
-                OpcodeCategory::R5900EE_MMI_3,
-                0x08,
-                "pmthi",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmtlo as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmtlo,
-                OpcodeCategory::R5900EE_MMI_3,
-                0x09,
-                "pmtlo",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pinteh as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pinteh,
-                OpcodeCategory::R5900EE_MMI_3,
-                0x0A,
-                "pinteh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmultuw as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmultuw,
-                OpcodeCategory::R5900EE_MMI_3,
-                0x0C,
-                "pmultuw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pdivuw as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rs, Operand::core_rt),
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pdivuw,
-                OpcodeCategory::R5900EE_MMI_3,
-                0x0D,
-                "pdivuw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pcpyud as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pcpyud,
-                OpcodeCategory::R5900EE_MMI_3,
-                0x0E,
-                "pcpyud",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_por as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_por,
-                OpcodeCategory::R5900EE_MMI_3,
-                0x12,
-                "por",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pnor as usize] = OpcodeDescriptor {
-            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
-            modifies_rd: true,
-            reads_rs: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pnor,
-                OpcodeCategory::R5900EE_MMI_3,
-                0x13,
-                "pnor",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pexch as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pexch,
-                OpcodeCategory::R5900EE_MMI_3,
-                0x1A,
-                "pexch",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pcpyh as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pcpyh,
-                OpcodeCategory::R5900EE_MMI_3,
-                0x1B,
-                "pcpyh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pexcw as usize] = OpcodeDescriptor {
-            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
-            modifies_rd: true,
-            reads_rt: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pexcw,
-                OpcodeCategory::R5900EE_MMI_3,
-                0x1E,
-                "pexcw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmfhl_lw as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rd),
-            modifies_rd: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmfhl_lw,
-                OpcodeCategory::R5900EE_MMI_PMFHL,
-                0x00,
-                "pmfhl.lw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmfhl_uw as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rd),
-            modifies_rd: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmfhl_uw,
-                OpcodeCategory::R5900EE_MMI_PMFHL,
-                0x01,
-                "pmfhl.uw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmfhl_slw as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rd),
-            modifies_rd: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmfhl_slw,
-                OpcodeCategory::R5900EE_MMI_PMFHL,
-                0x02,
-                "pmfhl.slw",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmfhl_lh as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rd),
-            modifies_rd: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmfhl_lh,
-                OpcodeCategory::R5900EE_MMI_PMFHL,
-                0x03,
-                "pmfhl.lh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmfhl_sh as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rd),
-            modifies_rd: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmfhl_sh,
-                OpcodeCategory::R5900EE_MMI_PMFHL,
-                0x04,
-                "pmfhl.sh",
-                IsaVersion::EXTENSION,
-                Some(IsaExtension::R5900EE),
-            )
-        };
-    }
-    #[cfg(feature = "R5900EE")]
-    {
-        table[Opcode::r5900ee_pmthl_lw as usize] = OpcodeDescriptor {
-            operands: Operand::arr1(Operand::core_rs),
-            reads_rs: true,
-            ..OpcodeDescriptor::new(
-                Opcode::r5900ee_pmthl_lw,
-                OpcodeCategory::R5900EE_MMI_PMTHL,
-                0x00,
-                "pmthl.lw",
                 IsaVersion::EXTENSION,
                 Some(IsaExtension::R5900EE),
             )
@@ -15751,6 +14050,1707 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
                 OpcodeCategory::R5900EE_COP2_VIWR,
                 0x1000003,
                 "viswr.x",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_madd as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_madd,
+                OpcodeCategory::R5900EE_MMI,
+                0x00,
+                "madd",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_maddu as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_maddu,
+                OpcodeCategory::R5900EE_MMI,
+                0x01,
+                "maddu",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_plzcw as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rd, Operand::core_rs),
+            modifies_rd: true,
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_plzcw,
+                OpcodeCategory::R5900EE_MMI,
+                0x04,
+                "plzcw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_mfhi1 as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rd),
+            modifies_rd: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_mfhi1,
+                OpcodeCategory::R5900EE_MMI,
+                0x10,
+                "mfhi1",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_mthi1 as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_mthi1,
+                OpcodeCategory::R5900EE_MMI,
+                0x11,
+                "mthi1",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_mflo1 as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rd),
+            reads_rd: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_mflo1,
+                OpcodeCategory::R5900EE_MMI,
+                0x12,
+                "mflo1",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_mtlo1 as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_mtlo1,
+                OpcodeCategory::R5900EE_MMI,
+                0x13,
+                "mtlo1",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_mult1 as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_mult1,
+                OpcodeCategory::R5900EE_MMI,
+                0x18,
+                "mult1",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_multu1 as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_multu1,
+                OpcodeCategory::R5900EE_MMI,
+                0x19,
+                "multu1",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_div1 as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_zero, Operand::core_rs, Operand::core_rt),
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_div1,
+                OpcodeCategory::R5900EE_MMI,
+                0x1A,
+                "div1",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_divu1 as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_zero, Operand::core_rs, Operand::core_rt),
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_divu1,
+                OpcodeCategory::R5900EE_MMI,
+                0x1B,
+                "divu1",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_madd1 as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_madd1,
+                OpcodeCategory::R5900EE_MMI,
+                0x20,
+                "madd1",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_maddu1 as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_maddu1,
+                OpcodeCategory::R5900EE_MMI,
+                0x21,
+                "maddu1",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psllh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_sa),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psllh,
+                OpcodeCategory::R5900EE_MMI,
+                0x34,
+                "psllh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psrlh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_sa),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psrlh,
+                OpcodeCategory::R5900EE_MMI,
+                0x36,
+                "psrlh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psrah as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_sa),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psrah,
+                OpcodeCategory::R5900EE_MMI,
+                0x37,
+                "psrah",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psllw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_sa),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psllw,
+                OpcodeCategory::R5900EE_MMI,
+                0x3C,
+                "psllw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psrlw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_sa),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psrlw,
+                OpcodeCategory::R5900EE_MMI,
+                0x3E,
+                "psrlw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psraw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_sa),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psraw,
+                OpcodeCategory::R5900EE_MMI,
+                0x3F,
+                "psraw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_paddw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_paddw,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x00,
+                "paddw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psubw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psubw,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x01,
+                "psubw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pcgtw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pcgtw,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x02,
+                "pcgtw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmaxw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmaxw,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x03,
+                "pmaxw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_paddh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_paddh,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x04,
+                "paddh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psubh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psubh,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x05,
+                "psubh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pcgth as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pcgth,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x06,
+                "pcgth",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmaxh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmaxh,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x07,
+                "pmaxh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_paddb as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_paddb,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x08,
+                "paddb",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psubb as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psubb,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x09,
+                "psubb",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pcgtb as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pcgtb,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x0A,
+                "pcgtb",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_paddsw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_paddsw,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x10,
+                "paddsw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psubsw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psubsw,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x11,
+                "psubsw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pextlw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pextlw,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x12,
+                "pextlw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_ppacw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_ppacw,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x13,
+                "ppacw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_paddsh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_paddsh,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x14,
+                "paddsh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psubsh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psubsh,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x15,
+                "psubsh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pextlh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pextlh,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x16,
+                "pextlh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_ppach as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_ppach,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x17,
+                "ppach",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_paddsb as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_paddsb,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x18,
+                "paddsb",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psubsb as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psubsb,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x19,
+                "psubsb",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pextlb as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pextlb,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x1A,
+                "pextlb",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_ppacb as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_ppacb,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x1B,
+                "ppacb",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pext5 as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pext5,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x1E,
+                "pext5",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_ppac5 as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_ppac5,
+                OpcodeCategory::R5900EE_MMI_0,
+                0x1F,
+                "ppac5",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pabsw as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pabsw,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x01,
+                "pabsw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pceqw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pceqw,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x02,
+                "pceqw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pminw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pminw,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x03,
+                "pminw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_padsbh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_padsbh,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x04,
+                "padsbh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pabsh as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pabsh,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x05,
+                "pabsh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pceqh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pceqh,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x06,
+                "pceqh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pminh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pminh,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x07,
+                "pminh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pceqb as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pceqb,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x0A,
+                "pceqb",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_padduw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_padduw,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x10,
+                "padduw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psubuw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psubuw,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x11,
+                "psubuw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pextuw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pextuw,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x12,
+                "pextuw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_padduh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_padduh,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x14,
+                "padduh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psubuh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psubuh,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x15,
+                "psubuh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pextuh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pextuh,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x16,
+                "pextuh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_paddub as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            adds_registers: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_paddub,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x18,
+                "paddub",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psubub as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psubub,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x19,
+                "psubub",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pextub as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pextub,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x1A,
+                "pextub",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_qfsrv as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_qfsrv,
+                OpcodeCategory::R5900EE_MMI_1,
+                0x1B,
+                "qfsrv",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmaddw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmaddw,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x00,
+                "pmaddw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psllvw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_rs),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psllvw,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x02,
+                "psllvw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psrlvw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_rs),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psrlvw,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x03,
+                "psrlvw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmsubw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmsubw,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x04,
+                "pmsubw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmfhi as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rd),
+            modifies_rd: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmfhi,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x08,
+                "pmfhi",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmflo as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rd),
+            modifies_rd: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmflo,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x09,
+                "pmflo",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pinth as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pinth,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x0A,
+                "pinth",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmultw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmultw,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x0C,
+                "pmultw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pdivw as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rs, Operand::core_rt),
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pdivw,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x0D,
+                "pdivw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pcpyld as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pcpyld,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x0E,
+                "pcpyld",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmaddh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmaddh,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x10,
+                "pmaddh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_phmadh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_phmadh,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x11,
+                "phmadh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pand as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pand,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x12,
+                "pand",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pxor as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pxor,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x13,
+                "pxor",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmsubh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmsubh,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x14,
+                "pmsubh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_phmsbh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_phmsbh,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x15,
+                "phmsbh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pexeh as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pexeh,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x1A,
+                "pexeh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_prevh as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_prevh,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x1B,
+                "prevh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmulth as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmulth,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x1C,
+                "pmulth",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pdivbw as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rs, Operand::core_rt),
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pdivbw,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x1D,
+                "pdivbw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pexew as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pexew,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x1E,
+                "pexew",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_prot3w as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_prot3w,
+                OpcodeCategory::R5900EE_MMI_2,
+                0x1F,
+                "prot3w",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmadduw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmadduw,
+                OpcodeCategory::R5900EE_MMI_3,
+                0x00,
+                "pmadduw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_psravw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rt, Operand::core_rs),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_psravw,
+                OpcodeCategory::R5900EE_MMI_3,
+                0x03,
+                "psravw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmthi as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmthi,
+                OpcodeCategory::R5900EE_MMI_3,
+                0x08,
+                "pmthi",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmtlo as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmtlo,
+                OpcodeCategory::R5900EE_MMI_3,
+                0x09,
+                "pmtlo",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pinteh as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pinteh,
+                OpcodeCategory::R5900EE_MMI_3,
+                0x0A,
+                "pinteh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmultuw as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmultuw,
+                OpcodeCategory::R5900EE_MMI_3,
+                0x0C,
+                "pmultuw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pdivuw as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rs, Operand::core_rt),
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pdivuw,
+                OpcodeCategory::R5900EE_MMI_3,
+                0x0D,
+                "pdivuw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pcpyud as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pcpyud,
+                OpcodeCategory::R5900EE_MMI_3,
+                0x0E,
+                "pcpyud",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_por as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_por,
+                OpcodeCategory::R5900EE_MMI_3,
+                0x12,
+                "por",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pnor as usize] = OpcodeDescriptor {
+            operands: Operand::arr3(Operand::core_rd, Operand::core_rs, Operand::core_rt),
+            modifies_rd: true,
+            reads_rs: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pnor,
+                OpcodeCategory::R5900EE_MMI_3,
+                0x13,
+                "pnor",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pexch as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pexch,
+                OpcodeCategory::R5900EE_MMI_3,
+                0x1A,
+                "pexch",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pcpyh as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pcpyh,
+                OpcodeCategory::R5900EE_MMI_3,
+                0x1B,
+                "pcpyh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pexcw as usize] = OpcodeDescriptor {
+            operands: Operand::arr2(Operand::core_rd, Operand::core_rt),
+            modifies_rd: true,
+            reads_rt: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pexcw,
+                OpcodeCategory::R5900EE_MMI_3,
+                0x1E,
+                "pexcw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmfhl_lw as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rd),
+            modifies_rd: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmfhl_lw,
+                OpcodeCategory::R5900EE_MMI_PMFHL,
+                0x00,
+                "pmfhl.lw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmfhl_uw as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rd),
+            modifies_rd: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmfhl_uw,
+                OpcodeCategory::R5900EE_MMI_PMFHL,
+                0x01,
+                "pmfhl.uw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmfhl_slw as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rd),
+            modifies_rd: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmfhl_slw,
+                OpcodeCategory::R5900EE_MMI_PMFHL,
+                0x02,
+                "pmfhl.slw",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmfhl_lh as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rd),
+            modifies_rd: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmfhl_lh,
+                OpcodeCategory::R5900EE_MMI_PMFHL,
+                0x03,
+                "pmfhl.lh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmfhl_sh as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rd),
+            modifies_rd: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmfhl_sh,
+                OpcodeCategory::R5900EE_MMI_PMFHL,
+                0x04,
+                "pmfhl.sh",
+                IsaVersion::EXTENSION,
+                Some(IsaExtension::R5900EE),
+            )
+        };
+    }
+    #[cfg(feature = "R5900EE")]
+    {
+        table[Opcode::r5900ee_pmthl_lw as usize] = OpcodeDescriptor {
+            operands: Operand::arr1(Operand::core_rs),
+            reads_rs: true,
+            ..OpcodeDescriptor::new(
+                Opcode::r5900ee_pmthl_lw,
+                OpcodeCategory::R5900EE_MMI_PMTHL,
+                0x00,
+                "pmthl.lw",
                 IsaVersion::EXTENSION,
                 Some(IsaExtension::R5900EE),
             )

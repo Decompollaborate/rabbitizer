@@ -6,6 +6,7 @@
 use crate::encoded_field_mask::EncodedFieldMask;
 use crate::isa::IsaVersion;
 use crate::opcodes::{DecodingFlags, Opcode, OpcodeCategory, OpcodeDecoder};
+
 impl OpcodeDecoder {
     #[must_use]
     pub(crate) const fn decode_isa_extension_r4000allegrex_normal(
@@ -17,11 +18,13 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::opcode;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_NORMAL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x32 => Opcode::r4000allegrex_lv_s,
             0x3A => Opcode::r4000allegrex_sv_s,
             0x36 => Opcode::r4000allegrex_lv_q,
             0x3E => Opcode::r4000allegrex_sv_q,
+
             0x00 => {
                 return Self::decode_isa_extension_r4000allegrex_special(
                     word,
@@ -55,7 +58,7 @@ impl OpcodeDecoder {
                 )
             }
             0x10 => {
-                return Self::decode_isa_extension_r4000allegrex_coprocessor0(
+                return Self::decode_isa_extension_r4000allegrex_cop0(
                     word,
                     mandatory_bits,
                     flags,
@@ -63,7 +66,7 @@ impl OpcodeDecoder {
                 )
             }
             0x11 => {
-                return Self::decode_isa_extension_r4000allegrex_coprocessor1(
+                return Self::decode_isa_extension_r4000allegrex_cop1(
                     word,
                     mandatory_bits,
                     flags,
@@ -71,7 +74,7 @@ impl OpcodeDecoder {
                 )
             }
             0x12 => {
-                return Self::decode_isa_extension_r4000allegrex_coprocessor2(
+                return Self::decode_isa_extension_r4000allegrex_cop2(
                     word,
                     mandatory_bits,
                     flags,
@@ -151,7 +154,7 @@ impl OpcodeDecoder {
                 )
             }
             _ => {
-                return Self::decode_isa_extension_none_normal(
+                return Self::decode_isa_extension_core_normal(
                     word,
                     mandatory_bits,
                     flags,
@@ -159,6 +162,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -176,6 +180,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_SPECIAL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x16 => Opcode::r4000allegrex_clz,
             0x17 => Opcode::r4000allegrex_clo,
@@ -187,6 +192,7 @@ impl OpcodeDecoder {
             0x0B => Opcode::r4000allegrex_movn,
             0x2C => Opcode::r4000allegrex_max,
             0x2D => Opcode::r4000allegrex_min,
+
             0x02 => {
                 return Self::decode_isa_extension_r4000allegrex_special_rs(
                     word,
@@ -204,7 +210,7 @@ impl OpcodeDecoder {
                 )
             }
             _ => {
-                return Self::decode_isa_extension_none_special(
+                return Self::decode_isa_extension_core_special(
                     word,
                     mandatory_bits,
                     flags,
@@ -212,6 +218,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -229,11 +236,14 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::rs;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_SPECIAL_RS;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r4000allegrex_srl,
             0x01 => Opcode::r4000allegrex_rotr,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -251,11 +261,14 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::sa;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_SPECIAL_SA;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r4000allegrex_srlv,
             0x01 => Opcode::r4000allegrex_rotrv,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -273,9 +286,10 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::rt;
         let _opcode_category = OpcodeCategory::R4000ALLEGREX_REGIMM;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
-        let _opcode = match mask.get_shifted(word) {
+
+        match mask.get_shifted(word) {
             _ => {
-                return Self::decode_isa_extension_none_regimm(
+                return Self::decode_isa_extension_core_regimm(
                     word,
                     mandatory_bits,
                     flags,
@@ -294,12 +308,15 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_SPECIAL2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r4000allegrex_sleep,
             0x24 => Opcode::r4000allegrex_mfie,
             0x26 => Opcode::r4000allegrex_mtie,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -317,9 +334,11 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_SPECIAL3;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r4000allegrex_ext,
             0x04 => Opcode::r4000allegrex_ins,
+
             0x20 => {
                 return Self::decode_isa_extension_r4000allegrex_special3_bshfl(
                     word,
@@ -330,6 +349,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -347,14 +367,17 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::sa;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_SPECIAL3_BSHFL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x02 => Opcode::r4000allegrex_wsbh,
             0x03 => Opcode::r4000allegrex_wsbw,
             0x10 => Opcode::r4000allegrex_seb,
             0x18 => Opcode::r4000allegrex_seh,
             0x14 => Opcode::r4000allegrex_bitrev,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -363,7 +386,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r4000allegrex_coprocessor0(
+    pub(crate) const fn decode_isa_extension_r4000allegrex_cop0(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -372,13 +395,15 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_COP0;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x01 => Opcode::ALL_INVALID,
             0x02 => Opcode::ALL_INVALID,
             0x05 => Opcode::ALL_INVALID,
             0x06 => Opcode::ALL_INVALID,
+
             0x08 => {
-                return Self::decode_isa_extension_r4000allegrex_coprocessor0_bc0(
+                return Self::decode_isa_extension_r4000allegrex_cop0_bc0(
                     word,
                     mandatory_bits,
                     flags,
@@ -386,7 +411,7 @@ impl OpcodeDecoder {
                 )
             }
             0x10 => {
-                return Self::decode_isa_extension_r4000allegrex_coprocessor0_tlb(
+                return Self::decode_isa_extension_r4000allegrex_cop0_tlb(
                     word,
                     mandatory_bits,
                     flags,
@@ -394,7 +419,7 @@ impl OpcodeDecoder {
                 )
             }
             _ => {
-                return Self::decode_isa_extension_none_coprocessor0(
+                return Self::decode_isa_extension_core_cop0(
                     word,
                     mandatory_bits,
                     flags,
@@ -402,6 +427,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -410,7 +436,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r4000allegrex_coprocessor0_bc0(
+    pub(crate) const fn decode_isa_extension_r4000allegrex_cop0_bc0(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -419,9 +445,10 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::bc_fmt;
         let _opcode_category = OpcodeCategory::R4000ALLEGREX_COP0_BC0;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
-        let _opcode = match mask.get_shifted(word) {
+
+        match mask.get_shifted(word) {
             _ => {
-                return Self::decode_isa_extension_none_coprocessor0_bc0(
+                return Self::decode_isa_extension_core_cop0_bc0(
                     word,
                     mandatory_bits,
                     flags,
@@ -431,7 +458,7 @@ impl OpcodeDecoder {
         };
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r4000allegrex_coprocessor0_tlb(
+    pub(crate) const fn decode_isa_extension_r4000allegrex_cop0_tlb(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -440,9 +467,10 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let _opcode_category = OpcodeCategory::R4000ALLEGREX_COP0_TLB;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
-        let _opcode = match mask.get_shifted(word) {
+
+        match mask.get_shifted(word) {
             _ => {
-                return Self::decode_isa_extension_none_coprocessor0_tlb(
+                return Self::decode_isa_extension_core_cop0_tlb(
                     word,
                     mandatory_bits,
                     flags,
@@ -452,7 +480,7 @@ impl OpcodeDecoder {
         };
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r4000allegrex_coprocessor1(
+    pub(crate) const fn decode_isa_extension_r4000allegrex_cop1(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -461,9 +489,13 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_COP1;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
+            0x11 => Opcode::ALL_INVALID,
+            0x15 => Opcode::ALL_INVALID,
+
             0x08 => {
-                return Self::decode_isa_extension_r4000allegrex_coprocessor1_bc1(
+                return Self::decode_isa_extension_r4000allegrex_cop1_bc1(
                     word,
                     mandatory_bits,
                     flags,
@@ -471,7 +503,7 @@ impl OpcodeDecoder {
                 )
             }
             0x10 => {
-                return Self::decode_isa_extension_r4000allegrex_coprocessor1_fpu_s(
+                return Self::decode_isa_extension_r4000allegrex_cop1_fpu_s(
                     word,
                     mandatory_bits,
                     flags,
@@ -479,17 +511,15 @@ impl OpcodeDecoder {
                 )
             }
             0x14 => {
-                return Self::decode_isa_extension_r4000allegrex_coprocessor1_fpu_w(
+                return Self::decode_isa_extension_r4000allegrex_cop1_fpu_w(
                     word,
                     mandatory_bits,
                     flags,
                     isa_version,
                 )
             }
-            0x11 => Opcode::ALL_INVALID,
-            0x15 => Opcode::ALL_INVALID,
             _ => {
-                return Self::decode_isa_extension_none_coprocessor1(
+                return Self::decode_isa_extension_core_cop1(
                     word,
                     mandatory_bits,
                     flags,
@@ -497,6 +527,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -505,7 +536,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r4000allegrex_coprocessor1_bc1(
+    pub(crate) const fn decode_isa_extension_r4000allegrex_cop1_bc1(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -514,9 +545,10 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::bc_fmt;
         let _opcode_category = OpcodeCategory::R4000ALLEGREX_COP1_BC1;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
-        let _opcode = match mask.get_shifted(word) {
+
+        match mask.get_shifted(word) {
             _ => {
-                return Self::decode_isa_extension_none_coprocessor1_bc1(
+                return Self::decode_isa_extension_core_cop1_bc1(
                     word,
                     mandatory_bits,
                     flags,
@@ -526,7 +558,7 @@ impl OpcodeDecoder {
         };
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r4000allegrex_coprocessor1_fpu_s(
+    pub(crate) const fn decode_isa_extension_r4000allegrex_cop1_fpu_s(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -535,6 +567,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_COP1_FPUS;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x08 => Opcode::ALL_INVALID,
             0x09 => Opcode::ALL_INVALID,
@@ -542,8 +575,9 @@ impl OpcodeDecoder {
             0x0B => Opcode::ALL_INVALID,
             0x21 => Opcode::ALL_INVALID,
             0x25 => Opcode::ALL_INVALID,
+
             _ => {
-                return Self::decode_isa_extension_none_coprocessor1_fpu_s(
+                return Self::decode_isa_extension_core_cop1_fpu_s(
                     word,
                     mandatory_bits,
                     flags,
@@ -551,6 +585,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -559,7 +594,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r4000allegrex_coprocessor1_fpu_w(
+    pub(crate) const fn decode_isa_extension_r4000allegrex_cop1_fpu_w(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -568,10 +603,12 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_COP1_FPUW;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x21 => Opcode::ALL_INVALID,
+
             _ => {
-                return Self::decode_isa_extension_none_coprocessor1_fpu_w(
+                return Self::decode_isa_extension_core_cop1_fpu_w(
                     word,
                     mandatory_bits,
                     flags,
@@ -579,6 +616,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -587,7 +625,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r4000allegrex_coprocessor2(
+    pub(crate) const fn decode_isa_extension_r4000allegrex_cop2(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -596,9 +634,10 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::fmt;
         let _opcode_category = OpcodeCategory::R4000ALLEGREX_COP2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
-        let _opcode = match mask.get_shifted(word) {
+
+        match mask.get_shifted(word) {
             0x08 => {
-                return Self::decode_isa_extension_r4000allegrex_coprocessor2_bc2(
+                return Self::decode_isa_extension_r4000allegrex_cop2_bc2(
                     word,
                     mandatory_bits,
                     flags,
@@ -606,7 +645,7 @@ impl OpcodeDecoder {
                 )
             }
             0x03 => {
-                return Self::decode_isa_extension_r4000allegrex_coprocessor2_mfhc2(
+                return Self::decode_isa_extension_r4000allegrex_cop2_mfhc2(
                     word,
                     mandatory_bits,
                     flags,
@@ -614,7 +653,7 @@ impl OpcodeDecoder {
                 )
             }
             0x07 => {
-                return Self::decode_isa_extension_r4000allegrex_coprocessor2_mthc2(
+                return Self::decode_isa_extension_r4000allegrex_cop2_mthc2(
                     word,
                     mandatory_bits,
                     flags,
@@ -622,7 +661,7 @@ impl OpcodeDecoder {
                 )
             }
             _ => {
-                return Self::decode_isa_extension_none_coprocessor2(
+                return Self::decode_isa_extension_core_cop2(
                     word,
                     mandatory_bits,
                     flags,
@@ -632,7 +671,7 @@ impl OpcodeDecoder {
         };
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r4000allegrex_coprocessor2_bc2(
+    pub(crate) const fn decode_isa_extension_r4000allegrex_cop2_bc2(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -641,13 +680,16 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_bc2_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_COP2_BC2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r4000allegrex_bvf,
             0x01 => Opcode::r4000allegrex_bvt,
             0x02 => Opcode::r4000allegrex_bvfl,
             0x03 => Opcode::r4000allegrex_bvtl,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -656,7 +698,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r4000allegrex_coprocessor2_mfhc2(
+    pub(crate) const fn decode_isa_extension_r4000allegrex_cop2_mfhc2(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -665,10 +707,12 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_mxhc2;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_COP2_MFHC2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0 => Opcode::r4000allegrex_mfv,
+
             0x01 => {
-                return Self::decode_isa_extension_r4000allegrex_coprocessor2_mfhc2_p(
+                return Self::decode_isa_extension_r4000allegrex_cop2_mfhc2_p(
                     word,
                     mandatory_bits,
                     flags,
@@ -677,6 +721,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -685,7 +730,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r4000allegrex_coprocessor2_mfhc2_p(
+    pub(crate) const fn decode_isa_extension_r4000allegrex_cop2_mfhc2_p(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -694,10 +739,12 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_mfhc2_p_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_COP2_MFHC2_P;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0 => Opcode::r4000allegrex_mfvc,
+
             0x07 => {
-                return Self::decode_isa_extension_r4000allegrex_coprocessor2_mfhc2_p_s(
+                return Self::decode_isa_extension_r4000allegrex_cop2_mfhc2_p_s(
                     word,
                     mandatory_bits,
                     flags,
@@ -706,6 +753,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -714,7 +762,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r4000allegrex_coprocessor2_mfhc2_p_s(
+    pub(crate) const fn decode_isa_extension_r4000allegrex_cop2_mfhc2_p_s(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -723,10 +771,13 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_mfhc2_p_s_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_COP2_MFHC2_P_S;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0xF => Opcode::r4000allegrex_vsync2,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -735,7 +786,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r4000allegrex_coprocessor2_mthc2(
+    pub(crate) const fn decode_isa_extension_r4000allegrex_cop2_mthc2(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -744,11 +795,14 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_mxhc2;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_COP2_MTHC2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0 => Opcode::r4000allegrex_mtv,
             0x1 => Opcode::r4000allegrex_mtvc,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -766,6 +820,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU0;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00000 => Opcode::r4000allegrex_vadd_s,
             0x00001 => Opcode::r4000allegrex_vadd_p,
@@ -780,8 +835,10 @@ impl OpcodeDecoder {
             0x70001 => Opcode::r4000allegrex_vdiv_p,
             0x70100 => Opcode::r4000allegrex_vdiv_t,
             0x70101 => Opcode::r4000allegrex_vdiv_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -799,6 +856,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU1;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00000 => Opcode::r4000allegrex_vmul_s,
             0x00001 => Opcode::r4000allegrex_vmul_p,
@@ -815,8 +873,10 @@ impl OpcodeDecoder {
             0x40101 => Opcode::r4000allegrex_vhdp_q,
             0x50100 => Opcode::r4000allegrex_vcrs_t,
             0x60001 => Opcode::r4000allegrex_vdet_p,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -834,6 +894,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU3;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00000 => Opcode::r4000allegrex_vcmp_s,
             0x00001 => Opcode::r4000allegrex_vcmp_p,
@@ -859,8 +920,10 @@ impl OpcodeDecoder {
             0x70001 => Opcode::r4000allegrex_vslt_p,
             0x70100 => Opcode::r4000allegrex_vslt_t,
             0x70101 => Opcode::r4000allegrex_vslt_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -878,8 +941,10 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x60000 => Opcode::r4000allegrex_vwbn_s,
+
             0x00000 => {
                 return Self::decode_isa_extension_r4000allegrex_vfpu4_fmt0(
                     word,
@@ -946,6 +1011,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -963,6 +1029,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT0;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0 => {
                 return Self::decode_isa_extension_r4000allegrex_vfpu4_fmt0_fmt0(
@@ -1078,6 +1145,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1095,6 +1163,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt0_fmt0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT0_FMT0;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0000 => Opcode::r4000allegrex_vmov_s,
             0x0001 => Opcode::r4000allegrex_vmov_p,
@@ -1126,8 +1195,10 @@ impl OpcodeDecoder {
             0x0E01 => Opcode::r4000allegrex_vone_p,
             0x0F00 => Opcode::r4000allegrex_vone_t,
             0x0F01 => Opcode::r4000allegrex_vone_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1145,6 +1216,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt0_fmt0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT0_FMT2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0000 => Opcode::r4000allegrex_vrcp_s,
             0x0001 => Opcode::r4000allegrex_vrcp_p,
@@ -1178,8 +1250,10 @@ impl OpcodeDecoder {
             0x0E01 => Opcode::r4000allegrex_vasin_p,
             0x0F00 => Opcode::r4000allegrex_vasin_t,
             0x0F01 => Opcode::r4000allegrex_vasin_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1197,6 +1271,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt0_fmt0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT0_FMT3;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0000 => Opcode::r4000allegrex_vnrcp_s,
             0x0001 => Opcode::r4000allegrex_vnrcp_p,
@@ -1210,8 +1285,10 @@ impl OpcodeDecoder {
             0x0801 => Opcode::r4000allegrex_vrexp2_p,
             0x0900 => Opcode::r4000allegrex_vrexp2_t,
             0x0901 => Opcode::r4000allegrex_vrexp2_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1229,6 +1306,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt0_fmt0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT0_RND;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0000 => Opcode::r4000allegrex_vrnds_s,
             0x0200 => Opcode::r4000allegrex_vrndi_s,
@@ -1243,8 +1321,10 @@ impl OpcodeDecoder {
             0x0601 => Opcode::r4000allegrex_vrndf2_p,
             0x0700 => Opcode::r4000allegrex_vrndf2_t,
             0x0701 => Opcode::r4000allegrex_vrndf2_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1262,6 +1342,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt0_fmt0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT0_CVTFLT;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0401 => Opcode::r4000allegrex_vf2h_p,
             0x0501 => Opcode::r4000allegrex_vf2h_q,
@@ -1269,8 +1350,10 @@ impl OpcodeDecoder {
             0x0601 => Opcode::r4000allegrex_vh2f_p,
             0x0C00 => Opcode::r4000allegrex_vsbz_s,
             0x0E00 => Opcode::r4000allegrex_vlgb_s,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1288,6 +1371,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt0_fmt0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT0_CVTINT;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0000 => Opcode::r4000allegrex_vuc2ifs_s,
             0x0200 => Opcode::r4000allegrex_vc2i_s,
@@ -1301,8 +1385,10 @@ impl OpcodeDecoder {
             0x0D01 => Opcode::r4000allegrex_vi2us_q,
             0x0E01 => Opcode::r4000allegrex_vi2s_p,
             0x0F01 => Opcode::r4000allegrex_vi2s_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1320,6 +1406,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt0_fmt0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT0_FMT8;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0101 => Opcode::r4000allegrex_vsrt1_q,
             0x0301 => Opcode::r4000allegrex_vsrt2_q,
@@ -1338,8 +1425,10 @@ impl OpcodeDecoder {
             0x0E01 => Opcode::r4000allegrex_vavg_p,
             0x0F00 => Opcode::r4000allegrex_vavg_t,
             0x0F01 => Opcode::r4000allegrex_vavg_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1357,6 +1446,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt0_fmt0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT0_FMT9;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0101 => Opcode::r4000allegrex_vsrt3_q,
             0x0301 => Opcode::r4000allegrex_vsrt4_q,
@@ -1364,8 +1454,10 @@ impl OpcodeDecoder {
             0x0401 => Opcode::r4000allegrex_vsgn_p,
             0x0500 => Opcode::r4000allegrex_vsgn_t,
             0x0501 => Opcode::r4000allegrex_vsgn_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1383,11 +1475,14 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt0_fmt0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT0_CONTROL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0100 => Opcode::r4000allegrex_vmfvc,
             0x0201 => Opcode::r4000allegrex_vmtvc,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1405,12 +1500,15 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt0_fmt0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT0_COLOR;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0301 => Opcode::r4000allegrex_vt4444_q,
             0x0501 => Opcode::r4000allegrex_vt5551_q,
             0x0701 => Opcode::r4000allegrex_vt5650_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1428,13 +1526,16 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_tp;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT0_CST;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0 => Opcode::r4000allegrex_vcst_s,
             0x1 => Opcode::r4000allegrex_vcst_p,
             0x100 => Opcode::r4000allegrex_vcst_t,
             0x101 => Opcode::r4000allegrex_vcst_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1452,6 +1553,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt2_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00000 => Opcode::r4000allegrex_vf2in_s,
             0x00001 => Opcode::r4000allegrex_vf2in_p,
@@ -1473,6 +1575,7 @@ impl OpcodeDecoder {
             0x10001 => Opcode::r4000allegrex_vi2f_p,
             0x10100 => Opcode::r4000allegrex_vi2f_t,
             0x10101 => Opcode::r4000allegrex_vi2f_q,
+
             0x14000 => {
                 return Self::decode_isa_extension_r4000allegrex_vfpu4_fmt2_cndmove(
                     word,
@@ -1507,6 +1610,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1524,6 +1628,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu4_fmt2_cndmove_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU4_FMT2_CNDMOVE;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00000 => Opcode::r4000allegrex_vcmovt_s,
             0x00001 => Opcode::r4000allegrex_vcmovt_p,
@@ -1533,8 +1638,10 @@ impl OpcodeDecoder {
             0x01001 => Opcode::r4000allegrex_vcmovf_p,
             0x01100 => Opcode::r4000allegrex_vcmovf_t,
             0x01101 => Opcode::r4000allegrex_vcmovf_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1552,11 +1659,14 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_wb;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_LVL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0 => Opcode::r4000allegrex_lvl_q,
             0x1 => Opcode::r4000allegrex_lvr_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1574,14 +1684,17 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu5_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU5;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::r4000allegrex_vpfxs,
             0x02 => Opcode::r4000allegrex_vpfxt,
             0x04 => Opcode::r4000allegrex_vpfxd,
             0x6 => Opcode::r4000allegrex_viim_s,
             0x7 => Opcode::r4000allegrex_vfim_s,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1599,6 +1712,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu6_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU6;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00001 => Opcode::r4000allegrex_vmmul_p,
             0x00100 => Opcode::r4000allegrex_vmmul_t,
@@ -1614,6 +1728,7 @@ impl OpcodeDecoder {
             0x40101 => Opcode::r4000allegrex_vmscl_q,
             0x50100 => Opcode::r4000allegrex_vcrsp_t,
             0x50101 => Opcode::r4000allegrex_vqmul_q,
+
             0x70000 => {
                 return Self::decode_isa_extension_r4000allegrex_vfpu6_fmt7(
                     word,
@@ -1648,6 +1763,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1665,10 +1781,12 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu6_fmt7_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU6_FMT7;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x04001 => Opcode::r4000allegrex_vrot_p,
             0x04100 => Opcode::r4000allegrex_vrot_t,
             0x04101 => Opcode::r4000allegrex_vrot_q,
+
             0x000 => {
                 return Self::decode_isa_extension_r4000allegrex_vfpu6_fmt7_fmt0(
                     word,
@@ -1703,6 +1821,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1720,6 +1839,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu6_fmt7_fmt0_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU6_FMT7_FMT0;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0001 => Opcode::r4000allegrex_vmmov_p,
             0x0100 => Opcode::r4000allegrex_vmmov_t,
@@ -1733,8 +1853,10 @@ impl OpcodeDecoder {
             0x0E01 => Opcode::r4000allegrex_vmone_p,
             0x0F00 => Opcode::r4000allegrex_vmone_t,
             0x0F01 => Opcode::r4000allegrex_vmone_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1752,11 +1874,14 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_wb;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_QUADLR;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0 => Opcode::r4000allegrex_svl_q,
             0x1 => Opcode::r4000allegrex_svr_q,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -1774,12 +1899,15 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::r4000allegrex_vfpu7_fmt;
         let opcode_category = OpcodeCategory::R4000ALLEGREX_VFPU7;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x3FF0000 => Opcode::r4000allegrex_vnop,
             0x3FF0320 => Opcode::r4000allegrex_vsync,
             0x3FF040D => Opcode::r4000allegrex_vflush,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,

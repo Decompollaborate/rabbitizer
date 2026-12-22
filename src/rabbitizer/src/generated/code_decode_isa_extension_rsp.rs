@@ -8,6 +8,7 @@ use crate::isa::IsaVersion;
 #[cfg(feature = "RspViceMsp")]
 use crate::opcodes::OpcodeValidityGate;
 use crate::opcodes::{DecodingFlags, Opcode, OpcodeCategory, OpcodeDecoder};
+
 impl OpcodeDecoder {
     #[must_use]
     pub(crate) const fn decode_isa_extension_rsp_normal(
@@ -19,6 +20,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::opcode;
         let opcode_category = OpcodeCategory::RSP_NORMAL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x14 => Opcode::ALL_INVALID,
             0x15 => Opcode::ALL_INVALID,
@@ -48,6 +50,7 @@ impl OpcodeDecoder {
             0x3D => Opcode::ALL_INVALID,
             0x3E => Opcode::ALL_INVALID,
             0x3F => Opcode::ALL_INVALID,
+
             0x00 => {
                 return Self::decode_isa_extension_rsp_special(
                     word,
@@ -65,7 +68,7 @@ impl OpcodeDecoder {
                 )
             }
             0x10 => {
-                return Self::decode_isa_extension_rsp_coprocessor0(
+                return Self::decode_isa_extension_rsp_cop0(
                     word,
                     mandatory_bits,
                     flags,
@@ -73,7 +76,7 @@ impl OpcodeDecoder {
                 )
             }
             0x11 => {
-                return Self::decode_isa_extension_rsp_coprocessor1(
+                return Self::decode_isa_extension_rsp_cop1(
                     word,
                     mandatory_bits,
                     flags,
@@ -81,7 +84,7 @@ impl OpcodeDecoder {
                 )
             }
             0x12 => {
-                return Self::decode_isa_extension_rsp_coprocessor2(
+                return Self::decode_isa_extension_rsp_cop2(
                     word,
                     mandatory_bits,
                     flags,
@@ -89,7 +92,7 @@ impl OpcodeDecoder {
                 )
             }
             0x32 => {
-                return Self::decode_isa_extension_rsp_lwc2(
+                return Self::decode_isa_extension_rsp_normal_lwc2(
                     word,
                     mandatory_bits,
                     flags,
@@ -97,7 +100,7 @@ impl OpcodeDecoder {
                 )
             }
             0x3A => {
-                return Self::decode_isa_extension_rsp_swc2(
+                return Self::decode_isa_extension_rsp_normal_swc2(
                     word,
                     mandatory_bits,
                     flags,
@@ -105,7 +108,7 @@ impl OpcodeDecoder {
                 )
             }
             _ => {
-                return Self::decode_isa_extension_none_normal(
+                return Self::decode_isa_extension_core_normal(
                     word,
                     mandatory_bits,
                     flags,
@@ -113,6 +116,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -121,7 +125,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_rsp_lwc2(
+    pub(crate) const fn decode_isa_extension_rsp_normal_lwc2(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -132,6 +136,7 @@ impl OpcodeDecoder {
         #[allow(unused_mut)]
         let mut gated_behind = None;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::rsp_lbv,
             0x01 => Opcode::rsp_lsv,
@@ -149,8 +154,10 @@ impl OpcodeDecoder {
                 Opcode::rsp_lwv
             }
             0x0B => Opcode::rsp_ltv,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -159,7 +166,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_rsp_swc2(
+    pub(crate) const fn decode_isa_extension_rsp_normal_swc2(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -168,6 +175,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::rd;
         let opcode_category = OpcodeCategory::RSP_NORMAL_SWC2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::rsp_sbv,
             0x01 => Opcode::rsp_ssv,
@@ -181,8 +189,10 @@ impl OpcodeDecoder {
             0x09 => Opcode::rsp_sfv,
             0x0A => Opcode::rsp_swv,
             0x0B => Opcode::rsp_stv,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -200,6 +210,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::RSP_SPECIAL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x0C => Opcode::ALL_INVALID,
             0x0F => Opcode::ALL_INVALID,
@@ -234,8 +245,9 @@ impl OpcodeDecoder {
             0x3C => Opcode::ALL_INVALID,
             0x3E => Opcode::ALL_INVALID,
             0x3F => Opcode::ALL_INVALID,
+
             _ => {
-                return Self::decode_isa_extension_none_special(
+                return Self::decode_isa_extension_core_special(
                     word,
                     mandatory_bits,
                     flags,
@@ -243,6 +255,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -260,6 +273,7 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::rt;
         let opcode_category = OpcodeCategory::RSP_REGIMM;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x02 => Opcode::ALL_INVALID,
             0x03 => Opcode::ALL_INVALID,
@@ -271,8 +285,9 @@ impl OpcodeDecoder {
             0x0E => Opcode::ALL_INVALID,
             0x12 => Opcode::ALL_INVALID,
             0x13 => Opcode::ALL_INVALID,
+
             _ => {
-                return Self::decode_isa_extension_none_regimm(
+                return Self::decode_isa_extension_core_regimm(
                     word,
                     mandatory_bits,
                     flags,
@@ -280,6 +295,7 @@ impl OpcodeDecoder {
                 )
             }
         };
+
         Self {
             opcode,
             opcode_category,
@@ -288,7 +304,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_rsp_coprocessor0(
+    pub(crate) const fn decode_isa_extension_rsp_cop0(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -297,11 +313,14 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::fmt;
         let opcode_category = OpcodeCategory::RSP_COP0;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::rsp_mfc0,
             0x04 => Opcode::rsp_mtc0,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -310,14 +329,20 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_rsp_coprocessor1(
-        _word: u32,
-        mandatory_bits: EncodedFieldMask,
+    pub(crate) const fn decode_isa_extension_rsp_cop1(
+        word: u32,
+        mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
         _isa_version: IsaVersion,
     ) -> Self {
+        let mask = EncodedFieldMask::fmt;
         let opcode_category = OpcodeCategory::RSP_COP1;
-        let opcode = Opcode::ALL_INVALID;
+        mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
+        let opcode = match mask.get_shifted(word) {
+            _ => Opcode::ALL_INVALID,
+        };
+
         Self {
             opcode,
             opcode_category,
@@ -326,7 +351,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_rsp_coprocessor2(
+    pub(crate) const fn decode_isa_extension_rsp_cop2(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
@@ -335,13 +360,16 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::fmt;
         let opcode_category = OpcodeCategory::RSP_COP2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+        mandatory_bits = mandatory_bits.union(EncodedFieldMask::rsp_vu.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::rsp_mfc2,
             0x04 => Opcode::rsp_mtc2,
             0x02 => Opcode::rsp_cfc2,
             0x06 => Opcode::rsp_ctc2,
+
             0x10..=0x1F => {
-                return Self::decode_isa_extension_rsp_coprocessor2_vu(
+                return Self::decode_isa_extension_rsp_cop2_vu(
                     word,
                     mandatory_bits,
                     flags,
@@ -350,6 +378,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
@@ -358,7 +387,7 @@ impl OpcodeDecoder {
         }
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_rsp_coprocessor2_vu(
+    pub(crate) const fn decode_isa_extension_rsp_cop2_vu(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -369,7 +398,7 @@ impl OpcodeDecoder {
         #[allow(unused_mut)]
         let mut gated_behind = None;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
-        mandatory_bits = mandatory_bits.union(EncodedFieldMask::rsp_vu.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x00 => Opcode::rsp_vmulf,
             0x01 => Opcode::rsp_vmulu,
@@ -517,6 +546,7 @@ impl OpcodeDecoder {
             }
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,

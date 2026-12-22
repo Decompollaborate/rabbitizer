@@ -3,6 +3,452 @@
 
 extension = "r4000allegrex"
 
+categories = [
+    "normal",
+    "special",
+    "special_rs",
+    "special_sa",
+    "regimm",
+    "special2",
+    "special3",
+    "special3_bshfl",
+    "cop0",
+    "cop0_bc0",
+    "cop0_tlb",
+    "cop1",
+    "cop1_bc1",
+    "cop1_fpu_s",
+    "cop1_fpu_w",
+    "cop2",
+    "cop2_bc2",
+    "cop2_mfhc2",
+    "cop2_mfhc2_p",
+    "cop2_mfhc2_p_s",
+    "cop2_mthc2",
+    "vfpu0",
+    "vfpu1",
+    "vfpu3",
+    "vfpu4",
+    "vfpu4_fmt0",
+    "vfpu4_fmt0_fmt0",
+    "vfpu4_fmt0_fmt2",
+    "vfpu4_fmt0_fmt3",
+    "vfpu4_fmt0_rnd",
+    "vfpu4_fmt0_cvtflt",
+    "vfpu4_fmt0_cvtint",
+    "vfpu4_fmt0_fmt8",
+    "vfpu4_fmt0_fmt9",
+    "vfpu4_fmt0_control",
+    "vfpu4_fmt0_color",
+    "vfpu4_fmt0_cst",
+    "vfpu4_fmt2",
+    "vfpu4_fmt2_cndmove",
+    "lvl",
+    "vfpu5",
+    "vfpu6",
+    "vfpu6_fmt7",
+    "vfpu6_fmt7_fmt0",
+    "quadlr",
+    "vfpu7",
+]
+
+[metadata.normal]
+category = "normal"
+opcode_category = "R4000ALLEGREX_NORMAL"
+mask = "opcode"
+redirects = [
+    { case_bits = "0x00", extension = "r4000allegrex", category = "special" },
+    { case_bits = "0x01", extension = "r4000allegrex", category = "regimm" },
+    { case_bits = "0x1C", extension = "r4000allegrex", category = "special2" },
+    { case_bits = "0x1F", extension = "r4000allegrex", category = "special3" },
+    { case_bits = "0x10", extension = "r4000allegrex", category = "cop0" },
+    { case_bits = "0x11", extension = "r4000allegrex", category = "cop1" },
+    { case_bits = "0x12", extension = "r4000allegrex", category = "cop2" },
+    { case_bits = "0x18", extension = "r4000allegrex", category = "vfpu0" },
+    { case_bits = "0x19", extension = "r4000allegrex", category = "vfpu1" },
+    { case_bits = "0x1B", extension = "r4000allegrex", category = "vfpu3" },
+    { case_bits = "0x34", extension = "r4000allegrex", category = "vfpu4" },
+    { case_bits = "0x35", extension = "r4000allegrex", category = "lvl" },
+    { case_bits = "0x37", extension = "r4000allegrex", category = "vfpu5" },
+    { case_bits = "0x3C", extension = "r4000allegrex", category = "vfpu6" },
+    { case_bits = "0x3D", extension = "r4000allegrex", category = "quadlr" },
+    { case_bits = "0x3F", extension = "r4000allegrex", category = "vfpu7" },
+    { case_bits = "_", extension = "core", category = "normal" },
+]
+
+[metadata.special]
+category = "special"
+opcode_category = "R4000ALLEGREX_SPECIAL"
+mask = "function"
+redirects = [
+    { case_bits = "0x02", extension = "r4000allegrex", category = "special_rs" },
+    { case_bits = "0x06", extension = "r4000allegrex", category = "special_sa" },
+    { case_bits = "_", extension = "core", category = "special" },
+]
+
+[metadata.special_rs]
+category = "special_rs"
+opcode_category = "R4000ALLEGREX_SPECIAL_RS"
+mask = "rs"
+redirects = [
+]
+
+[metadata.special_sa]
+category = "special_sa"
+opcode_category = "R4000ALLEGREX_SPECIAL_SA"
+mask = "sa"
+redirects = [
+]
+
+[metadata.regimm]
+category = "regimm"
+opcode_category = "R4000ALLEGREX_REGIMM"
+mask = "rt"
+redirects = [
+    { case_bits = "_", extension = "core", category = "regimm" },
+]
+
+[metadata.special2]
+category = "special2"
+opcode_category = "R4000ALLEGREX_SPECIAL2"
+mask = "function"
+redirects = [
+]
+
+[metadata.special3]
+category = "special3"
+opcode_category = "R4000ALLEGREX_SPECIAL3"
+mask = "function"
+redirects = [
+    { case_bits = "0x20", extension = "r4000allegrex", category = "special3_bshfl" },
+]
+
+[metadata.special3_bshfl]
+category = "special3_bshfl"
+opcode_category = "R4000ALLEGREX_SPECIAL3_BSHFL"
+mask = "sa"
+redirects = [
+]
+
+[metadata.cop0]
+category = "cop0"
+opcode_category = "R4000ALLEGREX_COP0"
+mask = "fmt"
+redirects = [
+    { case_bits = "0x08", extension = "r4000allegrex", category = "cop0_bc0" },
+    { case_bits = "0x10", extension = "r4000allegrex", category = "cop0_tlb" },
+    { case_bits = "_", extension = "core", category = "cop0" },
+]
+
+[metadata.cop0_bc0]
+category = "cop0_bc0"
+opcode_category = "R4000ALLEGREX_COP0_BC0"
+mask = "bc_fmt"
+redirects = [
+    { case_bits = "_", extension = "core", category = "cop0_bc0" },
+]
+
+[metadata.cop0_tlb]
+category = "cop0_tlb"
+opcode_category = "R4000ALLEGREX_COP0_TLB"
+mask = "function"
+redirects = [
+    { case_bits = "_", extension = "core", category = "cop0_tlb" },
+]
+
+[metadata.cop1]
+category = "cop1"
+opcode_category = "R4000ALLEGREX_COP1"
+mask = "fmt"
+redirects = [
+    { case_bits = "0x08", extension = "r4000allegrex", category = "cop1_bc1" },
+    { case_bits = "0x10", extension = "r4000allegrex", category = "cop1_fpu_s" },
+    { case_bits = "0x14", extension = "r4000allegrex", category = "cop1_fpu_w" },
+    { case_bits = "_", extension = "core", category = "cop1" },
+]
+
+[metadata.cop1_bc1]
+category = "cop1_bc1"
+opcode_category = "R4000ALLEGREX_COP1_BC1"
+mask = "bc_fmt"
+redirects = [
+    { case_bits = "_", extension = "core", category = "cop1_bc1" },
+]
+
+[metadata.cop1_fpu_s]
+category = "cop1_fpu_s"
+opcode_category = "R4000ALLEGREX_COP1_FPUS"
+mask = "function"
+redirects = [
+    { case_bits = "_", extension = "core", category = "cop1_fpu_s" },
+]
+
+[metadata.cop1_fpu_w]
+category = "cop1_fpu_w"
+opcode_category = "R4000ALLEGREX_COP1_FPUW"
+mask = "function"
+redirects = [
+    { case_bits = "_", extension = "core", category = "cop1_fpu_w" },
+]
+
+[metadata.cop2]
+category = "cop2"
+opcode_category = "R4000ALLEGREX_COP2"
+mask = "fmt"
+redirects = [
+    { case_bits = "0x08", extension = "r4000allegrex", category = "cop2_bc2" },
+    { case_bits = "0x03", extension = "r4000allegrex", category = "cop2_mfhc2" },
+    { case_bits = "0x07", extension = "r4000allegrex", category = "cop2_mthc2" },
+    { case_bits = "_", extension = "core", category = "cop2" },
+]
+
+[metadata.cop2_bc2]
+category = "cop2_bc2"
+opcode_category = "R4000ALLEGREX_COP2_BC2"
+mask = "r4000allegrex_bc2_fmt"
+redirects = [
+]
+
+[metadata.cop2_mfhc2]
+category = "cop2_mfhc2"
+opcode_category = "R4000ALLEGREX_COP2_MFHC2"
+mask = "r4000allegrex_mxhc2"
+redirects = [
+    { case_bits = "0x01", extension = "r4000allegrex", category = "cop2_mfhc2_p" },
+]
+
+[metadata.cop2_mfhc2_p]
+category = "cop2_mfhc2_p"
+opcode_category = "R4000ALLEGREX_COP2_MFHC2_P"
+mask = "r4000allegrex_mfhc2_p_fmt"
+redirects = [
+    { case_bits = "0x07", extension = "r4000allegrex", category = "cop2_mfhc2_p_s" },
+]
+
+[metadata.cop2_mfhc2_p_s]
+category = "cop2_mfhc2_p_s"
+opcode_category = "R4000ALLEGREX_COP2_MFHC2_P_S"
+mask = "r4000allegrex_mfhc2_p_s_fmt"
+redirects = [
+]
+
+[metadata.cop2_mthc2]
+category = "cop2_mthc2"
+opcode_category = "R4000ALLEGREX_COP2_MTHC2"
+mask = "r4000allegrex_mxhc2"
+redirects = [
+]
+
+[metadata.vfpu0]
+category = "vfpu0"
+opcode_category = "R4000ALLEGREX_VFPU0"
+mask = "r4000allegrex_vfpu0_fmt"
+redirects = [
+]
+
+[metadata.vfpu1]
+category = "vfpu1"
+opcode_category = "R4000ALLEGREX_VFPU1"
+mask = "r4000allegrex_vfpu0_fmt"
+redirects = [
+]
+
+[metadata.vfpu3]
+category = "vfpu3"
+opcode_category = "R4000ALLEGREX_VFPU3"
+mask = "r4000allegrex_vfpu0_fmt"
+redirects = [
+]
+
+[metadata.vfpu4]
+category = "vfpu4"
+opcode_category = "R4000ALLEGREX_VFPU4"
+mask = "r4000allegrex_vfpu4_fmt"
+redirects = [
+    { case_bits = "0x00000", extension = "r4000allegrex", category = "vfpu4_fmt0" },
+    { case_bits = "0x00001", extension = "r4000allegrex", category = "vfpu4_fmt0" },
+    { case_bits = "0x00100", extension = "r4000allegrex", category = "vfpu4_fmt0" },
+    { case_bits = "0x00101", extension = "r4000allegrex", category = "vfpu4_fmt0" },
+    { case_bits = "0x40000", extension = "r4000allegrex", category = "vfpu4_fmt2" },
+    { case_bits = "0x40001", extension = "r4000allegrex", category = "vfpu4_fmt2" },
+    { case_bits = "0x40100", extension = "r4000allegrex", category = "vfpu4_fmt2" },
+    { case_bits = "0x40101", extension = "r4000allegrex", category = "vfpu4_fmt2" },
+]
+
+[metadata.vfpu4_fmt0]
+category = "vfpu4_fmt0"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT0"
+mask = "r4000allegrex_vfpu4_fmt0_fmt"
+redirects = [
+    { case_bits = "0x0", extension = "r4000allegrex", category = "vfpu4_fmt0_fmt0" },
+    { case_bits = "0x2", extension = "r4000allegrex", category = "vfpu4_fmt0_fmt2" },
+    { case_bits = "0x3", extension = "r4000allegrex", category = "vfpu4_fmt0_fmt3" },
+    { case_bits = "0x4", extension = "r4000allegrex", category = "vfpu4_fmt0_rnd" },
+    { case_bits = "0x6", extension = "r4000allegrex", category = "vfpu4_fmt0_cvtflt" },
+    { case_bits = "0x7", extension = "r4000allegrex", category = "vfpu4_fmt0_cvtint" },
+    { case_bits = "0x8", extension = "r4000allegrex", category = "vfpu4_fmt0_fmt8" },
+    { case_bits = "0x9", extension = "r4000allegrex", category = "vfpu4_fmt0_fmt9" },
+    { case_bits = "0xA", extension = "r4000allegrex", category = "vfpu4_fmt0_control" },
+    { case_bits = "0xB", extension = "r4000allegrex", category = "vfpu4_fmt0_color" },
+    { case_bits = "0xC", extension = "r4000allegrex", category = "vfpu4_fmt0_cst" },
+    { case_bits = "0xD", extension = "r4000allegrex", category = "vfpu4_fmt0_cst" },
+    { case_bits = "0xE", extension = "r4000allegrex", category = "vfpu4_fmt0_cst" },
+    { case_bits = "0xF", extension = "r4000allegrex", category = "vfpu4_fmt0_cst" },
+]
+
+[metadata.vfpu4_fmt0_fmt0]
+category = "vfpu4_fmt0_fmt0"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT0_FMT0"
+mask = "r4000allegrex_vfpu4_fmt0_fmt0_fmt"
+redirects = [
+]
+
+[metadata.vfpu4_fmt0_fmt2]
+category = "vfpu4_fmt0_fmt2"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT0_FMT2"
+mask = "r4000allegrex_vfpu4_fmt0_fmt0_fmt"
+redirects = [
+]
+
+[metadata.vfpu4_fmt0_fmt3]
+category = "vfpu4_fmt0_fmt3"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT0_FMT3"
+mask = "r4000allegrex_vfpu4_fmt0_fmt0_fmt"
+redirects = [
+]
+
+[metadata.vfpu4_fmt0_rnd]
+category = "vfpu4_fmt0_rnd"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT0_RND"
+mask = "r4000allegrex_vfpu4_fmt0_fmt0_fmt"
+redirects = [
+]
+
+[metadata.vfpu4_fmt0_cvtflt]
+category = "vfpu4_fmt0_cvtflt"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT0_CVTFLT"
+mask = "r4000allegrex_vfpu4_fmt0_fmt0_fmt"
+redirects = [
+]
+
+[metadata.vfpu4_fmt0_cvtint]
+category = "vfpu4_fmt0_cvtint"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT0_CVTINT"
+mask = "r4000allegrex_vfpu4_fmt0_fmt0_fmt"
+redirects = [
+]
+
+[metadata.vfpu4_fmt0_fmt8]
+category = "vfpu4_fmt0_fmt8"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT0_FMT8"
+mask = "r4000allegrex_vfpu4_fmt0_fmt0_fmt"
+redirects = [
+]
+
+[metadata.vfpu4_fmt0_fmt9]
+category = "vfpu4_fmt0_fmt9"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT0_FMT9"
+mask = "r4000allegrex_vfpu4_fmt0_fmt0_fmt"
+redirects = [
+]
+
+[metadata.vfpu4_fmt0_control]
+category = "vfpu4_fmt0_control"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT0_CONTROL"
+mask = "r4000allegrex_vfpu4_fmt0_fmt0_fmt"
+redirects = [
+]
+
+[metadata.vfpu4_fmt0_color]
+category = "vfpu4_fmt0_color"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT0_COLOR"
+mask = "r4000allegrex_vfpu4_fmt0_fmt0_fmt"
+redirects = [
+]
+
+[metadata.vfpu4_fmt0_cst]
+category = "vfpu4_fmt0_cst"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT0_CST"
+mask = "r4000allegrex_tp"
+redirects = [
+]
+
+[metadata.vfpu4_fmt2]
+category = "vfpu4_fmt2"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT2"
+mask = "r4000allegrex_vfpu4_fmt2_fmt"
+redirects = [
+    { case_bits = "0x14000", extension = "r4000allegrex", category = "vfpu4_fmt2_cndmove" },
+    { case_bits = "0x14001", extension = "r4000allegrex", category = "vfpu4_fmt2_cndmove" },
+    { case_bits = "0x14100", extension = "r4000allegrex", category = "vfpu4_fmt2_cndmove" },
+    { case_bits = "0x14101", extension = "r4000allegrex", category = "vfpu4_fmt2_cndmove" },
+]
+
+[metadata.vfpu4_fmt2_cndmove]
+category = "vfpu4_fmt2_cndmove"
+opcode_category = "R4000ALLEGREX_VFPU4_FMT2_CNDMOVE"
+mask = "r4000allegrex_vfpu4_fmt2_cndmove_fmt"
+redirects = [
+]
+
+[metadata.lvl]
+category = "lvl"
+opcode_category = "R4000ALLEGREX_LVL"
+mask = "r4000allegrex_wb"
+redirects = [
+]
+
+[metadata.vfpu5]
+category = "vfpu5"
+opcode_category = "R4000ALLEGREX_VFPU5"
+mask = "r4000allegrex_vfpu5_fmt"
+redirects = [
+]
+
+[metadata.vfpu6]
+category = "vfpu6"
+opcode_category = "R4000ALLEGREX_VFPU6"
+mask = "r4000allegrex_vfpu6_fmt"
+redirects = [
+    { case_bits = "0x70000", extension = "r4000allegrex", category = "vfpu6_fmt7" },
+    { case_bits = "0x70001", extension = "r4000allegrex", category = "vfpu6_fmt7" },
+    { case_bits = "0x70100", extension = "r4000allegrex", category = "vfpu6_fmt7" },
+    { case_bits = "0x70101", extension = "r4000allegrex", category = "vfpu6_fmt7" },
+]
+
+[metadata.vfpu6_fmt7]
+category = "vfpu6_fmt7"
+opcode_category = "R4000ALLEGREX_VFPU6_FMT7"
+mask = "r4000allegrex_vfpu6_fmt7_fmt"
+redirects = [
+    { case_bits = "0x000", extension = "r4000allegrex", category = "vfpu6_fmt7_fmt0" },
+    { case_bits = "0x001", extension = "r4000allegrex", category = "vfpu6_fmt7_fmt0" },
+    { case_bits = "0x100", extension = "r4000allegrex", category = "vfpu6_fmt7_fmt0" },
+    { case_bits = "0x101", extension = "r4000allegrex", category = "vfpu6_fmt7_fmt0" },
+]
+
+[metadata.vfpu6_fmt7_fmt0]
+category = "vfpu6_fmt7_fmt0"
+opcode_category = "R4000ALLEGREX_VFPU6_FMT7_FMT0"
+mask = "r4000allegrex_vfpu6_fmt7_fmt0_fmt"
+redirects = [
+]
+
+[metadata.quadlr]
+category = "quadlr"
+opcode_category = "R4000ALLEGREX_QUADLR"
+mask = "r4000allegrex_wb"
+redirects = [
+]
+
+[metadata.vfpu7]
+category = "vfpu7"
+opcode_category = "R4000ALLEGREX_VFPU7"
+mask = "r4000allegrex_vfpu7_fmt"
+redirects = [
+]
+
+
 
 #####
 # r4000allegrex normal
@@ -4742,6 +5188,37 @@ operands = ["r4000allegrex_mq_vd"]
 instr_type = "R"
 
 #####
+# r4000allegrex quadlr
+#####
+
+#     31---------26-----------------------------------------------2-1-0
+#     | = QUADLR  |                                               |Z| |
+#     ------6------------------------------------------------------1---
+#     |---------------0---------------|---------------1---------------| lo
+#     |             SVL.Q             |             SVR.Q             |
+#     |-------------------------------|-------------------------------|
+
+[[opcodes.quadlr]]
+name = "svl.q"
+human_name = "Store Quad word Left from Vfpu"
+case_bits = "0x0"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vt_imm", "r4000allegrex_offset14_rs"]
+[opcodes.quadlr.extra_fields]
+instr_type = "I"
+reads_rs = true
+
+[[opcodes.quadlr]]
+name = "svr.q"
+human_name = "Store Quad word Right from Vfpu"
+case_bits = "0x1"
+isa_extension = "R4000ALLEGREX"
+operands = ["r4000allegrex_q_vt_imm", "r4000allegrex_offset14_rs"]
+[opcodes.quadlr.extra_fields]
+instr_type = "I"
+reads_rs = true
+
+#####
 # r4000allegrex vfpu7
 #####
 
@@ -4786,34 +5263,3 @@ isa_extension = "R4000ALLEGREX"
 operands = []
 [opcodes.vfpu7.extra_fields]
 instr_type = "UNKNOWN"
-
-#####
-# r4000allegrex quadlr
-#####
-
-#     31---------26-----------------------------------------------2-1-0
-#     | = QUADLR  |                                               |Z| |
-#     ------6------------------------------------------------------1---
-#     |---------------0---------------|---------------1---------------| lo
-#     |             SVL.Q             |             SVR.Q             |
-#     |-------------------------------|-------------------------------|
-
-[[opcodes.quadlr]]
-name = "svl.q"
-human_name = "Store Quad word Left from Vfpu"
-case_bits = "0x0"
-isa_extension = "R4000ALLEGREX"
-operands = ["r4000allegrex_q_vt_imm", "r4000allegrex_offset14_rs"]
-[opcodes.quadlr.extra_fields]
-instr_type = "I"
-reads_rs = true
-
-[[opcodes.quadlr]]
-name = "svr.q"
-human_name = "Store Quad word Right from Vfpu"
-case_bits = "0x1"
-isa_extension = "R4000ALLEGREX"
-operands = ["r4000allegrex_q_vt_imm", "r4000allegrex_offset14_rs"]
-[opcodes.quadlr.extra_fields]
-instr_type = "I"
-reads_rs = true

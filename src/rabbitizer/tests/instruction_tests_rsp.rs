@@ -3277,7 +3277,7 @@ fn check_rsp_instructions_removed() {
 #[test]
 fn check_rsp_instructions_invalid() {
     const ENTRIES: &[TestEntry] = &[
-        TestEntry::new_rsp_invalid(0x44444444, InstructionFlags::new_extension(IsaExtension::RSP), ".word       0x44444444                   /* INVALID / 00444444 <OpcodeCategory: RSP_COP1> */"),
+        TestEntry::new_rsp_invalid(0x44444444, InstructionFlags::new_extension(IsaExtension::RSP), ".word       0x44444444                   /* INVALID / 00044444 <OpcodeCategory: RSP_COP1> */"),
         TestEntry::new_rsp_invalid(0x77777777, InstructionFlags::new_extension(IsaExtension::RSP), ".word       0x77777777                   /* INVALID / 03777777 <OpcodeCategory: CORE_NORMAL> */"),
         TestEntry::new_rsp_invalid(0xEEEEEEEE, InstructionFlags::new_extension(IsaExtension::RSP), ".word       0xEEEEEEEE                   /* INVALID / 02EEEEEE <OpcodeCategory: CORE_NORMAL> */"),
     ];

@@ -3,6 +3,126 @@
 
 extension = "core"
 
+categories = [
+    "normal",
+    "special",
+    "regimm",
+    "cop0",
+    "cop0_bc0",
+    "cop0_tlb",
+    "cop1",
+    "cop1_bc1",
+    "cop1_fpu_s",
+    "cop1_fpu_d",
+    "cop1_fpu_w",
+    "cop1_fpu_l",
+    "cop2",
+]
+
+[metadata.normal]
+category = "normal"
+opcode_category = "CORE_NORMAL"
+mask = "opcode"
+redirects = [
+    { case_bits = "0x00", extension = "core", category = "special" },
+    { case_bits = "0x01", extension = "core", category = "regimm" },
+    { case_bits = "0x10", extension = "core", category = "cop0" },
+    { case_bits = "0x11", extension = "core", category = "cop1" },
+    { case_bits = "0x12", extension = "core", category = "cop2" },
+]
+
+[metadata.special]
+category = "special"
+opcode_category = "CORE_SPECIAL"
+mask = "function"
+redirects = [
+]
+
+[metadata.regimm]
+category = "regimm"
+opcode_category = "CORE_REGIMM"
+mask = "rt"
+redirects = [
+]
+
+[metadata.cop0]
+category = "cop0"
+opcode_category = "CORE_COP0"
+mask = "fmt"
+redirects = [
+    { case_bits = "0x08", extension = "core", category = "cop0_bc0" },
+    { case_bits = "0x10", extension = "core", category = "cop0_tlb" },
+]
+
+[metadata.cop0_bc0]
+category = "cop0_bc0"
+opcode_category = "CORE_COP0_BC0"
+mask = "bc_fmt"
+redirects = [
+]
+
+[metadata.cop0_tlb]
+category = "cop0_tlb"
+opcode_category = "CORE_COP0_TLB"
+mask = "function"
+redirects = [
+]
+
+[metadata.cop1]
+category = "cop1"
+opcode_category = "CORE_COP1"
+mask = "fmt"
+redirects = [
+    { case_bits = "0x08", extension = "core", category = "cop1_bc1" },
+    { case_bits = "0x10", extension = "core", category = "cop1_fpu_s" },
+    { case_bits = "0x11", extension = "core", category = "cop1_fpu_d" },
+    { case_bits = "0x14", extension = "core", category = "cop1_fpu_w" },
+    { case_bits = "0x15", extension = "core", category = "cop1_fpu_l" },
+]
+
+[metadata.cop1_bc1]
+category = "cop1_bc1"
+opcode_category = "CORE_COP1_BC1"
+mask = "bc_fmt"
+redirects = [
+]
+
+[metadata.cop1_fpu_s]
+category = "cop1_fpu_s"
+opcode_category = "CORE_COP1_FPUS"
+mask = "function"
+redirects = [
+]
+
+[metadata.cop1_fpu_d]
+category = "cop1_fpu_d"
+opcode_category = "CORE_COP1_FPUD"
+mask = "function"
+redirects = [
+]
+
+[metadata.cop1_fpu_w]
+category = "cop1_fpu_w"
+opcode_category = "CORE_COP1_FPUW"
+mask = "function"
+redirects = [
+]
+
+[metadata.cop1_fpu_l]
+category = "cop1_fpu_l"
+opcode_category = "CORE_COP1_FPUL"
+mask = "function"
+redirects = [
+]
+
+[metadata.cop2]
+category = "cop2"
+opcode_category = "CORE_COP2"
+mask = "fmt"
+redirects = [
+]
+
+
 
 #####
 # core normal

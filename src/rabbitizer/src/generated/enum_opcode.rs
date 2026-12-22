@@ -335,6 +335,58 @@ pub enum Opcode {
     core_cfc2,
     core_ctc2,
     #[cfg(feature = "RSP")]
+    rsp_lbv,
+    #[cfg(feature = "RSP")]
+    rsp_lsv,
+    #[cfg(feature = "RSP")]
+    rsp_llv,
+    #[cfg(feature = "RSP")]
+    rsp_ldv,
+    #[cfg(feature = "RSP")]
+    rsp_lqv,
+    #[cfg(feature = "RSP")]
+    rsp_lrv,
+    #[cfg(feature = "RSP")]
+    rsp_lpv,
+    #[cfg(feature = "RSP")]
+    rsp_luv,
+    #[cfg(feature = "RSP")]
+    rsp_lhv,
+    #[cfg(feature = "RSP")]
+    rsp_lfv,
+    #[cfg(feature = "RspViceMsp")]
+    rsp_lwv,
+    #[cfg(feature = "RSP")]
+    rsp_ltv,
+    #[cfg(feature = "RSP")]
+    rsp_sbv,
+    #[cfg(feature = "RSP")]
+    rsp_ssv,
+    #[cfg(feature = "RSP")]
+    rsp_slv,
+    #[cfg(feature = "RSP")]
+    rsp_sdv,
+    #[cfg(feature = "RSP")]
+    rsp_sqv,
+    #[cfg(feature = "RSP")]
+    rsp_srv,
+    #[cfg(feature = "RSP")]
+    rsp_spv,
+    #[cfg(feature = "RSP")]
+    rsp_suv,
+    #[cfg(feature = "RSP")]
+    rsp_shv,
+    #[cfg(feature = "RSP")]
+    rsp_sfv,
+    #[cfg(feature = "RSP")]
+    rsp_swv,
+    #[cfg(feature = "RSP")]
+    rsp_stv,
+    #[cfg(feature = "RSP")]
+    rsp_mfc0,
+    #[cfg(feature = "RSP")]
+    rsp_mtc0,
+    #[cfg(feature = "RSP")]
     rsp_mfc2,
     #[cfg(feature = "RSP")]
     rsp_mtc2,
@@ -470,58 +522,6 @@ pub enum Opcode {
     rsp_vinsn,
     #[cfg(feature = "RspViceMsp")]
     rsp_vnull,
-    #[cfg(feature = "RSP")]
-    rsp_lbv,
-    #[cfg(feature = "RSP")]
-    rsp_lsv,
-    #[cfg(feature = "RSP")]
-    rsp_llv,
-    #[cfg(feature = "RSP")]
-    rsp_ldv,
-    #[cfg(feature = "RSP")]
-    rsp_lqv,
-    #[cfg(feature = "RSP")]
-    rsp_lrv,
-    #[cfg(feature = "RSP")]
-    rsp_lpv,
-    #[cfg(feature = "RSP")]
-    rsp_luv,
-    #[cfg(feature = "RSP")]
-    rsp_lhv,
-    #[cfg(feature = "RSP")]
-    rsp_lfv,
-    #[cfg(feature = "RspViceMsp")]
-    rsp_lwv,
-    #[cfg(feature = "RSP")]
-    rsp_ltv,
-    #[cfg(feature = "RSP")]
-    rsp_sbv,
-    #[cfg(feature = "RSP")]
-    rsp_ssv,
-    #[cfg(feature = "RSP")]
-    rsp_slv,
-    #[cfg(feature = "RSP")]
-    rsp_sdv,
-    #[cfg(feature = "RSP")]
-    rsp_sqv,
-    #[cfg(feature = "RSP")]
-    rsp_srv,
-    #[cfg(feature = "RSP")]
-    rsp_spv,
-    #[cfg(feature = "RSP")]
-    rsp_suv,
-    #[cfg(feature = "RSP")]
-    rsp_shv,
-    #[cfg(feature = "RSP")]
-    rsp_sfv,
-    #[cfg(feature = "RSP")]
-    rsp_swv,
-    #[cfg(feature = "RSP")]
-    rsp_stv,
-    #[cfg(feature = "RSP")]
-    rsp_mfc0,
-    #[cfg(feature = "RSP")]
-    rsp_mtc0,
     #[cfg(feature = "R3000GTE")]
     r3000gte_rtps,
     #[cfg(feature = "R3000GTE")]
@@ -1149,15 +1149,15 @@ pub enum Opcode {
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vmone_q,
     #[cfg(feature = "R4000ALLEGREX")]
+    r4000allegrex_svl_q,
+    #[cfg(feature = "R4000ALLEGREX")]
+    r4000allegrex_svr_q,
+    #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vnop,
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vsync,
     #[cfg(feature = "R4000ALLEGREX")]
     r4000allegrex_vflush,
-    #[cfg(feature = "R4000ALLEGREX")]
-    r4000allegrex_svl_q,
-    #[cfg(feature = "R4000ALLEGREX")]
-    r4000allegrex_svr_q,
     #[cfg(feature = "R5900EE")]
     r5900ee_lq,
     #[cfg(feature = "R5900EE")]
@@ -1178,212 +1178,6 @@ pub enum Opcode {
     r5900ee_mtsab,
     #[cfg(feature = "R5900EE")]
     r5900ee_mtsah,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_madd,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_maddu,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_plzcw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_mfhi1,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_mthi1,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_mflo1,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_mtlo1,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_mult1,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_multu1,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_div1,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_divu1,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_madd1,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_maddu1,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psllh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psrlh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psrah,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psllw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psrlw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psraw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_paddw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psubw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pcgtw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmaxw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_paddh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psubh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pcgth,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmaxh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_paddb,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psubb,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pcgtb,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_paddsw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psubsw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pextlw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_ppacw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_paddsh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psubsh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pextlh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_ppach,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_paddsb,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psubsb,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pextlb,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_ppacb,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pext5,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_ppac5,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pabsw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pceqw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pminw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_padsbh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pabsh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pceqh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pminh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pceqb,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_padduw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psubuw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pextuw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_padduh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psubuh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pextuh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_paddub,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psubub,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pextub,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_qfsrv,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmaddw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psllvw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psrlvw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmsubw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmfhi,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmflo,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pinth,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmultw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pdivw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pcpyld,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmaddh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_phmadh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pand,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pxor,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmsubh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_phmsbh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pexeh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_prevh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmulth,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pdivbw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pexew,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_prot3w,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmadduw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_psravw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmthi,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmtlo,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pinteh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmultuw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pdivuw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pcpyud,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_por,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pnor,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pexch,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pcpyh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pexcw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmfhl_lw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmfhl_uw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmfhl_slw,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmfhl_lh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmfhl_sh,
-    #[cfg(feature = "R5900EE")]
-    r5900ee_pmthl_lw,
     #[cfg(feature = "R5900EE")]
     r5900ee_ei,
     #[cfg(feature = "R5900EE")]
@@ -1690,4 +1484,210 @@ pub enum Opcode {
     r5900ee_viswr_y,
     #[cfg(feature = "R5900EE")]
     r5900ee_viswr_x,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_madd,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_maddu,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_plzcw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_mfhi1,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_mthi1,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_mflo1,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_mtlo1,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_mult1,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_multu1,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_div1,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_divu1,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_madd1,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_maddu1,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psllh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psrlh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psrah,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psllw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psrlw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psraw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_paddw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psubw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pcgtw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmaxw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_paddh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psubh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pcgth,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmaxh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_paddb,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psubb,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pcgtb,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_paddsw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psubsw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pextlw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_ppacw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_paddsh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psubsh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pextlh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_ppach,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_paddsb,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psubsb,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pextlb,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_ppacb,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pext5,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_ppac5,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pabsw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pceqw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pminw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_padsbh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pabsh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pceqh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pminh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pceqb,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_padduw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psubuw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pextuw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_padduh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psubuh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pextuh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_paddub,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psubub,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pextub,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_qfsrv,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmaddw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psllvw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psrlvw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmsubw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmfhi,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmflo,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pinth,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmultw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pdivw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pcpyld,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmaddh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_phmadh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pand,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pxor,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmsubh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_phmsbh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pexeh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_prevh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmulth,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pdivbw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pexew,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_prot3w,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmadduw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_psravw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmthi,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmtlo,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pinteh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmultuw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pdivuw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pcpyud,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_por,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pnor,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pexch,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pcpyh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pexcw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmfhl_lw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmfhl_uw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmfhl_slw,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmfhl_lh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmfhl_sh,
+    #[cfg(feature = "R5900EE")]
+    r5900ee_pmthl_lw,
 }

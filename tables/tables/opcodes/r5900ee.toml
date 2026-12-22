@@ -3,6 +3,215 @@
 
 extension = "r5900ee"
 
+categories = [
+    "normal",
+    "special",
+    "regimm",
+    "cop0",
+    "cop0_tlb",
+    "cop1",
+    "cop1_fpu_s",
+    "cop2",
+    "cop2_ni",
+    "cop2_i",
+    "cop2_bc2",
+    "cop2_special1",
+    "cop2_special2",
+    "cop2_viwr",
+    "mmi",
+    "mmi_0",
+    "mmi_1",
+    "mmi_2",
+    "mmi_3",
+    "mmi_pmfhl",
+    "mmi_pmthl",
+]
+
+[metadata.normal]
+category = "normal"
+opcode_category = "R5900EE_NORMAL"
+mask = "opcode"
+redirects = [
+    { case_bits = "0x00", extension = "r5900ee", category = "special" },
+    { case_bits = "0x01", extension = "r5900ee", category = "regimm" },
+    { case_bits = "0x10", extension = "r5900ee", category = "cop0" },
+    { case_bits = "0x11", extension = "r5900ee", category = "cop1" },
+    { case_bits = "0x12", extension = "r5900ee", category = "cop2" },
+    { case_bits = "0x1C", extension = "r5900ee", category = "mmi" },
+    { case_bits = "_", extension = "core", category = "normal" },
+]
+
+[metadata.special]
+category = "special"
+opcode_category = "R5900EE_SPECIAL"
+mask = "function"
+redirects = [
+    { case_bits = "_", extension = "core", category = "special" },
+]
+
+[metadata.regimm]
+category = "regimm"
+opcode_category = "R5900EE_REGIMM"
+mask = "rt"
+redirects = [
+    { case_bits = "_", extension = "core", category = "regimm" },
+]
+
+[metadata.cop0]
+category = "cop0"
+opcode_category = "R5900EE_COP0"
+mask = "fmt"
+redirects = [
+    { case_bits = "0x8", extension = "core", category = "cop0_bc0" },
+    { case_bits = "0x10", extension = "r5900ee", category = "cop0_tlb" },
+    { case_bits = "_", extension = "core", category = "cop0" },
+]
+
+[metadata.cop0_tlb]
+category = "cop0_tlb"
+opcode_category = "R5900EE_COP0_TLB"
+mask = "function"
+redirects = [
+    { case_bits = "_", extension = "core", category = "cop0_tlb" },
+]
+
+[metadata.cop1]
+category = "cop1"
+opcode_category = "R5900EE_COP1"
+mask = "fmt"
+redirects = [
+    { case_bits = "0x8", extension = "core", category = "cop1_bc1" },
+    { case_bits = "0x10", extension = "r5900ee", category = "cop1_fpu_s" },
+    { case_bits = "0x11", extension = "core", category = "cop1_fpu_d" },
+    { case_bits = "0x14", extension = "core", category = "cop1_fpu_w" },
+    { case_bits = "0x15", extension = "core", category = "cop1_fpu_l" },
+    { case_bits = "_", extension = "core", category = "cop1" },
+]
+
+[metadata.cop1_fpu_s]
+category = "cop1_fpu_s"
+opcode_category = "R5900EE_COP1_FPUS"
+mask = "function"
+redirects = [
+    { case_bits = "_", extension = "core", category = "cop1_fpu_s" },
+]
+
+[metadata.cop2]
+category = "cop2"
+opcode_category = "R5900EE_COP2"
+mask = "r5900ee_cop2_discriminant"
+redirects = [
+    { case_bits = "0x0000000", extension = "r5900ee", category = "cop2_ni" },
+    { case_bits = "0x0000001", extension = "r5900ee", category = "cop2_i" },
+    { case_bits = "0x2000000", extension = "r5900ee", category = "cop2_special1" },
+    { case_bits = "0x2000001", extension = "r5900ee", category = "cop2_special1" },
+]
+
+[metadata.cop2_ni]
+category = "cop2_ni"
+opcode_category = "R5900EE_COP2_NI"
+mask = "r5900ee_cop2_ini_fmt"
+redirects = [
+    { case_bits = "0x08", extension = "r5900ee", category = "cop2_bc2" },
+]
+
+[metadata.cop2_i]
+category = "cop2_i"
+opcode_category = "R5900EE_COP2_I"
+mask = "r5900ee_cop2_ini_fmt"
+redirects = [
+    { case_bits = "0x08", extension = "r5900ee", category = "cop2_bc2" },
+]
+
+[metadata.cop2_bc2]
+category = "cop2_bc2"
+opcode_category = "R5900EE_COP2_BC2"
+mask = "bc_fmt"
+redirects = [
+]
+
+[metadata.cop2_special1]
+category = "cop2_special1"
+opcode_category = "R5900EE_COP2_SPECIAL1"
+mask = "function"
+redirects = [
+    { case_bits = "0x3C", extension = "r5900ee", category = "cop2_special2" },
+    { case_bits = "0x3D", extension = "r5900ee", category = "cop2_special2" },
+    { case_bits = "0x3E", extension = "r5900ee", category = "cop2_special2" },
+    { case_bits = "0x3F", extension = "r5900ee", category = "cop2_special2" },
+]
+
+[metadata.cop2_special2]
+category = "cop2_special2"
+opcode_category = "R5900EE_COP2_SPECIAL2"
+mask = "r5900ee_fhi_flo"
+redirects = [
+    { case_bits = "0x3C2", extension = "r5900ee", category = "cop2_viwr" },
+    { case_bits = "0x3C3", extension = "r5900ee", category = "cop2_viwr" },
+]
+
+[metadata.cop2_viwr]
+category = "cop2_viwr"
+opcode_category = "R5900EE_COP2_VIWR"
+mask = "r5900ee_viwr_fhilo"
+redirects = [
+]
+
+[metadata.mmi]
+category = "mmi"
+opcode_category = "R5900EE_MMI"
+mask = "function"
+redirects = [
+    { case_bits = "0x08", extension = "r5900ee", category = "mmi_0" },
+    { case_bits = "0x09", extension = "r5900ee", category = "mmi_2" },
+    { case_bits = "0x28", extension = "r5900ee", category = "mmi_1" },
+    { case_bits = "0x29", extension = "r5900ee", category = "mmi_3" },
+    { case_bits = "0x30", extension = "r5900ee", category = "mmi_pmfhl" },
+    { case_bits = "0x31", extension = "r5900ee", category = "mmi_pmthl" },
+]
+
+[metadata.mmi_0]
+category = "mmi_0"
+opcode_category = "R5900EE_MMI_0"
+mask = "r5900ee_mmi_function"
+redirects = [
+]
+
+[metadata.mmi_1]
+category = "mmi_1"
+opcode_category = "R5900EE_MMI_1"
+mask = "r5900ee_mmi_function"
+redirects = [
+]
+
+[metadata.mmi_2]
+category = "mmi_2"
+opcode_category = "R5900EE_MMI_2"
+mask = "r5900ee_mmi_function"
+redirects = [
+]
+
+[metadata.mmi_3]
+category = "mmi_3"
+opcode_category = "R5900EE_MMI_3"
+mask = "r5900ee_mmi_function"
+redirects = [
+]
+
+[metadata.mmi_pmfhl]
+category = "mmi_pmfhl"
+opcode_category = "R5900EE_MMI_PMFHL"
+mask = "r5900ee_mmi_function"
+redirects = [
+]
+
+[metadata.mmi_pmthl]
+category = "mmi_pmthl"
+opcode_category = "R5900EE_MMI_PMTHL"
+mask = "r5900ee_mmi_function"
+redirects = [
+]
+
 
 #####
 # r5900ee normal
@@ -166,1221 +375,6 @@ isa_extension = "R5900EE"
 operands = ["core_rs", "core_imm_i16"]
 [opcodes.regimm.extra_fields]
 instr_type = "REGIMM"
-reads_rs = true
-
-#####
-# r5900ee mmi
-#####
-
-#     31---------26------------------------------------------5--------0
-#     | = MMI     |                                         | function|
-#     ------6----------------------------------------------------6-----
-#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
-# 000 | MADD  | MADDU | ---   | ---   | PLZCW | ---   | ---   | ---   |
-# 001 |  *1   |  *2   | ---   | ---   | ---   | ---   | ---   | ---   |
-# 010 | MFHI1 | MTHI1 | MFLO1 | MTLO1 | ---   | ---   | ---   | ---   |
-# 011 | MULT1 | MULTU1| DIV1  | DIVU1 | ---   | ---   | ---   | ---   |
-# 100 | MADD1 | MADDU1| ---   | ---   | ---   | ---   | ---   | ---   |
-# 101 |  *3   |  *4   | ---   | ---   | ---   | ---   | ---   | ---   |
-# 110 |  *5   |  *6   | ---   | ---   | PSLLH | ---   | PSRLH | PSRAH |
-# 111 | ---   | ---   | ---   | ---   | PSLLW | ---   | PSRLW | PSRAW |
-#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
-#      *1 = MMI0 list
-#      *2 = MMI2 list
-#      *3 = MMI1 list
-#      *4 = MMI3 list
-#      *5 = PMFHL list
-#      *6 = PMTHL list
-
-[[opcodes.mmi]]
-name = "madd"
-human_name = "Multiply-ADD word"
-case_bits = "0x00"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi]]
-name = "maddu"
-human_name = "Multiply-ADD Unsigned word"
-case_bits = "0x01"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi]]
-name = "plzcw"
-human_name = "Parallel Leading Zero or one Count Word"
-case_bits = "0x04"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-reads_rs = true
-
-[[opcodes.mmi]]
-name = "mfhi1"
-human_name = "Move From HI1 register"
-case_bits = "0x10"
-isa_extension = "R5900EE"
-operands = ["core_rd"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-
-[[opcodes.mmi]]
-name = "mthi1"
-human_name = "Move To HI1 register"
-case_bits = "0x11"
-isa_extension = "R5900EE"
-operands = ["core_rs"]
-[opcodes.mmi.extra_fields]
-reads_rs = true
-
-[[opcodes.mmi]]
-name = "mflo1"
-human_name = "Move From LO1 register"
-case_bits = "0x12"
-isa_extension = "R5900EE"
-operands = ["core_rd"]
-[opcodes.mmi.extra_fields]
-reads_rd = true
-
-[[opcodes.mmi]]
-name = "mtlo1"
-human_name = "Move To LO1 register"
-case_bits = "0x13"
-isa_extension = "R5900EE"
-operands = ["core_rs"]
-[opcodes.mmi.extra_fields]
-reads_rs = true
-
-[[opcodes.mmi]]
-name = "mult1"
-human_name = "MULTiply word pipeline 1"
-case_bits = "0x18"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi]]
-name = "multu1"
-human_name = "MULTiply Unsigned word pipeline 1"
-case_bits = "0x19"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi]]
-name = "div1"
-human_name = "DIVide word pipeline 1"
-case_bits = "0x1A"
-isa_extension = "R5900EE"
-operands = ["core_zero", "core_rs", "core_rt"]
-[opcodes.mmi.extra_fields]
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi]]
-name = "divu1"
-human_name = "DIVide Unsigned word pipeline 1"
-case_bits = "0x1B"
-isa_extension = "R5900EE"
-operands = ["core_zero", "core_rs", "core_rt"]
-[opcodes.mmi.extra_fields]
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi]]
-name = "madd1"
-human_name = "Multiply-ADD word pipeline 1"
-case_bits = "0x20"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi]]
-name = "maddu1"
-human_name = "Multiply-ADD Unsigned word pipeline 1"
-case_bits = "0x21"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi]]
-name = "psllh"
-human_name = "Parallel Shift Left Logical Halfword"
-case_bits = "0x34"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt", "core_sa"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-[[opcodes.mmi]]
-name = "psrlh"
-human_name = "Parallel Shift Right Logical Halfword"
-case_bits = "0x36"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt", "core_sa"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-[[opcodes.mmi]]
-name = "psrah"
-human_name = "Parallel Shift Right Arithmetic Halfword"
-case_bits = "0x37"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt", "core_sa"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-[[opcodes.mmi]]
-name = "psllw"
-human_name = "Parallel Shift Left Logical Word"
-case_bits = "0x3C"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt", "core_sa"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-[[opcodes.mmi]]
-name = "psrlw"
-human_name = "Parallel Shift Right Logical Word"
-case_bits = "0x3E"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt", "core_sa"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-[[opcodes.mmi]]
-name = "psraw"
-human_name = "Parallel Shift Right Arithmetic Word"
-case_bits = "0x3F"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt", "core_sa"]
-[opcodes.mmi.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-#####
-# r5900ee mmi_0
-#####
-
-#     31---------26------------------------------10--------6-5--------0
-#     |          |                              |function  |   MMI0   |
-#     ------6----------------------------------------------------6-----
-#     |---00--|---01--|---10--|---11--| lo
-# 000 |PADDW  | PSUBW | PCGTW | PMAXW |
-# 001 |PADDH  | PSUBH | PCGTH | PMAXH |
-# 010 |PADDB  | PSUBB | PCGTB | ---   |
-# 011 | ---   | ---   | ---   | ---   |
-# 100 |PADDSW |PSUBSW |PEXTLW | PPACW |
-# 101 |PADDSH |PSUBSH |PEXTLH | PPACH |
-# 110 |PADDSB |PSUBSB |PEXTLB | PPACB |
-# 111 | ---   | ---   | PEXT5 | PPAC5 |
-#  hi |-------|-------|-------|-------|
-
-[[opcodes.mmi_0]]
-name = "paddw"
-human_name = "Parallel ADD Word"
-case_bits = "0x00"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "psubw"
-human_name = "Parallel SUBtract Word"
-case_bits = "0x01"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "pcgtw"
-human_name = "Parallel Compare for Greater Than Word"
-case_bits = "0x02"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "pmaxw"
-human_name = "Parallel MAXimum Word"
-case_bits = "0x03"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "paddh"
-human_name = "Parallel ADD Halfword"
-case_bits = "0x04"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "psubh"
-human_name = "Parallel SUBtract Halfword"
-case_bits = "0x05"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "pcgth"
-human_name = "Parallel Compare for Greater Than Halfword"
-case_bits = "0x06"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "pmaxh"
-human_name = "Parallel MAXimum Halfword"
-case_bits = "0x07"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "paddb"
-human_name = "Parallel ADD Byte"
-case_bits = "0x08"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "psubb"
-human_name = "Parallel SUBtract Byte"
-case_bits = "0x09"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "pcgtb"
-human_name = "Parallel Compare for Greater Than Byte"
-case_bits = "0x0A"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "paddsw"
-human_name = "Parallel ADD with Signed saturation Word"
-case_bits = "0x10"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "psubsw"
-human_name = "Parallel SUBtract with Signed saturation Word"
-case_bits = "0x11"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "pextlw"
-human_name = "Parallel EXTend Lower from Word"
-case_bits = "0x12"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "ppacw"
-human_name = "Parallel PACk to Word"
-case_bits = "0x13"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "paddsh"
-human_name = "Parallel ADD with Signed saturation Halfword"
-case_bits = "0x14"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "psubsh"
-human_name = "Parallel SUBtract with Signed saturation Halfword"
-case_bits = "0x15"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "pextlh"
-human_name = "Parallel EXTend Lower from Halfword"
-case_bits = "0x16"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "ppach"
-human_name = "Parallel PACk to Halfword"
-case_bits = "0x17"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "paddsb"
-human_name = "Parallel ADD with Signed saturation Bytes"
-case_bits = "0x18"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "psubsb"
-human_name = "Parallel SUBtract with Signed saturation Bytes"
-case_bits = "0x19"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "pextlb"
-human_name = "Parallel EXTend Lower from Bytes"
-case_bits = "0x1A"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "ppacb"
-human_name = "Parallel PACk to Bytes"
-case_bits = "0x1B"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "pext5"
-human_name = "Parallel EXTend from 5-bits"
-case_bits = "0x1E"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-[[opcodes.mmi_0]]
-name = "ppac5"
-human_name = "Parallel PACk to 5-bits"
-case_bits = "0x1F"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt"]
-[opcodes.mmi_0.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-#####
-# r5900ee mmi_1
-#####
-
-#     31---------26------------------------------------------5--------0
-#     |           |                               |function  |  MMI1  |
-#     ------6----------------------------------------------------6-----
-#     |---00--|---01--|---10--|---11--| lo
-# 000 | ---   | PABSW | PCEQW | PMINW |
-# 001 |PADSBH | PABSH | PCEQH | PMINH |
-# 010 | ---   | ---   | PCEQB | ---   |
-# 011 | ---   | ---   | ---   | ---   |
-# 100 |PADDUW |PSUBUW |PEXTUW | ---   |
-# 101 |PADDUH |PSUBUH |PEXTUH | ---   |
-# 110 |PADDUB |PSUBUB |PEXTUB | QFSRV |
-# 111 | ---   | ---   | ---   | ---   |
-#  hi |-------|-------|-------|-------|
-
-[[opcodes.mmi_1]]
-name = "pabsw"
-human_name = "Parallel ABSolute Word"
-case_bits = "0x01"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "pceqw"
-human_name = "Parallel Compare for EQual Word"
-case_bits = "0x02"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "pminw"
-human_name = "Parallel MINimum Word"
-case_bits = "0x03"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "padsbh"
-human_name = "Parallel ADd/SuBtract Halfword"
-case_bits = "0x04"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "pabsh"
-human_name = "Parallel ABSolute Halfword"
-case_bits = "0x05"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "pceqh"
-human_name = "Parallel Compare for EQual Halfword"
-case_bits = "0x06"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "pminh"
-human_name = "Parallel MINimum Halfword"
-case_bits = "0x07"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "pceqb"
-human_name = "Parallel Compare for EQual Byte"
-case_bits = "0x0A"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "padduw"
-human_name = "Parallel ADD Unsigned saturation Word"
-case_bits = "0x10"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "psubuw"
-human_name = "Parallel SUBtract Unsigned saturation Word"
-case_bits = "0x11"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "pextuw"
-human_name = "Parallel EXTend Upper from Word"
-case_bits = "0x12"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "padduh"
-human_name = "Parallel ADD Unsigned saturation Halfword"
-case_bits = "0x14"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "psubuh"
-human_name = "Parallel SUBtract Unsigned saturation Halfword"
-case_bits = "0x15"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "pextuh"
-human_name = "Parallel EXTend Upper from Halfword"
-case_bits = "0x16"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "paddub"
-human_name = "Parallel ADD Unsigned saturation Byte"
-case_bits = "0x18"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-adds_registers = true
-
-[[opcodes.mmi_1]]
-name = "psubub"
-human_name = "Parallel SUBtract Unsigned saturation Byte"
-case_bits = "0x19"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "pextub"
-human_name = "Parallel EXTend Upper from Byte"
-case_bits = "0x1A"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_1]]
-name = "qfsrv"
-human_name = "Quadword Funnel Shift Right Variable"
-case_bits = "0x1B"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_1.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-#####
-# r5900ee mmi_2
-#####
-
-#     31---------26------------------------------------------5--------0
-#     |           |                              |function   |  MMI2  |
-#     ------6----------------------------------------------------6-----
-#     |---00--|---01--|---10--|---11--| lo
-# 000 |PMADDW | ---   |PSLLVW |PSRLVW |
-# 001 |PMSUBW | ---   | ---   | ---   |
-# 010 |PMFHI  |PMFLO  |PINTH  | ---   |
-# 011 |PMULTW |PDIVW  |PCPYLD | ---   |
-# 100 |PMADDH |PHMADH | PAND  |  PXOR |
-# 101 |PMSUBH |PHMSBH | ---   | ---   |
-# 110 | ---   | ---   | PEXEH | PREVH |
-# 111 |PMULTH |PDIVBW | PEXEW |PROT3W |
-#  hi |-------|-------|-------|-------|
-
-[[opcodes.mmi_2]]
-name = "pmaddw"
-human_name = "Parallel Multiply-ADD Word"
-case_bits = "0x00"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "psllvw"
-human_name = "Parallel Shift Left Logical Variable Word"
-case_bits = "0x02"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt", "core_rs"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "psrlvw"
-human_name = "Parallel Shift Right Logical Variable Word"
-case_bits = "0x03"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt", "core_rs"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "pmsubw"
-human_name = "Parallel Multiply-SUBtract Word"
-case_bits = "0x04"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "pmfhi"
-human_name = "Parallel Move From HI register"
-case_bits = "0x08"
-isa_extension = "R5900EE"
-operands = ["core_rd"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-
-[[opcodes.mmi_2]]
-name = "pmflo"
-human_name = "Parallel Move From LO register"
-case_bits = "0x09"
-isa_extension = "R5900EE"
-operands = ["core_rd"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-
-[[opcodes.mmi_2]]
-name = "pinth"
-human_name = "Parallel INTerleave Halfword"
-case_bits = "0x0A"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "pmultw"
-human_name = "Parallel MULTiply Word"
-case_bits = "0x0C"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "pdivw"
-human_name = "Parallel DIVide Word"
-case_bits = "0x0D"
-isa_extension = "R5900EE"
-operands = ["core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "pcpyld"
-human_name = "Parallel CoPY Lower Doubleword"
-case_bits = "0x0E"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "pmaddh"
-human_name = "Parallel Multiply-ADD Halfword"
-case_bits = "0x10"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "phmadh"
-human_name = "Parallel Horizontal Multiply-ADd Halfword"
-case_bits = "0x11"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "pand"
-human_name = "Parallel AND"
-case_bits = "0x12"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "pxor"
-human_name = "Parallel eXclusive OR"
-case_bits = "0x13"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "pmsubh"
-human_name = "Parallel Multiply-SUBtract Halfword"
-case_bits = "0x14"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "phmsbh"
-human_name = "Parallel Horizontal Multiply-Subtract Halfword"
-case_bits = "0x15"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "pexeh"
-human_name = "Parallel EXchange Even Halfword"
-case_bits = "0x1A"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "prevh"
-human_name = "Parallel REVerse Halfword"
-case_bits = "0x1B"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "pmulth"
-human_name = "Parallel Multiply Halfword"
-case_bits = "0x1C"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "pdivbw"
-human_name = "Parallel DIVide Broadcast Word"
-case_bits = "0x1D"
-isa_extension = "R5900EE"
-operands = ["core_rs", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "pexew"
-human_name = "Parallel EXchange Even Word"
-case_bits = "0x1E"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-[[opcodes.mmi_2]]
-name = "prot3w"
-human_name = "Parallel ROTate 3 Words left"
-case_bits = "0x1F"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt"]
-[opcodes.mmi_2.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-#####
-# r5900ee mmi_3
-#####
-
-#     31---------26------------------------------------------5--------0
-#     |           |                               |function  |  MMI3  |
-#     ------6----------------------------------------------------6-----
-#     |---00--|---01--|---10--|---11--| lo
-# 000 |PMADDUW| ---   | ---   |PSRAVW |
-# 001 | ---   | ---   | ---   | ---   |
-# 010 |PMTHI  | PMTLO |PINTEH | ---   |
-# 011 |PMULTUW| PDIVUW|PCPYUD | ---   |
-# 100 | ---   | ---   |  POR  | PNOR  |
-# 101 | ---   | ---   | ---   | ---   |
-# 110 | ---   | ---   | PEXCH | PCPYH |
-# 111 | ---   | ---   | PEXCW | ---   |
-#  hi |-------|-------|-------|-------|
-
-[[opcodes.mmi_3]]
-name = "pmadduw"
-human_name = "Parallel Multiply-ADD Unsigned Word"
-case_bits = "0x00"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_3.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_3]]
-name = "psravw"
-human_name = "Parallel Shift Right Arithmetic Variable Word"
-case_bits = "0x03"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt", "core_rs"]
-[opcodes.mmi_3.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_3]]
-name = "pmthi"
-human_name = "Parallel Move To HI register"
-case_bits = "0x08"
-isa_extension = "R5900EE"
-operands = ["core_rs"]
-[opcodes.mmi_3.extra_fields]
-reads_rs = true
-
-[[opcodes.mmi_3]]
-name = "pmtlo"
-human_name = "Parallel Move To LO register"
-case_bits = "0x09"
-isa_extension = "R5900EE"
-operands = ["core_rs"]
-[opcodes.mmi_3.extra_fields]
-reads_rs = true
-
-[[opcodes.mmi_3]]
-name = "pinteh"
-human_name = "Parallel INTerleave Even Halfword"
-case_bits = "0x0A"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_3.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_3]]
-name = "pmultuw"
-human_name = "Parallel MULTiply Unsigned Word"
-case_bits = "0x0C"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_3.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_3]]
-name = "pdivuw"
-human_name = "Prallel DIVide Unsigned Word"
-case_bits = "0x0D"
-isa_extension = "R5900EE"
-operands = ["core_rs", "core_rt"]
-[opcodes.mmi_3.extra_fields]
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_3]]
-name = "pcpyud"
-human_name = "Parallel CoPY Upper Doubleword"
-case_bits = "0x0E"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_3.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_3]]
-name = "por"
-human_name = "Parallel OR"
-case_bits = "0x12"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_3.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_3]]
-name = "pnor"
-human_name = "Parallel Not OR"
-case_bits = "0x13"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rs", "core_rt"]
-[opcodes.mmi_3.extra_fields]
-modifies_rd = true
-reads_rs = true
-reads_rt = true
-
-[[opcodes.mmi_3]]
-name = "pexch"
-human_name = "Parallel EXchange Center Halfword"
-case_bits = "0x1A"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt"]
-[opcodes.mmi_3.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-[[opcodes.mmi_3]]
-name = "pcpyh"
-human_name = "Parallel CoPY Halfword"
-case_bits = "0x1B"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt"]
-[opcodes.mmi_3.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-[[opcodes.mmi_3]]
-name = "pexcw"
-human_name = "Parallel EXchange Center Word"
-case_bits = "0x1E"
-isa_extension = "R5900EE"
-operands = ["core_rd", "core_rt"]
-[opcodes.mmi_3.extra_fields]
-modifies_rd = true
-reads_rt = true
-
-#####
-# r5900ee mmi_pmfhl
-#####
-
-#     31---------26------------------------------10------6-5----------0
-#     |0 1 1 1 0 0|                             |   fmt   |1 1 0 0 0 0|
-#     ------6----------------------------------------5----------6------
-#     |-------00------|-------01------|-------10------|-------11------|
-# 000 | PMFHL.LW      | PMFHL.UW      | PMFHL.SLW     | PMFHL.LH      |
-# 001 | PMFHL.SH      | ---           | ---           | ---           |
-# 010 | ---           | ---           | ---           | ---           |
-# 011 | ---           | ---           | ---           | ---           |
-# 100 | ---           | ---           | ---           | ---           |
-# 101 | ---           | ---           | ---           | ---           |
-# 110 | ---           | ---           | ---           | ---           |
-# 111 | ---           | ---           | ---           | ---           |
-#  hi |---------------|---------------|---------------|---------------|
-
-[[opcodes.mmi_pmfhl]]
-name = "pmfhl.lw"
-human_name = "Parallel Move From Hi/Lo register"
-case_bits = "0x00"
-isa_extension = "R5900EE"
-operands = ["core_rd"]
-[opcodes.mmi_pmfhl.extra_fields]
-modifies_rd = true
-
-[[opcodes.mmi_pmfhl]]
-name = "pmfhl.uw"
-human_name = "Parallel Move From Hi/Lo register"
-case_bits = "0x01"
-isa_extension = "R5900EE"
-operands = ["core_rd"]
-[opcodes.mmi_pmfhl.extra_fields]
-modifies_rd = true
-
-[[opcodes.mmi_pmfhl]]
-name = "pmfhl.slw"
-human_name = "Parallel Move From Hi/Lo register"
-case_bits = "0x02"
-isa_extension = "R5900EE"
-operands = ["core_rd"]
-[opcodes.mmi_pmfhl.extra_fields]
-modifies_rd = true
-
-[[opcodes.mmi_pmfhl]]
-name = "pmfhl.lh"
-human_name = "Parallel Move From Hi/Lo register"
-case_bits = "0x03"
-isa_extension = "R5900EE"
-operands = ["core_rd"]
-[opcodes.mmi_pmfhl.extra_fields]
-modifies_rd = true
-
-[[opcodes.mmi_pmfhl]]
-name = "pmfhl.sh"
-human_name = "Parallel Move From Hi/Lo register"
-case_bits = "0x04"
-isa_extension = "R5900EE"
-operands = ["core_rd"]
-[opcodes.mmi_pmfhl.extra_fields]
-modifies_rd = true
-
-#####
-# r5900ee mmi_pmthl
-#####
-
-#     31---------26------------------------------10------6-5----------0
-#     |0 1 1 1 0 0|                             |   fmt   |1 1 0 0 0 1|
-#     ------6----------------------------------------5----------6------
-#     |-------00------|-------01------|-------10------|-------11------|
-# 000 | PMTHL.LW      | ---           | ---           | ---           |
-# 001 | ---           | ---           | ---           | ---           |
-# 010 | ---           | ---           | ---           | ---           |
-# 011 | ---           | ---           | ---           | ---           |
-# 100 | ---           | ---           | ---           | ---           |
-# 101 | ---           | ---           | ---           | ---           |
-# 110 | ---           | ---           | ---           | ---           |
-# 111 | ---           | ---           | ---           | ---           |
-#  hi |---------------|---------------|---------------|---------------|
-
-[[opcodes.mmi_pmthl]]
-name = "pmthl.lw"
-human_name = "Parallel Move To Hi/Lo register"
-case_bits = "0x00"
-isa_extension = "R5900EE"
-operands = ["core_rs"]
-[opcodes.mmi_pmthl.extra_fields]
 reads_rs = true
 
 #####
@@ -3047,3 +2041,1218 @@ is_float = true
 does_dereference = true
 does_load = true
 access_type = "WORD"
+
+#####
+# r5900ee mmi
+#####
+
+#     31---------26------------------------------------------5--------0
+#     | = MMI     |                                         | function|
+#     ------6----------------------------------------------------6-----
+#     |--000--|--001--|--010--|--011--|--100--|--101--|--110--|--111--| lo
+# 000 | MADD  | MADDU | ---   | ---   | PLZCW | ---   | ---   | ---   |
+# 001 |  *1   |  *2   | ---   | ---   | ---   | ---   | ---   | ---   |
+# 010 | MFHI1 | MTHI1 | MFLO1 | MTLO1 | ---   | ---   | ---   | ---   |
+# 011 | MULT1 | MULTU1| DIV1  | DIVU1 | ---   | ---   | ---   | ---   |
+# 100 | MADD1 | MADDU1| ---   | ---   | ---   | ---   | ---   | ---   |
+# 101 |  *3   |  *4   | ---   | ---   | ---   | ---   | ---   | ---   |
+# 110 |  *5   |  *6   | ---   | ---   | PSLLH | ---   | PSRLH | PSRAH |
+# 111 | ---   | ---   | ---   | ---   | PSLLW | ---   | PSRLW | PSRAW |
+#  hi |-------|-------|-------|-------|-------|-------|-------|-------|
+#      *1 = MMI0 list
+#      *2 = MMI2 list
+#      *3 = MMI1 list
+#      *4 = MMI3 list
+#      *5 = PMFHL list
+#      *6 = PMTHL list
+
+[[opcodes.mmi]]
+name = "madd"
+human_name = "Multiply-ADD word"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "maddu"
+human_name = "Multiply-ADD Unsigned word"
+case_bits = "0x01"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "plzcw"
+human_name = "Parallel Leading Zero or one Count Word"
+case_bits = "0x04"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+reads_rs = true
+
+[[opcodes.mmi]]
+name = "mfhi1"
+human_name = "Move From HI1 register"
+case_bits = "0x10"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+
+[[opcodes.mmi]]
+name = "mthi1"
+human_name = "Move To HI1 register"
+case_bits = "0x11"
+isa_extension = "R5900EE"
+operands = ["core_rs"]
+[opcodes.mmi.extra_fields]
+reads_rs = true
+
+[[opcodes.mmi]]
+name = "mflo1"
+human_name = "Move From LO1 register"
+case_bits = "0x12"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+[opcodes.mmi.extra_fields]
+reads_rd = true
+
+[[opcodes.mmi]]
+name = "mtlo1"
+human_name = "Move To LO1 register"
+case_bits = "0x13"
+isa_extension = "R5900EE"
+operands = ["core_rs"]
+[opcodes.mmi.extra_fields]
+reads_rs = true
+
+[[opcodes.mmi]]
+name = "mult1"
+human_name = "MULTiply word pipeline 1"
+case_bits = "0x18"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "multu1"
+human_name = "MULTiply Unsigned word pipeline 1"
+case_bits = "0x19"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "div1"
+human_name = "DIVide word pipeline 1"
+case_bits = "0x1A"
+isa_extension = "R5900EE"
+operands = ["core_zero", "core_rs", "core_rt"]
+[opcodes.mmi.extra_fields]
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "divu1"
+human_name = "DIVide Unsigned word pipeline 1"
+case_bits = "0x1B"
+isa_extension = "R5900EE"
+operands = ["core_zero", "core_rs", "core_rt"]
+[opcodes.mmi.extra_fields]
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "madd1"
+human_name = "Multiply-ADD word pipeline 1"
+case_bits = "0x20"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "maddu1"
+human_name = "Multiply-ADD Unsigned word pipeline 1"
+case_bits = "0x21"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "psllh"
+human_name = "Parallel Shift Left Logical Halfword"
+case_bits = "0x34"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "psrlh"
+human_name = "Parallel Shift Right Logical Halfword"
+case_bits = "0x36"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "psrah"
+human_name = "Parallel Shift Right Arithmetic Halfword"
+case_bits = "0x37"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "psllw"
+human_name = "Parallel Shift Left Logical Word"
+case_bits = "0x3C"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "psrlw"
+human_name = "Parallel Shift Right Logical Word"
+case_bits = "0x3E"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi]]
+name = "psraw"
+human_name = "Parallel Shift Right Arithmetic Word"
+case_bits = "0x3F"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_sa"]
+[opcodes.mmi.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+#####
+# r5900ee mmi_0
+#####
+
+#     31---------26------------------------------10--------6-5--------0
+#     |          |                              |function  |   MMI0   |
+#     ------6----------------------------------------------------6-----
+#     |---00--|---01--|---10--|---11--| lo
+# 000 |PADDW  | PSUBW | PCGTW | PMAXW |
+# 001 |PADDH  | PSUBH | PCGTH | PMAXH |
+# 010 |PADDB  | PSUBB | PCGTB | ---   |
+# 011 | ---   | ---   | ---   | ---   |
+# 100 |PADDSW |PSUBSW |PEXTLW | PPACW |
+# 101 |PADDSH |PSUBSH |PEXTLH | PPACH |
+# 110 |PADDSB |PSUBSB |PEXTLB | PPACB |
+# 111 | ---   | ---   | PEXT5 | PPAC5 |
+#  hi |-------|-------|-------|-------|
+
+[[opcodes.mmi_0]]
+name = "paddw"
+human_name = "Parallel ADD Word"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "psubw"
+human_name = "Parallel SUBtract Word"
+case_bits = "0x01"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pcgtw"
+human_name = "Parallel Compare for Greater Than Word"
+case_bits = "0x02"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pmaxw"
+human_name = "Parallel MAXimum Word"
+case_bits = "0x03"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "paddh"
+human_name = "Parallel ADD Halfword"
+case_bits = "0x04"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "psubh"
+human_name = "Parallel SUBtract Halfword"
+case_bits = "0x05"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pcgth"
+human_name = "Parallel Compare for Greater Than Halfword"
+case_bits = "0x06"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pmaxh"
+human_name = "Parallel MAXimum Halfword"
+case_bits = "0x07"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "paddb"
+human_name = "Parallel ADD Byte"
+case_bits = "0x08"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "psubb"
+human_name = "Parallel SUBtract Byte"
+case_bits = "0x09"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pcgtb"
+human_name = "Parallel Compare for Greater Than Byte"
+case_bits = "0x0A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "paddsw"
+human_name = "Parallel ADD with Signed saturation Word"
+case_bits = "0x10"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "psubsw"
+human_name = "Parallel SUBtract with Signed saturation Word"
+case_bits = "0x11"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pextlw"
+human_name = "Parallel EXTend Lower from Word"
+case_bits = "0x12"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "ppacw"
+human_name = "Parallel PACk to Word"
+case_bits = "0x13"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "paddsh"
+human_name = "Parallel ADD with Signed saturation Halfword"
+case_bits = "0x14"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "psubsh"
+human_name = "Parallel SUBtract with Signed saturation Halfword"
+case_bits = "0x15"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pextlh"
+human_name = "Parallel EXTend Lower from Halfword"
+case_bits = "0x16"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "ppach"
+human_name = "Parallel PACk to Halfword"
+case_bits = "0x17"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "paddsb"
+human_name = "Parallel ADD with Signed saturation Bytes"
+case_bits = "0x18"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "psubsb"
+human_name = "Parallel SUBtract with Signed saturation Bytes"
+case_bits = "0x19"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pextlb"
+human_name = "Parallel EXTend Lower from Bytes"
+case_bits = "0x1A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "ppacb"
+human_name = "Parallel PACk to Bytes"
+case_bits = "0x1B"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "pext5"
+human_name = "Parallel EXTend from 5-bits"
+case_bits = "0x1E"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_0]]
+name = "ppac5"
+human_name = "Parallel PACk to 5-bits"
+case_bits = "0x1F"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+[opcodes.mmi_0.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+#####
+# r5900ee mmi_1
+#####
+
+#     31---------26------------------------------------------5--------0
+#     |           |                               |function  |  MMI1  |
+#     ------6----------------------------------------------------6-----
+#     |---00--|---01--|---10--|---11--| lo
+# 000 | ---   | PABSW | PCEQW | PMINW |
+# 001 |PADSBH | PABSH | PCEQH | PMINH |
+# 010 | ---   | ---   | PCEQB | ---   |
+# 011 | ---   | ---   | ---   | ---   |
+# 100 |PADDUW |PSUBUW |PEXTUW | ---   |
+# 101 |PADDUH |PSUBUH |PEXTUH | ---   |
+# 110 |PADDUB |PSUBUB |PEXTUB | QFSRV |
+# 111 | ---   | ---   | ---   | ---   |
+#  hi |-------|-------|-------|-------|
+
+[[opcodes.mmi_1]]
+name = "pabsw"
+human_name = "Parallel ABSolute Word"
+case_bits = "0x01"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pceqw"
+human_name = "Parallel Compare for EQual Word"
+case_bits = "0x02"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pminw"
+human_name = "Parallel MINimum Word"
+case_bits = "0x03"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "padsbh"
+human_name = "Parallel ADd/SuBtract Halfword"
+case_bits = "0x04"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pabsh"
+human_name = "Parallel ABSolute Halfword"
+case_bits = "0x05"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pceqh"
+human_name = "Parallel Compare for EQual Halfword"
+case_bits = "0x06"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pminh"
+human_name = "Parallel MINimum Halfword"
+case_bits = "0x07"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pceqb"
+human_name = "Parallel Compare for EQual Byte"
+case_bits = "0x0A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "padduw"
+human_name = "Parallel ADD Unsigned saturation Word"
+case_bits = "0x10"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "psubuw"
+human_name = "Parallel SUBtract Unsigned saturation Word"
+case_bits = "0x11"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pextuw"
+human_name = "Parallel EXTend Upper from Word"
+case_bits = "0x12"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "padduh"
+human_name = "Parallel ADD Unsigned saturation Halfword"
+case_bits = "0x14"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "psubuh"
+human_name = "Parallel SUBtract Unsigned saturation Halfword"
+case_bits = "0x15"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pextuh"
+human_name = "Parallel EXTend Upper from Halfword"
+case_bits = "0x16"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "paddub"
+human_name = "Parallel ADD Unsigned saturation Byte"
+case_bits = "0x18"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+adds_registers = true
+
+[[opcodes.mmi_1]]
+name = "psubub"
+human_name = "Parallel SUBtract Unsigned saturation Byte"
+case_bits = "0x19"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "pextub"
+human_name = "Parallel EXTend Upper from Byte"
+case_bits = "0x1A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_1]]
+name = "qfsrv"
+human_name = "Quadword Funnel Shift Right Variable"
+case_bits = "0x1B"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_1.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+#####
+# r5900ee mmi_2
+#####
+
+#     31---------26------------------------------------------5--------0
+#     |           |                              |function   |  MMI2  |
+#     ------6----------------------------------------------------6-----
+#     |---00--|---01--|---10--|---11--| lo
+# 000 |PMADDW | ---   |PSLLVW |PSRLVW |
+# 001 |PMSUBW | ---   | ---   | ---   |
+# 010 |PMFHI  |PMFLO  |PINTH  | ---   |
+# 011 |PMULTW |PDIVW  |PCPYLD | ---   |
+# 100 |PMADDH |PHMADH | PAND  |  PXOR |
+# 101 |PMSUBH |PHMSBH | ---   | ---   |
+# 110 | ---   | ---   | PEXEH | PREVH |
+# 111 |PMULTH |PDIVBW | PEXEW |PROT3W |
+#  hi |-------|-------|-------|-------|
+
+[[opcodes.mmi_2]]
+name = "pmaddw"
+human_name = "Parallel Multiply-ADD Word"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "psllvw"
+human_name = "Parallel Shift Left Logical Variable Word"
+case_bits = "0x02"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_rs"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "psrlvw"
+human_name = "Parallel Shift Right Logical Variable Word"
+case_bits = "0x03"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_rs"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pmsubw"
+human_name = "Parallel Multiply-SUBtract Word"
+case_bits = "0x04"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pmfhi"
+human_name = "Parallel Move From HI register"
+case_bits = "0x08"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+
+[[opcodes.mmi_2]]
+name = "pmflo"
+human_name = "Parallel Move From LO register"
+case_bits = "0x09"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+
+[[opcodes.mmi_2]]
+name = "pinth"
+human_name = "Parallel INTerleave Halfword"
+case_bits = "0x0A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pmultw"
+human_name = "Parallel MULTiply Word"
+case_bits = "0x0C"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pdivw"
+human_name = "Parallel DIVide Word"
+case_bits = "0x0D"
+isa_extension = "R5900EE"
+operands = ["core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pcpyld"
+human_name = "Parallel CoPY Lower Doubleword"
+case_bits = "0x0E"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pmaddh"
+human_name = "Parallel Multiply-ADD Halfword"
+case_bits = "0x10"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "phmadh"
+human_name = "Parallel Horizontal Multiply-ADd Halfword"
+case_bits = "0x11"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pand"
+human_name = "Parallel AND"
+case_bits = "0x12"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pxor"
+human_name = "Parallel eXclusive OR"
+case_bits = "0x13"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pmsubh"
+human_name = "Parallel Multiply-SUBtract Halfword"
+case_bits = "0x14"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "phmsbh"
+human_name = "Parallel Horizontal Multiply-Subtract Halfword"
+case_bits = "0x15"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pexeh"
+human_name = "Parallel EXchange Even Halfword"
+case_bits = "0x1A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "prevh"
+human_name = "Parallel REVerse Halfword"
+case_bits = "0x1B"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pmulth"
+human_name = "Parallel Multiply Halfword"
+case_bits = "0x1C"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pdivbw"
+human_name = "Parallel DIVide Broadcast Word"
+case_bits = "0x1D"
+isa_extension = "R5900EE"
+operands = ["core_rs", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "pexew"
+human_name = "Parallel EXchange Even Word"
+case_bits = "0x1E"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_2]]
+name = "prot3w"
+human_name = "Parallel ROTate 3 Words left"
+case_bits = "0x1F"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+[opcodes.mmi_2.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+#####
+# r5900ee mmi_3
+#####
+
+#     31---------26------------------------------------------5--------0
+#     |           |                               |function  |  MMI3  |
+#     ------6----------------------------------------------------6-----
+#     |---00--|---01--|---10--|---11--| lo
+# 000 |PMADDUW| ---   | ---   |PSRAVW |
+# 001 | ---   | ---   | ---   | ---   |
+# 010 |PMTHI  | PMTLO |PINTEH | ---   |
+# 011 |PMULTUW| PDIVUW|PCPYUD | ---   |
+# 100 | ---   | ---   |  POR  | PNOR  |
+# 101 | ---   | ---   | ---   | ---   |
+# 110 | ---   | ---   | PEXCH | PCPYH |
+# 111 | ---   | ---   | PEXCW | ---   |
+#  hi |-------|-------|-------|-------|
+
+[[opcodes.mmi_3]]
+name = "pmadduw"
+human_name = "Parallel Multiply-ADD Unsigned Word"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_3.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "psravw"
+human_name = "Parallel Shift Right Arithmetic Variable Word"
+case_bits = "0x03"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt", "core_rs"]
+[opcodes.mmi_3.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pmthi"
+human_name = "Parallel Move To HI register"
+case_bits = "0x08"
+isa_extension = "R5900EE"
+operands = ["core_rs"]
+[opcodes.mmi_3.extra_fields]
+reads_rs = true
+
+[[opcodes.mmi_3]]
+name = "pmtlo"
+human_name = "Parallel Move To LO register"
+case_bits = "0x09"
+isa_extension = "R5900EE"
+operands = ["core_rs"]
+[opcodes.mmi_3.extra_fields]
+reads_rs = true
+
+[[opcodes.mmi_3]]
+name = "pinteh"
+human_name = "Parallel INTerleave Even Halfword"
+case_bits = "0x0A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_3.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pmultuw"
+human_name = "Parallel MULTiply Unsigned Word"
+case_bits = "0x0C"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_3.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pdivuw"
+human_name = "Prallel DIVide Unsigned Word"
+case_bits = "0x0D"
+isa_extension = "R5900EE"
+operands = ["core_rs", "core_rt"]
+[opcodes.mmi_3.extra_fields]
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pcpyud"
+human_name = "Parallel CoPY Upper Doubleword"
+case_bits = "0x0E"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_3.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "por"
+human_name = "Parallel OR"
+case_bits = "0x12"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_3.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pnor"
+human_name = "Parallel Not OR"
+case_bits = "0x13"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rs", "core_rt"]
+[opcodes.mmi_3.extra_fields]
+modifies_rd = true
+reads_rs = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pexch"
+human_name = "Parallel EXchange Center Halfword"
+case_bits = "0x1A"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+[opcodes.mmi_3.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pcpyh"
+human_name = "Parallel CoPY Halfword"
+case_bits = "0x1B"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+[opcodes.mmi_3.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+[[opcodes.mmi_3]]
+name = "pexcw"
+human_name = "Parallel EXchange Center Word"
+case_bits = "0x1E"
+isa_extension = "R5900EE"
+operands = ["core_rd", "core_rt"]
+[opcodes.mmi_3.extra_fields]
+modifies_rd = true
+reads_rt = true
+
+#####
+# r5900ee mmi_pmfhl
+#####
+
+#     31---------26------------------------------10------6-5----------0
+#     |0 1 1 1 0 0|                             |   fmt   |1 1 0 0 0 0|
+#     ------6----------------------------------------5----------6------
+#     |-------00------|-------01------|-------10------|-------11------|
+# 000 | PMFHL.LW      | PMFHL.UW      | PMFHL.SLW     | PMFHL.LH      |
+# 001 | PMFHL.SH      | ---           | ---           | ---           |
+# 010 | ---           | ---           | ---           | ---           |
+# 011 | ---           | ---           | ---           | ---           |
+# 100 | ---           | ---           | ---           | ---           |
+# 101 | ---           | ---           | ---           | ---           |
+# 110 | ---           | ---           | ---           | ---           |
+# 111 | ---           | ---           | ---           | ---           |
+#  hi |---------------|---------------|---------------|---------------|
+
+[[opcodes.mmi_pmfhl]]
+name = "pmfhl.lw"
+human_name = "Parallel Move From Hi/Lo register"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+[opcodes.mmi_pmfhl.extra_fields]
+modifies_rd = true
+
+[[opcodes.mmi_pmfhl]]
+name = "pmfhl.uw"
+human_name = "Parallel Move From Hi/Lo register"
+case_bits = "0x01"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+[opcodes.mmi_pmfhl.extra_fields]
+modifies_rd = true
+
+[[opcodes.mmi_pmfhl]]
+name = "pmfhl.slw"
+human_name = "Parallel Move From Hi/Lo register"
+case_bits = "0x02"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+[opcodes.mmi_pmfhl.extra_fields]
+modifies_rd = true
+
+[[opcodes.mmi_pmfhl]]
+name = "pmfhl.lh"
+human_name = "Parallel Move From Hi/Lo register"
+case_bits = "0x03"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+[opcodes.mmi_pmfhl.extra_fields]
+modifies_rd = true
+
+[[opcodes.mmi_pmfhl]]
+name = "pmfhl.sh"
+human_name = "Parallel Move From Hi/Lo register"
+case_bits = "0x04"
+isa_extension = "R5900EE"
+operands = ["core_rd"]
+[opcodes.mmi_pmfhl.extra_fields]
+modifies_rd = true
+
+#####
+# r5900ee mmi_pmthl
+#####
+
+#     31---------26------------------------------10------6-5----------0
+#     |0 1 1 1 0 0|                             |   fmt   |1 1 0 0 0 1|
+#     ------6----------------------------------------5----------6------
+#     |-------00------|-------01------|-------10------|-------11------|
+# 000 | PMTHL.LW      | ---           | ---           | ---           |
+# 001 | ---           | ---           | ---           | ---           |
+# 010 | ---           | ---           | ---           | ---           |
+# 011 | ---           | ---           | ---           | ---           |
+# 100 | ---           | ---           | ---           | ---           |
+# 101 | ---           | ---           | ---           | ---           |
+# 110 | ---           | ---           | ---           | ---           |
+# 111 | ---           | ---           | ---           | ---           |
+#  hi |---------------|---------------|---------------|---------------|
+
+[[opcodes.mmi_pmthl]]
+name = "pmthl.lw"
+human_name = "Parallel Move To Hi/Lo register"
+case_bits = "0x00"
+isa_extension = "R5900EE"
+operands = ["core_rs"]
+[opcodes.mmi_pmthl.extra_fields]
+reads_rs = true

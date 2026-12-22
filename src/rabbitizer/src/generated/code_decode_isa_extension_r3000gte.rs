@@ -6,6 +6,7 @@
 use crate::encoded_field_mask::EncodedFieldMask;
 use crate::isa::IsaVersion;
 use crate::opcodes::{DecodingFlags, Opcode, OpcodeCategory, OpcodeDecoder};
+
 impl OpcodeDecoder {
     #[must_use]
     pub(crate) const fn decode_isa_extension_r3000gte_normal(
@@ -17,9 +18,10 @@ impl OpcodeDecoder {
         let mask = EncodedFieldMask::opcode;
         let _opcode_category = OpcodeCategory::CORE_NORMAL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         match mask.get_shifted(word) {
             0x00 => {
-                return Self::decode_isa_extension_none_special(
+                return Self::decode_isa_extension_core_special(
                     word,
                     mandatory_bits,
                     flags,
@@ -27,7 +29,7 @@ impl OpcodeDecoder {
                 )
             }
             0x01 => {
-                return Self::decode_isa_extension_none_regimm(
+                return Self::decode_isa_extension_core_regimm(
                     word,
                     mandatory_bits,
                     flags,
@@ -35,7 +37,7 @@ impl OpcodeDecoder {
                 )
             }
             0x10 => {
-                return Self::decode_isa_extension_none_coprocessor0(
+                return Self::decode_isa_extension_core_cop0(
                     word,
                     mandatory_bits,
                     flags,
@@ -43,7 +45,7 @@ impl OpcodeDecoder {
                 )
             }
             0x11 => {
-                return Self::decode_isa_extension_none_coprocessor1(
+                return Self::decode_isa_extension_core_cop1(
                     word,
                     mandatory_bits,
                     flags,
@@ -51,7 +53,7 @@ impl OpcodeDecoder {
                 )
             }
             0x12 => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2(
+                return Self::decode_isa_extension_r3000gte_cop2(
                     word,
                     mandatory_bits,
                     flags,
@@ -59,27 +61,29 @@ impl OpcodeDecoder {
                 )
             }
             _ => {
-                return Self::decode_isa_extension_none_normal(
+                return Self::decode_isa_extension_core_normal(
                     word,
                     mandatory_bits,
                     flags,
                     isa_version,
                 )
             }
-        }
+        };
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r3000gte_coprocessor2(
+    pub(crate) const fn decode_isa_extension_r3000gte_cop2(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         flags: &DecodingFlags,
         isa_version: IsaVersion,
     ) -> Self {
         let mask = EncodedFieldMask::fmt;
+        let _opcode_category = OpcodeCategory::CORE_COP2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+
         match mask.get_shifted(word) {
             0x10 => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -87,7 +91,7 @@ impl OpcodeDecoder {
                 )
             }
             0x11 => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -95,7 +99,7 @@ impl OpcodeDecoder {
                 )
             }
             0x12 => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -103,7 +107,7 @@ impl OpcodeDecoder {
                 )
             }
             0x13 => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -111,7 +115,7 @@ impl OpcodeDecoder {
                 )
             }
             0x14 => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -119,7 +123,7 @@ impl OpcodeDecoder {
                 )
             }
             0x15 => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -127,7 +131,7 @@ impl OpcodeDecoder {
                 )
             }
             0x16 => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -135,7 +139,7 @@ impl OpcodeDecoder {
                 )
             }
             0x17 => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -143,7 +147,7 @@ impl OpcodeDecoder {
                 )
             }
             0x18 => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -151,7 +155,7 @@ impl OpcodeDecoder {
                 )
             }
             0x19 => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -159,7 +163,7 @@ impl OpcodeDecoder {
                 )
             }
             0x1A => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -167,7 +171,7 @@ impl OpcodeDecoder {
                 )
             }
             0x1B => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -175,7 +179,7 @@ impl OpcodeDecoder {
                 )
             }
             0x1C => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -183,7 +187,7 @@ impl OpcodeDecoder {
                 )
             }
             0x1D => {
-                return Self::decode_isa_extension_r3000gte_coprocessor2_gte(
+                return Self::decode_isa_extension_r3000gte_cop2_gte(
                     word,
                     mandatory_bits,
                     flags,
@@ -191,17 +195,17 @@ impl OpcodeDecoder {
                 )
             }
             _ => {
-                return Self::decode_isa_extension_none_coprocessor2(
+                return Self::decode_isa_extension_core_cop2(
                     word,
                     mandatory_bits,
                     flags,
                     isa_version,
                 )
             }
-        }
+        };
     }
     #[must_use]
-    pub(crate) const fn decode_isa_extension_r3000gte_coprocessor2_gte(
+    pub(crate) const fn decode_isa_extension_r3000gte_cop2_gte(
         word: u32,
         mut mandatory_bits: EncodedFieldMask,
         _flags: &DecodingFlags,
@@ -216,6 +220,7 @@ impl OpcodeDecoder {
         mandatory_bits = mandatory_bits.union(EncodedFieldMask::r3000gte_v.mask_value(word));
         mandatory_bits = mandatory_bits.union(EncodedFieldMask::r3000gte_cv.mask_value(word));
         mandatory_bits = mandatory_bits.union(EncodedFieldMask::r3000gte_lm.mask_value(word));
+
         let opcode = match mask.get_shifted(word) {
             0x01 => Opcode::r3000gte_rtps,
             0x30 => Opcode::r3000gte_rtpt,
@@ -239,8 +244,10 @@ impl OpcodeDecoder {
             0x0C => Opcode::r3000gte_op,
             0x3D => Opcode::r3000gte_gpf,
             0x3E => Opcode::r3000gte_gpl,
+
             _ => Opcode::ALL_INVALID,
         };
+
         Self {
             opcode,
             opcode_category,
