@@ -6,7 +6,8 @@
 use crate::register_descriptors::RegisterDescriptor;
 use crate::registers_meta::IntRegisterConversionError;
 use core::ops::Index;
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord)]
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
 #[allow(clippy::exhaustive_enums)]
 pub enum RspVector {
@@ -43,107 +44,113 @@ pub enum RspVector {
     v30 = 30,
     v31 = 31,
 }
-pub static RSP_VECTOR: [RegisterDescriptor; 32] = {
-    let mut table = [RegisterDescriptor::default(); 32];
+
+pub static RSP_VECTOR: [RegisterDescriptor; RspVector::COUNT] = {
+    let mut table = [RegisterDescriptor::default(); _];
+
     table[RspVector::v0 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v0"), 0, concat!("$", "0"), true)
+        ..RegisterDescriptor::new("$v0", 0, "$0", true)
     };
     table[RspVector::v1 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v1"), 1, concat!("$", "1"), true)
+        ..RegisterDescriptor::new("$v1", 1, "$1", true)
     };
     table[RspVector::v2 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v2"), 2, concat!("$", "2"), true)
+        ..RegisterDescriptor::new("$v2", 2, "$2", true)
     };
     table[RspVector::v3 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v3"), 3, concat!("$", "3"), true)
+        ..RegisterDescriptor::new("$v3", 3, "$3", true)
     };
     table[RspVector::v4 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v4"), 4, concat!("$", "4"), true)
+        ..RegisterDescriptor::new("$v4", 4, "$4", true)
     };
     table[RspVector::v5 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v5"), 5, concat!("$", "5"), true)
+        ..RegisterDescriptor::new("$v5", 5, "$5", true)
     };
     table[RspVector::v6 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v6"), 6, concat!("$", "6"), true)
+        ..RegisterDescriptor::new("$v6", 6, "$6", true)
     };
     table[RspVector::v7 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v7"), 7, concat!("$", "7"), true)
+        ..RegisterDescriptor::new("$v7", 7, "$7", true)
     };
     table[RspVector::v8 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v8"), 8, concat!("$", "8"), true)
+        ..RegisterDescriptor::new("$v8", 8, "$8", true)
     };
     table[RspVector::v9 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v9"), 9, concat!("$", "9"), true)
+        ..RegisterDescriptor::new("$v9", 9, "$9", true)
     };
     table[RspVector::v10 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v10"), 10, concat!("$", "10"), true)
+        ..RegisterDescriptor::new("$v10", 10, "$10", true)
     };
     table[RspVector::v11 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v11"), 11, concat!("$", "11"), true)
+        ..RegisterDescriptor::new("$v11", 11, "$11", true)
     };
     table[RspVector::v12 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v12"), 12, concat!("$", "12"), true)
+        ..RegisterDescriptor::new("$v12", 12, "$12", true)
     };
     table[RspVector::v13 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v13"), 13, concat!("$", "13"), true)
+        ..RegisterDescriptor::new("$v13", 13, "$13", true)
     };
     table[RspVector::v14 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v14"), 14, concat!("$", "14"), true)
+        ..RegisterDescriptor::new("$v14", 14, "$14", true)
     };
     table[RspVector::v15 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v15"), 15, concat!("$", "15"), true)
+        ..RegisterDescriptor::new("$v15", 15, "$15", true)
     };
     table[RspVector::v16 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v16"), 16, concat!("$", "16"), true)
+        ..RegisterDescriptor::new("$v16", 16, "$16", true)
     };
     table[RspVector::v17 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v17"), 17, concat!("$", "17"), true)
+        ..RegisterDescriptor::new("$v17", 17, "$17", true)
     };
     table[RspVector::v18 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v18"), 18, concat!("$", "18"), true)
+        ..RegisterDescriptor::new("$v18", 18, "$18", true)
     };
     table[RspVector::v19 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v19"), 19, concat!("$", "19"), true)
+        ..RegisterDescriptor::new("$v19", 19, "$19", true)
     };
     table[RspVector::v20 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v20"), 20, concat!("$", "20"), true)
+        ..RegisterDescriptor::new("$v20", 20, "$20", true)
     };
     table[RspVector::v21 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v21"), 21, concat!("$", "21"), true)
+        ..RegisterDescriptor::new("$v21", 21, "$21", true)
     };
     table[RspVector::v22 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v22"), 22, concat!("$", "22"), true)
+        ..RegisterDescriptor::new("$v22", 22, "$22", true)
     };
     table[RspVector::v23 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v23"), 23, concat!("$", "23"), true)
+        ..RegisterDescriptor::new("$v23", 23, "$23", true)
     };
     table[RspVector::v24 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v24"), 24, concat!("$", "24"), true)
+        ..RegisterDescriptor::new("$v24", 24, "$24", true)
     };
     table[RspVector::v25 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v25"), 25, concat!("$", "25"), true)
+        ..RegisterDescriptor::new("$v25", 25, "$25", true)
     };
     table[RspVector::v26 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v26"), 26, concat!("$", "26"), true)
+        ..RegisterDescriptor::new("$v26", 26, "$26", true)
     };
     table[RspVector::v27 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v27"), 27, concat!("$", "27"), true)
+        ..RegisterDescriptor::new("$v27", 27, "$27", true)
     };
     table[RspVector::v28 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v28"), 28, concat!("$", "28"), true)
+        ..RegisterDescriptor::new("$v28", 28, "$28", true)
     };
     table[RspVector::v29 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v29"), 29, concat!("$", "29"), true)
+        ..RegisterDescriptor::new("$v29", 29, "$29", true)
     };
     table[RspVector::v30 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v30"), 30, concat!("$", "30"), true)
+        ..RegisterDescriptor::new("$v30", 30, "$30", true)
     };
     table[RspVector::v31 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "v31"), 31, concat!("$", "31"), true)
+        ..RegisterDescriptor::new("$v31", 31, "$31", true)
     };
+
     table
 };
+
 impl RspVector {
+    pub const COUNT: usize = 32;
+
     pub const fn try_from_u32(value: u32) -> Result<Self, IntRegisterConversionError> {
         match value {
             0 => Ok(Self::v0),
@@ -178,38 +185,45 @@ impl RspVector {
             29 => Ok(Self::v29),
             30 => Ok(Self::v30),
             31 => Ok(Self::v31),
+
             x => Err(IntRegisterConversionError::new_out_of_range(
                 x,
-                32,
+                Self::COUNT as _,
                 "RspVector",
             )),
         }
     }
+
     #[must_use]
     pub const fn count() -> usize {
-        32
+        Self::COUNT
     }
 }
+
 impl TryFrom<u32> for RspVector {
     type Error = IntRegisterConversionError;
     fn try_from(value: u32) -> Result<Self, Self::Error> {
         Self::try_from_u32(value)
     }
 }
+
 impl Default for RspVector {
     fn default() -> Self {
         Self::default()
     }
 }
+
 impl Index<RspVector> for [RegisterDescriptor] {
     type Output = RegisterDescriptor;
     fn index(&self, index: RspVector) -> &Self::Output {
         &self[index as usize]
     }
 }
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
     #[test]
     fn check_dollar() {
         for x in &RSP_VECTOR {
@@ -291,7 +305,7 @@ mod tests {
     #[test]
     fn check_descriptor_valid() {
         for (i, x) in RSP_VECTOR.iter().enumerate() {
-            assert!(x.value() as usize == i, "Broken register index?");
+            assert!(x.value as usize == i, "Broken register index?");
             x.check_valid_entry();
         }
     }

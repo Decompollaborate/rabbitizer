@@ -1,0 +1,533 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+enum_name = "R4000AllegrexVfpuControl"
+offset = 128
+
+[[registers]]
+name = "VFPU_PFXS"
+value = 128
+dollar = false
+
+[[registers]]
+name = "VFPU_PFXT"
+value = 129
+dollar = false
+
+[[registers]]
+name = "VFPU_PFXD"
+value = 130
+dollar = false
+
+[[registers]]
+name = "VFPU_CC"
+value = 131
+dollar = false
+
+[[registers]]
+name = "VFPU_INF4"
+value = 132
+dollar = false
+
+[[registers]]
+name = "VFPU_RSV5"
+value = 133
+dollar = false
+
+[[registers]]
+name = "VFPU_RSV6"
+value = 134
+dollar = false
+
+[[registers]]
+name = "VFPU_REV"
+value = 135
+dollar = false
+
+[[registers]]
+name = "VFPU_RCX0"
+value = 136
+dollar = false
+
+[[registers]]
+name = "VFPU_RCX1"
+value = 137
+dollar = false
+
+[[registers]]
+name = "VFPU_RCX2"
+value = 138
+dollar = false
+
+[[registers]]
+name = "VFPU_RCX3"
+value = 139
+dollar = false
+
+[[registers]]
+name = "VFPU_RCX4"
+value = 140
+dollar = false
+
+[[registers]]
+name = "VFPU_RCX5"
+value = 141
+dollar = false
+
+[[registers]]
+name = "VFPU_RCX6"
+value = 142
+dollar = false
+
+[[registers]]
+name = "VFPU_RCX7"
+value = 143
+dollar = false
+
+[[registers]]
+name = "144"
+value = 144
+
+[[registers]]
+name = "145"
+value = 145
+
+[[registers]]
+name = "146"
+value = 146
+
+[[registers]]
+name = "147"
+value = 147
+
+[[registers]]
+name = "148"
+value = 148
+
+[[registers]]
+name = "149"
+value = 149
+
+[[registers]]
+name = "150"
+value = 150
+
+[[registers]]
+name = "151"
+value = 151
+
+[[registers]]
+name = "152"
+value = 152
+
+[[registers]]
+name = "153"
+value = 153
+
+[[registers]]
+name = "154"
+value = 154
+
+[[registers]]
+name = "155"
+value = 155
+
+[[registers]]
+name = "156"
+value = 156
+
+[[registers]]
+name = "157"
+value = 157
+
+[[registers]]
+name = "158"
+value = 158
+
+[[registers]]
+name = "159"
+value = 159
+
+[[registers]]
+name = "160"
+value = 160
+
+[[registers]]
+name = "161"
+value = 161
+
+[[registers]]
+name = "162"
+value = 162
+
+[[registers]]
+name = "163"
+value = 163
+
+[[registers]]
+name = "164"
+value = 164
+
+[[registers]]
+name = "165"
+value = 165
+
+[[registers]]
+name = "166"
+value = 166
+
+[[registers]]
+name = "167"
+value = 167
+
+[[registers]]
+name = "168"
+value = 168
+
+[[registers]]
+name = "169"
+value = 169
+
+[[registers]]
+name = "170"
+value = 170
+
+[[registers]]
+name = "171"
+value = 171
+
+[[registers]]
+name = "172"
+value = 172
+
+[[registers]]
+name = "173"
+value = 173
+
+[[registers]]
+name = "174"
+value = 174
+
+[[registers]]
+name = "175"
+value = 175
+
+[[registers]]
+name = "176"
+value = 176
+
+[[registers]]
+name = "177"
+value = 177
+
+[[registers]]
+name = "178"
+value = 178
+
+[[registers]]
+name = "179"
+value = 179
+
+[[registers]]
+name = "180"
+value = 180
+
+[[registers]]
+name = "181"
+value = 181
+
+[[registers]]
+name = "182"
+value = 182
+
+[[registers]]
+name = "183"
+value = 183
+
+[[registers]]
+name = "184"
+value = 184
+
+[[registers]]
+name = "185"
+value = 185
+
+[[registers]]
+name = "186"
+value = 186
+
+[[registers]]
+name = "187"
+value = 187
+
+[[registers]]
+name = "188"
+value = 188
+
+[[registers]]
+name = "189"
+value = 189
+
+[[registers]]
+name = "190"
+value = 190
+
+[[registers]]
+name = "191"
+value = 191
+
+[[registers]]
+name = "192"
+value = 192
+
+[[registers]]
+name = "193"
+value = 193
+
+[[registers]]
+name = "194"
+value = 194
+
+[[registers]]
+name = "195"
+value = 195
+
+[[registers]]
+name = "196"
+value = 196
+
+[[registers]]
+name = "197"
+value = 197
+
+[[registers]]
+name = "198"
+value = 198
+
+[[registers]]
+name = "199"
+value = 199
+
+[[registers]]
+name = "200"
+value = 200
+
+[[registers]]
+name = "201"
+value = 201
+
+[[registers]]
+name = "202"
+value = 202
+
+[[registers]]
+name = "203"
+value = 203
+
+[[registers]]
+name = "204"
+value = 204
+
+[[registers]]
+name = "205"
+value = 205
+
+[[registers]]
+name = "206"
+value = 206
+
+[[registers]]
+name = "207"
+value = 207
+
+[[registers]]
+name = "208"
+value = 208
+
+[[registers]]
+name = "209"
+value = 209
+
+[[registers]]
+name = "210"
+value = 210
+
+[[registers]]
+name = "211"
+value = 211
+
+[[registers]]
+name = "212"
+value = 212
+
+[[registers]]
+name = "213"
+value = 213
+
+[[registers]]
+name = "214"
+value = 214
+
+[[registers]]
+name = "215"
+value = 215
+
+[[registers]]
+name = "216"
+value = 216
+
+[[registers]]
+name = "217"
+value = 217
+
+[[registers]]
+name = "218"
+value = 218
+
+[[registers]]
+name = "219"
+value = 219
+
+[[registers]]
+name = "220"
+value = 220
+
+[[registers]]
+name = "221"
+value = 221
+
+[[registers]]
+name = "222"
+value = 222
+
+[[registers]]
+name = "223"
+value = 223
+
+[[registers]]
+name = "224"
+value = 224
+
+[[registers]]
+name = "225"
+value = 225
+
+[[registers]]
+name = "226"
+value = 226
+
+[[registers]]
+name = "227"
+value = 227
+
+[[registers]]
+name = "228"
+value = 228
+
+[[registers]]
+name = "229"
+value = 229
+
+[[registers]]
+name = "230"
+value = 230
+
+[[registers]]
+name = "231"
+value = 231
+
+[[registers]]
+name = "232"
+value = 232
+
+[[registers]]
+name = "233"
+value = 233
+
+[[registers]]
+name = "234"
+value = 234
+
+[[registers]]
+name = "235"
+value = 235
+
+[[registers]]
+name = "236"
+value = 236
+
+[[registers]]
+name = "237"
+value = 237
+
+[[registers]]
+name = "238"
+value = 238
+
+[[registers]]
+name = "239"
+value = 239
+
+[[registers]]
+name = "240"
+value = 240
+
+[[registers]]
+name = "241"
+value = 241
+
+[[registers]]
+name = "242"
+value = 242
+
+[[registers]]
+name = "243"
+value = 243
+
+[[registers]]
+name = "244"
+value = 244
+
+[[registers]]
+name = "245"
+value = 245
+
+[[registers]]
+name = "246"
+value = 246
+
+[[registers]]
+name = "247"
+value = 247
+
+[[registers]]
+name = "248"
+value = 248
+
+[[registers]]
+name = "249"
+value = 249
+
+[[registers]]
+name = "250"
+value = 250
+
+[[registers]]
+name = "251"
+value = 251
+
+[[registers]]
+name = "252"
+value = 252
+
+[[registers]]
+name = "253"
+value = 253
+
+[[registers]]
+name = "254"
+value = 254
+
+[[registers]]
+name = "255"
+value = 255

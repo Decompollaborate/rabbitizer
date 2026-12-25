@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: © 2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+paths = [
+    "registers/gpr.toml",
+    "registers/cop0.toml",
+    "registers/cop0_control.toml",
+    "registers/cop1.toml",
+    "registers/cop1_control.toml",
+    "registers/cop2.toml",
+    "registers/cop2_control.toml",
+
+    "registers/rsp_cop0.toml",
+    "registers/rsp_cop2.toml",
+    "registers/rsp_cop2_control.toml",
+    "registers/rsp_vector.toml",
+
+    "registers/r4000allegrex_m2x2.toml",
+    "registers/r4000allegrex_m3x3.toml",
+    "registers/r4000allegrex_m4x4.toml",
+    "registers/r4000allegrex_prefix_dst.toml",
+    "registers/r4000allegrex_prefix_src.toml",
+    "registers/r4000allegrex_s.toml",
+    "registers/r4000allegrex_v2d.toml",
+    "registers/r4000allegrex_v3d.toml",
+    "registers/r4000allegrex_v4d.toml",
+    "registers/r4000allegrex_vcond.toml",
+    "registers/r4000allegrex_vconstant.toml",
+    "registers/r4000allegrex_vfpucontrol.toml",
+
+    "registers/r5900ee_vf.toml",
+    "registers/r5900ee_vi.toml",
+]

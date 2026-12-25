@@ -1,0 +1,132 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+enum_name = "R4000AllegrexVCond"
+
+# Always false
+[[registers]]
+name = "fl"
+value = 0
+dollar = false
+[registers.extra_fields]
+name_numeric = "fl"
+
+# Equal
+[[registers]]
+name = "eq"
+value = 1
+dollar = false
+[registers.extra_fields]
+name_numeric = "eq"
+
+# Less than
+[[registers]]
+name = "lt"
+value = 2
+dollar = false
+[registers.extra_fields]
+name_numeric = "lt"
+
+# Less than or equal
+[[registers]]
+name = "le"
+value = 3
+dollar = false
+[registers.extra_fields]
+name_numeric = "le"
+
+# Always true
+[[registers]]
+name = "tr"
+value = 4
+dollar = false
+[registers.extra_fields]
+name_numeric = "tr"
+
+# Not equal
+[[registers]]
+name = "ne"
+value = 5
+dollar = false
+[registers.extra_fields]
+name_numeric = "ne"
+
+# Greater than or equal
+[[registers]]
+name = "ge"
+value = 6
+dollar = false
+[registers.extra_fields]
+name_numeric = "ge"
+
+# Greater than
+[[registers]]
+name = "gt"
+value = 7
+dollar = false
+[registers.extra_fields]
+name_numeric = "gt"
+
+# Equal to zero
+[[registers]]
+name = "ez"
+value = 8
+dollar = false
+[registers.extra_fields]
+name_numeric = "ez"
+
+# Equal to NaN
+[[registers]]
+name = "en"
+value = 9
+dollar = false
+[registers.extra_fields]
+name_numeric = "en"
+
+# Absolute value equal to infinity
+[[registers]]
+name = "ei"
+value = 10
+dollar = false
+[registers.extra_fields]
+name_numeric = "ei"
+
+# Equal to infinity or NaN
+[[registers]]
+name = "es"
+value = 11
+dollar = false
+[registers.extra_fields]
+name_numeric = "es"
+
+# Not equal to zero
+[[registers]]
+name = "nz"
+value = 12
+dollar = false
+[registers.extra_fields]
+name_numeric = "nz"
+
+# Not equal to NaN
+[[registers]]
+name = "nn"
+value = 13
+dollar = false
+[registers.extra_fields]
+name_numeric = "nn"
+
+# Absolute value not equal to infinity
+[[registers]]
+name = "ni"
+value = 14
+dollar = false
+[registers.extra_fields]
+name_numeric = "ni"
+
+# Not equal to infinity and not equal to NaN
+[[registers]]
+name = "ns"
+value = 15
+dollar = false
+[registers.extra_fields]
+name_numeric = "ns"

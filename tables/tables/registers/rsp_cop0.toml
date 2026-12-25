@@ -1,0 +1,84 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+enum_name = "RspCop0"
+
+[[registers]]
+name = "SP_MEM_ADDR"
+value = 0
+dollar = false
+
+[[registers]]
+name = "SP_DRAM_ADDR"
+value = 1
+dollar = false
+
+[[registers]]
+name = "SP_RD_LEN"
+value = 2
+dollar = false
+
+[[registers]]
+name = "SP_WR_LEN"
+value = 3
+dollar = false
+
+[[registers]]
+name = "SP_STATUS"
+value = 4
+dollar = false
+
+[[registers]]
+name = "SP_DMA_FULL"
+value = 5
+dollar = false
+
+[[registers]]
+name = "SP_DMA_BUSY"
+value = 6
+dollar = false
+
+[[registers]]
+name = "SP_SEMAPHORE"
+value = 7
+dollar = false
+
+[[registers]]
+name = "DPC_START"
+value = 8
+dollar = false
+
+[[registers]]
+name = "DPC_END"
+value = 9
+dollar = false
+
+[[registers]]
+name = "DPC_CURRENT"
+value = 10
+dollar = false
+
+[[registers]]
+name = "DPC_STATUS"
+value = 11
+dollar = false
+
+[[registers]]
+name = "DPC_CLOCK"
+value = 12
+dollar = false
+
+[[registers]]
+name = "DPC_BUFBUSY"
+value = 13
+dollar = false
+
+[[registers]]
+name = "DPC_PIPEBUSY"
+value = 14
+dollar = false
+
+[[registers]]
+name = "DPC_TMEM"
+value = 15
+dollar = false

@@ -1,0 +1,132 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+enum_name = "R5900EEVF"
+
+[[registers]]
+name = "vf0"
+value = 0
+
+[[registers]]
+name = "vf1"
+value = 1
+
+[[registers]]
+name = "vf2"
+value = 2
+
+[[registers]]
+name = "vf3"
+value = 3
+
+[[registers]]
+name = "vf4"
+value = 4
+
+[[registers]]
+name = "vf5"
+value = 5
+
+[[registers]]
+name = "vf6"
+value = 6
+
+[[registers]]
+name = "vf7"
+value = 7
+
+[[registers]]
+name = "vf8"
+value = 8
+
+[[registers]]
+name = "vf9"
+value = 9
+
+[[registers]]
+name = "vf10"
+value = 10
+
+[[registers]]
+name = "vf11"
+value = 11
+
+[[registers]]
+name = "vf12"
+value = 12
+
+[[registers]]
+name = "vf13"
+value = 13
+
+[[registers]]
+name = "vf14"
+value = 14
+
+[[registers]]
+name = "vf15"
+value = 15
+
+[[registers]]
+name = "vf16"
+value = 16
+
+[[registers]]
+name = "vf17"
+value = 17
+
+[[registers]]
+name = "vf18"
+value = 18
+
+[[registers]]
+name = "vf19"
+value = 19
+
+[[registers]]
+name = "vf20"
+value = 20
+
+[[registers]]
+name = "vf21"
+value = 21
+
+[[registers]]
+name = "vf22"
+value = 22
+
+[[registers]]
+name = "vf23"
+value = 23
+
+[[registers]]
+name = "vf24"
+value = 24
+
+[[registers]]
+name = "vf25"
+value = 25
+
+[[registers]]
+name = "vf26"
+value = 26
+
+[[registers]]
+name = "vf27"
+value = 27
+
+[[registers]]
+name = "vf28"
+value = 28
+
+[[registers]]
+name = "vf29"
+value = 29
+
+[[registers]]
+name = "vf30"
+value = 30
+
+[[registers]]
+name = "vf31"
+value = 31

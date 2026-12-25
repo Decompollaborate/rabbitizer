@@ -6,7 +6,8 @@
 use crate::register_descriptors::RegisterDescriptor;
 use crate::registers_meta::IntRegisterConversionError;
 use core::ops::Index;
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord)]
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
 #[allow(clippy::exhaustive_enums)]
 pub enum R4000AllegrexPrefixDst {
@@ -19,46 +20,52 @@ pub enum R4000AllegrexPrefixDst {
     INVALID_6 = 6,
     INVALID_7 = 7,
 }
-pub static R4000ALLEGREX_PREFIX_DST: [RegisterDescriptor; 8] = {
-    let mut table = [RegisterDescriptor::default(); 8];
+
+pub static R4000ALLEGREX_PREFIX_DST: [RegisterDescriptor; R4000AllegrexPrefixDst::COUNT] = {
+    let mut table = [RegisterDescriptor::default(); _];
+
     table[R4000AllegrexPrefixDst::none as usize] = RegisterDescriptor {
-        name_numeric: "",
         name: "",
-        ..RegisterDescriptor::new("none", 0, concat!("$", "0"), false)
+        name_numeric: "",
+        ..RegisterDescriptor::new("none", 0, "$0", false)
     };
     table[R4000AllegrexPrefixDst::zero as usize] = RegisterDescriptor {
-        name_numeric: "0",
         name: "0",
-        ..RegisterDescriptor::new("zero", 1, concat!("$", "1"), false)
+        name_numeric: "0",
+        ..RegisterDescriptor::new("zero", 1, "$1", false)
     };
     table[R4000AllegrexPrefixDst::INVALID_2 as usize] = RegisterDescriptor {
         name_numeric: "INVALID_2",
-        ..RegisterDescriptor::new("INVALID_2", 2, concat!("$", "2"), false)
+        ..RegisterDescriptor::new("INVALID_2", 2, "$2", false)
     };
     table[R4000AllegrexPrefixDst::one as usize] = RegisterDescriptor {
-        name_numeric: "1",
         name: "1",
-        ..RegisterDescriptor::new("one", 3, concat!("$", "3"), false)
+        name_numeric: "1",
+        ..RegisterDescriptor::new("one", 3, "$3", false)
     };
     table[R4000AllegrexPrefixDst::M as usize] = RegisterDescriptor {
         name_numeric: "M",
-        ..RegisterDescriptor::new("M", 4, concat!("$", "4"), false)
+        ..RegisterDescriptor::new("M", 4, "$4", false)
     };
     table[R4000AllegrexPrefixDst::INVALID_5 as usize] = RegisterDescriptor {
         name_numeric: "INVALID_5",
-        ..RegisterDescriptor::new("INVALID_5", 5, concat!("$", "5"), false)
+        ..RegisterDescriptor::new("INVALID_5", 5, "$5", false)
     };
     table[R4000AllegrexPrefixDst::INVALID_6 as usize] = RegisterDescriptor {
         name_numeric: "INVALID_6",
-        ..RegisterDescriptor::new("INVALID_6", 6, concat!("$", "6"), false)
+        ..RegisterDescriptor::new("INVALID_6", 6, "$6", false)
     };
     table[R4000AllegrexPrefixDst::INVALID_7 as usize] = RegisterDescriptor {
         name_numeric: "INVALID_7",
-        ..RegisterDescriptor::new("INVALID_7", 7, concat!("$", "7"), false)
+        ..RegisterDescriptor::new("INVALID_7", 7, "$7", false)
     };
+
     table
 };
+
 impl R4000AllegrexPrefixDst {
+    pub const COUNT: usize = 8;
+
     pub const fn try_from_u32(value: u32) -> Result<Self, IntRegisterConversionError> {
         match value {
             0 => Ok(Self::none),
@@ -69,38 +76,45 @@ impl R4000AllegrexPrefixDst {
             5 => Ok(Self::INVALID_5),
             6 => Ok(Self::INVALID_6),
             7 => Ok(Self::INVALID_7),
+
             x => Err(IntRegisterConversionError::new_out_of_range(
                 x,
-                8,
+                Self::COUNT as _,
                 "R4000AllegrexPrefixDst",
             )),
         }
     }
+
     #[must_use]
     pub const fn count() -> usize {
-        8
+        Self::COUNT
     }
 }
+
 impl TryFrom<u32> for R4000AllegrexPrefixDst {
     type Error = IntRegisterConversionError;
     fn try_from(value: u32) -> Result<Self, Self::Error> {
         Self::try_from_u32(value)
     }
 }
+
 impl Default for R4000AllegrexPrefixDst {
     fn default() -> Self {
         Self::default()
     }
 }
+
 impl Index<R4000AllegrexPrefixDst> for [RegisterDescriptor] {
     type Output = RegisterDescriptor;
     fn index(&self, index: R4000AllegrexPrefixDst) -> &Self::Output {
         &self[index as usize]
     }
 }
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
     #[test]
     fn check_dollar() {
         for x in &R4000ALLEGREX_PREFIX_DST {
@@ -182,7 +196,7 @@ mod tests {
     #[test]
     fn check_descriptor_valid() {
         for (i, x) in R4000ALLEGREX_PREFIX_DST.iter().enumerate() {
-            assert!(x.value() as usize == i, "Broken register index?");
+            assert!(x.value as usize == i, "Broken register index?");
             x.check_valid_entry();
         }
     }

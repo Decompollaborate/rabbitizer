@@ -285,11 +285,6 @@ impl RegisterDescriptor {
 }
 
 impl RegisterDescriptor {
-    #[must_use]
-    pub(crate) const fn value(&self) -> u8 {
-        self.value
-    }
-
     /// Return the numeric "name" for the register.
     #[must_use]
     pub const fn name_numeric(&self) -> &'static str {

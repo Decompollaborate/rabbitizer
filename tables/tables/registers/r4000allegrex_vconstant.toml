@@ -1,0 +1,164 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+enum_name = "R4000AllegrexVConstant"
+
+[[registers]]
+name = "INVALID_0"
+value = 0
+dollar = false
+
+[[registers]]
+name = "VFPU_HUGE"
+value = 1
+dollar = false
+
+[[registers]]
+name = "VFPU_SQRT2"
+value = 2
+dollar = false
+
+[[registers]]
+name = "VFPU_SQRT1_2"
+value = 3
+dollar = false
+
+[[registers]]
+name = "VFPU_2_SQRTPI"
+value = 4
+dollar = false
+
+[[registers]]
+name = "VFPU_2_PI"
+value = 5
+dollar = false
+
+[[registers]]
+name = "VFPU_1_PI"
+value = 6
+dollar = false
+
+[[registers]]
+name = "VFPU_PI_4"
+value = 7
+dollar = false
+
+[[registers]]
+name = "VFPU_PI_2"
+value = 8
+dollar = false
+
+[[registers]]
+name = "VFPU_PI"
+value = 9
+dollar = false
+
+[[registers]]
+name = "VFPU_E"
+value = 10
+dollar = false
+
+[[registers]]
+name = "VFPU_LOG2E"
+value = 11
+dollar = false
+
+[[registers]]
+name = "VFPU_LOG10E"
+value = 12
+dollar = false
+
+[[registers]]
+name = "VFPU_LN2"
+value = 13
+dollar = false
+
+[[registers]]
+name = "VFPU_LN10"
+value = 14
+dollar = false
+
+[[registers]]
+name = "VFPU_2PI"
+value = 15
+dollar = false
+
+[[registers]]
+name = "VFPU_PI_6"
+value = 16
+dollar = false
+
+[[registers]]
+name = "VFPU_LOG10TWO"
+value = 17
+dollar = false
+
+[[registers]]
+name = "VFPU_LOG2TEN"
+value = 18
+dollar = false
+
+[[registers]]
+name = "VFPU_SQRT3_2"
+value = 19
+dollar = false
+
+[[registers]]
+name = "INVALID_20"
+value = 20
+dollar = false
+
+[[registers]]
+name = "INVALID_21"
+value = 21
+dollar = false
+
+[[registers]]
+name = "INVALID_22"
+value = 22
+dollar = false
+
+[[registers]]
+name = "INVALID_23"
+value = 23
+dollar = false
+
+[[registers]]
+name = "INVALID_24"
+value = 24
+dollar = false
+
+[[registers]]
+name = "INVALID_25"
+value = 25
+dollar = false
+
+[[registers]]
+name = "INVALID_26"
+value = 26
+dollar = false
+
+[[registers]]
+name = "INVALID_27"
+value = 27
+dollar = false
+
+[[registers]]
+name = "INVALID_28"
+value = 28
+dollar = false
+
+[[registers]]
+name = "INVALID_29"
+value = 29
+dollar = false
+
+[[registers]]
+name = "INVALID_30"
+value = 30
+dollar = false
+
+[[registers]]
+name = "INVALID_31"
+value = 31
+dollar = false

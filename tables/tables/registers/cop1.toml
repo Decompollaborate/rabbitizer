@@ -1,0 +1,325 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+enum_name = "Cop1"
+float = true
+
+[[registers]]
+name = "fv0"
+value = 0
+[registers.extra_fields]
+name_o64 = "$fv0"
+name_n32 = "$fv0"
+name_n64 = "$fv0"
+name_eabi32 = "$fv0"
+name_eabi64 = "$fv0"
+
+[[registers]]
+name = "fv0f"
+value = 1
+[registers.extra_fields]
+name_o64 = "$fv1"
+name_n32 = "$ft14"
+name_n64 = "$ft12"
+name_eabi32 = "$fv0f"
+name_eabi64 = "$fv1"
+
+[[registers]]
+name = "fv1"
+value = 2
+[registers.extra_fields]
+name_o64 = "$ft0"
+name_n32 = "$fv1"
+name_n64 = "$fv1"
+name_eabi32 = "$fv1"
+name_eabi64 = "$ft0"
+
+[[registers]]
+name = "fv1f"
+value = 3
+[registers.extra_fields]
+name_o64 = "$ft1"
+name_n32 = "$ft15"
+name_n64 = "$ft13"
+name_eabi32 = "$fv1f"
+name_eabi64 = "$ft1"
+
+[[registers]]
+name = "ft0"
+value = 4
+[registers.extra_fields]
+name_o64 = "$ft2"
+name_n32 = "$ft0"
+name_n64 = "$ft0"
+name_eabi32 = "$ft0"
+name_eabi64 = "$ft2"
+
+[[registers]]
+name = "ft0f"
+value = 5
+[registers.extra_fields]
+name_o64 = "$ft3"
+name_n32 = "$ft1"
+name_n64 = "$ft1"
+name_eabi32 = "$ft0f"
+name_eabi64 = "$ft3"
+
+[[registers]]
+name = "ft1"
+value = 6
+[registers.extra_fields]
+name_o64 = "$ft4"
+name_n32 = "$ft2"
+name_n64 = "$ft2"
+name_eabi32 = "$ft1"
+name_eabi64 = "$ft4"
+
+[[registers]]
+name = "ft1f"
+value = 7
+[registers.extra_fields]
+name_o64 = "$ft5"
+name_n32 = "$ft3"
+name_n64 = "$ft3"
+name_eabi32 = "$ft1f"
+name_eabi64 = "$ft5"
+
+[[registers]]
+name = "ft2"
+value = 8
+[registers.extra_fields]
+name_o64 = "$ft6"
+name_n32 = "$ft4"
+name_n64 = "$ft4"
+name_eabi32 = "$ft2"
+name_eabi64 = "$ft6"
+
+[[registers]]
+name = "ft2f"
+value = 9
+[registers.extra_fields]
+name_o64 = "$ft7"
+name_n32 = "$ft5"
+name_n64 = "$ft5"
+name_eabi32 = "$ft2f"
+name_eabi64 = "$ft7"
+
+[[registers]]
+name = "ft3"
+value = 10
+[registers.extra_fields]
+name_o64 = "$ft8"
+name_n32 = "$ft6"
+name_n64 = "$ft6"
+name_eabi32 = "$ft3"
+name_eabi64 = "$ft8"
+
+[[registers]]
+name = "ft3f"
+value = 11
+[registers.extra_fields]
+name_o64 = "$ft9"
+name_n32 = "$ft7"
+name_n64 = "$ft7"
+name_eabi32 = "$ft3f"
+name_eabi64 = "$ft9"
+
+[[registers]]
+name = "fa0"
+value = 12
+[registers.extra_fields]
+name_o64 = "$fa0"
+name_n32 = "$fa0"
+name_n64 = "$fa0"
+name_eabi32 = "$fa0"
+name_eabi64 = "$fa0"
+
+[[registers]]
+name = "fa0f"
+value = 13
+[registers.extra_fields]
+name_o64 = "$fa1"
+name_n32 = "$fa1"
+name_n64 = "$fa1"
+name_eabi32 = "$fa0f"
+name_eabi64 = "$fa1"
+
+[[registers]]
+name = "fa1"
+value = 14
+[registers.extra_fields]
+name_o64 = "$ft10"
+name_n32 = "$fa2"
+name_n64 = "$fa2"
+name_eabi32 = "$fa1"
+name_eabi64 = "$fa2"
+
+[[registers]]
+name = "fa1f"
+value = 15
+[registers.extra_fields]
+name_o64 = "$ft11"
+name_n32 = "$fa3"
+name_n64 = "$fa3"
+name_eabi32 = "$fa1f"
+name_eabi64 = "$fa3"
+
+[[registers]]
+name = "ft4"
+value = 16
+[registers.extra_fields]
+name_o64 = "$ft12"
+name_n32 = "$fa4"
+name_n64 = "$fa4"
+name_eabi32 = "$fa2"
+name_eabi64 = "$fa4"
+
+[[registers]]
+name = "ft4f"
+value = 17
+[registers.extra_fields]
+name_o64 = "$ft13"
+name_n32 = "$fa5"
+name_n64 = "$fa5"
+name_eabi32 = "$fa2f"
+name_eabi64 = "$fa5"
+
+[[registers]]
+name = "ft5"
+value = 18
+[registers.extra_fields]
+name_o64 = "$ft14"
+name_n32 = "$fa6"
+name_n64 = "$fa6"
+name_eabi32 = "$fa3"
+name_eabi64 = "$fa6"
+
+[[registers]]
+name = "ft5f"
+value = 19
+[registers.extra_fields]
+name_o64 = "$ft15"
+name_n32 = "$fa7"
+name_n64 = "$fa7"
+name_eabi32 = "$fa3f"
+name_eabi64 = "$fa7"
+
+[[registers]]
+name = "fs0"
+value = 20
+[registers.extra_fields]
+name_o64 = "$fs0"
+name_n32 = "$fs0"
+name_n64 = "$ft8"
+name_eabi32 = "$fs0"
+name_eabi64 = "$fs0"
+
+[[registers]]
+name = "fs0f"
+value = 21
+[registers.extra_fields]
+name_o64 = "$fs1"
+name_n32 = "$ft8"
+name_n64 = "$ft9"
+name_eabi32 = "$fs0f"
+name_eabi64 = "$fs1"
+
+[[registers]]
+name = "fs1"
+value = 22
+[registers.extra_fields]
+name_o64 = "$fs2"
+name_n32 = "$fs1"
+name_n64 = "$ft10"
+name_eabi32 = "$fs1"
+name_eabi64 = "$fs2"
+
+[[registers]]
+name = "fs1f"
+value = 23
+[registers.extra_fields]
+name_o64 = "$fs3"
+name_n32 = "$ft9"
+name_n64 = "$ft11"
+name_eabi32 = "$fs1f"
+name_eabi64 = "$fs3"
+
+[[registers]]
+name = "fs2"
+value = 24
+[registers.extra_fields]
+name_o64 = "$fs4"
+name_n32 = "$fs2"
+name_n64 = "$fs0"
+name_eabi32 = "$fs2"
+name_eabi64 = "$fs4"
+
+[[registers]]
+name = "fs2f"
+value = 25
+[registers.extra_fields]
+name_o64 = "$fs5"
+name_n32 = "$ft10"
+name_n64 = "$fs1"
+name_eabi32 = "$fs2f"
+name_eabi64 = "$fs5"
+
+[[registers]]
+name = "fs3"
+value = 26
+[registers.extra_fields]
+name_o64 = "$fs6"
+name_n32 = "$fs3"
+name_n64 = "$fs2"
+name_eabi32 = "$fs3"
+name_eabi64 = "$fs6"
+
+[[registers]]
+name = "fs3f"
+value = 27
+[registers.extra_fields]
+name_o64 = "$fs7"
+name_n32 = "$ft11"
+name_n64 = "$fs3"
+name_eabi32 = "$fs3f"
+name_eabi64 = "$fs7"
+
+[[registers]]
+name = "fs4"
+value = 28
+[registers.extra_fields]
+name_o64 = "$fs8"
+name_n32 = "$fs4"
+name_n64 = "$fs4"
+name_eabi32 = "$fs4"
+name_eabi64 = "$fs8"
+
+[[registers]]
+name = "fs4f"
+value = 29
+[registers.extra_fields]
+name_o64 = "$fs9"
+name_n32 = "$ft12"
+name_n64 = "$fs5"
+name_eabi32 = "$fs4f"
+name_eabi64 = "$fs9"
+
+[[registers]]
+name = "fs5"
+value = 30
+[registers.extra_fields]
+name_o64 = "$fs10"
+name_n32 = "$fs5"
+name_n64 = "$fs6"
+name_eabi32 = "$fs5"
+name_eabi64 = "$fs10"
+
+[[registers]]
+name = "fs5f"
+value = 31
+[registers.extra_fields]
+name_o64 = "$fs11"
+name_n32 = "$ft13"
+name_n64 = "$fs7"
+name_eabi32 = "$fs5f"
+name_eabi64 = "$fs11"

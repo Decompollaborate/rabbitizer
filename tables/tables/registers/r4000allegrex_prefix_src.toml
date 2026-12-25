@@ -1,0 +1,260 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+enum_name = "R4000AllegrexPrefixSrc"
+
+[[registers]]
+name = "x"
+value = 0
+dollar = false
+[registers.extra_fields]
+name = "X"
+name_numeric = "X"
+
+[[registers]]
+name = "y"
+value = 1
+dollar = false
+[registers.extra_fields]
+name = "Y"
+name_numeric = "Y"
+
+[[registers]]
+name = "z"
+value = 2
+dollar = false
+[registers.extra_fields]
+name = "Z"
+name_numeric = "Z"
+
+[[registers]]
+name = "w"
+value = 3
+dollar = false
+[registers.extra_fields]
+name = "W"
+name_numeric = "W"
+
+[[registers]]
+name = "abs_x"
+value = 4
+dollar = false
+[registers.extra_fields]
+name = "|X|"
+name_numeric = "|X|"
+
+[[registers]]
+name = "abs_y"
+value = 5
+dollar = false
+[registers.extra_fields]
+name = "|Y|"
+name_numeric = "|Y|"
+
+[[registers]]
+name = "abs_z"
+value = 6
+dollar = false
+[registers.extra_fields]
+name = "|Z|"
+name_numeric = "|Z|"
+
+[[registers]]
+name = "abs_w"
+value = 7
+dollar = false
+[registers.extra_fields]
+name = "|W|"
+name_numeric = "|W|"
+
+[[registers]]
+name = "zero"
+value = 8
+dollar = false
+[registers.extra_fields]
+name = "0"
+name_numeric = "0"
+
+[[registers]]
+name = "one"
+value = 9
+dollar = false
+[registers.extra_fields]
+name = "1"
+name_numeric = "1"
+
+[[registers]]
+name = "two"
+value = 10
+dollar = false
+[registers.extra_fields]
+name = "2"
+name_numeric = "2"
+
+[[registers]]
+name = "one_half"
+value = 11
+dollar = false
+[registers.extra_fields]
+name = "1/2"
+name_numeric = "1/2"
+
+[[registers]]
+name = "three"
+value = 12
+dollar = false
+[registers.extra_fields]
+name = "3"
+name_numeric = "3"
+
+[[registers]]
+name = "one_third"
+value = 13
+dollar = false
+[registers.extra_fields]
+name = "1/3"
+name_numeric = "1/3"
+
+[[registers]]
+name = "one_fourth"
+value = 14
+dollar = false
+[registers.extra_fields]
+name = "1/4"
+name_numeric = "1/4"
+
+[[registers]]
+name = "one_sixth"
+value = 15
+dollar = false
+[registers.extra_fields]
+name = "1/6"
+name_numeric = "1/6"
+
+[[registers]]
+name = "neg_x"
+value = 16
+dollar = false
+[registers.extra_fields]
+name = "-X"
+name_numeric = "-X"
+
+[[registers]]
+name = "neg_y"
+value = 17
+dollar = false
+[registers.extra_fields]
+name = "-Y"
+name_numeric = "-Y"
+
+[[registers]]
+name = "neg_z"
+value = 18
+dollar = false
+[registers.extra_fields]
+name = "-Z"
+name_numeric = "-Z"
+
+[[registers]]
+name = "neg_w"
+value = 19
+dollar = false
+[registers.extra_fields]
+name = "-W"
+name_numeric = "-W"
+
+[[registers]]
+name = "neg_abs_x"
+value = 20
+dollar = false
+[registers.extra_fields]
+name = "-|X|"
+name_numeric = "-|X|"
+
+[[registers]]
+name = "neg_abs_y"
+value = 21
+dollar = false
+[registers.extra_fields]
+name = "-|Y|"
+name_numeric = "-|Y|"
+
+[[registers]]
+name = "neg_abs_z"
+value = 22
+dollar = false
+[registers.extra_fields]
+name = "-|Z|"
+name_numeric = "-|Z|"
+
+[[registers]]
+name = "neg_abs_w"
+value = 23
+dollar = false
+[registers.extra_fields]
+name = "-|W|"
+name_numeric = "-|W|"
+
+[[registers]]
+name = "neg_zero"
+value = 24
+dollar = false
+[registers.extra_fields]
+name = "-0"
+name_numeric = "-0"
+
+[[registers]]
+name = "neg_one"
+value = 25
+dollar = false
+[registers.extra_fields]
+name = "-1"
+name_numeric = "-1"
+
+[[registers]]
+name = "neg_two"
+value = 26
+dollar = false
+[registers.extra_fields]
+name = "-2"
+name_numeric = "-2"
+
+[[registers]]
+name = "neg_one_half"
+value = 27
+dollar = false
+[registers.extra_fields]
+name = "-1/2"
+name_numeric = "-1/2"
+
+[[registers]]
+name = "neg_three"
+value = 28
+dollar = false
+[registers.extra_fields]
+name = "-3"
+name_numeric = "-3"
+
+[[registers]]
+name = "neg_one_third"
+value = 29
+dollar = false
+[registers.extra_fields]
+name = "-1/3"
+name_numeric = "-1/3"
+
+[[registers]]
+name = "neg_one_fourth"
+value = 30
+dollar = false
+[registers.extra_fields]
+name = "-1/4"
+name_numeric = "-1/4"
+
+[[registers]]
+name = "neg_one_sixth"
+value = 31
+dollar = false
+[registers.extra_fields]
+name = "-1/6"
+name_numeric = "-1/6"

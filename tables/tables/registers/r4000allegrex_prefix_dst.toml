@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+enum_name = "R4000AllegrexPrefixDst"
+
+[[registers]]
+name = "none"
+value = 0
+dollar = false
+[registers.extra_fields]
+name_numeric = ""
+name = ""
+
+[[registers]]
+name = "zero"
+value = 1
+dollar = false
+[registers.extra_fields]
+name_numeric = "0"
+name = "0"
+
+[[registers]]
+name = "INVALID_2"
+value = 2
+dollar = false
+[registers.extra_fields]
+name_numeric = "INVALID_2"
+
+[[registers]]
+name = "one"
+value = 3
+dollar = false
+[registers.extra_fields]
+name_numeric = "1"
+name = "1"
+
+[[registers]]
+name = "M"
+value = 4
+dollar = false
+[registers.extra_fields]
+name_numeric = "M"
+
+[[registers]]
+name = "INVALID_5"
+value = 5
+dollar = false
+[registers.extra_fields]
+name_numeric = "INVALID_5"
+
+[[registers]]
+name = "INVALID_6"
+value = 6
+dollar = false
+[registers.extra_fields]
+name_numeric = "INVALID_6"
+
+[[registers]]
+name = "INVALID_7"
+value = 7
+dollar = false
+[registers.extra_fields]
+name_numeric = "INVALID_7"

@@ -6,7 +6,8 @@
 use crate::register_descriptors::RegisterDescriptor;
 use crate::registers_meta::IntRegisterConversionError;
 use core::ops::Index;
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord)]
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
 #[allow(clippy::exhaustive_enums)]
 pub enum R4000AllegrexVCond {
@@ -27,59 +28,81 @@ pub enum R4000AllegrexVCond {
     ni = 14,
     ns = 15,
 }
-pub static R4000ALLEGREX_VCOND: [RegisterDescriptor; 16] = {
-    let mut table = [RegisterDescriptor::default(); 16];
+
+pub static R4000ALLEGREX_VCOND: [RegisterDescriptor; R4000AllegrexVCond::COUNT] = {
+    let mut table = [RegisterDescriptor::default(); _];
+
     table[R4000AllegrexVCond::fl as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("fl", 0, "fl", false)
+        name_numeric: "fl",
+        ..RegisterDescriptor::new("fl", 0, "$0", false)
     };
     table[R4000AllegrexVCond::eq as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("eq", 1, "eq", false)
+        name_numeric: "eq",
+        ..RegisterDescriptor::new("eq", 1, "$1", false)
     };
     table[R4000AllegrexVCond::lt as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("lt", 2, "lt", false)
+        name_numeric: "lt",
+        ..RegisterDescriptor::new("lt", 2, "$2", false)
     };
     table[R4000AllegrexVCond::le as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("le", 3, "le", false)
+        name_numeric: "le",
+        ..RegisterDescriptor::new("le", 3, "$3", false)
     };
     table[R4000AllegrexVCond::tr as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("tr", 4, "tr", false)
+        name_numeric: "tr",
+        ..RegisterDescriptor::new("tr", 4, "$4", false)
     };
     table[R4000AllegrexVCond::ne as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("ne", 5, "ne", false)
+        name_numeric: "ne",
+        ..RegisterDescriptor::new("ne", 5, "$5", false)
     };
     table[R4000AllegrexVCond::ge as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("ge", 6, "ge", false)
+        name_numeric: "ge",
+        ..RegisterDescriptor::new("ge", 6, "$6", false)
     };
     table[R4000AllegrexVCond::gt as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("gt", 7, "gt", false)
+        name_numeric: "gt",
+        ..RegisterDescriptor::new("gt", 7, "$7", false)
     };
     table[R4000AllegrexVCond::ez as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("ez", 8, "ez", false)
+        name_numeric: "ez",
+        ..RegisterDescriptor::new("ez", 8, "$8", false)
     };
     table[R4000AllegrexVCond::en as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("en", 9, "en", false)
+        name_numeric: "en",
+        ..RegisterDescriptor::new("en", 9, "$9", false)
     };
     table[R4000AllegrexVCond::ei as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("ei", 10, "ei", false)
+        name_numeric: "ei",
+        ..RegisterDescriptor::new("ei", 10, "$10", false)
     };
     table[R4000AllegrexVCond::es as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("es", 11, "es", false)
+        name_numeric: "es",
+        ..RegisterDescriptor::new("es", 11, "$11", false)
     };
     table[R4000AllegrexVCond::nz as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("nz", 12, "nz", false)
+        name_numeric: "nz",
+        ..RegisterDescriptor::new("nz", 12, "$12", false)
     };
     table[R4000AllegrexVCond::nn as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("nn", 13, "nn", false)
+        name_numeric: "nn",
+        ..RegisterDescriptor::new("nn", 13, "$13", false)
     };
     table[R4000AllegrexVCond::ni as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("ni", 14, "ni", false)
+        name_numeric: "ni",
+        ..RegisterDescriptor::new("ni", 14, "$14", false)
     };
     table[R4000AllegrexVCond::ns as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("ns", 15, "ns", false)
+        name_numeric: "ns",
+        ..RegisterDescriptor::new("ns", 15, "$15", false)
     };
+
     table
 };
+
 impl R4000AllegrexVCond {
+    pub const COUNT: usize = 16;
+
     pub const fn try_from_u32(value: u32) -> Result<Self, IntRegisterConversionError> {
         match value {
             0 => Ok(Self::fl),
@@ -98,38 +121,45 @@ impl R4000AllegrexVCond {
             13 => Ok(Self::nn),
             14 => Ok(Self::ni),
             15 => Ok(Self::ns),
+
             x => Err(IntRegisterConversionError::new_out_of_range(
                 x,
-                16,
+                Self::COUNT as _,
                 "R4000AllegrexVCond",
             )),
         }
     }
+
     #[must_use]
     pub const fn count() -> usize {
-        16
+        Self::COUNT
     }
 }
+
 impl TryFrom<u32> for R4000AllegrexVCond {
     type Error = IntRegisterConversionError;
     fn try_from(value: u32) -> Result<Self, Self::Error> {
         Self::try_from_u32(value)
     }
 }
+
 impl Default for R4000AllegrexVCond {
     fn default() -> Self {
         Self::default()
     }
 }
+
 impl Index<R4000AllegrexVCond> for [RegisterDescriptor] {
     type Output = RegisterDescriptor;
     fn index(&self, index: R4000AllegrexVCond) -> &Self::Output {
         &self[index as usize]
     }
 }
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
     #[test]
     fn check_dollar() {
         for x in &R4000ALLEGREX_VCOND {
@@ -211,7 +241,7 @@ mod tests {
     #[test]
     fn check_descriptor_valid() {
         for (i, x) in R4000ALLEGREX_VCOND.iter().enumerate() {
-            assert!(x.value() as usize == i, "Broken register index?");
+            assert!(x.value as usize == i, "Broken register index?");
             x.check_valid_entry();
         }
     }

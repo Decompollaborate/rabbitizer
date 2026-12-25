@@ -170,7 +170,7 @@ pub trait Register: PartialEq + PartialOrd + Default {
                 || descriptor.name_numeric() == name;
 
             if found {
-                let reg_value = descriptor.value().into();
+                let reg_value = descriptor.value.into();
                 let reg = Self::try_from_u32(reg_value).expect("The value returned by the descriptor should always be a valid value for the try_from_u32 method");
                 return Some(reg);
             }

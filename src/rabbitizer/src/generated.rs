@@ -36,11 +36,11 @@ mod enum_opcode;
 mod enum_opcode_category;
 mod enum_operand;
 mod enum_register_cop0;
-mod enum_register_cop0control;
+mod enum_register_cop0_control;
 mod enum_register_cop1;
-mod enum_register_cop1control;
+mod enum_register_cop1_control;
 mod enum_register_cop2;
-mod enum_register_cop2control;
+mod enum_register_cop2_control;
 mod enum_register_gpr;
 #[cfg(feature = "R4000ALLEGREX")]
 mod enum_register_r4000allegrex_m2x2;
@@ -91,11 +91,11 @@ pub use enum_opcode_category::OpcodeCategory;
 pub use enum_opcode_category::OPCODE_CATEGORIES;
 pub use enum_operand::{Operand, ValuedOperand, OPERANDS};
 pub use enum_register_cop0::{Cop0, COP0};
-pub use enum_register_cop0control::{Cop0Control, COP0_CONTROL};
+pub use enum_register_cop0_control::{Cop0Control, COP0_CONTROL};
 pub use enum_register_cop1::{Cop1, COP1};
-pub use enum_register_cop1control::{Cop1Control, COP1_CONTROL};
+pub use enum_register_cop1_control::{Cop1Control, COP1_CONTROL};
 pub use enum_register_cop2::{Cop2, COP2};
-pub use enum_register_cop2control::{Cop2Control, COP2_CONTROL};
+pub use enum_register_cop2_control::{Cop2Control, COP2_CONTROL};
 pub use enum_register_gpr::{Gpr, GPR};
 
 #[cfg(feature = "R4000ALLEGREX")]

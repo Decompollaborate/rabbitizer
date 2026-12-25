@@ -1,0 +1,178 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+enum_name = "Cop0"
+
+[[registers]]
+name = "Index"
+value = 0
+dollar = false
+
+[[registers]]
+name = "Random"
+value = 1
+dollar = false
+
+[[registers]]
+name = "EntryLo0"
+value = 2
+dollar = false
+
+[[registers]]
+name = "EntryLo1"
+value = 3
+dollar = false
+
+[[registers]]
+name = "Context"
+value = 4
+dollar = false
+
+[[registers]]
+name = "PageMask"
+value = 5
+dollar = false
+
+[[registers]]
+name = "Wired"
+value = 6
+dollar = false
+
+[[registers]]
+name = "Reserved07"
+value = 7
+dollar = false
+[registers.extra_fields]
+is_reserved = true
+
+[[registers]]
+name = "BadVaddr"
+value = 8
+dollar = false
+
+[[registers]]
+name = "Count"
+value = 9
+dollar = false
+
+[[registers]]
+name = "EntryHi"
+value = 10
+dollar = false
+
+[[registers]]
+name = "Compare"
+value = 11
+dollar = false
+
+[[registers]]
+name = "Status"
+value = 12
+dollar = false
+
+[[registers]]
+name = "Cause"
+value = 13
+dollar = false
+
+[[registers]]
+name = "EPC"
+value = 14
+dollar = false
+
+[[registers]]
+name = "PRevID"
+value = 15
+dollar = false
+
+[[registers]]
+name = "Config"
+value = 16
+dollar = false
+
+[[registers]]
+name = "LLAddr"
+value = 17
+dollar = false
+
+[[registers]]
+name = "WatchLo"
+value = 18
+dollar = false
+
+[[registers]]
+name = "WatchHi"
+value = 19
+dollar = false
+
+[[registers]]
+name = "XContext"
+value = 20
+dollar = false
+
+[[registers]]
+name = "Reserved21"
+value = 21
+dollar = false
+[registers.extra_fields]
+is_reserved = true
+
+[[registers]]
+name = "Reserved22"
+value = 22
+dollar = false
+[registers.extra_fields]
+is_reserved = true
+
+[[registers]]
+name = "Reserved23"
+value = 23
+dollar = false
+[registers.extra_fields]
+is_reserved = true
+
+[[registers]]
+name = "Reserved24"
+value = 24
+dollar = false
+[registers.extra_fields]
+is_reserved = true
+
+[[registers]]
+name = "Reserved25"
+value = 25
+dollar = false
+[registers.extra_fields]
+is_reserved = true
+
+[[registers]]
+name = "PErr"
+value = 26
+dollar = false
+
+[[registers]]
+name = "CacheErr"
+value = 27
+dollar = false
+
+[[registers]]
+name = "TagLo"
+value = 28
+dollar = false
+
+[[registers]]
+name = "TagHi"
+value = 29
+dollar = false
+
+[[registers]]
+name = "ErrorEPC"
+value = 30
+dollar = false
+
+[[registers]]
+name = "Reserved31"
+value = 31
+dollar = false
+[registers.extra_fields]
+is_reserved = true

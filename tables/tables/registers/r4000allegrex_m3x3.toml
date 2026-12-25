@@ -1,0 +1,644 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+enum_name = "R4000AllegrexM3x3"
+
+[[registers]]
+name = "M000"
+value = 0
+dollar = false
+
+[[registers]]
+name = "M010"
+value = 1
+dollar = false
+
+[[registers]]
+name = "M020"
+value = 2
+dollar = false
+
+[[registers]]
+name = "M030"
+value = 3
+dollar = false
+
+[[registers]]
+name = "M100"
+value = 4
+dollar = false
+
+[[registers]]
+name = "M110"
+value = 5
+dollar = false
+
+[[registers]]
+name = "M120"
+value = 6
+dollar = false
+
+[[registers]]
+name = "M130"
+value = 7
+dollar = false
+
+[[registers]]
+name = "M200"
+value = 8
+dollar = false
+
+[[registers]]
+name = "M210"
+value = 9
+dollar = false
+
+[[registers]]
+name = "M220"
+value = 10
+dollar = false
+
+[[registers]]
+name = "M230"
+value = 11
+dollar = false
+
+[[registers]]
+name = "M300"
+value = 12
+dollar = false
+
+[[registers]]
+name = "M310"
+value = 13
+dollar = false
+
+[[registers]]
+name = "M320"
+value = 14
+dollar = false
+
+[[registers]]
+name = "M330"
+value = 15
+dollar = false
+
+[[registers]]
+name = "M400"
+value = 16
+dollar = false
+
+[[registers]]
+name = "M410"
+value = 17
+dollar = false
+
+[[registers]]
+name = "M420"
+value = 18
+dollar = false
+
+[[registers]]
+name = "M430"
+value = 19
+dollar = false
+
+[[registers]]
+name = "M500"
+value = 20
+dollar = false
+
+[[registers]]
+name = "M510"
+value = 21
+dollar = false
+
+[[registers]]
+name = "M520"
+value = 22
+dollar = false
+
+[[registers]]
+name = "M530"
+value = 23
+dollar = false
+
+[[registers]]
+name = "M600"
+value = 24
+dollar = false
+
+[[registers]]
+name = "M610"
+value = 25
+dollar = false
+
+[[registers]]
+name = "M620"
+value = 26
+dollar = false
+
+[[registers]]
+name = "M630"
+value = 27
+dollar = false
+
+[[registers]]
+name = "M700"
+value = 28
+dollar = false
+
+[[registers]]
+name = "M710"
+value = 29
+dollar = false
+
+[[registers]]
+name = "M720"
+value = 30
+dollar = false
+
+[[registers]]
+name = "M730"
+value = 31
+dollar = false
+
+[[registers]]
+name = "E000"
+value = 32
+dollar = false
+
+[[registers]]
+name = "E001"
+value = 33
+dollar = false
+
+[[registers]]
+name = "E002"
+value = 34
+dollar = false
+
+[[registers]]
+name = "E003"
+value = 35
+dollar = false
+
+[[registers]]
+name = "E100"
+value = 36
+dollar = false
+
+[[registers]]
+name = "E101"
+value = 37
+dollar = false
+
+[[registers]]
+name = "E102"
+value = 38
+dollar = false
+
+[[registers]]
+name = "E103"
+value = 39
+dollar = false
+
+[[registers]]
+name = "E200"
+value = 40
+dollar = false
+
+[[registers]]
+name = "E201"
+value = 41
+dollar = false
+
+[[registers]]
+name = "E202"
+value = 42
+dollar = false
+
+[[registers]]
+name = "E203"
+value = 43
+dollar = false
+
+[[registers]]
+name = "E300"
+value = 44
+dollar = false
+
+[[registers]]
+name = "E301"
+value = 45
+dollar = false
+
+[[registers]]
+name = "E302"
+value = 46
+dollar = false
+
+[[registers]]
+name = "E303"
+value = 47
+dollar = false
+
+[[registers]]
+name = "E400"
+value = 48
+dollar = false
+
+[[registers]]
+name = "E401"
+value = 49
+dollar = false
+
+[[registers]]
+name = "E402"
+value = 50
+dollar = false
+
+[[registers]]
+name = "E403"
+value = 51
+dollar = false
+
+[[registers]]
+name = "E500"
+value = 52
+dollar = false
+
+[[registers]]
+name = "E501"
+value = 53
+dollar = false
+
+[[registers]]
+name = "E502"
+value = 54
+dollar = false
+
+[[registers]]
+name = "E503"
+value = 55
+dollar = false
+
+[[registers]]
+name = "E600"
+value = 56
+dollar = false
+
+[[registers]]
+name = "E601"
+value = 57
+dollar = false
+
+[[registers]]
+name = "E602"
+value = 58
+dollar = false
+
+[[registers]]
+name = "E603"
+value = 59
+dollar = false
+
+[[registers]]
+name = "E700"
+value = 60
+dollar = false
+
+[[registers]]
+name = "E701"
+value = 61
+dollar = false
+
+[[registers]]
+name = "E702"
+value = 62
+dollar = false
+
+[[registers]]
+name = "E703"
+value = 63
+dollar = false
+
+[[registers]]
+name = "M001"
+value = 64
+dollar = false
+
+[[registers]]
+name = "M011"
+value = 65
+dollar = false
+
+[[registers]]
+name = "M021"
+value = 66
+dollar = false
+
+[[registers]]
+name = "M031"
+value = 67
+dollar = false
+
+[[registers]]
+name = "M101"
+value = 68
+dollar = false
+
+[[registers]]
+name = "M111"
+value = 69
+dollar = false
+
+[[registers]]
+name = "M121"
+value = 70
+dollar = false
+
+[[registers]]
+name = "M131"
+value = 71
+dollar = false
+
+[[registers]]
+name = "M201"
+value = 72
+dollar = false
+
+[[registers]]
+name = "M211"
+value = 73
+dollar = false
+
+[[registers]]
+name = "M221"
+value = 74
+dollar = false
+
+[[registers]]
+name = "M231"
+value = 75
+dollar = false
+
+[[registers]]
+name = "M301"
+value = 76
+dollar = false
+
+[[registers]]
+name = "M311"
+value = 77
+dollar = false
+
+[[registers]]
+name = "M321"
+value = 78
+dollar = false
+
+[[registers]]
+name = "M331"
+value = 79
+dollar = false
+
+[[registers]]
+name = "M401"
+value = 80
+dollar = false
+
+[[registers]]
+name = "M411"
+value = 81
+dollar = false
+
+[[registers]]
+name = "M421"
+value = 82
+dollar = false
+
+[[registers]]
+name = "M431"
+value = 83
+dollar = false
+
+[[registers]]
+name = "M501"
+value = 84
+dollar = false
+
+[[registers]]
+name = "M511"
+value = 85
+dollar = false
+
+[[registers]]
+name = "M521"
+value = 86
+dollar = false
+
+[[registers]]
+name = "M531"
+value = 87
+dollar = false
+
+[[registers]]
+name = "M601"
+value = 88
+dollar = false
+
+[[registers]]
+name = "M611"
+value = 89
+dollar = false
+
+[[registers]]
+name = "M621"
+value = 90
+dollar = false
+
+[[registers]]
+name = "M631"
+value = 91
+dollar = false
+
+[[registers]]
+name = "M701"
+value = 92
+dollar = false
+
+[[registers]]
+name = "M711"
+value = 93
+dollar = false
+
+[[registers]]
+name = "M721"
+value = 94
+dollar = false
+
+[[registers]]
+name = "M731"
+value = 95
+dollar = false
+
+[[registers]]
+name = "E010"
+value = 96
+dollar = false
+
+[[registers]]
+name = "E011"
+value = 97
+dollar = false
+
+[[registers]]
+name = "E012"
+value = 98
+dollar = false
+
+[[registers]]
+name = "E013"
+value = 99
+dollar = false
+
+[[registers]]
+name = "E110"
+value = 100
+dollar = false
+
+[[registers]]
+name = "E111"
+value = 101
+dollar = false
+
+[[registers]]
+name = "E112"
+value = 102
+dollar = false
+
+[[registers]]
+name = "E113"
+value = 103
+dollar = false
+
+[[registers]]
+name = "E210"
+value = 104
+dollar = false
+
+[[registers]]
+name = "E211"
+value = 105
+dollar = false
+
+[[registers]]
+name = "E212"
+value = 106
+dollar = false
+
+[[registers]]
+name = "E213"
+value = 107
+dollar = false
+
+[[registers]]
+name = "E310"
+value = 108
+dollar = false
+
+[[registers]]
+name = "E311"
+value = 109
+dollar = false
+
+[[registers]]
+name = "E312"
+value = 110
+dollar = false
+
+[[registers]]
+name = "E313"
+value = 111
+dollar = false
+
+[[registers]]
+name = "E410"
+value = 112
+dollar = false
+
+[[registers]]
+name = "E411"
+value = 113
+dollar = false
+
+[[registers]]
+name = "E412"
+value = 114
+dollar = false
+
+[[registers]]
+name = "E413"
+value = 115
+dollar = false
+
+[[registers]]
+name = "E510"
+value = 116
+dollar = false
+
+[[registers]]
+name = "E511"
+value = 117
+dollar = false
+
+[[registers]]
+name = "E512"
+value = 118
+dollar = false
+
+[[registers]]
+name = "E513"
+value = 119
+dollar = false
+
+[[registers]]
+name = "E610"
+value = 120
+dollar = false
+
+[[registers]]
+name = "E611"
+value = 121
+dollar = false
+
+[[registers]]
+name = "E612"
+value = 122
+dollar = false
+
+[[registers]]
+name = "E613"
+value = 123
+dollar = false
+
+[[registers]]
+name = "E710"
+value = 124
+dollar = false
+
+[[registers]]
+name = "E711"
+value = 125
+dollar = false
+
+[[registers]]
+name = "E712"
+value = 126
+dollar = false
+
+[[registers]]
+name = "E713"
+value = 127
+dollar = false

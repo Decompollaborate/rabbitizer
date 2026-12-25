@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, model_validator
 GENERATED_PATH = Path("src/rabbitizer/src/generated/")
 OPCODES_MAIN_TOML = Path("tables/tables/opcodes.toml")
 OPERANDS_MAIN_TOML = Path("tables/tables/operands.toml")
+REGISTERS_MAIN_TOML = Path("tables/tables/registers.toml")
 
 FILE_HEADER = """\
 /* SPDX-FileCopyrightText: © 2022-2025 Decompollaborate */
@@ -315,6 +316,60 @@ class OperandToml(BaseModel):
     operands: list[OperandInfo]
 
 
+class RegisterInfoExtra(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    name: str | None = None
+    name_numeric: str | None = None
+    name_o32: str | None = None
+    name_o64: str | None = None
+    name_n32: str | None = None
+    name_n64: str | None = None
+    name_eabi32: str | None = None
+    name_eabi64: str | None = None
+
+    is_clobbered_by_func_call: bool = False
+    is_reserved: bool = False
+    is_kernel: bool = False
+    is_zero: bool = False
+    is_assembler_temp: bool = False
+    holds_return_value: bool = False
+    holds_return_address: bool = False
+    is_stack_pointer: bool = False
+    is_global_pointer: bool = False
+    is_saved: bool = False
+    is_temp: bool = False
+    is_arg: bool = False
+    either_arg_or_temp: bool = False
+
+
+class RegisterInfo(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    name: str
+    value: int
+    dollar: bool = True
+    extra_fields: RegisterInfoExtra = RegisterInfoExtra()
+
+    def identifier_name(self) -> str:
+        if self.name[0] in "0123456789":
+            return f"r{self.name}"
+        return self.name
+    def dollar_name(self) -> str:
+        if self.dollar:
+            return f"${self.name}"
+        return self.name
+
+
+class RegisterToml(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    enum_name: str
+    float: bool = False
+    offset: int | None = None
+    registers: list[RegisterInfo]
+
+
 OPCODE_INVALID = OpcodeInfo(
     name="INVALID",
     case_bits="!0",
@@ -344,6 +399,17 @@ def rustify_value(field_key: str, field_value: Any) -> str:
         field_value = f"Some(AccessType::{field_value})"
     elif field_key == "instr_suffix":
         field_value = f"Some(InstrSuffix::{field_value})"
+    elif field_key in {"name_numeric", "name"}:
+        field_value = wrap(field_value, "\"")
+    elif field_key in {
+        "name_o32",
+        "name_o64",
+        "name_n32",
+        "name_n64",
+        "name_eabi32",
+        "name_eabi64",
+    }:
+        field_value = f"Some({wrap(field_value, "\"")})"
     elif not isinstance(field_value, str):
         raise RuntimeError(f"Unexpected type '{type(field_value)}' (value {field_value}) for key '{field_key}'")
 
@@ -378,7 +444,8 @@ def opcodes_parse() -> tuple[list[str], dict[str, OpcodeToml]]:
 
         opcode_path = OPCODES_MAIN_TOML.parent / opcode_subpath
         # print(opcode_path)
-        extension_contents = tomllib.load(opcode_path.open("rb"))
+        with opcode_path.open("rb") as f:
+            extension_contents = tomllib.load(f)
         # print(extension_contents)
         extension = OpcodeToml.model_validate(extension_contents)
         # for x, y in extension.opcodes.items():
@@ -807,8 +874,9 @@ def operands_parse() -> tuple[list[str], dict[str, OperandToml]]:
     for opcode_subpath in operands_main.paths:
         order.append(opcode_subpath.stem)
 
-        opcode_path = OPERANDS_MAIN_TOML.parent / opcode_subpath
-        extension_contents = tomllib.load(opcode_path.open("rb"))
+        p = OPERANDS_MAIN_TOML.parent / opcode_subpath
+        with p.open("rb") as f:
+            extension_contents = tomllib.load(f)
         extension = OperandToml.model_validate(extension_contents)
 
         groups[opcode_subpath.stem] = extension
@@ -1062,12 +1130,275 @@ def operands_process(
     print()
 
 
+def registers_parse() -> dict[str, RegisterToml]:
+    with REGISTERS_MAIN_TOML.open("rb") as f:
+        registers_main_contents = tomllib.load(f)
+    registers_main = MainToml.model_validate(registers_main_contents)
+
+    groups: dict[str, RegisterToml] = {}
+    for opcode_subpath in registers_main.paths:
+        p = REGISTERS_MAIN_TOML.parent / opcode_subpath
+        with p.open("rb") as f:
+            contents = tomllib.load(f)
+        registers = RegisterToml.model_validate(contents)
+
+        groups[opcode_subpath.stem] = registers
+
+    return groups
+
+
+def registers_generate_file(group_name: str, registers: RegisterToml) -> None:
+    out_path = GENERATED_PATH / f"enum_register_{group_name}.rs"
+
+    count = len(registers.registers)
+
+    enum_name = registers.enum_name
+    array_name = group_name.upper()
+
+    def enum_body_mapper(reg_info: RegisterInfo) -> str:
+        if registers.offset is not None:
+            value_str = f"{reg_info.value} - {registers.offset}"
+        else:
+            value_str = reg_info.value
+
+        return f"    {reg_info.identifier_name()} = {value_str},\n"
+
+    enum_body = "".join(map(enum_body_mapper, registers.registers))
+    enum = f"""\
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[allow(non_camel_case_types)]
+#[allow(clippy::exhaustive_enums)]
+pub enum {enum_name} {{
+{enum_body}\
+}}
+"""
+
+    def array_body_mapper(reg_info: RegisterInfo) -> str:
+        if reg_info.dollar:
+            has_dollar = "true"
+        else:
+            has_dollar = "false"
+
+        if registers.float:
+            name_numeric = f"\"$f{reg_info.value}\""
+        else:
+            name_numeric = f"\"${reg_info.value}\""
+
+        if registers.offset is not None:
+            raw_value = f"{reg_info.value} - {registers.offset}"
+        else:
+            raw_value = f"{reg_info.value}"
+
+        extra_fields_dict = reg_info.extra_fields.model_dump(exclude_unset=True)
+
+        extra_fields = ""
+        for field_key, field_value in extra_fields_dict.items():
+            field_value = rustify_value(field_key, field_value)
+            extra_fields += f"        {field_key}: {field_value},\n"
+
+        out = f"""\
+    table[{enum_name}::{reg_info.identifier_name()} as usize] = RegisterDescriptor {{
+{extra_fields}\
+        ..RegisterDescriptor::new("{reg_info.dollar_name()}", {raw_value}, {name_numeric}, {has_dollar})
+    }};
+"""
+        return out
+
+    array_body = "".join(map(array_body_mapper, registers.registers))
+    array = f"""\
+pub static {array_name}: [RegisterDescriptor; {enum_name}::COUNT] = {{
+    let mut table = [RegisterDescriptor::default(); _];
+
+{array_body}\
+
+    table
+}};
+"""
+
+    def try_from_body_mapper(reg_info: RegisterInfo) -> str:
+        out = f"            {reg_info.value} => Ok(Self::{reg_info.identifier_name()}),\n"
+        return out
+
+    try_from_body = "".join(map(try_from_body_mapper, registers.registers))
+
+    if registers.offset is not None:
+        offset_value = f" + {registers.offset}"
+    else:
+        offset_value = ""
+
+    impl_block = f"""\
+impl {enum_name} {{
+    pub const COUNT: usize = {count};
+
+    pub const fn try_from_u32(value: u32) -> Result<Self, IntRegisterConversionError> {{
+        match value{offset_value} {{
+{try_from_body}
+            x => Err(IntRegisterConversionError::new_out_of_range(
+                x,
+                Self::COUNT as _,
+                "{enum_name}",
+            )),
+        }}
+    }}
+
+    #[must_use]
+    pub const fn count() -> usize {{
+        Self::COUNT
+    }}
+}}
+"""
+
+    traits = f"""\
+impl TryFrom<u32> for {enum_name} {{
+    type Error = IntRegisterConversionError;
+    fn try_from(value: u32) -> Result<Self, Self::Error> {{
+        Self::try_from_u32(value)
+    }}
+}}
+
+impl Default for {enum_name} {{
+    fn default() -> Self {{
+        Self::default()
+    }}
+}}
+
+impl Index<{enum_name}> for [RegisterDescriptor] {{
+    type Output = RegisterDescriptor;
+    fn index(&self, index: {enum_name}) -> &Self::Output {{
+        &self[index as usize]
+    }}
+}}
+"""
+
+    tests = f"""\
+#[cfg(test)]
+mod tests {{
+    use super::*;
+
+    #[test]
+    fn check_dollar() {{
+        for x in &{array_name} {{
+            if x.has_dollar {{
+                assert!(
+                    x.name.starts_with('$'),
+                    "Register {{}} is missing dollar sign",
+                    x.name
+                );
+                assert!(
+                    x.name_o32.is_none_or(|x| x.starts_with('$')),
+                    "Register {{:?}} is missing dollar sign",
+                    x.name_o32
+                );
+                assert!(
+                    x.name_o64.is_none_or(|x| x.starts_with('$')),
+                    "Register {{:?}} is missing dollar sign",
+                    x.name_o64
+                );
+                assert!(
+                    x.name_n32.is_none_or(|x| x.starts_with('$')),
+                    "Register {{:?}} is missing dollar sign",
+                    x.name_n32
+                );
+                assert!(
+                    x.name_n64.is_none_or(|x| x.starts_with('$')),
+                    "Register {{:?}} is missing dollar sign",
+                    x.name_n64
+                );
+                assert!(
+                    x.name_eabi32.is_none_or(|x| x.starts_with('$')),
+                    "Register {{:?}} is missing dollar sign",
+                    x.name_eabi32
+                );
+                assert!(
+                    x.name_eabi64.is_none_or(|x| x.starts_with('$')),
+                    "Register {{:?}} is missing dollar sign",
+                    x.name_eabi64
+                );
+            }} else {{
+                assert!(
+                    !x.name.starts_with('$'),
+                    "Register {{}} has dollar sign when it shouldn't",
+                    x.name
+                );
+                assert!(
+                    x.name_o32.is_none_or(|x| !x.starts_with('$')),
+                    "Register {{:?}} has dollar sign when it shouldn't",
+                    x.name_o32
+                );
+                assert!(
+                    x.name_o64.is_none_or(|x| !x.starts_with('$')),
+                    "Register {{:?}} has dollar sign when it shouldn't",
+                    x.name_o64
+                );
+                assert!(
+                    x.name_n32.is_none_or(|x| !x.starts_with('$')),
+                    "Register {{:?}} has dollar sign when it shouldn't",
+                    x.name_n32
+                );
+                assert!(
+                    x.name_n64.is_none_or(|x| !x.starts_with('$')),
+                    "Register {{:?}} has dollar sign when it shouldn't",
+                    x.name_n64
+                );
+                assert!(
+                    x.name_eabi32.is_none_or(|x| !x.starts_with('$')),
+                    "Register {{:?}} has dollar sign when it shouldn't",
+                    x.name_eabi32
+                );
+                assert!(
+                    x.name_eabi64.is_none_or(|x| !x.starts_with('$')),
+                    "Register {{:?}} has dollar sign when it shouldn't",
+                    x.name_eabi64
+                );
+            }}
+        }}
+    }}
+    #[test]
+    fn check_descriptor_valid() {{
+        for (i, x) in {array_name}.iter().enumerate() {{
+            assert!(x.value as usize == i, "Broken register index?");
+            x.check_valid_entry();
+        }}
+    }}
+}}
+"""
+
+    with out_path.open("w") as f:
+        f.write(FILE_HEADER)
+
+        f.write(
+            """\
+use crate::register_descriptors::RegisterDescriptor;
+use crate::registers_meta::IntRegisterConversionError;
+use core::ops::Index;
+
+"""
+        )
+        f.write(
+            f"""\
+{enum}
+{array}
+{impl_block}
+{traits}
+{tests}
+"""
+        )
+
+
+def registers_process(register_groups: dict[str, RegisterToml]) -> None:
+    for group_name, registers in register_groups.items():
+        registers_generate_file(group_name, registers)
+
+
 def main():
     order, groups = opcodes_parse()
     opcodes_process(order, groups)
 
     operands_order, operand_groups = operands_parse()
     operands_process(operands_order, operand_groups)
+
+    register_groups = registers_parse()
+    registers_process(register_groups)
 
     print("Formatting...")
     subprocess.run(["cargo", "fmt"])

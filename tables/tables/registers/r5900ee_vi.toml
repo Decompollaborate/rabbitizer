@@ -1,0 +1,132 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+enum_name = "R5900EEVI"
+
+[[registers]]
+name = "vi0"
+value = 0
+
+[[registers]]
+name = "vi1"
+value = 1
+
+[[registers]]
+name = "vi2"
+value = 2
+
+[[registers]]
+name = "vi3"
+value = 3
+
+[[registers]]
+name = "vi4"
+value = 4
+
+[[registers]]
+name = "vi5"
+value = 5
+
+[[registers]]
+name = "vi6"
+value = 6
+
+[[registers]]
+name = "vi7"
+value = 7
+
+[[registers]]
+name = "vi8"
+value = 8
+
+[[registers]]
+name = "vi9"
+value = 9
+
+[[registers]]
+name = "vi10"
+value = 10
+
+[[registers]]
+name = "vi11"
+value = 11
+
+[[registers]]
+name = "vi12"
+value = 12
+
+[[registers]]
+name = "vi13"
+value = 13
+
+[[registers]]
+name = "vi14"
+value = 14
+
+[[registers]]
+name = "vi15"
+value = 15
+
+[[registers]]
+name = "vi16"
+value = 16
+
+[[registers]]
+name = "vi17"
+value = 17
+
+[[registers]]
+name = "vi18"
+value = 18
+
+[[registers]]
+name = "vi19"
+value = 19
+
+[[registers]]
+name = "vi20"
+value = 20
+
+[[registers]]
+name = "vi21"
+value = 21
+
+[[registers]]
+name = "vi22"
+value = 22
+
+[[registers]]
+name = "vi23"
+value = 23
+
+[[registers]]
+name = "vi24"
+value = 24
+
+[[registers]]
+name = "vi25"
+value = 25
+
+[[registers]]
+name = "vi26"
+value = 26
+
+[[registers]]
+name = "vi27"
+value = 27
+
+[[registers]]
+name = "vi28"
+value = 28
+
+[[registers]]
+name = "vi29"
+value = 29
+
+[[registers]]
+name = "vi30"
+value = 30
+
+[[registers]]
+name = "vi31"
+value = 31

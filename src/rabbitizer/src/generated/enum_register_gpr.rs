@@ -6,7 +6,8 @@
 use crate::register_descriptors::RegisterDescriptor;
 use crate::registers_meta::IntRegisterConversionError;
 use core::ops::Index;
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord)]
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
 #[allow(clippy::exhaustive_enums)]
 pub enum Gpr {
@@ -43,47 +44,49 @@ pub enum Gpr {
     s8 = 30,
     ra = 31,
 }
-pub static GPR: [RegisterDescriptor; 32] = {
-    let mut table = [RegisterDescriptor::default(); 32];
+
+pub static GPR: [RegisterDescriptor; Gpr::COUNT] = {
+    let mut table = [RegisterDescriptor::default(); _];
+
     table[Gpr::zero as usize] = RegisterDescriptor {
         name_numeric: "$zero",
         is_zero: true,
-        ..RegisterDescriptor::new(concat!("$", "zero"), 0, concat!("$", "0"), true)
+        ..RegisterDescriptor::new("$zero", 0, "$0", true)
     };
     table[Gpr::at as usize] = RegisterDescriptor {
         is_clobbered_by_func_call: true,
         is_assembler_temp: true,
-        ..RegisterDescriptor::new(concat!("$", "at"), 1, concat!("$", "1"), true)
+        ..RegisterDescriptor::new("$at", 1, "$1", true)
     };
     table[Gpr::v0 as usize] = RegisterDescriptor {
         is_clobbered_by_func_call: true,
         holds_return_value: true,
-        ..RegisterDescriptor::new(concat!("$", "v0"), 2, concat!("$", "2"), true)
+        ..RegisterDescriptor::new("$v0", 2, "$2", true)
     };
     table[Gpr::v1 as usize] = RegisterDescriptor {
         is_clobbered_by_func_call: true,
         holds_return_value: true,
-        ..RegisterDescriptor::new(concat!("$", "v1"), 3, concat!("$", "3"), true)
+        ..RegisterDescriptor::new("$v1", 3, "$3", true)
     };
     table[Gpr::a0 as usize] = RegisterDescriptor {
         is_clobbered_by_func_call: true,
         is_arg: true,
-        ..RegisterDescriptor::new(concat!("$", "a0"), 4, concat!("$", "4"), true)
+        ..RegisterDescriptor::new("$a0", 4, "$4", true)
     };
     table[Gpr::a1 as usize] = RegisterDescriptor {
         is_clobbered_by_func_call: true,
         is_arg: true,
-        ..RegisterDescriptor::new(concat!("$", "a1"), 5, concat!("$", "5"), true)
+        ..RegisterDescriptor::new("$a1", 5, "$5", true)
     };
     table[Gpr::a2 as usize] = RegisterDescriptor {
         is_clobbered_by_func_call: true,
         is_arg: true,
-        ..RegisterDescriptor::new(concat!("$", "a2"), 6, concat!("$", "6"), true)
+        ..RegisterDescriptor::new("$a2", 6, "$6", true)
     };
     table[Gpr::a3 as usize] = RegisterDescriptor {
         is_clobbered_by_func_call: true,
         is_arg: true,
-        ..RegisterDescriptor::new(concat!("$", "a3"), 7, concat!("$", "7"), true)
+        ..RegisterDescriptor::new("$a3", 7, "$7", true)
     };
     table[Gpr::t0 as usize] = RegisterDescriptor {
         name_n32: Some("$a4"),
@@ -94,7 +97,7 @@ pub static GPR: [RegisterDescriptor; 32] = {
         is_temp: true,
         is_arg: true,
         either_arg_or_temp: true,
-        ..RegisterDescriptor::new(concat!("$", "t0"), 8, concat!("$", "8"), true)
+        ..RegisterDescriptor::new("$t0", 8, "$8", true)
     };
     table[Gpr::t1 as usize] = RegisterDescriptor {
         name_n32: Some("$a5"),
@@ -105,7 +108,7 @@ pub static GPR: [RegisterDescriptor; 32] = {
         is_temp: true,
         is_arg: true,
         either_arg_or_temp: true,
-        ..RegisterDescriptor::new(concat!("$", "t1"), 9, concat!("$", "9"), true)
+        ..RegisterDescriptor::new("$t1", 9, "$9", true)
     };
     table[Gpr::t2 as usize] = RegisterDescriptor {
         name_n32: Some("$a6"),
@@ -116,7 +119,7 @@ pub static GPR: [RegisterDescriptor; 32] = {
         is_temp: true,
         is_arg: true,
         either_arg_or_temp: true,
-        ..RegisterDescriptor::new(concat!("$", "t2"), 10, concat!("$", "10"), true)
+        ..RegisterDescriptor::new("$t2", 10, "$10", true)
     };
     table[Gpr::t3 as usize] = RegisterDescriptor {
         name_n32: Some("$a7"),
@@ -127,99 +130,103 @@ pub static GPR: [RegisterDescriptor; 32] = {
         is_temp: true,
         is_arg: true,
         either_arg_or_temp: true,
-        ..RegisterDescriptor::new(concat!("$", "t3"), 11, concat!("$", "11"), true)
+        ..RegisterDescriptor::new("$t3", 11, "$11", true)
     };
     table[Gpr::t4 as usize] = RegisterDescriptor {
         is_clobbered_by_func_call: true,
         is_temp: true,
-        ..RegisterDescriptor::new(concat!("$", "t4"), 12, concat!("$", "12"), true)
+        ..RegisterDescriptor::new("$t4", 12, "$12", true)
     };
     table[Gpr::t5 as usize] = RegisterDescriptor {
         is_clobbered_by_func_call: true,
         is_temp: true,
-        ..RegisterDescriptor::new(concat!("$", "t5"), 13, concat!("$", "13"), true)
+        ..RegisterDescriptor::new("$t5", 13, "$13", true)
     };
     table[Gpr::t6 as usize] = RegisterDescriptor {
         is_clobbered_by_func_call: true,
         is_temp: true,
-        ..RegisterDescriptor::new(concat!("$", "t6"), 14, concat!("$", "14"), true)
+        ..RegisterDescriptor::new("$t6", 14, "$14", true)
     };
     table[Gpr::t7 as usize] = RegisterDescriptor {
         is_clobbered_by_func_call: true,
         is_temp: true,
-        ..RegisterDescriptor::new(concat!("$", "t7"), 15, concat!("$", "15"), true)
+        ..RegisterDescriptor::new("$t7", 15, "$15", true)
     };
     table[Gpr::s0 as usize] = RegisterDescriptor {
         is_saved: true,
-        ..RegisterDescriptor::new(concat!("$", "s0"), 16, concat!("$", "16"), true)
+        ..RegisterDescriptor::new("$s0", 16, "$16", true)
     };
     table[Gpr::s1 as usize] = RegisterDescriptor {
         is_saved: true,
-        ..RegisterDescriptor::new(concat!("$", "s1"), 17, concat!("$", "17"), true)
+        ..RegisterDescriptor::new("$s1", 17, "$17", true)
     };
     table[Gpr::s2 as usize] = RegisterDescriptor {
         is_saved: true,
-        ..RegisterDescriptor::new(concat!("$", "s2"), 18, concat!("$", "18"), true)
+        ..RegisterDescriptor::new("$s2", 18, "$18", true)
     };
     table[Gpr::s3 as usize] = RegisterDescriptor {
         is_saved: true,
-        ..RegisterDescriptor::new(concat!("$", "s3"), 19, concat!("$", "19"), true)
+        ..RegisterDescriptor::new("$s3", 19, "$19", true)
     };
     table[Gpr::s4 as usize] = RegisterDescriptor {
         is_saved: true,
-        ..RegisterDescriptor::new(concat!("$", "s4"), 20, concat!("$", "20"), true)
+        ..RegisterDescriptor::new("$s4", 20, "$20", true)
     };
     table[Gpr::s5 as usize] = RegisterDescriptor {
         is_saved: true,
-        ..RegisterDescriptor::new(concat!("$", "s5"), 21, concat!("$", "21"), true)
+        ..RegisterDescriptor::new("$s5", 21, "$21", true)
     };
     table[Gpr::s6 as usize] = RegisterDescriptor {
         is_saved: true,
-        ..RegisterDescriptor::new(concat!("$", "s6"), 22, concat!("$", "22"), true)
+        ..RegisterDescriptor::new("$s6", 22, "$22", true)
     };
     table[Gpr::s7 as usize] = RegisterDescriptor {
         is_saved: true,
-        ..RegisterDescriptor::new(concat!("$", "s7"), 23, concat!("$", "23"), true)
+        ..RegisterDescriptor::new("$s7", 23, "$23", true)
     };
     table[Gpr::t8 as usize] = RegisterDescriptor {
         is_clobbered_by_func_call: true,
         is_temp: true,
-        ..RegisterDescriptor::new(concat!("$", "t8"), 24, concat!("$", "24"), true)
+        ..RegisterDescriptor::new("$t8", 24, "$24", true)
     };
     table[Gpr::t9 as usize] = RegisterDescriptor {
         is_clobbered_by_func_call: true,
         is_temp: true,
-        ..RegisterDescriptor::new(concat!("$", "t9"), 25, concat!("$", "25"), true)
+        ..RegisterDescriptor::new("$t9", 25, "$25", true)
     };
     table[Gpr::k0 as usize] = RegisterDescriptor {
         is_kernel: true,
-        ..RegisterDescriptor::new(concat!("$", "k0"), 26, concat!("$", "26"), true)
+        ..RegisterDescriptor::new("$k0", 26, "$26", true)
     };
     table[Gpr::k1 as usize] = RegisterDescriptor {
         is_kernel: true,
-        ..RegisterDescriptor::new(concat!("$", "k1"), 27, concat!("$", "27"), true)
+        ..RegisterDescriptor::new("$k1", 27, "$27", true)
     };
     table[Gpr::gp as usize] = RegisterDescriptor {
         is_global_pointer: true,
-        ..RegisterDescriptor::new(concat!("$", "gp"), 28, concat!("$", "28"), true)
+        ..RegisterDescriptor::new("$gp", 28, "$28", true)
     };
     table[Gpr::sp as usize] = RegisterDescriptor {
         is_stack_pointer: true,
-        ..RegisterDescriptor::new(concat!("$", "sp"), 29, concat!("$", "29"), true)
+        ..RegisterDescriptor::new("$sp", 29, "$29", true)
     };
     table[Gpr::s8 as usize] = RegisterDescriptor {
         is_saved: true,
-        ..RegisterDescriptor::new(concat!("$", "s8"), 30, concat!("$", "30"), true)
+        ..RegisterDescriptor::new("$s8", 30, "$30", true)
     };
     table[Gpr::ra as usize] = RegisterDescriptor {
         name_numeric: "$ra",
         is_clobbered_by_func_call: true,
         holds_return_address: true,
-        ..RegisterDescriptor::new(concat!("$", "ra"), 31, concat!("$", "31"), true)
+        ..RegisterDescriptor::new("$ra", 31, "$31", true)
     };
+
     table
 };
+
 impl Gpr {
+    pub const COUNT: usize = 32;
+
     pub const fn try_from_u32(value: u32) -> Result<Self, IntRegisterConversionError> {
         match value {
             0 => Ok(Self::zero),
@@ -254,34 +261,45 @@ impl Gpr {
             29 => Ok(Self::sp),
             30 => Ok(Self::s8),
             31 => Ok(Self::ra),
-            x => Err(IntRegisterConversionError::new_out_of_range(x, 32, "Gpr")),
+
+            x => Err(IntRegisterConversionError::new_out_of_range(
+                x,
+                Self::COUNT as _,
+                "Gpr",
+            )),
         }
     }
+
     #[must_use]
     pub const fn count() -> usize {
-        32
+        Self::COUNT
     }
 }
+
 impl TryFrom<u32> for Gpr {
     type Error = IntRegisterConversionError;
     fn try_from(value: u32) -> Result<Self, Self::Error> {
         Self::try_from_u32(value)
     }
 }
+
 impl Default for Gpr {
     fn default() -> Self {
         Self::default()
     }
 }
+
 impl Index<Gpr> for [RegisterDescriptor] {
     type Output = RegisterDescriptor;
     fn index(&self, index: Gpr) -> &Self::Output {
         &self[index as usize]
     }
 }
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
     #[test]
     fn check_dollar() {
         for x in &GPR {
@@ -363,7 +381,7 @@ mod tests {
     #[test]
     fn check_descriptor_valid() {
         for (i, x) in GPR.iter().enumerate() {
-            assert!(x.value() as usize == i, "Broken register index?");
+            assert!(x.value as usize == i, "Broken register index?");
             x.check_valid_entry();
         }
     }

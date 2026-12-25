@@ -1,0 +1,132 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+enum_name = "Cop2Control"
+
+[[registers]]
+name = "0"
+value = 0
+
+[[registers]]
+name = "1"
+value = 1
+
+[[registers]]
+name = "2"
+value = 2
+
+[[registers]]
+name = "3"
+value = 3
+
+[[registers]]
+name = "4"
+value = 4
+
+[[registers]]
+name = "5"
+value = 5
+
+[[registers]]
+name = "6"
+value = 6
+
+[[registers]]
+name = "7"
+value = 7
+
+[[registers]]
+name = "8"
+value = 8
+
+[[registers]]
+name = "9"
+value = 9
+
+[[registers]]
+name = "10"
+value = 10
+
+[[registers]]
+name = "11"
+value = 11
+
+[[registers]]
+name = "12"
+value = 12
+
+[[registers]]
+name = "13"
+value = 13
+
+[[registers]]
+name = "14"
+value = 14
+
+[[registers]]
+name = "15"
+value = 15
+
+[[registers]]
+name = "16"
+value = 16
+
+[[registers]]
+name = "17"
+value = 17
+
+[[registers]]
+name = "18"
+value = 18
+
+[[registers]]
+name = "19"
+value = 19
+
+[[registers]]
+name = "20"
+value = 20
+
+[[registers]]
+name = "21"
+value = 21
+
+[[registers]]
+name = "22"
+value = 22
+
+[[registers]]
+name = "23"
+value = 23
+
+[[registers]]
+name = "24"
+value = 24
+
+[[registers]]
+name = "25"
+value = 25
+
+[[registers]]
+name = "26"
+value = 26
+
+[[registers]]
+name = "27"
+value = 27
+
+[[registers]]
+name = "28"
+value = 28
+
+[[registers]]
+name = "29"
+value = 29
+
+[[registers]]
+name = "30"
+value = 30
+
+[[registers]]
+name = "31"
+value = 31

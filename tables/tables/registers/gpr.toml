@@ -1,0 +1,240 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+enum_name = "Gpr"
+
+[[registers]]
+name = "zero"
+value = 0
+[registers.extra_fields]
+name_numeric = "$zero"
+is_zero = true
+
+[[registers]]
+name = "at"
+value = 1
+[registers.extra_fields]
+is_clobbered_by_func_call = true
+is_assembler_temp = true
+
+[[registers]]
+name = "v0"
+value = 2
+[registers.extra_fields]
+is_clobbered_by_func_call = true
+holds_return_value = true
+
+[[registers]]
+name = "v1"
+value = 3
+[registers.extra_fields]
+is_clobbered_by_func_call = true
+holds_return_value = true
+
+[[registers]]
+name = "a0"
+value = 4
+[registers.extra_fields]
+is_clobbered_by_func_call = true
+is_arg = true
+
+[[registers]]
+name = "a1"
+value = 5
+[registers.extra_fields]
+is_clobbered_by_func_call = true
+is_arg = true
+
+[[registers]]
+name = "a2"
+value = 6
+[registers.extra_fields]
+is_clobbered_by_func_call = true
+is_arg = true
+
+[[registers]]
+name = "a3"
+value = 7
+[registers.extra_fields]
+is_clobbered_by_func_call = true
+is_arg = true
+
+[[registers]]
+name = "t0"
+value = 8
+[registers.extra_fields]
+name_n32 = "$a4"
+name_n64 = "$a4"
+name_eabi32 = "$a4"
+name_eabi64 = "$a4"
+is_clobbered_by_func_call = true
+is_temp = true
+is_arg = true
+either_arg_or_temp = true
+
+[[registers]]
+name = "t1"
+value = 9
+[registers.extra_fields]
+name_n32 = "$a5"
+name_n64 = "$a5"
+name_eabi32 = "$a5"
+name_eabi64 = "$a5"
+is_clobbered_by_func_call = true
+is_temp = true
+is_arg = true
+either_arg_or_temp = true
+
+[[registers]]
+name = "t2"
+value = 10
+[registers.extra_fields]
+name_n32 = "$a6"
+name_n64 = "$a6"
+name_eabi32 = "$a6"
+name_eabi64 = "$a6"
+is_clobbered_by_func_call = true
+is_temp = true
+is_arg = true
+either_arg_or_temp = true
+
+[[registers]]
+name = "t3"
+value = 11
+[registers.extra_fields]
+name_n32 = "$a7"
+name_n64 = "$a7"
+name_eabi32 = "$a7"
+name_eabi64 = "$a7"
+is_clobbered_by_func_call = true
+is_temp = true
+is_arg = true
+either_arg_or_temp = true
+
+[[registers]]
+name = "t4"
+value = 12
+[registers.extra_fields]
+is_clobbered_by_func_call = true
+is_temp = true
+
+[[registers]]
+name = "t5"
+value = 13
+[registers.extra_fields]
+is_clobbered_by_func_call = true
+is_temp = true
+
+[[registers]]
+name = "t6"
+value = 14
+[registers.extra_fields]
+is_clobbered_by_func_call = true
+is_temp = true
+
+[[registers]]
+name = "t7"
+value = 15
+[registers.extra_fields]
+is_clobbered_by_func_call = true
+is_temp = true
+
+[[registers]]
+name = "s0"
+value = 16
+[registers.extra_fields]
+is_saved = true
+
+[[registers]]
+name = "s1"
+value = 17
+[registers.extra_fields]
+is_saved = true
+
+[[registers]]
+name = "s2"
+value = 18
+[registers.extra_fields]
+is_saved = true
+
+[[registers]]
+name = "s3"
+value = 19
+[registers.extra_fields]
+is_saved = true
+
+[[registers]]
+name = "s4"
+value = 20
+[registers.extra_fields]
+is_saved = true
+
+[[registers]]
+name = "s5"
+value = 21
+[registers.extra_fields]
+is_saved = true
+
+[[registers]]
+name = "s6"
+value = 22
+[registers.extra_fields]
+is_saved = true
+
+[[registers]]
+name = "s7"
+value = 23
+[registers.extra_fields]
+is_saved = true
+
+[[registers]]
+name = "t8"
+value = 24
+[registers.extra_fields]
+is_clobbered_by_func_call = true
+is_temp = true
+
+[[registers]]
+name = "t9"
+value = 25
+[registers.extra_fields]
+is_clobbered_by_func_call = true
+is_temp = true
+
+[[registers]]
+name = "k0"
+value = 26
+[registers.extra_fields]
+is_kernel = true
+
+[[registers]]
+name = "k1"
+value = 27
+[registers.extra_fields]
+is_kernel = true
+
+[[registers]]
+name = "gp"
+value = 28
+[registers.extra_fields]
+is_global_pointer = true
+
+[[registers]]
+name = "sp"
+value = 29
+[registers.extra_fields]
+is_stack_pointer = true
+
+[[registers]]
+name = "s8"
+value = 30
+[registers.extra_fields]
+is_saved = true
+
+[[registers]]
+name = "ra"
+value = 31
+[registers.extra_fields]
+name_numeric = "$ra"
+is_clobbered_by_func_call = true
+holds_return_address = true

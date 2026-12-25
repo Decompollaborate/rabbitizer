@@ -6,7 +6,8 @@
 use crate::register_descriptors::RegisterDescriptor;
 use crate::registers_meta::IntRegisterConversionError;
 use core::ops::Index;
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord)]
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
 #[allow(clippy::exhaustive_enums)]
 pub enum R5900EEVF {
@@ -43,107 +44,113 @@ pub enum R5900EEVF {
     vf30 = 30,
     vf31 = 31,
 }
-pub static R5900EE_VF: [RegisterDescriptor; 32] = {
-    let mut table = [RegisterDescriptor::default(); 32];
+
+pub static R5900EE_VF: [RegisterDescriptor; R5900EEVF::COUNT] = {
+    let mut table = [RegisterDescriptor::default(); _];
+
     table[R5900EEVF::vf0 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf0"), 0, concat!("$vf", "0"), true)
+        ..RegisterDescriptor::new("$vf0", 0, "$0", true)
     };
     table[R5900EEVF::vf1 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf1"), 1, concat!("$vf", "1"), true)
+        ..RegisterDescriptor::new("$vf1", 1, "$1", true)
     };
     table[R5900EEVF::vf2 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf2"), 2, concat!("$vf", "2"), true)
+        ..RegisterDescriptor::new("$vf2", 2, "$2", true)
     };
     table[R5900EEVF::vf3 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf3"), 3, concat!("$vf", "3"), true)
+        ..RegisterDescriptor::new("$vf3", 3, "$3", true)
     };
     table[R5900EEVF::vf4 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf4"), 4, concat!("$vf", "4"), true)
+        ..RegisterDescriptor::new("$vf4", 4, "$4", true)
     };
     table[R5900EEVF::vf5 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf5"), 5, concat!("$vf", "5"), true)
+        ..RegisterDescriptor::new("$vf5", 5, "$5", true)
     };
     table[R5900EEVF::vf6 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf6"), 6, concat!("$vf", "6"), true)
+        ..RegisterDescriptor::new("$vf6", 6, "$6", true)
     };
     table[R5900EEVF::vf7 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf7"), 7, concat!("$vf", "7"), true)
+        ..RegisterDescriptor::new("$vf7", 7, "$7", true)
     };
     table[R5900EEVF::vf8 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf8"), 8, concat!("$vf", "8"), true)
+        ..RegisterDescriptor::new("$vf8", 8, "$8", true)
     };
     table[R5900EEVF::vf9 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf9"), 9, concat!("$vf", "9"), true)
+        ..RegisterDescriptor::new("$vf9", 9, "$9", true)
     };
     table[R5900EEVF::vf10 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf10"), 10, concat!("$vf", "10"), true)
+        ..RegisterDescriptor::new("$vf10", 10, "$10", true)
     };
     table[R5900EEVF::vf11 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf11"), 11, concat!("$vf", "11"), true)
+        ..RegisterDescriptor::new("$vf11", 11, "$11", true)
     };
     table[R5900EEVF::vf12 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf12"), 12, concat!("$vf", "12"), true)
+        ..RegisterDescriptor::new("$vf12", 12, "$12", true)
     };
     table[R5900EEVF::vf13 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf13"), 13, concat!("$vf", "13"), true)
+        ..RegisterDescriptor::new("$vf13", 13, "$13", true)
     };
     table[R5900EEVF::vf14 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf14"), 14, concat!("$vf", "14"), true)
+        ..RegisterDescriptor::new("$vf14", 14, "$14", true)
     };
     table[R5900EEVF::vf15 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf15"), 15, concat!("$vf", "15"), true)
+        ..RegisterDescriptor::new("$vf15", 15, "$15", true)
     };
     table[R5900EEVF::vf16 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf16"), 16, concat!("$vf", "16"), true)
+        ..RegisterDescriptor::new("$vf16", 16, "$16", true)
     };
     table[R5900EEVF::vf17 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf17"), 17, concat!("$vf", "17"), true)
+        ..RegisterDescriptor::new("$vf17", 17, "$17", true)
     };
     table[R5900EEVF::vf18 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf18"), 18, concat!("$vf", "18"), true)
+        ..RegisterDescriptor::new("$vf18", 18, "$18", true)
     };
     table[R5900EEVF::vf19 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf19"), 19, concat!("$vf", "19"), true)
+        ..RegisterDescriptor::new("$vf19", 19, "$19", true)
     };
     table[R5900EEVF::vf20 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf20"), 20, concat!("$vf", "20"), true)
+        ..RegisterDescriptor::new("$vf20", 20, "$20", true)
     };
     table[R5900EEVF::vf21 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf21"), 21, concat!("$vf", "21"), true)
+        ..RegisterDescriptor::new("$vf21", 21, "$21", true)
     };
     table[R5900EEVF::vf22 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf22"), 22, concat!("$vf", "22"), true)
+        ..RegisterDescriptor::new("$vf22", 22, "$22", true)
     };
     table[R5900EEVF::vf23 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf23"), 23, concat!("$vf", "23"), true)
+        ..RegisterDescriptor::new("$vf23", 23, "$23", true)
     };
     table[R5900EEVF::vf24 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf24"), 24, concat!("$vf", "24"), true)
+        ..RegisterDescriptor::new("$vf24", 24, "$24", true)
     };
     table[R5900EEVF::vf25 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf25"), 25, concat!("$vf", "25"), true)
+        ..RegisterDescriptor::new("$vf25", 25, "$25", true)
     };
     table[R5900EEVF::vf26 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf26"), 26, concat!("$vf", "26"), true)
+        ..RegisterDescriptor::new("$vf26", 26, "$26", true)
     };
     table[R5900EEVF::vf27 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf27"), 27, concat!("$vf", "27"), true)
+        ..RegisterDescriptor::new("$vf27", 27, "$27", true)
     };
     table[R5900EEVF::vf28 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf28"), 28, concat!("$vf", "28"), true)
+        ..RegisterDescriptor::new("$vf28", 28, "$28", true)
     };
     table[R5900EEVF::vf29 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf29"), 29, concat!("$vf", "29"), true)
+        ..RegisterDescriptor::new("$vf29", 29, "$29", true)
     };
     table[R5900EEVF::vf30 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf30"), 30, concat!("$vf", "30"), true)
+        ..RegisterDescriptor::new("$vf30", 30, "$30", true)
     };
     table[R5900EEVF::vf31 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new(concat!("$", "vf31"), 31, concat!("$vf", "31"), true)
+        ..RegisterDescriptor::new("$vf31", 31, "$31", true)
     };
+
     table
 };
+
 impl R5900EEVF {
+    pub const COUNT: usize = 32;
+
     pub const fn try_from_u32(value: u32) -> Result<Self, IntRegisterConversionError> {
         match value {
             0 => Ok(Self::vf0),
@@ -178,38 +185,45 @@ impl R5900EEVF {
             29 => Ok(Self::vf29),
             30 => Ok(Self::vf30),
             31 => Ok(Self::vf31),
+
             x => Err(IntRegisterConversionError::new_out_of_range(
                 x,
-                32,
+                Self::COUNT as _,
                 "R5900EEVF",
             )),
         }
     }
+
     #[must_use]
     pub const fn count() -> usize {
-        32
+        Self::COUNT
     }
 }
+
 impl TryFrom<u32> for R5900EEVF {
     type Error = IntRegisterConversionError;
     fn try_from(value: u32) -> Result<Self, Self::Error> {
         Self::try_from_u32(value)
     }
 }
+
 impl Default for R5900EEVF {
     fn default() -> Self {
         Self::default()
     }
 }
+
 impl Index<R5900EEVF> for [RegisterDescriptor] {
     type Output = RegisterDescriptor;
     fn index(&self, index: R5900EEVF) -> &Self::Output {
         &self[index as usize]
     }
 }
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
     #[test]
     fn check_dollar() {
         for x in &R5900EE_VF {
@@ -291,7 +305,7 @@ mod tests {
     #[test]
     fn check_descriptor_valid() {
         for (i, x) in R5900EE_VF.iter().enumerate() {
-            assert!(x.value() as usize == i, "Broken register index?");
+            assert!(x.value as usize == i, "Broken register index?");
             x.check_valid_entry();
         }
     }
