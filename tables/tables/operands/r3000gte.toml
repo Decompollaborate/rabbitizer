@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: © 2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+extension = "r3000gte"
+isa_extension = "R3000GTE"
+
+[[operands]]
+name = "gbg"
+masks = [
+    "r3000gte_gbg",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+name = "sf"
+masks = [
+    "r3000gte_sf",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+name = "mx"
+masks = [
+    "r3000gte_mx",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+name = "v"
+masks = [
+    "r3000gte_v",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+name = "cv"
+masks = [
+    "r3000gte_cv",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+name = "lm"
+masks = [
+    "r3000gte_lm",
+]
+value_types = [
+    "u8",
+]

@@ -1,0 +1,565 @@
+# SPDX-FileCopyrightText: © 2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+extension = "r4000allegrex"
+isa_extension = "R4000ALLEGREX"
+
+
+# scalar
+[[operands]]
+name = "s_vs"
+masks = [
+    "r4000allegrex_vs",
+]
+value_types = [
+    "R4000AllegrexS",
+]
+
+[[operands]]
+name = "s_vt"
+masks = [
+    "r4000allegrex_vt",
+]
+value_types = [
+    "R4000AllegrexS",
+]
+
+[[operands]]
+name = "s_vd"
+masks = [
+    "r4000allegrex_vd",
+]
+value_types = [
+    "R4000AllegrexS",
+]
+
+[[operands]]
+name = "s_vt_imm"
+masks = [
+    "r4000allegrex_vt_imm",
+]
+value_types = [
+    "R4000AllegrexS",
+]
+
+[[operands]]
+name = "s_vd_imm"
+masks = [
+    "r4000allegrex_vd_imm",
+]
+value_types = [
+    "R4000AllegrexS",
+]
+
+
+# pair
+[[operands]]
+name = "p_vs"
+masks = [
+    "r4000allegrex_vs",
+]
+value_types = [
+    "R4000AllegrexV2D",
+]
+
+[[operands]]
+name = "p_vt"
+masks = [
+    "r4000allegrex_vt",
+]
+value_types = [
+    "R4000AllegrexV2D",
+]
+
+[[operands]]
+name = "p_vd"
+masks = [
+    "r4000allegrex_vd",
+]
+value_types = [
+    "R4000AllegrexV2D",
+]
+
+
+# triple
+[[operands]]
+name = "t_vs"
+masks = [
+    "r4000allegrex_vs",
+]
+value_types = [
+    "R4000AllegrexV3D",
+]
+
+[[operands]]
+name = "t_vt"
+masks = [
+    "r4000allegrex_vt",
+]
+value_types = [
+    "R4000AllegrexV3D",
+]
+
+[[operands]]
+name = "t_vd"
+masks = [
+    "r4000allegrex_vd",
+]
+value_types = [
+    "R4000AllegrexV3D",
+]
+
+
+# quad
+[[operands]]
+name = "q_vs"
+masks = [
+    "r4000allegrex_vs",
+]
+value_types = [
+    "R4000AllegrexV4D",
+]
+
+[[operands]]
+name = "q_vt"
+masks = [
+    "r4000allegrex_vt",
+]
+value_types = [
+    "R4000AllegrexV4D",
+]
+
+[[operands]]
+name = "q_vd"
+masks = [
+    "r4000allegrex_vd",
+]
+value_types = [
+    "R4000AllegrexV4D",
+]
+
+[[operands]]
+name = "q_vt_imm"
+masks = [
+    "r4000allegrex_vt_6_imm",
+]
+value_types = [
+    "R4000AllegrexV4D",
+]
+
+
+# matrix pair
+[[operands]]
+name = "mp_vs"
+masks = [
+    "r4000allegrex_vs",
+]
+value_types = [
+    "R4000AllegrexM2x2",
+]
+
+[[operands]]
+name = "mp_vt"
+masks = [
+    "r4000allegrex_vt",
+]
+value_types = [
+    "R4000AllegrexM2x2",
+]
+
+[[operands]]
+name = "mp_vd"
+masks = [
+    "r4000allegrex_vd",
+]
+value_types = [
+    "R4000AllegrexM2x2",
+]
+
+[[operands]]
+name = "mp_vs_transpose"
+masks = [
+    "r4000allegrex_vs",
+]
+value_types = [
+    "R4000AllegrexM2x2",
+]
+
+
+# matrix triple
+[[operands]]
+name = "mt_vs"
+masks = [
+    "r4000allegrex_vs",
+]
+value_types = [
+    "R4000AllegrexM3x3",
+]
+
+[[operands]]
+name = "mt_vt"
+masks = [
+    "r4000allegrex_vt",
+]
+value_types = [
+    "R4000AllegrexM3x3",
+]
+
+[[operands]]
+name = "mt_vd"
+masks = [
+    "r4000allegrex_vd",
+]
+value_types = [
+    "R4000AllegrexM3x3",
+]
+
+[[operands]]
+name = "mt_vs_transpose"
+masks = [
+    "r4000allegrex_vs",
+]
+value_types = [
+    "R4000AllegrexM3x3",
+]
+
+
+# matrix quad
+[[operands]]
+name = "mq_vs"
+masks = [
+    "r4000allegrex_vs",
+]
+value_types = [
+    "R4000AllegrexM4x4",
+]
+
+[[operands]]
+name = "mq_vt"
+masks = [
+    "r4000allegrex_vt",
+]
+value_types = [
+    "R4000AllegrexM4x4",
+]
+
+[[operands]]
+name = "mq_vd"
+masks = [
+    "r4000allegrex_vd",
+]
+value_types = [
+    "R4000AllegrexM4x4",
+]
+
+[[operands]]
+name = "mq_vs_transpose"
+masks = [
+    "r4000allegrex_vs",
+]
+value_types = [
+    "R4000AllegrexM4x4",
+]
+
+
+[[operands]]
+name = "cop2cs"
+masks = [
+    "r4000allegrex_cop2cs",
+]
+value_types = [
+    "R4000AllegrexVfpuControl",
+]
+
+[[operands]]
+name = "cop2cd"
+masks = [
+    "r4000allegrex_cop2cd",
+]
+value_types = [
+    "R4000AllegrexVfpuControl",
+]
+
+
+[[operands]]
+name = "pos"
+masks = [
+    "r4000allegrex_pos",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+name = "size"
+masks = [
+    "r4000allegrex_size",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+name = "size_plus_pos"
+masks = [
+    "r4000allegrex_size_plus_pos",
+]
+value_types = [
+    "i8",
+]
+
+
+[[operands]]
+name = "imm3"
+masks = [
+    "r4000allegrex_imm3",
+]
+value_types = [
+    "u8",
+]
+
+
+# [[operands]]
+# name = "offset14"
+# masks = [
+#     "r4000allegrex_offset14",
+# ]
+# value_types = [
+#     "",
+# ]
+
+[[operands]]
+name = "offset14_rs"
+masks = [
+    "r4000allegrex_offset14",
+    "rs",
+]
+value_types = [
+    "u16",
+    "Gpr",
+]
+
+[[operands]]
+name = "offset14_rs_maybe_wb"
+masks = [
+    "r4000allegrex_offset14",
+    "rs",
+    "r4000allegrex_wb",
+]
+value_types = [
+    "u16",
+    "Gpr",
+    "bool",
+]
+
+
+[[operands]]
+name = "vcmp_cond_s_maybe_vs_maybe_vt"
+masks = [
+    "r4000allegrex_vcmp_cond",
+    "r4000allegrex_vs",
+    "r4000allegrex_vt",
+]
+value_types = [
+    "R4000AllegrexVCond",
+    "Option<R4000AllegrexS>",
+    "Option<R4000AllegrexS>",
+]
+
+[[operands]]
+name = "vcmp_cond_p_maybe_vs_maybe_vt"
+masks = [
+    "r4000allegrex_vcmp_cond",
+    "r4000allegrex_vs",
+    "r4000allegrex_vt",
+]
+value_types = [
+    "R4000AllegrexVCond",
+    "Option<R4000AllegrexV2D>",
+    "Option<R4000AllegrexV2D>",
+]
+
+[[operands]]
+name = "vcmp_cond_t_maybe_vs_maybe_vt"
+masks = [
+    "r4000allegrex_vcmp_cond",
+    "r4000allegrex_vs",
+    "r4000allegrex_vt",
+]
+value_types = [
+    "R4000AllegrexVCond",
+    "Option<R4000AllegrexV3D>",
+    "Option<R4000AllegrexV3D>",
+]
+
+[[operands]]
+name = "vcmp_cond_q_maybe_vs_maybe_vt"
+masks = [
+    "r4000allegrex_vcmp_cond",
+    "r4000allegrex_vs",
+    "r4000allegrex_vt",
+]
+value_types = [
+    "R4000AllegrexVCond",
+    "Option<R4000AllegrexV4D>",
+    "Option<R4000AllegrexV4D>",
+]
+
+
+[[operands]]
+name = "vconstant"
+masks = [
+    "r4000allegrex_vconstant",
+]
+value_types = [
+    "R4000AllegrexVConstant",
+]
+
+
+[[operands]]
+name = "power_of_two"
+masks = [
+    "r4000allegrex_power_of_two",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+name = "vfpu_cc_bit"
+masks = [
+    "r4000allegrex_vfpu_cc_bit",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+name = "bn"
+masks = [
+    "r4000allegrex_bn",
+]
+value_types = [
+    "u8",
+]
+
+
+[[operands]]
+name = "int16"
+masks = [
+    "r4000allegrex_intfloat16",
+]
+value_types = [
+    "i16",
+]
+
+[[operands]]
+name = "float16"
+masks = [
+    "r4000allegrex_intfloat16",
+]
+value_types = [
+    "OrderedFloat<f32>",
+]
+
+
+[[operands]]
+name = "p_vrot_code"
+masks = [
+    "r4000allegrex_vrot_code",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+name = "t_vrot_code"
+masks = [
+    "r4000allegrex_vrot_code",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+name = "q_vrot_code"
+masks = [
+    "r4000allegrex_vrot_code",
+]
+value_types = [
+    "u8",
+]
+
+
+[[operands]]
+name = "wpx"
+masks = [
+    "r4000allegrex_wpx",
+]
+value_types = [
+    "R4000AllegrexPrefixDst",
+]
+
+[[operands]]
+name = "wpy"
+masks = [
+    "r4000allegrex_wpy",
+]
+value_types = [
+    "R4000AllegrexPrefixDst",
+]
+
+[[operands]]
+name = "wpz"
+masks = [
+    "r4000allegrex_wpz",
+]
+value_types = [
+    "R4000AllegrexPrefixDst",
+]
+
+[[operands]]
+name = "wpw"
+masks = [
+    "r4000allegrex_wpw",
+]
+value_types = [
+    "R4000AllegrexPrefixDst",
+]
+
+
+[[operands]]
+name = "rpx"
+masks = [
+    "r4000allegrex_rpx",
+]
+value_types = [
+    "R4000AllegrexPrefixSrc",
+]
+
+[[operands]]
+name = "rpy"
+masks = [
+    "r4000allegrex_rpy",
+]
+value_types = [
+    "R4000AllegrexPrefixSrc",
+]
+
+[[operands]]
+name = "rpz"
+masks = [
+    "r4000allegrex_rpz",
+]
+value_types = [
+    "R4000AllegrexPrefixSrc",
+]
+
+[[operands]]
+name = "rpw"
+masks = [
+    "r4000allegrex_rpw",
+]
+value_types = [
+    "R4000AllegrexPrefixSrc",
+]

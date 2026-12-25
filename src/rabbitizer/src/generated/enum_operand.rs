@@ -11,7 +11,8 @@ use core::fmt;
 use core::num::NonZeroU16;
 #[cfg(feature = "R4000ALLEGREX")]
 use ordered_float::OrderedFloat;
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord)]
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
 pub enum Operand {
     ALL_EMPTY,
@@ -244,491 +245,421 @@ pub enum Operand {
     #[cfg(feature = "R5900EE")]
     r5900ee_vis_parenthesis,
 }
+
 pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {
     let mut table = [OperandDescriptor::default(); OPERAND_COUNT];
+
     {
         table[Operand::ALL_EMPTY as usize] =
-            OperandDescriptor::new(concat!("ALL", "_", "EMPTY"), EncodedFieldMask::empty());
+            OperandDescriptor::new("ALL_EMPTY", EncodedFieldMask::empty());
     }
     {
-        table[Operand::core_rs as usize] =
-            OperandDescriptor::new(concat!("core", "_", "rs"), EncodedFieldMask::rs);
+        table[Operand::core_rs as usize] = OperandDescriptor::new("core_rs", EncodedFieldMask::rs);
     }
     {
-        table[Operand::core_rt as usize] =
-            OperandDescriptor::new(concat!("core", "_", "rt"), EncodedFieldMask::rt);
+        table[Operand::core_rt as usize] = OperandDescriptor::new("core_rt", EncodedFieldMask::rt);
     }
     {
-        table[Operand::core_rd as usize] =
-            OperandDescriptor::new(concat!("core", "_", "rd"), EncodedFieldMask::rd);
+        table[Operand::core_rd as usize] = OperandDescriptor::new("core_rd", EncodedFieldMask::rd);
     }
     {
-        table[Operand::core_sa as usize] =
-            OperandDescriptor::new(concat!("core", "_", "sa"), EncodedFieldMask::sa);
+        table[Operand::core_sa as usize] = OperandDescriptor::new("core_sa", EncodedFieldMask::sa);
     }
     {
         table[Operand::core_zero as usize] =
-            OperandDescriptor::new(concat!("core", "_", "zero"), EncodedFieldMask::empty());
+            OperandDescriptor::new("core_zero", EncodedFieldMask::empty());
     }
     {
         table[Operand::core_cop0d as usize] =
-            OperandDescriptor::new(concat!("core", "_", "cop0d"), EncodedFieldMask::cop0d);
+            OperandDescriptor::new("core_cop0d", EncodedFieldMask::cop0d);
     }
     {
         table[Operand::core_cop0cd as usize] =
-            OperandDescriptor::new(concat!("core", "_", "cop0cd"), EncodedFieldMask::cop0cd);
+            OperandDescriptor::new("core_cop0cd", EncodedFieldMask::cop0cd);
     }
     {
-        table[Operand::core_fs as usize] =
-            OperandDescriptor::new(concat!("core", "_", "fs"), EncodedFieldMask::fs);
+        table[Operand::core_fs as usize] = OperandDescriptor::new("core_fs", EncodedFieldMask::fs);
     }
     {
-        table[Operand::core_ft as usize] =
-            OperandDescriptor::new(concat!("core", "_", "ft"), EncodedFieldMask::ft);
+        table[Operand::core_ft as usize] = OperandDescriptor::new("core_ft", EncodedFieldMask::ft);
     }
     {
-        table[Operand::core_fd as usize] =
-            OperandDescriptor::new(concat!("core", "_", "fd"), EncodedFieldMask::fd);
+        table[Operand::core_fd as usize] = OperandDescriptor::new("core_fd", EncodedFieldMask::fd);
     }
     {
         table[Operand::core_cop1cs as usize] =
-            OperandDescriptor::new(concat!("core", "_", "cop1cs"), EncodedFieldMask::cop1cs);
+            OperandDescriptor::new("core_cop1cs", EncodedFieldMask::cop1cs);
     }
     {
         table[Operand::core_cop2t as usize] =
-            OperandDescriptor::new(concat!("core", "_", "cop2t"), EncodedFieldMask::cop2t);
+            OperandDescriptor::new("core_cop2t", EncodedFieldMask::cop2t);
     }
     {
         table[Operand::core_cop2d as usize] =
-            OperandDescriptor::new(concat!("core", "_", "cop2d"), EncodedFieldMask::cop2d);
+            OperandDescriptor::new("core_cop2d", EncodedFieldMask::cop2d);
     }
     {
         table[Operand::core_cop2cd as usize] =
-            OperandDescriptor::new(concat!("core", "_", "cop2cd"), EncodedFieldMask::cop2cd);
+            OperandDescriptor::new("core_cop2cd", EncodedFieldMask::cop2cd);
     }
     {
-        table[Operand::core_op as usize] =
-            OperandDescriptor::new(concat!("core", "_", "op"), EncodedFieldMask::op);
+        table[Operand::core_op as usize] = OperandDescriptor::new("core_op", EncodedFieldMask::op);
     }
     {
         table[Operand::core_hint as usize] =
-            OperandDescriptor::new(concat!("core", "_", "hint"), EncodedFieldMask::hint);
+            OperandDescriptor::new("core_hint", EncodedFieldMask::hint);
     }
     {
         table[Operand::core_code as usize] =
-            OperandDescriptor::new(concat!("core", "_", "code"), EncodedFieldMask::code);
+            OperandDescriptor::new("core_code", EncodedFieldMask::code);
     }
     {
-        table[Operand::core_code_lower as usize] = OperandDescriptor::new(
-            concat!("core", "_", "code_lower"),
-            EncodedFieldMask::code_lower,
-        );
+        table[Operand::core_code_lower as usize] =
+            OperandDescriptor::new("core_code_lower", EncodedFieldMask::code_lower);
     }
     {
         table[Operand::core_copraw as usize] =
-            OperandDescriptor::new(concat!("core", "_", "copraw"), EncodedFieldMask::copraw);
+            OperandDescriptor::new("core_copraw", EncodedFieldMask::copraw);
     }
     {
         table[Operand::core_label as usize] =
-            OperandDescriptor::new(concat!("core", "_", "label"), EncodedFieldMask::instr_index);
+            OperandDescriptor::new("core_label", EncodedFieldMask::instr_index);
     }
     {
         table[Operand::core_imm_i16 as usize] =
-            OperandDescriptor::new(concat!("core", "_", "imm_i16"), EncodedFieldMask::immediate);
+            OperandDescriptor::new("core_imm_i16", EncodedFieldMask::immediate);
     }
     {
         table[Operand::core_imm_u16 as usize] =
-            OperandDescriptor::new(concat!("core", "_", "imm_u16"), EncodedFieldMask::immediate);
+            OperandDescriptor::new("core_imm_u16", EncodedFieldMask::immediate);
     }
     {
-        table[Operand::core_branch_target_label as usize] = OperandDescriptor::new(
-            concat!("core", "_", "branch_target_label"),
-            EncodedFieldMask::immediate,
-        );
+        table[Operand::core_branch_target_label as usize] =
+            OperandDescriptor::new("core_branch_target_label", EncodedFieldMask::immediate);
     }
     {
         table[Operand::core_imm_rs as usize] = OperandDescriptor::new(
-            concat!("core", "_", "imm_rs"),
+            "core_imm_rs",
             EncodedFieldMask::immediate.union(EncodedFieldMask::rs),
         );
     }
     {
         table[Operand::core_maybe_rd_rs as usize] = OperandDescriptor::new(
-            concat!("core", "_", "maybe_rd_rs"),
+            "core_maybe_rd_rs",
             EncodedFieldMask::rd.union(EncodedFieldMask::rs),
         );
     }
     {
-        table[Operand::core_maybe_zero_rs as usize] = OperandDescriptor::new(
-            concat!("core", "_", "maybe_zero_rs"),
-            EncodedFieldMask::empty().union(EncodedFieldMask::rs),
-        );
+        table[Operand::core_maybe_zero_rs as usize] =
+            OperandDescriptor::new("core_maybe_zero_rs", EncodedFieldMask::rs);
     }
     #[cfg(feature = "RSP")]
     {
         table[Operand::rsp_cop0d as usize] =
-            OperandDescriptor::new(concat!("rsp", "_", "cop0d"), EncodedFieldMask::rsp_cop0d);
+            OperandDescriptor::new("rsp_cop0d", EncodedFieldMask::rsp_cop0d);
     }
     #[cfg(feature = "RSP")]
     {
         table[Operand::rsp_cop2cd as usize] =
-            OperandDescriptor::new(concat!("rsp", "_", "cop2cd"), EncodedFieldMask::cop2cd);
+            OperandDescriptor::new("rsp_cop2cd", EncodedFieldMask::cop2cd);
     }
     #[cfg(feature = "RSP")]
     {
         table[Operand::rsp_vs as usize] =
-            OperandDescriptor::new(concat!("rsp", "_", "vs"), EncodedFieldMask::rsp_vs);
+            OperandDescriptor::new("rsp_vs", EncodedFieldMask::rsp_vs);
     }
     #[cfg(feature = "RSP")]
     {
         table[Operand::rsp_vd as usize] =
-            OperandDescriptor::new(concat!("rsp", "_", "vd"), EncodedFieldMask::rsp_vd);
+            OperandDescriptor::new("rsp_vd", EncodedFieldMask::rsp_vd);
     }
     #[cfg(feature = "RSP")]
     {
         table[Operand::rsp_vt_elementhigh as usize] = OperandDescriptor::new(
-            concat!("rsp", "_", "vt_elementhigh"),
+            "rsp_vt_elementhigh",
             EncodedFieldMask::rsp_vt.union(EncodedFieldMask::rsp_elementhigh),
         );
     }
     #[cfg(feature = "RSP")]
     {
         table[Operand::rsp_vt_elementlow as usize] = OperandDescriptor::new(
-            concat!("rsp", "_", "vt_elementlow"),
+            "rsp_vt_elementlow",
             EncodedFieldMask::rsp_vt.union(EncodedFieldMask::rsp_elementlow),
         );
     }
     #[cfg(feature = "RSP")]
     {
         table[Operand::rsp_vd_de as usize] = OperandDescriptor::new(
-            concat!("rsp", "_", "vd_de"),
+            "rsp_vd_de",
             EncodedFieldMask::rsp_vd.union(EncodedFieldMask::rsp_de),
         );
     }
     #[cfg(feature = "RSP")]
     {
         table[Operand::rsp_vs_index as usize] = OperandDescriptor::new(
-            concat!("rsp", "_", "vs_index"),
+            "rsp_vs_index",
             EncodedFieldMask::rsp_vs.union(EncodedFieldMask::rsp_index),
         );
     }
     #[cfg(feature = "RSP")]
     {
         table[Operand::rsp_offset7_rs as usize] = OperandDescriptor::new(
-            concat!("rsp", "_", "offset7_rs"),
+            "rsp_offset7_rs",
             EncodedFieldMask::rsp_offset.union(EncodedFieldMask::rs),
         );
     }
     #[cfg(feature = "RSP")]
     {
         table[Operand::rsp_offset8_rs as usize] = OperandDescriptor::new(
-            concat!("rsp", "_", "offset8_rs"),
+            "rsp_offset8_rs",
             EncodedFieldMask::rsp_offset.union(EncodedFieldMask::rs),
         );
     }
     #[cfg(feature = "RSP")]
     {
         table[Operand::rsp_offset9_rs as usize] = OperandDescriptor::new(
-            concat!("rsp", "_", "offset9_rs"),
+            "rsp_offset9_rs",
             EncodedFieldMask::rsp_offset.union(EncodedFieldMask::rs),
         );
     }
     #[cfg(feature = "RSP")]
     {
         table[Operand::rsp_offset10_rs as usize] = OperandDescriptor::new(
-            concat!("rsp", "_", "offset10_rs"),
+            "rsp_offset10_rs",
             EncodedFieldMask::rsp_offset.union(EncodedFieldMask::rs),
         );
     }
     #[cfg(feature = "RSP")]
     {
         table[Operand::rsp_offset11_rs as usize] = OperandDescriptor::new(
-            concat!("rsp", "_", "offset11_rs"),
+            "rsp_offset11_rs",
             EncodedFieldMask::rsp_offset.union(EncodedFieldMask::rs),
         );
     }
     #[cfg(feature = "R3000GTE")]
     {
-        table[Operand::r3000gte_gbg as usize] = OperandDescriptor::new(
-            concat!("r3000gte", "_", "gbg"),
-            EncodedFieldMask::r3000gte_gbg,
-        );
+        table[Operand::r3000gte_gbg as usize] =
+            OperandDescriptor::new("r3000gte_gbg", EncodedFieldMask::r3000gte_gbg);
     }
     #[cfg(feature = "R3000GTE")]
     {
-        table[Operand::r3000gte_sf as usize] = OperandDescriptor::new(
-            concat!("r3000gte", "_", "sf"),
-            EncodedFieldMask::r3000gte_sf,
-        );
+        table[Operand::r3000gte_sf as usize] =
+            OperandDescriptor::new("r3000gte_sf", EncodedFieldMask::r3000gte_sf);
     }
     #[cfg(feature = "R3000GTE")]
     {
-        table[Operand::r3000gte_mx as usize] = OperandDescriptor::new(
-            concat!("r3000gte", "_", "mx"),
-            EncodedFieldMask::r3000gte_mx,
-        );
+        table[Operand::r3000gte_mx as usize] =
+            OperandDescriptor::new("r3000gte_mx", EncodedFieldMask::r3000gte_mx);
     }
     #[cfg(feature = "R3000GTE")]
     {
         table[Operand::r3000gte_v as usize] =
-            OperandDescriptor::new(concat!("r3000gte", "_", "v"), EncodedFieldMask::r3000gte_v);
+            OperandDescriptor::new("r3000gte_v", EncodedFieldMask::r3000gte_v);
     }
     #[cfg(feature = "R3000GTE")]
     {
-        table[Operand::r3000gte_cv as usize] = OperandDescriptor::new(
-            concat!("r3000gte", "_", "cv"),
-            EncodedFieldMask::r3000gte_cv,
-        );
+        table[Operand::r3000gte_cv as usize] =
+            OperandDescriptor::new("r3000gte_cv", EncodedFieldMask::r3000gte_cv);
     }
     #[cfg(feature = "R3000GTE")]
     {
-        table[Operand::r3000gte_lm as usize] = OperandDescriptor::new(
-            concat!("r3000gte", "_", "lm"),
-            EncodedFieldMask::r3000gte_lm,
-        );
+        table[Operand::r3000gte_lm as usize] =
+            OperandDescriptor::new("r3000gte_lm", EncodedFieldMask::r3000gte_lm);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_s_vs as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "s_vs"),
-            EncodedFieldMask::r4000allegrex_vs,
-        );
+        table[Operand::r4000allegrex_s_vs as usize] =
+            OperandDescriptor::new("r4000allegrex_s_vs", EncodedFieldMask::r4000allegrex_vs);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_s_vt as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "s_vt"),
-            EncodedFieldMask::r4000allegrex_vt,
-        );
+        table[Operand::r4000allegrex_s_vt as usize] =
+            OperandDescriptor::new("r4000allegrex_s_vt", EncodedFieldMask::r4000allegrex_vt);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_s_vd as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "s_vd"),
-            EncodedFieldMask::r4000allegrex_vd,
-        );
+        table[Operand::r4000allegrex_s_vd as usize] =
+            OperandDescriptor::new("r4000allegrex_s_vd", EncodedFieldMask::r4000allegrex_vd);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_s_vt_imm as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "s_vt_imm"),
+            "r4000allegrex_s_vt_imm",
             EncodedFieldMask::r4000allegrex_vt_imm,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_s_vd_imm as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "s_vd_imm"),
+            "r4000allegrex_s_vd_imm",
             EncodedFieldMask::r4000allegrex_vd_imm,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_p_vs as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "p_vs"),
-            EncodedFieldMask::r4000allegrex_vs,
-        );
+        table[Operand::r4000allegrex_p_vs as usize] =
+            OperandDescriptor::new("r4000allegrex_p_vs", EncodedFieldMask::r4000allegrex_vs);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_p_vt as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "p_vt"),
-            EncodedFieldMask::r4000allegrex_vt,
-        );
+        table[Operand::r4000allegrex_p_vt as usize] =
+            OperandDescriptor::new("r4000allegrex_p_vt", EncodedFieldMask::r4000allegrex_vt);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_p_vd as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "p_vd"),
-            EncodedFieldMask::r4000allegrex_vd,
-        );
+        table[Operand::r4000allegrex_p_vd as usize] =
+            OperandDescriptor::new("r4000allegrex_p_vd", EncodedFieldMask::r4000allegrex_vd);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_t_vs as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "t_vs"),
-            EncodedFieldMask::r4000allegrex_vs,
-        );
+        table[Operand::r4000allegrex_t_vs as usize] =
+            OperandDescriptor::new("r4000allegrex_t_vs", EncodedFieldMask::r4000allegrex_vs);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_t_vt as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "t_vt"),
-            EncodedFieldMask::r4000allegrex_vt,
-        );
+        table[Operand::r4000allegrex_t_vt as usize] =
+            OperandDescriptor::new("r4000allegrex_t_vt", EncodedFieldMask::r4000allegrex_vt);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_t_vd as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "t_vd"),
-            EncodedFieldMask::r4000allegrex_vd,
-        );
+        table[Operand::r4000allegrex_t_vd as usize] =
+            OperandDescriptor::new("r4000allegrex_t_vd", EncodedFieldMask::r4000allegrex_vd);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_q_vs as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "q_vs"),
-            EncodedFieldMask::r4000allegrex_vs,
-        );
+        table[Operand::r4000allegrex_q_vs as usize] =
+            OperandDescriptor::new("r4000allegrex_q_vs", EncodedFieldMask::r4000allegrex_vs);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_q_vt as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "q_vt"),
-            EncodedFieldMask::r4000allegrex_vt,
-        );
+        table[Operand::r4000allegrex_q_vt as usize] =
+            OperandDescriptor::new("r4000allegrex_q_vt", EncodedFieldMask::r4000allegrex_vt);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_q_vd as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "q_vd"),
-            EncodedFieldMask::r4000allegrex_vd,
-        );
+        table[Operand::r4000allegrex_q_vd as usize] =
+            OperandDescriptor::new("r4000allegrex_q_vd", EncodedFieldMask::r4000allegrex_vd);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_q_vt_imm as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "q_vt_imm"),
+            "r4000allegrex_q_vt_imm",
             EncodedFieldMask::r4000allegrex_vt_6_imm,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_mp_vs as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "mp_vs"),
-            EncodedFieldMask::r4000allegrex_vs,
-        );
+        table[Operand::r4000allegrex_mp_vs as usize] =
+            OperandDescriptor::new("r4000allegrex_mp_vs", EncodedFieldMask::r4000allegrex_vs);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_mp_vt as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "mp_vt"),
-            EncodedFieldMask::r4000allegrex_vt,
-        );
+        table[Operand::r4000allegrex_mp_vt as usize] =
+            OperandDescriptor::new("r4000allegrex_mp_vt", EncodedFieldMask::r4000allegrex_vt);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_mp_vd as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "mp_vd"),
-            EncodedFieldMask::r4000allegrex_vd,
-        );
+        table[Operand::r4000allegrex_mp_vd as usize] =
+            OperandDescriptor::new("r4000allegrex_mp_vd", EncodedFieldMask::r4000allegrex_vd);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_mp_vs_transpose as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "mp_vs_transpose"),
+            "r4000allegrex_mp_vs_transpose",
             EncodedFieldMask::r4000allegrex_vs,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_mt_vs as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "mt_vs"),
-            EncodedFieldMask::r4000allegrex_vs,
-        );
+        table[Operand::r4000allegrex_mt_vs as usize] =
+            OperandDescriptor::new("r4000allegrex_mt_vs", EncodedFieldMask::r4000allegrex_vs);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_mt_vt as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "mt_vt"),
-            EncodedFieldMask::r4000allegrex_vt,
-        );
+        table[Operand::r4000allegrex_mt_vt as usize] =
+            OperandDescriptor::new("r4000allegrex_mt_vt", EncodedFieldMask::r4000allegrex_vt);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_mt_vd as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "mt_vd"),
-            EncodedFieldMask::r4000allegrex_vd,
-        );
+        table[Operand::r4000allegrex_mt_vd as usize] =
+            OperandDescriptor::new("r4000allegrex_mt_vd", EncodedFieldMask::r4000allegrex_vd);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_mt_vs_transpose as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "mt_vs_transpose"),
+            "r4000allegrex_mt_vs_transpose",
             EncodedFieldMask::r4000allegrex_vs,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_mq_vs as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "mq_vs"),
-            EncodedFieldMask::r4000allegrex_vs,
-        );
+        table[Operand::r4000allegrex_mq_vs as usize] =
+            OperandDescriptor::new("r4000allegrex_mq_vs", EncodedFieldMask::r4000allegrex_vs);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_mq_vt as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "mq_vt"),
-            EncodedFieldMask::r4000allegrex_vt,
-        );
+        table[Operand::r4000allegrex_mq_vt as usize] =
+            OperandDescriptor::new("r4000allegrex_mq_vt", EncodedFieldMask::r4000allegrex_vt);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_mq_vd as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "mq_vd"),
-            EncodedFieldMask::r4000allegrex_vd,
-        );
+        table[Operand::r4000allegrex_mq_vd as usize] =
+            OperandDescriptor::new("r4000allegrex_mq_vd", EncodedFieldMask::r4000allegrex_vd);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_mq_vs_transpose as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "mq_vs_transpose"),
+            "r4000allegrex_mq_vs_transpose",
             EncodedFieldMask::r4000allegrex_vs,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_cop2cs as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "cop2cs"),
+            "r4000allegrex_cop2cs",
             EncodedFieldMask::r4000allegrex_cop2cs,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_cop2cd as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "cop2cd"),
+            "r4000allegrex_cop2cd",
             EncodedFieldMask::r4000allegrex_cop2cd,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_pos as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "pos"),
-            EncodedFieldMask::r4000allegrex_pos,
-        );
+        table[Operand::r4000allegrex_pos as usize] =
+            OperandDescriptor::new("r4000allegrex_pos", EncodedFieldMask::r4000allegrex_pos);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_size as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "size"),
-            EncodedFieldMask::r4000allegrex_size,
-        );
+        table[Operand::r4000allegrex_size as usize] =
+            OperandDescriptor::new("r4000allegrex_size", EncodedFieldMask::r4000allegrex_size);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_size_plus_pos as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "size_plus_pos"),
+            "r4000allegrex_size_plus_pos",
             EncodedFieldMask::r4000allegrex_size_plus_pos,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_imm3 as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "imm3"),
-            EncodedFieldMask::r4000allegrex_imm3,
-        );
+        table[Operand::r4000allegrex_imm3 as usize] =
+            OperandDescriptor::new("r4000allegrex_imm3", EncodedFieldMask::r4000allegrex_imm3);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_offset14_rs as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "offset14_rs"),
+            "r4000allegrex_offset14_rs",
             EncodedFieldMask::r4000allegrex_offset14.union(EncodedFieldMask::rs),
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_offset14_rs_maybe_wb as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "offset14_rs_maybe_wb"),
+            "r4000allegrex_offset14_rs_maybe_wb",
             EncodedFieldMask::r4000allegrex_offset14
                 .union(EncodedFieldMask::rs)
                 .union(EncodedFieldMask::r4000allegrex_wb),
@@ -738,7 +669,7 @@ pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {
     {
         table[Operand::r4000allegrex_vcmp_cond_s_maybe_vs_maybe_vt as usize] =
             OperandDescriptor::new(
-                concat!("r4000allegrex", "_", "vcmp_cond_s_maybe_vs_maybe_vt"),
+                "r4000allegrex_vcmp_cond_s_maybe_vs_maybe_vt",
                 EncodedFieldMask::r4000allegrex_vcmp_cond
                     .union(EncodedFieldMask::r4000allegrex_vs)
                     .union(EncodedFieldMask::r4000allegrex_vt),
@@ -748,7 +679,7 @@ pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {
     {
         table[Operand::r4000allegrex_vcmp_cond_p_maybe_vs_maybe_vt as usize] =
             OperandDescriptor::new(
-                concat!("r4000allegrex", "_", "vcmp_cond_p_maybe_vs_maybe_vt"),
+                "r4000allegrex_vcmp_cond_p_maybe_vs_maybe_vt",
                 EncodedFieldMask::r4000allegrex_vcmp_cond
                     .union(EncodedFieldMask::r4000allegrex_vs)
                     .union(EncodedFieldMask::r4000allegrex_vt),
@@ -758,7 +689,7 @@ pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {
     {
         table[Operand::r4000allegrex_vcmp_cond_t_maybe_vs_maybe_vt as usize] =
             OperandDescriptor::new(
-                concat!("r4000allegrex", "_", "vcmp_cond_t_maybe_vs_maybe_vt"),
+                "r4000allegrex_vcmp_cond_t_maybe_vs_maybe_vt",
                 EncodedFieldMask::r4000allegrex_vcmp_cond
                     .union(EncodedFieldMask::r4000allegrex_vs)
                     .union(EncodedFieldMask::r4000allegrex_vt),
@@ -768,7 +699,7 @@ pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {
     {
         table[Operand::r4000allegrex_vcmp_cond_q_maybe_vs_maybe_vt as usize] =
             OperandDescriptor::new(
-                concat!("r4000allegrex", "_", "vcmp_cond_q_maybe_vs_maybe_vt"),
+                "r4000allegrex_vcmp_cond_q_maybe_vs_maybe_vt",
                 EncodedFieldMask::r4000allegrex_vcmp_cond
                     .union(EncodedFieldMask::r4000allegrex_vs)
                     .union(EncodedFieldMask::r4000allegrex_vt),
@@ -777,230 +708,194 @@ pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_vconstant as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "vconstant"),
+            "r4000allegrex_vconstant",
             EncodedFieldMask::r4000allegrex_vconstant,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_power_of_two as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "power_of_two"),
+            "r4000allegrex_power_of_two",
             EncodedFieldMask::r4000allegrex_power_of_two,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_vfpu_cc_bit as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "vfpu_cc_bit"),
+            "r4000allegrex_vfpu_cc_bit",
             EncodedFieldMask::r4000allegrex_vfpu_cc_bit,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_bn as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "bn"),
-            EncodedFieldMask::r4000allegrex_bn,
-        );
+        table[Operand::r4000allegrex_bn as usize] =
+            OperandDescriptor::new("r4000allegrex_bn", EncodedFieldMask::r4000allegrex_bn);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_int16 as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "int16"),
+            "r4000allegrex_int16",
             EncodedFieldMask::r4000allegrex_intfloat16,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_float16 as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "float16"),
+            "r4000allegrex_float16",
             EncodedFieldMask::r4000allegrex_intfloat16,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_p_vrot_code as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "p_vrot_code"),
+            "r4000allegrex_p_vrot_code",
             EncodedFieldMask::r4000allegrex_vrot_code,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_t_vrot_code as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "t_vrot_code"),
+            "r4000allegrex_t_vrot_code",
             EncodedFieldMask::r4000allegrex_vrot_code,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
         table[Operand::r4000allegrex_q_vrot_code as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "q_vrot_code"),
+            "r4000allegrex_q_vrot_code",
             EncodedFieldMask::r4000allegrex_vrot_code,
         );
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_wpx as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "wpx"),
-            EncodedFieldMask::r4000allegrex_wpx,
-        );
+        table[Operand::r4000allegrex_wpx as usize] =
+            OperandDescriptor::new("r4000allegrex_wpx", EncodedFieldMask::r4000allegrex_wpx);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_wpy as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "wpy"),
-            EncodedFieldMask::r4000allegrex_wpy,
-        );
+        table[Operand::r4000allegrex_wpy as usize] =
+            OperandDescriptor::new("r4000allegrex_wpy", EncodedFieldMask::r4000allegrex_wpy);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_wpz as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "wpz"),
-            EncodedFieldMask::r4000allegrex_wpz,
-        );
+        table[Operand::r4000allegrex_wpz as usize] =
+            OperandDescriptor::new("r4000allegrex_wpz", EncodedFieldMask::r4000allegrex_wpz);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_wpw as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "wpw"),
-            EncodedFieldMask::r4000allegrex_wpw,
-        );
+        table[Operand::r4000allegrex_wpw as usize] =
+            OperandDescriptor::new("r4000allegrex_wpw", EncodedFieldMask::r4000allegrex_wpw);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_rpx as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "rpx"),
-            EncodedFieldMask::r4000allegrex_rpx,
-        );
+        table[Operand::r4000allegrex_rpx as usize] =
+            OperandDescriptor::new("r4000allegrex_rpx", EncodedFieldMask::r4000allegrex_rpx);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_rpy as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "rpy"),
-            EncodedFieldMask::r4000allegrex_rpy,
-        );
+        table[Operand::r4000allegrex_rpy as usize] =
+            OperandDescriptor::new("r4000allegrex_rpy", EncodedFieldMask::r4000allegrex_rpy);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_rpz as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "rpz"),
-            EncodedFieldMask::r4000allegrex_rpz,
-        );
+        table[Operand::r4000allegrex_rpz as usize] =
+            OperandDescriptor::new("r4000allegrex_rpz", EncodedFieldMask::r4000allegrex_rpz);
     }
     #[cfg(feature = "R4000ALLEGREX")]
     {
-        table[Operand::r4000allegrex_rpw as usize] = OperandDescriptor::new(
-            concat!("r4000allegrex", "_", "rpw"),
-            EncodedFieldMask::r4000allegrex_rpw,
-        );
+        table[Operand::r4000allegrex_rpw as usize] =
+            OperandDescriptor::new("r4000allegrex_rpw", EncodedFieldMask::r4000allegrex_rpw);
     }
     #[cfg(feature = "R5900EE")]
     {
         table[Operand::r5900ee_I as usize] =
-            OperandDescriptor::new(concat!("r5900ee", "_", "I"), EncodedFieldMask::empty());
+            OperandDescriptor::new("r5900ee_I", EncodedFieldMask::empty());
     }
     #[cfg(feature = "R5900EE")]
     {
         table[Operand::r5900ee_Q as usize] =
-            OperandDescriptor::new(concat!("r5900ee", "_", "Q"), EncodedFieldMask::empty());
+            OperandDescriptor::new("r5900ee_Q", EncodedFieldMask::empty());
     }
     #[cfg(feature = "R5900EE")]
     {
         table[Operand::r5900ee_R as usize] =
-            OperandDescriptor::new(concat!("r5900ee", "_", "R"), EncodedFieldMask::empty());
+            OperandDescriptor::new("r5900ee_R", EncodedFieldMask::empty());
     }
     #[cfg(feature = "R5900EE")]
     {
         table[Operand::r5900ee_ACC as usize] =
-            OperandDescriptor::new(concat!("r5900ee", "_", "ACC"), EncodedFieldMask::empty());
+            OperandDescriptor::new("r5900ee_ACC", EncodedFieldMask::empty());
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_imm5 as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "imm5"),
-            EncodedFieldMask::r5900ee_imm5,
-        );
+        table[Operand::r5900ee_imm5 as usize] =
+            OperandDescriptor::new("r5900ee_imm5", EncodedFieldMask::r5900ee_imm5);
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_imm15 as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "imm15"),
-            EncodedFieldMask::r5900ee_imm15,
-        );
+        table[Operand::r5900ee_imm15 as usize] =
+            OperandDescriptor::new("r5900ee_imm15", EncodedFieldMask::r5900ee_imm15);
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_vfs as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vfs"),
-            EncodedFieldMask::r5900ee_vfs,
-        );
+        table[Operand::r5900ee_vfs as usize] =
+            OperandDescriptor::new("r5900ee_vfs", EncodedFieldMask::r5900ee_vfs);
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_vft as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vft"),
-            EncodedFieldMask::r5900ee_vft,
-        );
+        table[Operand::r5900ee_vft as usize] =
+            OperandDescriptor::new("r5900ee_vft", EncodedFieldMask::r5900ee_vft);
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_vfd as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vfd"),
-            EncodedFieldMask::r5900ee_vfd,
-        );
+        table[Operand::r5900ee_vfd as usize] =
+            OperandDescriptor::new("r5900ee_vfd", EncodedFieldMask::r5900ee_vfd);
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_vis as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vis"),
-            EncodedFieldMask::r5900ee_vis,
-        );
+        table[Operand::r5900ee_vis as usize] =
+            OperandDescriptor::new("r5900ee_vis", EncodedFieldMask::r5900ee_vis);
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_vit as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vit"),
-            EncodedFieldMask::r5900ee_vit,
-        );
+        table[Operand::r5900ee_vit as usize] =
+            OperandDescriptor::new("r5900ee_vit", EncodedFieldMask::r5900ee_vit);
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_vid as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vid"),
-            EncodedFieldMask::r5900ee_vid,
-        );
+        table[Operand::r5900ee_vid as usize] =
+            OperandDescriptor::new("r5900ee_vid", EncodedFieldMask::r5900ee_vid);
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_ACCxyzw as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "ACCxyzw"),
-            EncodedFieldMask::r5900ee_xyzw_xyzw,
-        );
+        table[Operand::r5900ee_ACCxyzw as usize] =
+            OperandDescriptor::new("r5900ee_ACCxyzw", EncodedFieldMask::r5900ee_xyzw_xyzw);
     }
     #[cfg(feature = "R5900EE")]
     {
         table[Operand::r5900ee_vfsxyzw as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vfsxyzw"),
+            "r5900ee_vfsxyzw",
             EncodedFieldMask::r5900ee_vfs.union(EncodedFieldMask::r5900ee_xyzw_xyzw),
         );
     }
     #[cfg(feature = "R5900EE")]
     {
         table[Operand::r5900ee_vftxyzw as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vftxyzw"),
+            "r5900ee_vftxyzw",
             EncodedFieldMask::r5900ee_vft.union(EncodedFieldMask::r5900ee_xyzw_xyzw),
         );
     }
     #[cfg(feature = "R5900EE")]
     {
         table[Operand::r5900ee_vfdxyzw as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vfdxyzw"),
+            "r5900ee_vfdxyzw",
             EncodedFieldMask::r5900ee_vfd.union(EncodedFieldMask::r5900ee_xyzw_xyzw),
         );
     }
     #[cfg(feature = "R5900EE")]
     {
         table[Operand::r5900ee_vfsxyzw_inv_vft as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vfsxyzw_inv_vft"),
+            "r5900ee_vfsxyzw_inv_vft",
             EncodedFieldMask::r5900ee_vfs
                 .union(EncodedFieldMask::r5900ee_xyzw_xyzw)
                 .union(EncodedFieldMask::r5900ee_vft),
@@ -1009,7 +904,7 @@ pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {
     #[cfg(feature = "R5900EE")]
     {
         table[Operand::r5900ee_vftxyzw_inv_vfs as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vftxyzw_inv_vfs"),
+            "r5900ee_vftxyzw_inv_vfs",
             EncodedFieldMask::r5900ee_vft
                 .union(EncodedFieldMask::r5900ee_xyzw_xyzw)
                 .union(EncodedFieldMask::r5900ee_vfs),
@@ -1018,69 +913,58 @@ pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {
     #[cfg(feature = "R5900EE")]
     {
         table[Operand::r5900ee_vftn as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vftn"),
+            "r5900ee_vftn",
             EncodedFieldMask::r5900ee_vft.union(EncodedFieldMask::r5900ee_n),
         );
     }
     #[cfg(feature = "R5900EE")]
     {
         table[Operand::r5900ee_vfsl as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vfsl"),
+            "r5900ee_vfsl",
             EncodedFieldMask::r5900ee_vfs.union(EncodedFieldMask::r5900ee_l),
         );
     }
     #[cfg(feature = "R5900EE")]
     {
         table[Operand::r5900ee_vftm as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vftm"),
+            "r5900ee_vftm",
             EncodedFieldMask::r5900ee_vft.union(EncodedFieldMask::r5900ee_m),
         );
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_vis_predecr as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vis_predecr"),
-            EncodedFieldMask::r5900ee_vis,
-        );
+        table[Operand::r5900ee_vis_predecr as usize] =
+            OperandDescriptor::new("r5900ee_vis_predecr", EncodedFieldMask::r5900ee_vis);
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_vit_predecr as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vit_predecr"),
-            EncodedFieldMask::r5900ee_vit,
-        );
+        table[Operand::r5900ee_vit_predecr as usize] =
+            OperandDescriptor::new("r5900ee_vit_predecr", EncodedFieldMask::r5900ee_vit);
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_vis_postincr as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vis_postincr"),
-            EncodedFieldMask::r5900ee_vis,
-        );
+        table[Operand::r5900ee_vis_postincr as usize] =
+            OperandDescriptor::new("r5900ee_vis_postincr", EncodedFieldMask::r5900ee_vis);
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_vit_postincr as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vit_postincr"),
-            EncodedFieldMask::r5900ee_vit,
-        );
+        table[Operand::r5900ee_vit_postincr as usize] =
+            OperandDescriptor::new("r5900ee_vit_postincr", EncodedFieldMask::r5900ee_vit);
     }
     #[cfg(feature = "R5900EE")]
     {
-        table[Operand::r5900ee_vis_parenthesis as usize] = OperandDescriptor::new(
-            concat!("r5900ee", "_", "vis_parenthesis"),
-            EncodedFieldMask::r5900ee_vis,
-        );
+        table[Operand::r5900ee_vis_parenthesis as usize] =
+            OperandDescriptor::new("r5900ee_vis_parenthesis", EncodedFieldMask::r5900ee_vis);
     }
+
     table
 };
+
 impl<T> OperandDisplay<'_, '_, T>
 where
     T: fmt::Display,
 {
-    pub(crate) fn display_this_operand(
-        &self,
-        f: &mut fmt::Formatter<'_>, // '
-    ) -> fmt::Result {
+    pub(crate) fn display_this_operand(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self.operand() {
             Operand::ALL_EMPTY => OperandDisplay::display_ALL_EMPTY(self, f),
             Operand::core_rs => OperandDisplay::display_core_rs(self, f),
@@ -1362,7 +1246,8 @@ where
         }
     }
 }
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord)]
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
 pub enum ValuedOperand {
     ALL_EMPTY(),
@@ -1611,6 +1496,7 @@ pub enum ValuedOperand {
     #[cfg(feature = "R5900EE")]
     r5900ee_vis_parenthesis(R5900EEVI),
 }
+
 impl Operand {
     #[must_use]
     pub const fn from_valued_operand(value: ValuedOperand) -> Self {
@@ -1857,9 +1743,11 @@ impl Operand {
         }
     }
 }
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
     #[test]
     fn check_descriptor_valid() {
         for x in OPERANDS {

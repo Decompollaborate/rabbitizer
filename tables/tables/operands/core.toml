@@ -1,0 +1,267 @@
+# SPDX-FileCopyrightText: © 2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+extension = "core"
+
+
+[[operands]]
+name = "rs"
+masks = [
+    "rs",
+]
+value_types = [
+    "Gpr",
+]
+
+[[operands]]
+name = "rt"
+masks = [
+    "rt",
+]
+value_types = [
+    "Gpr",
+]
+
+[[operands]]
+name = "rd"
+masks = [
+    "rd",
+]
+value_types = [
+    "Gpr",
+]
+
+[[operands]]
+name = "sa"
+masks = [
+    "sa",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+# $zero
+name = "zero"
+masks = [
+]
+value_types = [
+    "",
+]
+
+# [[operands]]
+# name = "function"
+# masks = [
+#     "function",
+# ]
+# value_types = [
+# ]
+
+[[operands]]
+name = "cop0d"
+masks = [
+    "cop0d",
+]
+value_types = [
+    "Cop0",
+]
+
+[[operands]]
+# Coprocessor 0 control rd
+name = "cop0cd"
+masks = [
+    "cop0cd",
+]
+value_types = [
+    "Cop0Control",
+]
+
+[[operands]]
+name = "fs"
+masks = [
+    "fs",
+]
+value_types = [
+    "Cop1",
+]
+
+[[operands]]
+name = "ft"
+masks = [
+    "ft",
+]
+value_types = [
+    "Cop1",
+]
+
+[[operands]]
+name = "fd"
+masks = [
+    "fd",
+]
+value_types = [
+    "Cop1",
+]
+
+[[operands]]
+# Coprocessor 1 control fs
+name = "cop1cs"
+masks = [
+    "cop1cs",
+]
+value_types = [
+    "Cop1Control",
+]
+
+[[operands]]
+name = "cop2t"
+masks = [
+    "cop2t",
+]
+value_types = [
+    "Cop2",
+]
+
+[[operands]]
+name = "cop2d"
+masks = [
+    "cop2d",
+]
+value_types = [
+    "Cop2",
+]
+
+[[operands]]
+# Coprocessor 2 control rd
+name = "cop2cd"
+masks = [
+    "cop2cd",
+]
+value_types = [
+    "Cop2Control",
+]
+
+[[operands]]
+# TODO: maybe merge with hint?
+name = "op"
+masks = [
+    "op",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+# TODO: maybe merge with op?
+name = "hint"
+masks = [
+    "hint",
+]
+value_types = [
+    "u8",
+]
+
+[[operands]]
+name = "code"
+masks = [
+    "code",
+]
+value_types = [
+    "u16",
+    "Option<NonZeroU16>",
+]
+
+[[operands]]
+name = "code_lower"
+masks = [
+    "code_lower",
+]
+value_types = [
+    "u16",
+]
+
+[[operands]]
+# TODO: what?
+name = "copraw"
+masks = [
+    "copraw",
+]
+value_types = [
+    "u32",
+]
+
+[[operands]]
+name = "label"
+masks = [
+    "instr_index",
+]
+value_types = [
+    "Vram",
+]
+
+[[operands]]
+name = "imm_i16"
+masks = [
+    "immediate",
+]
+value_types = [
+    "i16",
+]
+
+[[operands]]
+name = "imm_u16"
+masks = [
+    "immediate",
+]
+value_types = [
+    "u16",
+]
+
+[[operands]]
+name = "branch_target_label"
+masks = [
+    "immediate",
+]
+value_types = [
+    "VramOffset",
+]
+
+
+## composed/aliased operands
+
+[[operands]]
+name = "imm_rs"
+masks = [
+    "immediate",
+    "rs",
+]
+value_types = [
+    "i16",
+    "Gpr",
+]
+composed = true
+
+[[operands]]
+name = "maybe_rd_rs"
+masks = [
+    "rd",
+    "rs",
+]
+value_types = [
+    # $rd is omitted if it is $ra
+    "Option<Gpr>",
+    "Gpr",
+]
+composed = true
+
+[[operands]]
+# This operand may have an extra prefixed `$zero, ` depending on the display flags.
+name = "maybe_zero_rs"
+masks = [
+    "rs",
+]
+value_types = [
+    "()",
+    "Gpr",
+]
+composed = true

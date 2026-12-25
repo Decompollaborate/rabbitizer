@@ -1,0 +1,291 @@
+# SPDX-FileCopyrightText: © 2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+extension = "r5900ee"
+isa_extension = "R5900EE"
+
+
+[[operands]]
+name = "I"
+masks = [
+    "empty()",
+]
+value_types = [
+    "",
+]
+
+[[operands]]
+name = "Q"
+masks = [
+    "empty()",
+]
+value_types = [
+    "",
+]
+
+[[operands]]
+name = "R"
+masks = [
+    "empty()",
+]
+value_types = [
+    "",
+]
+
+[[operands]]
+name = "ACC"
+masks = [
+    "empty()",
+]
+value_types = [
+    "",
+]
+
+
+[[operands]]
+name = "imm5"
+masks = [
+    "r5900ee_imm5",
+]
+value_types = [
+    "i8",
+]
+
+[[operands]]
+name = "imm15"
+masks = [
+    "r5900ee_imm15",
+]
+value_types = [
+    "u16",
+]
+
+
+[[operands]]
+name = "vfs"
+masks = [
+    "r5900ee_vfs",
+]
+value_types = [
+    "R5900EEVF",
+]
+
+[[operands]]
+name = "vft"
+masks = [
+    "r5900ee_vft",
+]
+value_types = [
+    "R5900EEVF",
+]
+
+[[operands]]
+name = "vfd"
+masks = [
+    "r5900ee_vfd",
+]
+value_types = [
+    "R5900EEVF",
+]
+
+
+[[operands]]
+name = "vis"
+masks = [
+    "r5900ee_vis",
+]
+value_types = [
+    "R5900EEVI",
+]
+
+[[operands]]
+name = "vit"
+masks = [
+    "r5900ee_vit",
+]
+value_types = [
+    "R5900EEVI",
+]
+
+[[operands]]
+name = "vid"
+masks = [
+    "r5900ee_vid",
+]
+value_types = [
+    "R5900EEVI",
+]
+
+
+[[operands]]
+name = "ACCxyzw"
+masks = [
+    "r5900ee_xyzw_xyzw",
+]
+value_types = [
+    "bool",
+    "bool",
+    "bool",
+    "bool",
+]
+
+
+[[operands]]
+name = "vfsxyzw"
+masks = [
+    "r5900ee_vfs",
+    "r5900ee_xyzw_xyzw",
+]
+value_types = [
+    "R5900EEVF",
+    "bool",
+    "bool",
+    "bool",
+    "bool",
+]
+
+[[operands]]
+name = "vftxyzw"
+masks = [
+    "r5900ee_vft",
+    "r5900ee_xyzw_xyzw",
+]
+value_types = [
+    "R5900EEVF",
+    "bool",
+    "bool",
+    "bool",
+    "bool",
+]
+
+[[operands]]
+name = "vfdxyzw"
+masks = [
+    "r5900ee_vfd",
+    "r5900ee_xyzw_xyzw",
+]
+value_types = [
+    "R5900EEVF",
+    "bool",
+    "bool",
+    "bool",
+    "bool",
+]
+
+
+# Handle ProDG SN AS inverted registers in a few specific instructions (r5900ee_prodg_sn_as_inverted_regs)
+[[operands]]
+name = "vfsxyzw_inv_vft"
+masks = [
+    "r5900ee_vfs",
+    "r5900ee_xyzw_xyzw",
+    "r5900ee_vft",
+]
+value_types = [
+    "R5900EEVF",
+    "R5900EEVF",
+    "bool",
+    "bool",
+    "bool",
+    "bool",
+]
+
+[[operands]]
+name = "vftxyzw_inv_vfs"
+masks = [
+    "r5900ee_vft",
+    "r5900ee_xyzw_xyzw",
+    "r5900ee_vfs",
+]
+value_types = [
+    "R5900EEVF",
+    "R5900EEVF",
+    "bool",
+    "bool",
+    "bool",
+    "bool",
+]
+
+
+[[operands]]
+name = "vftn"
+masks = [
+    "r5900ee_vft",
+    "r5900ee_n",
+]
+value_types = [
+    "R5900EEVF",
+    "u8",
+]
+
+[[operands]]
+name = "vfsl"
+masks = [
+    "r5900ee_vfs",
+    "r5900ee_l",
+]
+value_types = [
+    "R5900EEVF",
+    "u8",
+]
+
+[[operands]]
+name = "vftm"
+masks = [
+    "r5900ee_vft",
+    "r5900ee_m",
+]
+value_types = [
+    "R5900EEVF",
+    "u8",
+]
+
+
+[[operands]]
+name = "vis_predecr"
+masks = [
+    "r5900ee_vis",
+]
+value_types = [
+    "()",
+    "R5900EEVI",
+]
+
+[[operands]]
+name = "vit_predecr"
+masks = [
+    "r5900ee_vit",
+]
+value_types = [
+    "()",
+    "R5900EEVI",
+]
+
+[[operands]]
+name = "vis_postincr"
+masks = [
+    "r5900ee_vis",
+]
+value_types = [
+    "R5900EEVI",
+    "()",
+]
+
+[[operands]]
+name = "vit_postincr"
+masks = [
+    "r5900ee_vit",
+]
+value_types = [
+    "R5900EEVI",
+    "()",
+]
+
+[[operands]]
+name = "vis_parenthesis"
+masks = [
+    "r5900ee_vis",
+]
+value_types = [
+    "R5900EEVI",
+]

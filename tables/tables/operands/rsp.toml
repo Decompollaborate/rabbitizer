@@ -1,0 +1,154 @@
+# SPDX-FileCopyrightText: © 2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+extension = "rsp"
+isa_extension = "RSP"
+
+
+[[operands]]
+name = "cop0d"
+masks = [
+    "rsp_cop0d",
+]
+value_types = [
+    "RspCop0",
+]
+
+[[operands]]
+# Coprocessor 2 control rd
+name = "cop2cd"
+masks = [
+    "cop2cd",
+]
+value_types = [
+    "RspCop2",
+]
+
+[[operands]]
+name = "vs"
+masks = [
+    "rsp_vs",
+]
+value_types = [
+    "RspVector",
+]
+
+[[operands]]
+name = "vd"
+masks = [
+    "rsp_vd",
+]
+value_types = [
+    "RspVector",
+]
+
+
+# composed/aliased operands
+
+[[operands]]
+name = "vt_elementhigh"
+masks = [
+    "rsp_vt",
+    "rsp_elementhigh",
+]
+value_types = [
+    "RspVector",
+    "u8",
+]
+composed = true
+
+[[operands]]
+name = "vt_elementlow"
+masks = [
+    "rsp_vt",
+    "rsp_elementlow",
+]
+value_types = [
+    "RspVector",
+    "u8",
+]
+composed = true
+
+[[operands]]
+name = "vd_de"
+masks = [
+    "rsp_vd",
+    "rsp_de",
+]
+value_types = [
+    "RspVector",
+    "u8",
+]
+composed = true
+
+[[operands]]
+name = "vs_index"
+masks = [
+    "rsp_vs",
+    "rsp_index",
+]
+value_types = [
+    "RspVector",
+    "u8",
+]
+composed = true
+
+[[operands]]
+name = "offset7_rs"
+masks = [
+    "rsp_offset",
+    "rs",
+]
+value_types = [
+    "u8",
+    "Gpr",
+]
+composed = true
+
+[[operands]]
+name = "offset8_rs"
+masks = [
+    "rsp_offset",
+    "rs",
+]
+value_types = [
+    "u8",
+    "Gpr",
+]
+composed = true
+
+[[operands]]
+name = "offset9_rs"
+masks = [
+    "rsp_offset",
+    "rs",
+]
+value_types = [
+    "u16",
+    "Gpr",
+]
+composed = true
+
+[[operands]]
+name = "offset10_rs"
+masks = [
+    "rsp_offset",
+    "rs",
+]
+value_types = [
+    "u16",
+    "Gpr",
+]
+composed = true
+
+[[operands]]
+name = "offset11_rs"
+masks = [
+    "rsp_offset",
+    "rs",
+]
+value_types = [
+    "u16",
+    "Gpr",
+]
+composed = true

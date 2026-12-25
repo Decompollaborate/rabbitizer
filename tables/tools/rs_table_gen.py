@@ -3,12 +3,14 @@
 
 from pathlib import Path
 import tomllib
+import subprocess
 from typing import Any, Self, TextIO
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
 GENERATED_PATH = Path("src/rabbitizer/src/generated/")
 OPCODES_MAIN_TOML = Path("tables/tables/opcodes.toml")
+OPERANDS_MAIN_TOML = Path("tables/tables/operands.toml")
 
 FILE_HEADER = """\
 /* SPDX-FileCopyrightText: © 2022-2025 Decompollaborate */
@@ -151,13 +153,11 @@ class OpcodeInfo(BaseModel):
         return self.name.replace(".", "_")
 
     def cfg_feature(self, isa_extension: str|None) -> str | None:
-        if self.extension_gate is not None:
-            return f"#[cfg(feature = {wrap(self.extension_gate, '"')})]"
-        elif isa_extension is not None:
-            return f"#[cfg(feature = {wrap(isa_extension, '"')})]"
-        elif self.isa_version is not None and self.isa_version != "MIPS_I":
-            return f"#[cfg(feature = {wrap(self.isa_version, '"')})]"
-        return None
+        return cfg_feature(
+            isa_version=self.isa_version,
+            isa_extension=isa_extension,
+            extension_gate=self.extension_gate,
+        )
 
     def emit_array_entry(
         self,
@@ -169,9 +169,9 @@ class OpcodeInfo(BaseModel):
         if self.removed:
             return
 
-        cfg_feature = self.cfg_feature(isa_extension)
-        if cfg_feature is not None:
-            f.write(f"    {cfg_feature}\n")
+        cfg_feat = self.cfg_feature(isa_extension)
+        if cfg_feat is not None:
+            f.write(f"    {cfg_feat}\n")
 
         template = """\
     {{
@@ -242,9 +242,9 @@ class OpcodeInfo(BaseModel):
 
         out = ""
 
-        cfg_feature = self.cfg_feature(None)
-        if cfg_feature is not None:
-            out += f"            {cfg_feature}\n"
+        cfg_feat = self.cfg_feature(None)
+        if cfg_feat is not None:
+            out += f"            {cfg_feat}\n"
 
         name_identifier = self.name_as_identifier()
         if self.isa_version is not None:
@@ -283,11 +283,49 @@ class OpcodeToml(BaseModel):
         raise ValueError(f"Category '{category}' not found")
 
 
-INVALID = OpcodeInfo(
+class OperandInfo(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    name: str
+    masks: list[str]
+    value_types: list[str]
+    composed: bool = False
+
+    def identifier_name(self, extension: str) -> str:
+        return f"{extension}_{self.name}"
+
+    def union_masks(self) -> str:
+        if len(self.masks) <= 0:
+            return "EncodedFieldMask::empty()"
+
+        first, *rest = self.masks
+
+        mask = f"EncodedFieldMask::{first}"
+        for m in rest:
+            mask += f".union(EncodedFieldMask::{m})"
+
+        return mask
+
+
+class OperandToml(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    extension: str
+    isa_extension: str | None = None
+    operands: list[OperandInfo]
+
+
+OPCODE_INVALID = OpcodeInfo(
     name="INVALID",
     case_bits="!0",
     isa_version="MIPS_I",
     is_invalid=True,
+)
+
+OPERAND_INVALID = OperandInfo(
+    name="EMPTY",
+    masks=[],
+    value_types=[],
 )
 
 
@@ -312,8 +350,24 @@ def rustify_value(field_key: str, field_value: Any) -> str:
     return field_value
 
 
+def cfg_feature(
+    *,
+    isa_version: str|None,
+    isa_extension: str|None,
+    extension_gate: str|None,
+) -> str | None:
+    if extension_gate is not None:
+        return f"#[cfg(feature = {wrap(extension_gate, '"')})]"
+    elif isa_extension is not None:
+        return f"#[cfg(feature = {wrap(isa_extension, '"')})]"
+    elif isa_version is not None and isa_version != "MIPS_I":
+        return f"#[cfg(feature = {wrap(isa_version, '"')})]"
+    return None
+
+
 def opcodes_parse() -> tuple[list[str], dict[str, OpcodeToml]]:
-    opcodes_main_contents = tomllib.load(OPCODES_MAIN_TOML.open("rb"))
+    with OPCODES_MAIN_TOML.open("rb") as f:
+        opcodes_main_contents = tomllib.load(f)
     opcodes_main = MainToml.model_validate(opcodes_main_contents)
     # print(opcodes_main)
 
@@ -368,9 +422,9 @@ pub enum Opcode {
                     if info.removed:
                         continue
 
-                    cfg_feature = info.cfg_feature(extension_group.isa_extension)
-                    if cfg_feature is not None:
-                        f.write(f"    {cfg_feature}\n")
+                    cfg_feat = info.cfg_feature(extension_group.isa_extension)
+                    if cfg_feat is not None:
+                        f.write(f"    {cfg_feat}\n")
                     f.write(f"    {prefix}_{info.name_as_identifier()},\n")
         f.write(
             """\
@@ -408,7 +462,7 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
 """
         )
 
-        INVALID.emit_array_entry(f, "ALL", "CORE_NORMAL", None)
+        OPCODE_INVALID.emit_array_entry(f, "ALL", "CORE_NORMAL", None)
 
         for prefix in order:
             extension_group = groups[prefix]
@@ -713,8 +767,8 @@ mod tests {
 
     #[test]
     fn check_descriptor_valid() {
-        for x in OPCODE_CATEGORIES {
-            x.check_valid_entry();
+        for (index, x) in OPCODE_CATEGORIES.iter().enumerate() {
+            x.check_valid_entry(index);
         }
     }
 }
@@ -743,5 +797,280 @@ def opcodes_process(
     print()
 
 
-order, groups = opcodes_parse()
-opcodes_process(order, groups)
+def operands_parse() -> tuple[list[str], dict[str, OperandToml]]:
+    with OPERANDS_MAIN_TOML.open("rb") as f:
+        operands_main_contents = tomllib.load(f)
+    operands_main = MainToml.model_validate(operands_main_contents)
+
+    order: list[str] = []
+    groups: dict[str, OperandToml] = {}
+    for opcode_subpath in operands_main.paths:
+        order.append(opcode_subpath.stem)
+
+        opcode_path = OPERANDS_MAIN_TOML.parent / opcode_subpath
+        extension_contents = tomllib.load(opcode_path.open("rb"))
+        extension = OperandToml.model_validate(extension_contents)
+
+        groups[opcode_subpath.stem] = extension
+
+    return order, groups
+
+
+def operands_emit_operand_enum(
+    operands_order: list[str],
+    operand_groups: dict[str, OperandToml],
+) -> str:
+    identifier = OPERAND_INVALID.identifier_name("ALL")
+    operands = f"    {identifier},\n"
+
+    for extension in operands_order:
+        extension_group = operand_groups[extension]
+        isa_extension = extension_group.isa_extension
+        ext = extension_group.extension
+        for operand_info in extension_group.operands:
+            cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+            if cfg_feat is not None:
+                operands += f"    {cfg_feat}\n"
+
+            identifier = operand_info.identifier_name(ext)
+            operands += f"    {identifier},\n"
+
+    out = f"""\
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[allow(non_camel_case_types)]
+pub enum Operand {{
+{operands}\
+}}
+"""
+    return out
+
+
+def operands_emit_operand_array(
+    operands_order: list[str],
+    operand_groups: dict[str, OperandToml],
+) -> str:
+    identifier = OPERAND_INVALID.identifier_name("ALL")
+    mask = OPERAND_INVALID.union_masks()
+    operands = f"""\
+    {{
+        table[Operand::{identifier} as usize] =
+            OperandDescriptor::new({wrap(identifier, '"')}, {mask});
+    }}
+"""
+
+    for extension in operands_order:
+        extension_group = operand_groups[extension]
+        isa_extension = extension_group.isa_extension
+        ext = extension_group.extension
+        for operand_info in extension_group.operands:
+            cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+            if cfg_feat is not None:
+                operands += f"    {cfg_feat}\n"
+
+            mask = operand_info.union_masks()
+
+            identifier = operand_info.identifier_name(ext)
+            operands += f"""\
+    {{
+        table[Operand::{identifier} as usize] =
+            OperandDescriptor::new({wrap(identifier, '"')}, {mask});
+    }}
+"""
+
+    out = f"""\
+pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {{
+    let mut table = [OperandDescriptor::default(); OPERAND_COUNT];
+
+{operands}\
+
+    table
+}};
+"""
+    return out
+
+
+def operands_emit_operand_display_method(
+    operands_order: list[str],
+    operand_groups: dict[str, OperandToml],
+) -> str:
+    identifier = OPERAND_INVALID.identifier_name("ALL")
+    operands = f"            Operand::{identifier} => OperandDisplay::display_{identifier}(self, f),\n"
+
+    for extension in operands_order:
+        extension_group = operand_groups[extension]
+        isa_extension = extension_group.isa_extension
+        ext = extension_group.extension
+        for operand_info in extension_group.operands:
+            cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+            if cfg_feat is not None:
+                operands += f"            {cfg_feat}\n"
+
+            identifier = operand_info.identifier_name(ext)
+            operands += f"            Operand::{identifier} => OperandDisplay::display_{identifier}(self, f),\n"
+
+    out = f"""\
+impl<T> OperandDisplay<'_, '_, T>
+where
+    T: fmt::Display,
+{{
+    pub(crate) fn display_this_operand(
+        &self,
+        f: &mut fmt::Formatter<'_>,
+    ) -> fmt::Result {{
+        match self.operand() {{
+{operands}\
+        }}
+    }}
+}}
+"""
+    return out
+
+
+def operands_emit_valued_operand_enum(
+    operands_order: list[str],
+    operand_groups: dict[str, OperandToml],
+) -> str:
+    value_types = ", ".join(OPERAND_INVALID.value_types)
+    identifier = OPERAND_INVALID.identifier_name("ALL")
+    operands = f"    {identifier}({value_types}),\n"
+
+    for extension in operands_order:
+        extension_group = operand_groups[extension]
+        isa_extension = extension_group.isa_extension
+        ext = extension_group.extension
+        for operand_info in extension_group.operands:
+            cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+            if cfg_feat is not None:
+                operands += f"    {cfg_feat}\n"
+
+            value_types = ", ".join(operand_info.value_types)
+
+            identifier = operand_info.identifier_name(ext)
+            operands += f"    {identifier}({value_types}),\n"
+
+    out = f"""\
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[allow(non_camel_case_types)]
+pub enum ValuedOperand {{
+{operands}\
+}}
+"""
+    return out
+
+
+def operands_emit_impl_block(
+    operands_order: list[str],
+    operand_groups: dict[str, OperandToml],
+) -> str:
+    identifier = OPERAND_INVALID.identifier_name("ALL")
+    operands = f"            ValuedOperand::{identifier}(..) => Self::{identifier},\n"
+
+    for extension in operands_order:
+        extension_group = operand_groups[extension]
+        isa_extension = extension_group.isa_extension
+        ext = extension_group.extension
+        for operand_info in extension_group.operands:
+            cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+            if cfg_feat is not None:
+                operands += f"            {cfg_feat}\n"
+
+            identifier = operand_info.identifier_name(ext)
+            operands += f"            ValuedOperand::{identifier}(..) => Self::{identifier},\n"
+
+    out = f"""\
+impl Operand {{
+    #[must_use]
+    pub const fn from_valued_operand(value: ValuedOperand) -> Self {{
+        match value {{
+{operands}\
+        }}
+    }}
+}}
+"""
+    return out
+
+
+def operands_emit_test_block() -> str:
+    return """\
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn check_descriptor_valid() {
+        for x in OPERANDS {
+            x.check_valid_entry();
+        }
+    }
+}
+"""
+
+
+def operands_generate(
+    operands_order: list[str],
+    operand_groups: dict[str, OperandToml],
+) -> None:
+    out_path = GENERATED_PATH / "enum_operand.rs"
+    with out_path.open("w") as f:
+        f.write(FILE_HEADER)
+
+        operand_enum = operands_emit_operand_enum(operands_order, operand_groups)
+        operand_array = operands_emit_operand_array(operands_order, operand_groups)
+        operand_display_method = operands_emit_operand_display_method(operands_order, operand_groups)
+        valued_operand_enum = operands_emit_valued_operand_enum(operands_order, operand_groups)
+        impl_block = operands_emit_impl_block(operands_order, operand_groups)
+        test_block = operands_emit_test_block()
+
+        f.write(
+            """\
+use crate::encoded_field_mask::EncodedFieldMask;
+use crate::operands::{OperandDescriptor, OperandDisplay, OPERAND_COUNT};
+use crate::registers::*;
+use address_space::{Vram, VramOffset};
+use core::fmt;
+use core::num::NonZeroU16;
+#[cfg(feature = "R4000ALLEGREX")]
+use ordered_float::OrderedFloat;
+
+"""
+        )
+
+        f.write(
+            f"""\
+{operand_enum}
+{operand_array}
+{operand_display_method}
+{valued_operand_enum}
+{impl_block}
+{test_block}\
+"""
+        )
+
+
+def operands_process(
+    operands_order: list[str],
+    operand_groups: dict[str, OperandToml],
+) -> None:
+    print("Operand generation")
+    print()
+
+    print("Generating Opcode enum")
+    operands_generate(operands_order, operand_groups)
+
+    print()
+    print("Operand generation: Done")
+    print()
+
+
+def main():
+    order, groups = opcodes_parse()
+    opcodes_process(order, groups)
+
+    operands_order, operand_groups = operands_parse()
+    operands_process(operands_order, operand_groups)
+
+    print("Formatting...")
+    subprocess.run(["cargo", "fmt"])
+
+if __name__ == "__main__":
+    main()
