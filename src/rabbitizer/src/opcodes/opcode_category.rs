@@ -21,7 +21,7 @@ pub const OPCODE_CATEGORY_COUNT: usize = {
         count += 9;
     }
     if cfg!(feature = "R3000GTE") {
-        count += 7;
+        count += 3;
     }
     if cfg!(feature = "R4000ALLEGREX") {
         count += 46;

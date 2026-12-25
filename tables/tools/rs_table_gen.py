@@ -3,7 +3,7 @@
 
 from pathlib import Path
 import tomllib
-from typing import Self, TextIO
+from typing import Any, Self, TextIO
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
@@ -31,6 +31,13 @@ class OpcodeRedirects(BaseModel):
     extension: str
     category: str
 
+
+class CategoryMetadataExtra(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    handwritten_category: bool = False
+
+
 class CategoryMetadata(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
@@ -38,7 +45,10 @@ class CategoryMetadata(BaseModel):
     opcode_category: str
     mask: str
     extra_masks: list[str] = []
+    trailing_bits: int
     redirects: list[OpcodeRedirects]
+
+    extra_fields: CategoryMetadataExtra = CategoryMetadataExtra()
 
 
 class OpcodeInfoExtra(BaseModel):
@@ -190,14 +200,7 @@ class OpcodeInfo(BaseModel):
         extra_fields_dict = self.extra_fields.model_dump(exclude_unset=True)
         extra_fields = ""
         for field_key, field_value in extra_fields_dict.items():
-            if field_value is True or field_value is False:
-                field_value = str(field_value).lower()
-            elif field_key == "instr_type":
-                field_value = f"InstrType::{field_value}"
-            elif field_key == "access_type":
-                field_value = f"Some(AccessType::{field_value})"
-            elif field_key == "instr_suffix":
-                field_value = f"Some(InstrSuffix::{field_value})"
+            field_value = rustify_value(field_key, field_value)
             extra_fields += f"            {field_key}: {field_value},\n"
         if self.is_pseudo:
             extra_fields += "            is_pseudo: true,\n"
@@ -292,6 +295,21 @@ def wrap(val: str, left: str, right: str | None = None) -> str:
     if right is None:
         right = left
     return f'{left}{val}{right}'
+
+
+def rustify_value(field_key: str, field_value: Any) -> str:
+    if field_value is True or field_value is False:
+        field_value = str(field_value).lower()
+    elif field_key == "instr_type":
+        field_value = f"InstrType::{field_value}"
+    elif field_key == "access_type":
+        field_value = f"Some(AccessType::{field_value})"
+    elif field_key == "instr_suffix":
+        field_value = f"Some(InstrSuffix::{field_value})"
+    elif not isinstance(field_value, str):
+        raise RuntimeError(f"Unexpected type '{type(field_value)}' (value {field_value}) for key '{field_key}'")
+
+    return field_value
 
 
 def opcodes_parse() -> tuple[list[str], dict[str, OpcodeToml]]:
@@ -585,10 +603,123 @@ def opcodes_generate_decoders(
     order: list[str],
     groups: dict[str, OpcodeToml],
 ) -> None:
-
     for prefix in order:
         extension_group = groups[prefix]
         opcodes_generate_extension_decoder_file(prefix, extension_group)
+
+
+def opcodes_categories_generate_enum(
+    f: TextIO,
+    order: list[str],
+    groups: dict[str, OpcodeToml],
+) -> None:
+    f.write(
+        """\
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[allow(non_camel_case_types)]
+pub enum OpcodeCategory {
+"""
+    )
+
+    for extension in order:
+        extension_group = groups[extension]
+        isa_extension = extension_group.isa_extension
+        for category in extension_group.categories:
+            cat_metadata = extension_group.get_metadata(category)
+            if isa_extension is not None:
+                f.write(f"    #[cfg(feature = {wrap(isa_extension, '"')})]\n")
+            f.write(f"    {cat_metadata.opcode_category},\n")
+
+    f.write("}\n")
+
+def opcodes_categories_generate_array(
+    f: TextIO,
+    order: list[str],
+    groups: dict[str, OpcodeToml],
+) -> None:
+    f.write(
+        """\
+pub static OPCODE_CATEGORIES: [OpcodeCategoryDescriptor; OPCODE_CATEGORY_COUNT] = {
+    let mut table = [OpcodeCategoryDescriptor::default(); OPCODE_CATEGORY_COUNT];
+
+"""
+    )
+
+    for extension in order:
+        extension_group = groups[extension]
+        isa_extension = extension_group.isa_extension
+        for category in extension_group.categories:
+            cat_metadata = extension_group.get_metadata(category)
+            extra_fields_dict = cat_metadata.extra_fields.model_dump(exclude_unset=True)
+
+            extra_fields = ""
+            for field_key, field_value in extra_fields_dict.items():
+                field_value = rustify_value(field_key, field_value)
+                extra_fields += f"            {field_key}: {field_value},\n"
+
+            if isa_extension is not None:
+                f.write(f"    #[cfg(feature = {wrap(isa_extension, '"')})]\n")
+                pass
+
+            f.write(
+                f"""\
+    {{
+        table[OpcodeCategory::{cat_metadata.opcode_category} as usize] = OpcodeCategoryDescriptor {{
+            {extra_fields}\
+            ..OpcodeCategoryDescriptor::new(
+                OpcodeCategory::{cat_metadata.opcode_category},
+                "{cat_metadata.opcode_category}",
+                EncodedFieldMask::{cat_metadata.mask},
+                0x{cat_metadata.trailing_bits:X},
+            )
+        }};
+    }}
+"""
+            )
+
+    f.write(
+        """\
+
+    table
+};
+"""
+    )
+
+
+def opcodes_categories_generate_all(
+    order: list[str],
+    groups: dict[str, OpcodeToml],
+) -> None:
+    out_path = GENERATED_PATH / "enum_opcode_category.rs"
+
+    with out_path.open("w") as f:
+        f.write(FILE_HEADER)
+        f.write(
+            """\
+use crate::encoded_field_mask::EncodedFieldMask;
+use crate::opcodes::{OpcodeCategoryDescriptor, OPCODE_CATEGORY_COUNT};
+
+"""
+        )
+
+        opcodes_categories_generate_enum(f, order, groups)
+        opcodes_categories_generate_array(f, order, groups)
+
+        f.write(
+            """\
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn check_descriptor_valid() {
+        for x in OPCODE_CATEGORIES {
+            x.check_valid_entry();
+        }
+    }
+}
+"""
+        )
 
 
 def opcodes_process(
@@ -604,6 +735,8 @@ def opcodes_process(
     opcodes_generate_array(order, groups)
     print("Generating Opcode decoders")
     opcodes_generate_decoders(order, groups)
+    print("Generating OpcodeCategory enum and arrays")
+    opcodes_categories_generate_all(order, groups)
 
     print()
     print("Opcode generation: Done")

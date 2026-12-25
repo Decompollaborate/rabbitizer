@@ -16,7 +16,7 @@ impl OpcodeDecoder {
         isa_version: IsaVersion,
     ) -> Self {
         let mask = EncodedFieldMask::opcode;
-        let _opcode_category = OpcodeCategory::CORE_NORMAL;
+        let _opcode_category = OpcodeCategory::R3000GTE_NORMAL;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
 
         match mask.get_shifted(word) {
@@ -78,7 +78,7 @@ impl OpcodeDecoder {
         isa_version: IsaVersion,
     ) -> Self {
         let mask = EncodedFieldMask::fmt;
-        let _opcode_category = OpcodeCategory::CORE_COP2;
+        let _opcode_category = OpcodeCategory::R3000GTE_COP2;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
 
         match mask.get_shifted(word) {

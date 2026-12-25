@@ -23,6 +23,7 @@ categories = [
 category = "normal"
 opcode_category = "CORE_NORMAL"
 mask = "opcode"
+trailing_bits = 0x0
 redirects = [
     { case_bits = "0x00", extension = "core", category = "special" },
     { case_bits = "0x01", extension = "core", category = "regimm" },
@@ -35,6 +36,7 @@ redirects = [
 category = "special"
 opcode_category = "CORE_SPECIAL"
 mask = "function"
+trailing_bits = 0x0
 redirects = [
 ]
 
@@ -42,6 +44,7 @@ redirects = [
 category = "regimm"
 opcode_category = "CORE_REGIMM"
 mask = "rt"
+trailing_bits = 0x04000000
 redirects = [
 ]
 
@@ -49,29 +52,39 @@ redirects = [
 category = "cop0"
 opcode_category = "CORE_COP0"
 mask = "fmt"
+trailing_bits = 0x40000000
 redirects = [
     { case_bits = "0x08", extension = "core", category = "cop0_bc0" },
     { case_bits = "0x10", extension = "core", category = "cop0_tlb" },
 ]
+[metadata.cop0.extra_fields]
+handwritten_category = true
 
 [metadata.cop0_bc0]
 category = "cop0_bc0"
 opcode_category = "CORE_COP0_BC0"
 mask = "bc_fmt"
+trailing_bits = 0x41000000
 redirects = [
 ]
+[metadata.cop0_bc0.extra_fields]
+handwritten_category = true
 
 [metadata.cop0_tlb]
 category = "cop0_tlb"
 opcode_category = "CORE_COP0_TLB"
 mask = "function"
+trailing_bits = 0x42000000
 redirects = [
 ]
+[metadata.cop0_tlb.extra_fields]
+handwritten_category = true
 
 [metadata.cop1]
 category = "cop1"
 opcode_category = "CORE_COP1"
 mask = "fmt"
+trailing_bits = 0x44000000
 redirects = [
     { case_bits = "0x08", extension = "core", category = "cop1_bc1" },
     { case_bits = "0x10", extension = "core", category = "cop1_fpu_s" },
@@ -84,6 +97,7 @@ redirects = [
 category = "cop1_bc1"
 opcode_category = "CORE_COP1_BC1"
 mask = "bc_fmt"
+trailing_bits = 0x45000000
 redirects = [
 ]
 
@@ -91,6 +105,7 @@ redirects = [
 category = "cop1_fpu_s"
 opcode_category = "CORE_COP1_FPUS"
 mask = "function"
+trailing_bits = 0x46000000
 redirects = [
 ]
 
@@ -98,6 +113,7 @@ redirects = [
 category = "cop1_fpu_d"
 opcode_category = "CORE_COP1_FPUD"
 mask = "function"
+trailing_bits = 0x46200000
 redirects = [
 ]
 
@@ -105,6 +121,7 @@ redirects = [
 category = "cop1_fpu_w"
 opcode_category = "CORE_COP1_FPUW"
 mask = "function"
+trailing_bits = 0x46800000
 redirects = [
 ]
 
@@ -112,6 +129,7 @@ redirects = [
 category = "cop1_fpu_l"
 opcode_category = "CORE_COP1_FPUL"
 mask = "function"
+trailing_bits = 0x46A00000
 redirects = [
 ]
 
@@ -119,8 +137,11 @@ redirects = [
 category = "cop2"
 opcode_category = "CORE_COP2"
 mask = "fmt"
+trailing_bits = 0x48000000
 redirects = [
 ]
+[metadata.cop2.extra_fields]
+handwritten_category = true
 
 
 

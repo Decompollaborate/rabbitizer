@@ -4,8 +4,6 @@
 extension = "rsp"
 isa_extension = "RSP"
 
-# TODO: Consider reordering these categories
-
 categories = [
     "normal",
     "normal_lwc2",
@@ -22,6 +20,7 @@ categories = [
 category = "normal"
 opcode_category = "RSP_NORMAL"
 mask = "opcode"
+trailing_bits = 0x0
 redirects = [
     { case_bits = "0x00", extension = "rsp", category = "special" },
     { case_bits = "0x01", extension = "rsp", category = "regimm" },
@@ -37,6 +36,7 @@ redirects = [
 category = "normal_lwc2"
 opcode_category = "RSP_NORMAL_LWC2"
 mask = "rd"
+trailing_bits = 0xC8000000
 redirects = [
 ]
 
@@ -44,6 +44,7 @@ redirects = [
 category = "normal_swc2"
 opcode_category = "RSP_NORMAL_SWC2"
 mask = "rd"
+trailing_bits = 0xE8000000
 redirects = [
 ]
 
@@ -51,6 +52,7 @@ redirects = [
 category = "special"
 opcode_category = "RSP_SPECIAL"
 mask = "function"
+trailing_bits = 0x0
 redirects = [
     { case_bits = "_", extension = "core", category = "special" },
 ]
@@ -59,6 +61,7 @@ redirects = [
 category = "regimm"
 opcode_category = "RSP_REGIMM"
 mask = "rt"
+trailing_bits = 0x04000000
 redirects = [
     { case_bits = "_", extension = "core", category = "regimm" },
 ]
@@ -67,6 +70,7 @@ redirects = [
 category = "cop0"
 opcode_category = "RSP_COP0"
 mask = "fmt"
+trailing_bits = 0x40000000
 redirects = [
 ]
 
@@ -74,6 +78,7 @@ redirects = [
 category = "cop1"
 opcode_category = "RSP_COP1"
 mask = "fmt"
+trailing_bits = 0x44000000
 redirects = [
 ]
 
@@ -84,6 +89,7 @@ mask = "fmt"
 extra_masks = [
     "rsp_vu",
 ]
+trailing_bits = 0x48000000
 redirects = [
     { case_bits = "0x10..=0x1F", extension = "rsp", category = "cop2_vu" },
 ]
@@ -92,6 +98,7 @@ redirects = [
 category = "cop2_vu"
 opcode_category = "RSP_COP2_VU"
 mask = "function"
+trailing_bits = 0x4A000000
 redirects = [
 ]
 

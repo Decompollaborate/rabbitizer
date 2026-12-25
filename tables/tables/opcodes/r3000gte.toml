@@ -12,8 +12,9 @@ categories = [
 
 [metadata.normal]
 category = "normal"
-opcode_category = "CORE_NORMAL"
+opcode_category = "R3000GTE_NORMAL"
 mask = "opcode"
+trailing_bits = 0x0
 redirects = [
     { case_bits = "0x00", extension = "core", category = "special" },
     { case_bits = "0x01", extension = "core", category = "regimm" },
@@ -25,8 +26,9 @@ redirects = [
 
 [metadata.cop2]
 category = "cop2"
-opcode_category = "CORE_COP2"
+opcode_category = "R3000GTE_COP2"
 mask = "fmt"
+trailing_bits = 0x48000000
 redirects = [
     { case_bits = "0x10", extension = "r3000gte", category = "cop2_gte" },
     { case_bits = "0x11", extension = "r3000gte", category = "cop2_gte" },
@@ -49,6 +51,7 @@ redirects = [
 category = "cop2_gte"
 opcode_category = "R3000GTE_COP2_GTE"
 mask = "function"
+trailing_bits = 0x4A000000
 extra_masks = [
     "r3000gte_gbg",
     "r3000gte_sf",

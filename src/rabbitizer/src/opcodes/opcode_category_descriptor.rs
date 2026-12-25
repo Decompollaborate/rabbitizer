@@ -6,9 +6,10 @@ use core::ops::Index;
 use crate::encoded_field_mask::EncodedFieldMask;
 use crate::opcodes::OpcodeCategory;
 
-#[derive(Debug, PartialEq, Eq, Copy, Clone, Ord, PartialOrd, Hash, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(clippy::struct_excessive_bools)]
 pub struct OpcodeCategoryDescriptor {
+    pub(crate) opcode_category: OpcodeCategory,
     pub(crate) name: &'static str,
     pub(crate) field_mask: EncodedFieldMask,
     pub(crate) trailing_bits: u32,
@@ -18,6 +19,7 @@ pub struct OpcodeCategoryDescriptor {
 impl OpcodeCategoryDescriptor {
     pub(crate) const fn default() -> Self {
         Self {
+            opcode_category: OpcodeCategory::CORE_NORMAL,
             name: "",
             field_mask: EncodedFieldMask::empty(),
             trailing_bits: 0,
@@ -26,11 +28,13 @@ impl OpcodeCategoryDescriptor {
     }
 
     pub(crate) const fn new(
+        opcode_category: OpcodeCategory,
         name: &'static str,
         field_mask: EncodedFieldMask,
         trailing_bits: u32,
     ) -> Self {
         Self {
+            opcode_category,
             name,
             field_mask,
             trailing_bits,
@@ -39,14 +43,20 @@ impl OpcodeCategoryDescriptor {
     }
 
     #[cfg(test)]
-    pub(crate) const fn check_valid_entry(&self) {
+    pub(crate) fn check_valid_entry(&self, index: usize) {
         assert!(
             !self.name.is_empty(),
-            "An opcode category must not have an empty name"
+            "An opcode category must not have an empty name.\nOpcode category {:?} {}. Index: {}",
+            self.opcode_category,
+            self.opcode_category as usize,
+            index,
         );
         assert!(
             self.field_mask.bits() != self.trailing_bits,
-            "The masks from an opcode category must be different"
+            "The masks from an opcode category must be different.\nOpcode category {:?} {}. Index: {}",
+            self.opcode_category,
+            self.opcode_category as usize,
+            index
         );
     }
 }
@@ -69,6 +79,12 @@ impl OpcodeCategoryDescriptor {
     #[must_use]
     pub const fn handwritten_category(&self) -> bool {
         self.handwritten_category
+    }
+}
+
+impl Default for OpcodeCategoryDescriptor {
+    fn default() -> Self {
+        Self::default()
     }
 }
 

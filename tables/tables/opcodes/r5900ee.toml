@@ -32,6 +32,7 @@ categories = [
 category = "normal"
 opcode_category = "R5900EE_NORMAL"
 mask = "opcode"
+trailing_bits = 0x0
 redirects = [
     { case_bits = "0x00", extension = "r5900ee", category = "special" },
     { case_bits = "0x01", extension = "r5900ee", category = "regimm" },
@@ -46,6 +47,7 @@ redirects = [
 category = "special"
 opcode_category = "R5900EE_SPECIAL"
 mask = "function"
+trailing_bits = 0x0
 redirects = [
     { case_bits = "_", extension = "core", category = "special" },
 ]
@@ -54,6 +56,7 @@ redirects = [
 category = "regimm"
 opcode_category = "R5900EE_REGIMM"
 mask = "rt"
+trailing_bits = 0x04000000
 redirects = [
     { case_bits = "_", extension = "core", category = "regimm" },
 ]
@@ -62,24 +65,31 @@ redirects = [
 category = "cop0"
 opcode_category = "R5900EE_COP0"
 mask = "fmt"
+trailing_bits = 0x40000000
 redirects = [
     { case_bits = "0x8", extension = "core", category = "cop0_bc0" },
     { case_bits = "0x10", extension = "r5900ee", category = "cop0_tlb" },
     { case_bits = "_", extension = "core", category = "cop0" },
 ]
+[metadata.cop0.extra_fields]
+handwritten_category = true
 
 [metadata.cop0_tlb]
 category = "cop0_tlb"
 opcode_category = "R5900EE_COP0_TLB"
 mask = "function"
+trailing_bits = 0x42000000
 redirects = [
     { case_bits = "_", extension = "core", category = "cop0_tlb" },
 ]
+[metadata.cop0_tlb.extra_fields]
+handwritten_category = true
 
 [metadata.cop1]
 category = "cop1"
 opcode_category = "R5900EE_COP1"
 mask = "fmt"
+trailing_bits = 0x44000000
 redirects = [
     { case_bits = "0x8", extension = "core", category = "cop1_bc1" },
     { case_bits = "0x10", extension = "r5900ee", category = "cop1_fpu_s" },
@@ -93,6 +103,7 @@ redirects = [
 category = "cop1_fpu_s"
 opcode_category = "R5900EE_COP1_FPUS"
 mask = "function"
+trailing_bits = 0x46000000
 redirects = [
     { case_bits = "_", extension = "core", category = "cop1_fpu_s" },
 ]
@@ -101,6 +112,7 @@ redirects = [
 category = "cop2"
 opcode_category = "R5900EE_COP2"
 mask = "r5900ee_cop2_discriminant"
+trailing_bits = 0x48000000
 redirects = [
     { case_bits = "0x0000000", extension = "r5900ee", category = "cop2_ni" },
     { case_bits = "0x0000001", extension = "r5900ee", category = "cop2_i" },
@@ -112,6 +124,7 @@ redirects = [
 category = "cop2_ni"
 opcode_category = "R5900EE_COP2_NI"
 mask = "r5900ee_cop2_ini_fmt"
+trailing_bits = 0x48000000
 redirects = [
     { case_bits = "0x08", extension = "r5900ee", category = "cop2_bc2" },
 ]
@@ -120,6 +133,7 @@ redirects = [
 category = "cop2_i"
 opcode_category = "R5900EE_COP2_I"
 mask = "r5900ee_cop2_ini_fmt"
+trailing_bits = 0x48000001
 redirects = [
     { case_bits = "0x08", extension = "r5900ee", category = "cop2_bc2" },
 ]
@@ -128,6 +142,7 @@ redirects = [
 category = "cop2_bc2"
 opcode_category = "R5900EE_COP2_BC2"
 mask = "bc_fmt"
+trailing_bits = 0x49000000
 redirects = [
 ]
 
@@ -135,6 +150,7 @@ redirects = [
 category = "cop2_special1"
 opcode_category = "R5900EE_COP2_SPECIAL1"
 mask = "function"
+trailing_bits = 0x4A000000
 redirects = [
     { case_bits = "0x3C", extension = "r5900ee", category = "cop2_special2" },
     { case_bits = "0x3D", extension = "r5900ee", category = "cop2_special2" },
@@ -146,6 +162,7 @@ redirects = [
 category = "cop2_special2"
 opcode_category = "R5900EE_COP2_SPECIAL2"
 mask = "r5900ee_fhi_flo"
+trailing_bits = 0x4A00003C
 redirects = [
     { case_bits = "0x3C2", extension = "r5900ee", category = "cop2_viwr" },
     { case_bits = "0x3C3", extension = "r5900ee", category = "cop2_viwr" },
@@ -155,6 +172,7 @@ redirects = [
 category = "cop2_viwr"
 opcode_category = "R5900EE_COP2_VIWR"
 mask = "r5900ee_viwr_fhilo"
+trailing_bits = 0x4A0003FC
 redirects = [
 ]
 
@@ -162,6 +180,7 @@ redirects = [
 category = "mmi"
 opcode_category = "R5900EE_MMI"
 mask = "function"
+trailing_bits = 0x70000000
 redirects = [
     { case_bits = "0x08", extension = "r5900ee", category = "mmi_0" },
     { case_bits = "0x09", extension = "r5900ee", category = "mmi_2" },
@@ -175,6 +194,7 @@ redirects = [
 category = "mmi_0"
 opcode_category = "R5900EE_MMI_0"
 mask = "r5900ee_mmi_function"
+trailing_bits = 0x70000008
 redirects = [
 ]
 
@@ -182,6 +202,7 @@ redirects = [
 category = "mmi_1"
 opcode_category = "R5900EE_MMI_1"
 mask = "r5900ee_mmi_function"
+trailing_bits = 0x70000028
 redirects = [
 ]
 
@@ -189,6 +210,7 @@ redirects = [
 category = "mmi_2"
 opcode_category = "R5900EE_MMI_2"
 mask = "r5900ee_mmi_function"
+trailing_bits = 0x70000009
 redirects = [
 ]
 
@@ -196,6 +218,7 @@ redirects = [
 category = "mmi_3"
 opcode_category = "R5900EE_MMI_3"
 mask = "r5900ee_mmi_function"
+trailing_bits = 0x70000029
 redirects = [
 ]
 
@@ -203,6 +226,7 @@ redirects = [
 category = "mmi_pmfhl"
 opcode_category = "R5900EE_MMI_PMFHL"
 mask = "r5900ee_mmi_function"
+trailing_bits = 0x70000030
 redirects = [
 ]
 
@@ -210,6 +234,7 @@ redirects = [
 category = "mmi_pmthl"
 opcode_category = "R5900EE_MMI_PMTHL"
 mask = "r5900ee_mmi_function"
+trailing_bits = 0x70000031
 redirects = [
 ]
 
