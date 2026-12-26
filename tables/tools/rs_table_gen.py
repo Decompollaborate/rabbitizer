@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: © 2026 Decompollaborate
 # SPDX-License-Identifier: MIT
 
+from __future__ import annotations
+
 from pathlib import Path
 import tomllib
 import subprocess
@@ -12,6 +14,7 @@ GENERATED_PATH = Path("src/rabbitizer/src/generated/")
 OPCODES_MAIN_TOML = Path("tables/tables/opcodes.toml")
 OPERANDS_MAIN_TOML = Path("tables/tables/operands.toml")
 REGISTERS_MAIN_TOML = Path("tables/tables/registers.toml")
+DATA_TOML_PATH = Path("tables/tables/data.toml")
 
 FILE_HEADER = """\
 /* SPDX-FileCopyrightText: © 2022-2025 Decompollaborate */
@@ -20,6 +23,8 @@ FILE_HEADER = """\
 /* Automatically generated. DO NOT MODIFY */
 
 """
+
+ENUM_DERIVE = "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]"
 
 class MainToml(BaseModel):
     model_config = ConfigDict(extra='forbid')
@@ -370,6 +375,355 @@ class RegisterToml(BaseModel):
     registers: list[RegisterInfo]
 
 
+
+class AccessTypeExtra(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    min_size: int
+    min_alignment: int | None = None
+    is_unaligned: bool = False
+
+
+class AccessType(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    name: str
+    isa_version: str | None = None
+    isa_extension: str | None = None
+    extra_fields: AccessTypeExtra
+
+
+class InstrSuffix(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    prefix: str
+    name: str
+    isa_extension: str
+
+
+class DataTable(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    abis: list[str]
+    isa_versions: list[str]
+    isa_extensions: list[str]
+    access_types: list[AccessType]
+    instr_suffixes: list[InstrSuffix]
+
+    @staticmethod
+    def parse_from_file() -> DataTable:
+        with DATA_TOML_PATH.open("rb") as f:
+            data_contents = tomllib.load(f)
+        out = DataTable.model_validate(data_contents)
+
+        return out
+
+    def _write_file_abis(self) -> None:
+        out_path = GENERATED_PATH / "enum_abi.rs"
+
+        enum_body = "".join(map(lambda x: f"    {x},\n", self.abis))
+
+        with out_path.open("w") as f:
+            f.write(FILE_HEADER)
+            f.write(
+                """\
+#[cfg(feature = "pyo3")]
+use pyo3::prelude::*;
+"""
+            )
+
+            f.write(
+                f"""\
+{ENUM_DERIVE}
+#[allow(non_camel_case_types)]
+#[cfg_attr(feature = "pyo3", pyclass(module = "rabbitizer", eq, from_py_object))]
+pub enum Abi {{
+{enum_body}\
+}}
+"""
+            )
+
+    def _write_file_isa_version(self) -> None:
+        out_path = GENERATED_PATH / "enum_isa_version.rs"
+
+        def enum_body_mapper(isa: str) -> str:
+            out = ""
+            cfg = cfg_feature(isa_version=isa, isa_extension=None, extension_gate=None)
+            if cfg is not None:
+                out = f"    {cfg}\n"
+            out += f"    {isa},\n"
+            return out
+
+        enum_body = "".join(map(enum_body_mapper, self.isa_versions))
+
+        with out_path.open("w") as f:
+            f.write(FILE_HEADER)
+            f.write(
+                """\
+#[cfg(feature = "pyo3")]
+use pyo3::prelude::*;
+"""
+            )
+
+            f.write(
+                f"""\
+{ENUM_DERIVE}
+#[allow(non_camel_case_types)]
+#[cfg_attr(feature = "pyo3", pyclass(module = "rabbitizer", eq, from_py_object))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+pub enum IsaVersion {{
+{enum_body}\
+
+    #[doc(hidden)]
+    EXTENSION,
+}}
+"""
+            )
+
+    def _write_file_isa_extension(self) -> None:
+        out_path = GENERATED_PATH / "enum_isa_extension.rs"
+
+        def enum_body_mapper(ext: str) -> str:
+            cfg = cfg_feature(isa_version=None, isa_extension=ext, extension_gate=None)
+
+            out = ""
+            if cfg is not None:
+                out = f"    {cfg}\n"
+
+            out += f"    {ext},\n"
+            return out
+
+        enum_body = "".join(map(enum_body_mapper, self.isa_extensions))
+
+        with out_path.open("w") as f:
+            f.write(FILE_HEADER)
+            f.write(
+                """\
+#[cfg(feature = "pyo3")]
+use pyo3::prelude::*;
+"""
+            )
+
+            f.write(
+                f"""\
+{ENUM_DERIVE}
+#[allow(non_camel_case_types)]
+#[cfg_attr(feature = "pyo3", pyclass(module = "rabbitizer", eq, from_py_object))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+pub enum IsaExtension {{
+{enum_body}\
+}}
+"""
+            )
+
+    def _write_file_access_type(self) -> None:
+        out_path = GENERATED_PATH / "enum_access_type.rs"
+
+        def enum_body_mapper(acc: AccessType) -> str:
+            out = ""
+            cfg = cfg_feature(isa_version=acc.isa_version, isa_extension=acc.isa_extension, extension_gate=None)
+            if cfg is not None:
+                out = f"    {cfg}\n"
+            out += f"    {acc.name},\n"
+            return out
+
+        def array_body_mapper(acc: AccessType) -> str:
+            cfg = cfg_feature(isa_version=acc.isa_version, isa_extension=acc.isa_extension, extension_gate=None)
+
+            out = ""
+            if cfg is not None:
+                out = f"    {cfg}\n"
+
+            extra_fields_dict = acc.extra_fields.model_dump(exclude_unset=True)
+
+            extra_fields = ""
+            for field_key, field_value in extra_fields_dict.items():
+                field_value = rustify_value(field_key, field_value)
+                extra_fields += f"            {field_key}: {field_value},\n"
+
+            out += f"""\
+    {{
+        table[AccessType::{acc.name} as usize] = AccessTypeDescriptor {{
+{extra_fields}\
+            ..AccessTypeDescriptor::new("{acc.name}")
+        }};
+    }}
+"""
+            return out
+
+        enum_body = "".join(map(enum_body_mapper, self.access_types))
+
+        array_body = "".join(map(array_body_mapper, self.access_types))
+
+        test_mod = """\
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn check_descriptor_valid() {
+        for x in ACCESS_TYPES {
+            x.check_valid_entry();
+        }
+    }
+}
+"""
+
+        with out_path.open("w") as f:
+            f.write(FILE_HEADER)
+            f.write(
+                """\
+use crate::access_type::ACCESS_TYPE_COUNT;
+use crate::access_type_descriptor::AccessTypeDescriptor;
+
+"""
+            )
+
+            f.write(
+                f"""\
+{ENUM_DERIVE}
+#[allow(non_camel_case_types)]
+pub enum AccessType {{
+{enum_body}\
+}}
+
+"""
+            )
+
+            f.write(
+                f"""\
+pub static ACCESS_TYPES: [AccessTypeDescriptor; ACCESS_TYPE_COUNT] = {{
+    let mut table = [AccessTypeDescriptor::default(); _];
+
+{array_body}\
+
+    table
+}};
+
+"""
+            )
+
+            f.write(test_mod)
+
+    def _write_file_instr_suffixe(self) -> None:
+        out_path = GENERATED_PATH / "enum_instr_suffix.rs"
+
+        def enum_body_mapper(acc: InstrSuffix) -> str:
+            cfg = cfg_feature(isa_version=None, isa_extension=acc.isa_extension, extension_gate=None)
+
+            out = ""
+            if cfg is not None:
+                out = f"    {cfg}\n"
+
+            out += f"    {acc.prefix}_{acc.name},\n"
+            return out
+
+        def array_body_mapper(acc: InstrSuffix) -> str:
+            cfg = cfg_feature(isa_version=None, isa_extension=acc.isa_extension, extension_gate=None)
+
+            out = ""
+            if cfg is not None:
+                out = f"    {cfg}\n"
+
+            out += f"""\
+    {{
+        table[InstrSuffix::{acc.prefix}_{acc.name} as usize] = InstrSuffixDescriptor {{
+            ..InstrSuffixDescriptor::new("{acc.name}")
+        }};
+    }}
+"""
+            return out
+
+        def display_body_mapper(acc: InstrSuffix) -> str:
+            cfg = cfg_feature(isa_version=None, isa_extension=acc.isa_extension, extension_gate=None)
+
+            out = ""
+            if cfg is not None:
+                out = f"            {cfg}\n"
+
+            out += f"            InstrSuffix::{acc.prefix}_{acc.name} => InstrSuffixDisplay::display_{acc.prefix}_{acc.name}(self, _f),\n"
+            return out
+
+        enum_body = "".join(map(enum_body_mapper, self.instr_suffixes))
+
+        array_body = "".join(map(array_body_mapper, self.instr_suffixes))
+
+        display_body = "".join(map(display_body_mapper, self.instr_suffixes))
+
+        test_mod = """\
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn check_descriptor_valid() {
+        for x in INSTR_SUFFIXES {
+            x.check_valid_entry();
+        }
+    }
+}
+"""
+
+        with out_path.open("w") as f:
+            f.write(FILE_HEADER)
+            f.write(
+                """\
+use core::fmt;
+
+use crate::instr_suffixes::{InstrSuffixDescriptor, InstrSuffixDisplay, INSTR_SUFFIX_COUNT};
+
+"""
+            )
+
+            f.write(
+                f"""\
+{ENUM_DERIVE}
+#[allow(non_camel_case_types)]
+pub enum InstrSuffix {{
+{enum_body}\
+}}
+
+"""
+            )
+
+            f.write(
+                f"""\
+pub static INSTR_SUFFIXES: [InstrSuffixDescriptor; INSTR_SUFFIX_COUNT] = {{
+    #[allow(unused_mut)]
+    let mut table = [InstrSuffixDescriptor::default(); _];
+
+{array_body}\
+
+    table
+}};
+
+"""
+            )
+
+            f.write(
+                f"""\
+impl InstrSuffixDisplay<'_, '_> {{
+    pub(crate) fn display_this_suffix(
+        &self,
+        _f: &mut fmt::Formatter<'_>,
+    ) -> fmt::Result {{
+        #[allow(unreachable_code)]
+        match self.instr_suffix() {{
+{display_body}\
+        }}
+    }}
+}}
+"""
+            )
+
+            f.write(test_mod)
+
+    def process(self) -> None:
+        self._write_file_abis()
+        self._write_file_isa_version()
+        self._write_file_isa_extension()
+        self._write_file_access_type()
+        self._write_file_instr_suffixe()
+
+
 OPCODE_INVALID = OpcodeInfo(
     name="INVALID",
     case_bits="!0",
@@ -410,6 +764,11 @@ def rustify_value(field_key: str, field_value: Any) -> str:
         "name_eabi64",
     }:
         field_value = f"Some({wrap(field_value, "\"")})"
+    elif field_key in {
+        "min_size",
+        "min_alignment",
+    }:
+        field_value = f"Some({field_value})"
     elif not isinstance(field_value, str):
         raise RuntimeError(f"Unexpected type '{type(field_value)}' (value {field_value}) for key '{field_key}'")
 
@@ -575,6 +934,7 @@ def opcodes_generate_extension_decoder_method(
     has_redirections = bool(len(category_metadata.redirects))
     has_extension_gate = False
     is_base_isa = False
+    has_mips_i = False
     for info in opcodes:
         if info.extension_gate is not None:
             has_extension_gate = True
@@ -588,6 +948,8 @@ def opcodes_generate_extension_decoder_method(
 
         if info.isa_version is not None:
             is_base_isa = True
+        if info.isa_version == "MIPS_I":
+            has_mips_i = True
 
         entry = info.emit_decoder_case_entry(extension)
         match_body += entry
@@ -620,8 +982,11 @@ def opcodes_generate_extension_decoder_method(
         maybe_unused_args += """        flags: &DecodingFlags,\n"""
     else:
         maybe_unused_args += """        _flags: &DecodingFlags,\n"""
+    avoid_unused_warning = ""
     if has_redirections or has_pseudos or is_base_isa:
         maybe_unused_args += """        isa_version: IsaVersion,\n"""
+        if not has_mips_i and extension == "core":
+            avoid_unused_warning = "        let _avoid_unused_warning = isa_version;\n"
     else:
         maybe_unused_args += """        _isa_version: IsaVersion,\n"""
 
@@ -668,6 +1033,7 @@ def opcodes_generate_extension_decoder_method(
     ) -> Self {{
         let mask = EncodedFieldMask::{category_metadata.mask};
         let {unused_opcode_category}opcode_category = OpcodeCategory::{category_metadata.opcode_category};
+{avoid_unused_warning}\
 {let_gated_behind}\
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
 {extra_masks}
@@ -1399,6 +1765,8 @@ def main():
 
     register_groups = registers_parse()
     registers_process(register_groups)
+
+    DataTable.parse_from_file().process()
 
     print("Formatting...")
     subprocess.run(["cargo", "fmt"])

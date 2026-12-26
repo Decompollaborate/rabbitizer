@@ -5,7 +5,8 @@
 
 use crate::access_type::ACCESS_TYPE_COUNT;
 use crate::access_type_descriptor::AccessTypeDescriptor;
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord)]
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
 pub enum AccessType {
     BYTE,
@@ -32,8 +33,10 @@ pub enum AccessType {
     #[cfg(feature = "MIPS_III")]
     LINKED_WORD_DOUBLEWORD,
 }
+
 pub static ACCESS_TYPES: [AccessTypeDescriptor; ACCESS_TYPE_COUNT] = {
-    let mut table = [AccessTypeDescriptor::default(); ACCESS_TYPE_COUNT];
+    let mut table = [AccessTypeDescriptor::default(); _];
+
     {
         table[AccessType::BYTE as usize] = AccessTypeDescriptor {
             min_size: Some(1),
@@ -147,8 +150,10 @@ pub static ACCESS_TYPES: [AccessTypeDescriptor; ACCESS_TYPE_COUNT] = {
             ..AccessTypeDescriptor::new("LINKED_WORD_DOUBLEWORD")
         };
     }
+
     table
 };
+
 #[cfg(test)]
 mod tests {
     use super::*;

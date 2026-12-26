@@ -682,6 +682,7 @@ impl OpcodeDecoder {
     ) -> Self {
         let mask = EncodedFieldMask::function;
         let opcode_category = OpcodeCategory::CORE_COP1_FPUL;
+        let _avoid_unused_warning = isa_version;
         mandatory_bits = mandatory_bits.union(mask.mask_value(word));
 
         let opcode = match mask.get_shifted(word) {

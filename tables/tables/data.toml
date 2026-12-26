@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: © 2022-2026 Decompollaborate
+# SPDX-License-Identifier: MIT
+
+abis = [
+    "O32",
+    "O64",
+    "N32",
+    "N64",
+    "EABI32",
+    "EABI64",
+]
+
+isa_versions = [
+    "MIPS_I",
+    "MIPS_II",
+    "MIPS_III",
+    "MIPS_IV",
+]
+
+isa_extensions = [
+    # N64
+    "RSP",
+    # R3000 CPU with PS1's Geometry Transformation Engine extension
+    "R3000GTE",
+    # PSP's CPU
+    "R4000ALLEGREX",
+    # PS2's Emotion Engine
+    "R5900EE",
+]
+
+access_types = [
+    { name = "BYTE", extra_fields = { min_size = 1, min_alignment = 1 } },
+    { name = "SHORT", extra_fields = { min_size = 2, min_alignment = 2 } },
+    { name = "WORD", extra_fields = { min_size = 4, min_alignment = 4 } },
+    { name = "DOUBLEWORD", isa_version = "MIPS_III", extra_fields = { min_size = 8, min_alignment = 8 } },
+    { name = "QUADWORD", isa_extension = "R5900EE", extra_fields = { min_size = 16, min_alignment = 16 } },
+
+    { name = "FLOAT", extra_fields = { min_size = 4, min_alignment = 4 } },
+    { name = "DOUBLEFLOAT", isa_version = "MIPS_II", extra_fields = { min_size = 8, min_alignment = 8 } },
+
+    { name = "WORD_COP2", extra_fields = { min_size = 4, min_alignment = 4 } },
+    { name = "DOUBLEWORD_COP2", isa_version = "MIPS_II", extra_fields = { min_size = 8, min_alignment = 8 } },
+
+    { name = "UNALIGNED_WORD_LEFT", extra_fields = { min_size = 4, is_unaligned = true } },
+    { name = "UNALIGNED_WORD_RIGHT", extra_fields = { min_size = 4, is_unaligned = true } },
+    { name = "UNALIGNED_DOUBLEWORD_LEFT", isa_version = "MIPS_III", extra_fields = { min_size = 8, is_unaligned = true } },
+    { name = "UNALIGNED_DOUBLEWORD_RIGHT", isa_version = "MIPS_III", extra_fields = { min_size = 8, is_unaligned = true } },
+
+    { name = "LINKED_WORD_WORD", isa_version = "MIPS_II", extra_fields = { min_size = 4, min_alignment = 4 } },
+    { name = "LINKED_WORD_DOUBLEWORD", isa_version = "MIPS_III", extra_fields = { min_size = 8, min_alignment = 8 } },
+]
+
+instr_suffixes = [
+    { prefix = "r5900ee", name = "xyzw", isa_extension = "R5900EE" },
+]
