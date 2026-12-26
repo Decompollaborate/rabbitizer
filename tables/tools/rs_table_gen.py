@@ -5,16 +5,15 @@ from __future__ import annotations
 
 from pathlib import Path
 import tomllib
+import shutil
 import subprocess
-from typing import Any, Self, TextIO
+from typing import Any, Generator, Self
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
 GENERATED_PATH = Path("src/rabbitizer/src/generated/")
-OPCODES_MAIN_TOML = Path("tables/tables/opcodes.toml")
-OPERANDS_MAIN_TOML = Path("tables/tables/operands.toml")
-REGISTERS_MAIN_TOML = Path("tables/tables/registers.toml")
-DATA_TOML_PATH = Path("tables/tables/data.toml")
+TABLES_PATH = Path("tables/tables/")
+DATA_TOML_PATH = TABLES_PATH / "data.toml"
 
 FILE_HEADER = """\
 /* SPDX-FileCopyrightText: © 2022-2025 Decompollaborate */
@@ -25,11 +24,6 @@ FILE_HEADER = """\
 """
 
 ENUM_DERIVE = "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]"
-
-class MainToml(BaseModel):
-    model_config = ConfigDict(extra='forbid')
-
-    paths: list[Path]
 
 
 class OpcodeRedirects(BaseModel):
@@ -57,6 +51,172 @@ class CategoryMetadata(BaseModel):
     redirects: list[OpcodeRedirects]
 
     extra_fields: CategoryMetadataExtra = CategoryMetadataExtra()
+
+    def emit_enum_entry(self, isa_extension: str | None) -> str:
+        cfg = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+
+        out = ""
+        if cfg is not None:
+            out += f"    {cfg}\n"
+        out += f"    {self.opcode_category},\n"
+        return out
+
+    def emit_array_entry(self, isa_extension: str | None) -> str:
+        extra_fields_dict = self.extra_fields.model_dump(exclude_unset=True)
+
+        extra_fields = ""
+        for field_key, field_value in extra_fields_dict.items():
+            field_value = rustify_value(field_key, field_value)
+            extra_fields += f"            {field_key}: {field_value},\n"
+
+        out = ""
+        if isa_extension is not None:
+            out += f"    #[cfg(feature = {wrap(isa_extension, '"')})]\n"
+
+        out += f"""\
+    {{
+        table[OpcodeCategory::{self.opcode_category} as usize] = OpcodeCategoryDescriptor {{
+            {extra_fields}\
+            ..OpcodeCategoryDescriptor::new(
+                OpcodeCategory::{self.opcode_category},
+                "{self.opcode_category}",
+                EncodedFieldMask::{self.mask},
+                0x{self.trailing_bits:X},
+            )
+        }};
+    }}
+"""
+        return out
+
+    def emit_extension_decoder_method(
+        self,
+        extension: str,
+        category: str,
+        opcodes: list[OpcodeInfo],
+    ) -> str:
+        extra_masks = ""
+        for extra_mask in self.extra_masks:
+            extra_masks += f"mandatory_bits = mandatory_bits.union(EncodedFieldMask::{extra_mask}.mask_value(word));\n"
+
+        match_body = ""
+
+        has_pseudos = False
+        has_fallback_case = False
+        has_opcodes = bool(len(opcodes))
+        has_redirections = bool(len(self.redirects))
+        has_extension_gate = False
+        is_base_isa = False
+        has_mips_i = False
+        for info in opcodes:
+            if info.extension_gate is not None:
+                has_extension_gate = True
+
+            if info.is_pseudo:
+                has_pseudos = True
+                continue
+
+            if info.case_bits == "_":
+                has_fallback_case = True
+
+            if info.isa_version is not None:
+                is_base_isa = True
+            if info.isa_version == "MIPS_I":
+                has_mips_i = True
+
+            entry = info.emit_decoder_case_entry(extension)
+            match_body += entry
+
+        match_body += "\n"
+
+        for redi in self.redirects:
+            if redi.case_bits == "_":
+                has_fallback_case = True
+
+            entry = f"""\
+                {redi.case_bits} => {{
+                return Self::decode_isa_extension_{redi.extension}_{redi.category}(
+                    word,
+                    mandatory_bits,
+                    flags,
+                    isa_version,
+                )
+            }}
+"""
+            match_body += entry
+
+        if not has_fallback_case:
+            match_body += """\
+            _ => Opcode::ALL_INVALID,
+"""
+
+        maybe_unused_args = ""
+        if has_redirections or has_pseudos:
+            maybe_unused_args += """        flags: &DecodingFlags,\n"""
+        else:
+            maybe_unused_args += """        _flags: &DecodingFlags,\n"""
+        avoid_unused_warning = ""
+        if has_redirections or has_pseudos or is_base_isa:
+            maybe_unused_args += """        isa_version: IsaVersion,\n"""
+            if not has_mips_i and extension == "core":
+                avoid_unused_warning = "        let _avoid_unused_warning = isa_version;\n"
+        else:
+            maybe_unused_args += """        _isa_version: IsaVersion,\n"""
+
+        let_gated_behind = ""
+        opcode_fixup = ""
+        opcode_object = ""
+        let_opcode_match = ""
+        unused_opcode_category = "_"
+
+        if has_opcodes or not has_fallback_case:
+            if has_pseudos:
+                opcode_fixup = f"\n        let opcode = Self::fixups_decode_isa_extension_{extension}_{category}(word, opcode, flags, isa_version);\n"
+
+            if has_extension_gate:
+                gated_behind = "gated_behind"
+                let_gated_behind = """\
+        #[allow(unused_mut)]
+        let mut gated_behind = None;
+"""
+            else:
+                gated_behind = "gated_behind: None"
+
+            unused_opcode_category = ""
+            let_opcode_match = "let opcode = "
+            opcode_object = f"""
+        Self {{
+            opcode,
+            opcode_category,
+            mandatory_bits,
+            {gated_behind},
+        }}
+"""
+            # HACK
+            if extension == "r5900ee" and category == "special":
+                opcode_object += "        .fixups_decode_isa_extension_r5900ee_special(word, flags, isa_version)"
+
+        out = f"""\
+    #[must_use]
+    pub(crate) const fn decode_isa_extension_{extension}_{category}(
+        word: u32,
+        mut mandatory_bits: EncodedFieldMask,
+{maybe_unused_args}
+    ) -> Self {{
+        let mask = EncodedFieldMask::{self.mask};
+        let {unused_opcode_category}opcode_category = OpcodeCategory::{self.opcode_category};
+{avoid_unused_warning}\
+{let_gated_behind}\
+        mandatory_bits = mandatory_bits.union(mask.mask_value(word));
+{extra_masks}
+
+        {let_opcode_match}match mask.get_shifted(word) {{
+{match_body}
+        }};
+{opcode_fixup}
+{opcode_object}
+    }}
+"""
+        return out
 
 
 class OpcodeInfoExtra(BaseModel):
@@ -158,26 +318,32 @@ class OpcodeInfo(BaseModel):
             return self.identifier_name
         return self.name.replace(".", "_")
 
-    def cfg_feature(self, isa_extension: str|None) -> str | None:
-        return cfg_feature(
-            isa_version=self.isa_version,
-            isa_extension=isa_extension,
-            extension_gate=self.extension_gate,
-        )
+    def emit_enum_entry(self, extension: str, isa_extension: str|None) -> str:
+        if self.removed:
+            return ""
+
+        cfg_feat = cfg_feature(isa_version=self.isa_version, isa_extension=isa_extension, extension_gate=self.extension_gate)
+
+        out = ""
+        if cfg_feat is not None:
+            out = f"    {cfg_feat}\n"
+        out += f"    {extension}_{self.name_as_identifier()},\n"
+        return out
 
     def emit_array_entry(
         self,
-        f: TextIO,
         prefix: str,
-        category: str,
         isa_extension: str|None,
-    ) -> None:
+        category: str,
+    ) -> str:
         if self.removed:
-            return
+            return ""
 
-        cfg_feat = self.cfg_feature(isa_extension)
+        out = ""
+
+        cfg_feat = cfg_feature(isa_version=self.isa_version, isa_extension=isa_extension, extension_gate=self.extension_gate)
         if cfg_feat is not None:
-            f.write(f"    {cfg_feat}\n")
+            out += f"    {cfg_feat}\n"
 
         template = """\
     {{
@@ -228,7 +394,7 @@ class OpcodeInfo(BaseModel):
             isa_version = f"IsaVersion::{self.isa_version}"
             isa_extension = "None"
 
-        formatted = template.format(
+        out += template.format(
             prefix=prefix,
             operands=operands,
             extra_fields=extra_fields,
@@ -239,7 +405,7 @@ class OpcodeInfo(BaseModel):
             isa_version=isa_version,
             isa_extension=isa_extension,
         )
-        f.write(formatted)
+        return out
 
     def emit_decoder_case_entry(self, extension: str) -> str:
         if self.removed:
@@ -248,7 +414,7 @@ class OpcodeInfo(BaseModel):
 
         out = ""
 
-        cfg_feat = self.cfg_feature(None)
+        cfg_feat = cfg_feature(isa_version=self.isa_version, isa_extension=None, extension_gate=self.extension_gate)
         if cfg_feat is not None:
             out += f"            {cfg_feat}\n"
 
@@ -269,7 +435,6 @@ class OpcodeInfo(BaseModel):
             case_body = f"{opcode_identifier},\n"
 
         out += f"            {self.case_bits} {isa_check}=> {case_body}"
-
         return out
 
 
@@ -282,11 +447,263 @@ class OpcodeToml(BaseModel):
     metadata: dict[str, CategoryMetadata]
     opcodes: dict[str, list[OpcodeInfo]]
 
+    @staticmethod
+    def parse_from_file(extension: str) -> OpcodeToml:
+        p = TABLES_PATH / f"opcodes/{extension}.toml"
+        with p.open("rb") as f:
+            data_contents = tomllib.load(f)
+
+        out = OpcodeToml.model_validate(data_contents)
+        for cat in out.categories:
+            # An extension may not have opcodes for a given category when it is
+            # only used for redirections.
+            if cat not in out.opcodes:
+                out.opcodes[cat] = []
+        return out
+
+    def iter(self) -> Generator[tuple[str, CategoryMetadata, list[OpcodeInfo]]]:
+        for cat in self.categories:
+            metadata = self.metadata[cat]
+            opcodes = self.opcodes[cat]
+            yield (cat, metadata, opcodes)
+
     def get_metadata(self, category: str) -> CategoryMetadata:
         for cat, metadata in self.metadata.items():
             if cat == category:
                 return metadata
         raise ValueError(f"Category '{category}' not found")
+
+
+class Opcodes(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    extensions: list[str]
+    by_extension: dict[str, OpcodeToml]
+
+    @staticmethod
+    def parse_from_file(extensions: list[str]) -> Opcodes:
+        by_extension: dict[str, OpcodeToml] = {}
+
+        for extension in extensions:
+            by_extension[extension] = OpcodeToml.parse_from_file(extension)
+
+        return Opcodes(extensions=extensions, by_extension=by_extension)
+
+    def iter(self) -> Generator[tuple[str, OpcodeToml]]:
+        for extension in self.extensions:
+            extension_opcodes = self.by_extension[extension]
+            yield (extension, extension_opcodes)
+
+    def process(self) -> None:
+        print("Opcode generation")
+        print()
+
+        print("Generating Opcode enum")
+        self._generate_enum()
+        print("Generating Opcode arrays")
+        self._generate_array()
+        print("Generating Opcode decoders")
+        self._generate_decoders()
+        print("Generating OpcodeCategory enum and arrays")
+        self._categories_generate_all()
+
+        print()
+        print("Opcode generation: Done")
+        print()
+
+
+    def _generate_enum(self) -> None:
+        out_path = GENERATED_PATH / "enum_opcode.rs"
+
+        enum_body = OPCODE_INVALID.emit_enum_entry("ALL", None)
+
+        for extension, extension_opcodes in self.iter():
+            for category, metadata, opcodes in extension_opcodes.iter():
+                for opcode in opcodes:
+                    enum_body += opcode.emit_enum_entry(extension, extension_opcodes.isa_extension)
+
+        with out_path.open("w") as f:
+            f.write(FILE_HEADER)
+            f.write(
+                f"""\
+{ENUM_DERIVE}
+#[allow(non_camel_case_types)]
+pub enum Opcode {{
+{enum_body}\
+}}
+"""
+            )
+
+    def _generate_array(self) -> None:
+        out_path = GENERATED_PATH / "array_opcodes.rs"
+
+        array_body = OPCODE_INVALID.emit_array_entry("ALL", None, "CORE_NORMAL")
+
+        for extension, extension_opcodes in self.iter():
+            for category, metadata, opcodes in extension_opcodes.iter():
+                for opcode in opcodes:
+                    array_body += opcode.emit_array_entry(extension, extension_opcodes.isa_extension, category)
+
+        with out_path.open("w") as f:
+            f.write(FILE_HEADER)
+            f.write(
+                """\
+use crate::access_type::AccessType;
+use crate::instr::InstrType;
+#[cfg(feature = "R5900EE")]
+use crate::instr_suffixes::InstrSuffix;
+#[cfg(any(
+    feature = "RSP",
+    feature = "R3000GTE",
+    feature = "R4000ALLEGREX",
+    feature = "R5900EE",
+))]
+use crate::isa::IsaExtension;
+use crate::isa::IsaVersion;
+use crate::opcodes::{Opcode, OpcodeCategory, OpcodeDescriptor, OPCODE_COUNT};
+use crate::operands::Operand;
+
+"""
+            )
+
+            f.write(
+                f"""\
+pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {{
+    let mut table = [OpcodeDescriptor::default(); _];
+
+{array_body}\
+
+    table
+}};
+
+"""
+            )
+
+            f.write(
+                """\
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn check_descriptor_valid() {
+        for x in OPCODES {
+            x.check_valid_entry();
+        }
+    }
+}
+"""
+            )
+
+    def _generate_decoders(self) -> None:
+        for extension, extension_opcodes in self.iter():
+            out_path = GENERATED_PATH / f"code_decode_isa_extension_{extension}.rs"
+
+            extension_gate = next((op.extension_gate for opcodes in extension_opcodes.opcodes.values() for op in opcodes if op.extension_gate is not None), None)
+            gate_include = ""
+            if extension_gate is not None:
+                gate_include = f"""\
+#[cfg(feature = "{extension_gate}")]
+use crate::opcodes::OpcodeValidityGate;
+"""
+            impl_block = ""
+
+            for category, metadata, opcodes in extension_opcodes.iter():
+                impl_block += metadata.emit_extension_decoder_method(extension, category, opcodes)
+
+            with out_path.open("w") as f:
+                f.write(FILE_HEADER)
+                f.write(
+                    f"""\
+use crate::encoded_field_mask::EncodedFieldMask;
+use crate::isa::IsaVersion;
+use crate::opcodes::{{DecodingFlags, Opcode, OpcodeCategory, OpcodeDecoder}};
+{gate_include}\
+
+"""
+                )
+
+                f.write(
+                    f"""\
+impl OpcodeDecoder {{
+{impl_block}\
+}}
+"""
+                )
+
+    def _categories_generate_all(self) -> None:
+        out_path = GENERATED_PATH / "enum_opcode_category.rs"
+
+        enum_full = self._emit_categories_generate_enum()
+        array_full = self._emit_categories_generate_array()
+
+        mod_tests = """\
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn check_descriptor_valid() {
+        for (index, x) in OPCODE_CATEGORIES.iter().enumerate() {
+            x.check_valid_entry(index);
+        }
+    }
+}
+"""
+        with out_path.open("w") as f:
+            f.write(FILE_HEADER)
+            f.write(
+                """\
+use crate::encoded_field_mask::EncodedFieldMask;
+use crate::opcodes::{OpcodeCategoryDescriptor, OPCODE_CATEGORY_COUNT};
+
+"""
+            )
+
+            f.write(enum_full)
+            f.write(array_full)
+            f.write(mod_tests)
+
+
+    def _emit_categories_generate_enum(
+        self,
+    ) -> str:
+        enum_body = ""
+
+        for extension, extension_opcodes in self.iter():
+            isa_extension = extension_opcodes.isa_extension
+            for category, metadata, opcodes in extension_opcodes.iter():
+                enum_body += metadata.emit_enum_entry(isa_extension)
+
+        out = f"""\
+{ENUM_DERIVE}
+#[allow(non_camel_case_types)]
+pub enum OpcodeCategory {{
+{enum_body}\
+}}\n
+"""
+        return out
+
+
+    def _emit_categories_generate_array(self) -> str:
+        array_body = ""
+
+        for extension, extension_opcodes in self.iter():
+            isa_extension = extension_opcodes.isa_extension
+            for category, metadata, opcodes in extension_opcodes.iter():
+                array_body += metadata.emit_array_entry(isa_extension)
+
+        out = f"""\
+pub static OPCODE_CATEGORIES: [OpcodeCategoryDescriptor; OPCODE_CATEGORY_COUNT] = {{
+    let mut table = [OpcodeCategoryDescriptor::default(); _];
+
+{array_body}
+
+    table
+}};
+"""
+        return out
+
 
 
 class OperandInfo(BaseModel):
@@ -312,6 +729,70 @@ class OperandInfo(BaseModel):
 
         return mask
 
+    def emit_enum_entry(self, extension: str, isa_extension: str | None) -> str:
+        cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+
+        out = ""
+        if cfg_feat is not None:
+            out += f"    {cfg_feat}\n"
+
+        identifier = self.identifier_name(extension)
+        out += f"    {identifier},\n"
+        return out
+
+    def emit_array_entry(self, extension: str, isa_extension: str | None) -> str:
+        cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+
+        out = ""
+        if cfg_feat is not None:
+            out += f"    {cfg_feat}\n"
+
+        mask = self.union_masks()
+
+        identifier = self.identifier_name(extension)
+        out += f"""\
+    {{
+        table[Operand::{identifier} as usize] =
+            OperandDescriptor::new({wrap(identifier, '"')}, {mask});
+    }}
+"""
+        return out
+
+    def emit_display_match_entry(self, extension: str, isa_extension: str | None) -> str:
+        cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+
+        out = ""
+        if cfg_feat is not None:
+            out += f"            {cfg_feat}\n"
+
+        identifier = self.identifier_name(extension)
+        out += f"            Operand::{identifier} => OperandDisplay::display_{identifier}(self, f),\n"
+        return out
+
+    def emit_valued_operand_enum_entry(self, extension: str, isa_extension: str | None) -> str:
+        cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+
+        out = ""
+        if cfg_feat is not None:
+            out += f"    {cfg_feat}\n"
+
+        value_types = ", ".join(self.value_types)
+
+        identifier = self.identifier_name(extension)
+        out += f"    {identifier}({value_types}),\n"
+        return out
+
+    def emit_valued_operand_conversion_match_entry(self, extension: str, isa_extension: str | None) -> str:
+        cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+
+        out = ""
+        if cfg_feat is not None:
+            out += f"            {cfg_feat}\n"
+
+        identifier = self.identifier_name(extension)
+        out += f"            ValuedOperand::{identifier}(..) => Self::{identifier},\n"
+        return out
+
 
 class OperandToml(BaseModel):
     model_config = ConfigDict(extra='forbid')
@@ -319,6 +800,202 @@ class OperandToml(BaseModel):
     extension: str
     isa_extension: str | None = None
     operands: list[OperandInfo]
+
+    @staticmethod
+    def parse_from_file(extension: str) -> OperandToml:
+        p = TABLES_PATH / f"operands/{extension}.toml"
+        with p.open("rb") as f:
+            data_contents = tomllib.load(f)
+
+        out = OperandToml.model_validate(data_contents)
+
+        return out
+
+
+class Operands(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    extensions: list[str]
+    by_extension: dict[str, OperandToml]
+
+    @staticmethod
+    def parse_from_file(extensions: list[str]) -> Operands:
+        by_extension: dict[str, OperandToml] = {}
+
+        for extension in extensions:
+            by_extension[extension] = OperandToml.parse_from_file(extension)
+
+        return Operands(extensions=extensions, by_extension=by_extension)
+
+    def iter(self) -> Generator[tuple[str, OperandToml]]:
+        for extension in self.extensions:
+            operands = self.by_extension[extension]
+            yield (extension, operands)
+
+
+    def process(self) -> None:
+        print("Operand generation")
+        print()
+
+        print("Generating Opcode enum")
+        self._generate_file()
+
+        print()
+        print("Operand generation: Done")
+        print()
+
+    def _generate_file(self) -> None:
+        out_path = GENERATED_PATH / "enum_operand.rs"
+
+        operand_enum = self._emit_operand_enum()
+        operand_array = self._emit_operand_array()
+        operand_display_method = self._emit_operand_display_method()
+        valued_operand_enum = self._emit_valued_operand_enum()
+        impl_block = self._emit_impl_block()
+        test_block = self._emit_test_block()
+
+        with out_path.open("w") as f:
+            f.write(FILE_HEADER)
+
+            f.write(
+                """\
+use crate::encoded_field_mask::EncodedFieldMask;
+use crate::operands::{OperandDescriptor, OperandDisplay, OPERAND_COUNT};
+use crate::registers::*;
+use address_space::{Vram, VramOffset};
+use core::fmt;
+use core::num::NonZeroU16;
+#[cfg(feature = "R4000ALLEGREX")]
+use ordered_float::OrderedFloat;
+
+"""
+            )
+
+            f.write(
+                f"""\
+{operand_enum}
+{operand_array}
+{operand_display_method}
+{valued_operand_enum}
+{impl_block}
+{test_block}\
+"""
+            )
+
+    def _emit_operand_enum(self) -> str:
+        identifier = OPERAND_INVALID.identifier_name("ALL")
+        enum_body = f"    {identifier},\n"
+
+        for extension, operands in self.iter():
+            isa_extension = operands.isa_extension
+            for operand in operands.operands:
+                enum_body += operand.emit_enum_entry(extension, isa_extension)
+
+        out = f"""\
+{ENUM_DERIVE}
+#[allow(non_camel_case_types)]
+pub enum Operand {{
+{enum_body}\
+}}
+"""
+        return out
+
+    def _emit_operand_array(self) -> str:
+        enum_body = OPERAND_INVALID.emit_array_entry("ALL", None)
+
+        for extension, operands in self.iter():
+            isa_extension = operands.isa_extension
+            for operand in operands.operands:
+                enum_body += operand.emit_array_entry(extension, isa_extension)
+
+        out = f"""\
+pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {{
+    let mut table = [OperandDescriptor::default(); _];
+
+{enum_body}\
+
+    table
+}};
+"""
+        return out
+
+    def _emit_operand_display_method(self) -> str:
+        match_body = OPERAND_INVALID.emit_display_match_entry("ALL", None)
+
+        for extension, operands in self.iter():
+            isa_extension = operands.isa_extension
+            for operand in operands.operands:
+                match_body += operand.emit_display_match_entry(extension, isa_extension)
+
+        out = f"""\
+impl<T> OperandDisplay<'_, '_, T>
+where
+    T: fmt::Display,
+{{
+    pub(crate) fn display_this_operand(
+        &self,
+        f: &mut fmt::Formatter<'_>,
+    ) -> fmt::Result {{
+        match self.operand() {{
+{match_body}\
+        }}
+    }}
+}}
+"""
+        return out
+
+    def _emit_valued_operand_enum(self) -> str:
+        enum_body = OPERAND_INVALID.emit_valued_operand_enum_entry("ALL", None)
+
+        for extension, operands in self.iter():
+            isa_extension = operands.isa_extension
+            for operand in operands.operands:
+                enum_body += operand.emit_valued_operand_enum_entry(extension, isa_extension)
+
+        out = f"""\
+{ENUM_DERIVE}
+#[allow(non_camel_case_types)]
+pub enum ValuedOperand {{
+{enum_body}\
+}}
+"""
+        return out
+
+    def _emit_impl_block(self) -> str:
+        match_body = OPERAND_INVALID.emit_valued_operand_conversion_match_entry("ALL", None)
+
+        for extension, operands in self.iter():
+            isa_extension = operands.isa_extension
+            for operand in operands.operands:
+                match_body += operand.emit_valued_operand_conversion_match_entry(extension, isa_extension)
+
+        out = f"""\
+impl Operand {{
+    #[must_use]
+    pub const fn from_valued_operand(value: ValuedOperand) -> Self {{
+        match value {{
+{match_body}\
+        }}
+    }}
+}}
+"""
+        return out
+
+
+    def _emit_test_block(self) -> str:
+        return """\
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn check_descriptor_valid() {
+        for x in OPERANDS {
+            x.check_valid_entry();
+        }
+    }
+}
+"""
 
 
 class RegisterInfoExtra(BaseModel):
@@ -374,6 +1051,268 @@ class RegisterToml(BaseModel):
     offset: int | None = None
     registers: list[RegisterInfo]
 
+    @staticmethod
+    def parse_from_file(typ: str) -> RegisterToml:
+        p = TABLES_PATH / f"registers/{typ}.toml"
+        with p.open("rb") as f:
+            data_contents = tomllib.load(f)
+        return RegisterToml.model_validate(data_contents)
+
+    def _generate_file(self, group_name: str) -> None:
+        out_path = GENERATED_PATH / f"enum_register_{group_name}.rs"
+
+        count = len(self.registers)
+
+        enum_name = self.enum_name
+        array_name = group_name.upper()
+
+        def enum_body_mapper(reg_info: RegisterInfo) -> str:
+            if self.offset is not None:
+                value_str = f"{reg_info.value} - {self.offset}"
+            else:
+                value_str = reg_info.value
+
+            return f"    {reg_info.identifier_name()} = {value_str},\n"
+
+        enum_body = "".join(map(enum_body_mapper, self.registers))
+        enum = f"""\
+{ENUM_DERIVE}
+#[allow(non_camel_case_types)]
+#[allow(clippy::exhaustive_enums)]
+pub enum {enum_name} {{
+{enum_body}\
+}}
+    """
+
+        def array_body_mapper(reg_info: RegisterInfo) -> str:
+            if reg_info.dollar:
+                has_dollar = "true"
+            else:
+                has_dollar = "false"
+
+            if self.float:
+                name_numeric = f"\"$f{reg_info.value}\""
+            else:
+                name_numeric = f"\"${reg_info.value}\""
+
+            if self.offset is not None:
+                raw_value = f"{reg_info.value} - {self.offset}"
+            else:
+                raw_value = f"{reg_info.value}"
+
+            extra_fields_dict = reg_info.extra_fields.model_dump(exclude_unset=True)
+
+            extra_fields = ""
+            for field_key, field_value in extra_fields_dict.items():
+                field_value = rustify_value(field_key, field_value)
+                extra_fields += f"        {field_key}: {field_value},\n"
+
+            out = f"""\
+    table[{enum_name}::{reg_info.identifier_name()} as usize] = RegisterDescriptor {{
+{extra_fields}\
+        ..RegisterDescriptor::new("{reg_info.dollar_name()}", {raw_value}, {name_numeric}, {has_dollar})
+    }};
+    """
+            return out
+
+        array_body = "".join(map(array_body_mapper, self.registers))
+        array = f"""\
+pub static {array_name}: [RegisterDescriptor; {enum_name}::COUNT] = {{
+    let mut table = [RegisterDescriptor::default(); _];
+
+{array_body}\
+
+    table
+}};
+    """
+
+        def try_from_body_mapper(reg_info: RegisterInfo) -> str:
+            out = f"            {reg_info.value} => Ok(Self::{reg_info.identifier_name()}),\n"
+            return out
+
+        try_from_body = "".join(map(try_from_body_mapper, self.registers))
+
+        if self.offset is not None:
+            offset_value = f" + {self.offset}"
+        else:
+            offset_value = ""
+
+        impl_block = f"""\
+impl {enum_name} {{
+    pub const COUNT: usize = {count};
+
+    pub const fn try_from_u32(value: u32) -> Result<Self, IntRegisterConversionError> {{
+        match value{offset_value} {{
+{try_from_body}
+            x => Err(IntRegisterConversionError::new_out_of_range(
+                x,
+                Self::COUNT as _,
+                "{enum_name}",
+            )),
+        }}
+    }}
+
+    #[must_use]
+    pub const fn count() -> usize {{
+        Self::COUNT
+    }}
+}}
+    """
+
+        traits = f"""\
+impl TryFrom<u32> for {enum_name} {{
+    type Error = IntRegisterConversionError;
+    fn try_from(value: u32) -> Result<Self, Self::Error> {{
+        Self::try_from_u32(value)
+    }}
+}}
+
+impl Default for {enum_name} {{
+    fn default() -> Self {{
+        Self::default()
+    }}
+}}
+
+impl Index<{enum_name}> for [RegisterDescriptor] {{
+    type Output = RegisterDescriptor;
+    fn index(&self, index: {enum_name}) -> &Self::Output {{
+        &self[index as usize]
+    }}
+}}
+    """
+
+        tests = f"""\
+#[cfg(test)]
+mod tests {{
+    use super::*;
+
+    #[test]
+    fn check_dollar() {{
+        for x in &{array_name} {{
+            if x.has_dollar {{
+                assert!(
+                    x.name.starts_with('$'),
+                    "Register {{}} is missing dollar sign",
+                    x.name
+                );
+                assert!(
+                    x.name_o32.is_none_or(|x| x.starts_with('$')),
+                    "Register {{:?}} is missing dollar sign",
+                    x.name_o32
+                );
+                assert!(
+                    x.name_o64.is_none_or(|x| x.starts_with('$')),
+                    "Register {{:?}} is missing dollar sign",
+                    x.name_o64
+                );
+                assert!(
+                    x.name_n32.is_none_or(|x| x.starts_with('$')),
+                    "Register {{:?}} is missing dollar sign",
+                    x.name_n32
+                );
+                assert!(
+                    x.name_n64.is_none_or(|x| x.starts_with('$')),
+                    "Register {{:?}} is missing dollar sign",
+                    x.name_n64
+                );
+                assert!(
+                    x.name_eabi32.is_none_or(|x| x.starts_with('$')),
+                    "Register {{:?}} is missing dollar sign",
+                    x.name_eabi32
+                );
+                assert!(
+                    x.name_eabi64.is_none_or(|x| x.starts_with('$')),
+                    "Register {{:?}} is missing dollar sign",
+                    x.name_eabi64
+                );
+            }} else {{
+                assert!(
+                    !x.name.starts_with('$'),
+                    "Register {{}} has dollar sign when it shouldn't",
+                    x.name
+                );
+                assert!(
+                    x.name_o32.is_none_or(|x| !x.starts_with('$')),
+                    "Register {{:?}} has dollar sign when it shouldn't",
+                    x.name_o32
+                );
+                assert!(
+                    x.name_o64.is_none_or(|x| !x.starts_with('$')),
+                    "Register {{:?}} has dollar sign when it shouldn't",
+                    x.name_o64
+                );
+                assert!(
+                    x.name_n32.is_none_or(|x| !x.starts_with('$')),
+                    "Register {{:?}} has dollar sign when it shouldn't",
+                    x.name_n32
+                );
+                assert!(
+                    x.name_n64.is_none_or(|x| !x.starts_with('$')),
+                    "Register {{:?}} has dollar sign when it shouldn't",
+                    x.name_n64
+                );
+                assert!(
+                    x.name_eabi32.is_none_or(|x| !x.starts_with('$')),
+                    "Register {{:?}} has dollar sign when it shouldn't",
+                    x.name_eabi32
+                );
+                assert!(
+                    x.name_eabi64.is_none_or(|x| !x.starts_with('$')),
+                    "Register {{:?}} has dollar sign when it shouldn't",
+                    x.name_eabi64
+                );
+            }}
+        }}
+    }}
+    #[test]
+    fn check_descriptor_valid() {{
+        for (i, x) in {array_name}.iter().enumerate() {{
+            assert!(x.value as usize == i, "Broken register index?");
+            x.check_valid_entry();
+        }}
+    }}
+}}
+    """
+
+        with out_path.open("w") as f:
+            f.write(FILE_HEADER)
+            f.write(
+                """\
+use crate::register_descriptors::RegisterDescriptor;
+use crate::registers_meta::IntRegisterConversionError;
+use core::ops::Index;
+
+    """
+            )
+            f.write(
+                f"""\
+{enum}
+{array}
+{impl_block}
+{traits}
+{tests}
+"""
+            )
+
+
+class Registers(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    types: list[str]
+    by_type: dict[str, RegisterToml]
+
+    @staticmethod
+    def parse_from_file(types: list[str]) -> Registers:
+        by_type: dict[str, RegisterToml] = {}
+
+        for typ in types:
+            by_type[typ] = RegisterToml.parse_from_file(typ)
+
+        return Registers(types=types, by_type=by_type)
+
+    def process(self) -> None:
+        for group_name, registers in self.by_type.items():
+            registers._generate_file(group_name)
 
 
 class AccessTypeExtra(BaseModel):
@@ -401,6 +1340,25 @@ class InstrSuffix(BaseModel):
     isa_extension: str
 
 
+class DataTableRaw(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    abis: list[str]
+    isa_versions: list[str]
+    isa_extensions: list[str]
+    access_types: list[AccessType]
+    instr_suffixes: list[InstrSuffix]
+    register_types: list[str]
+
+    @staticmethod
+    def parse_from_file() -> DataTableRaw:
+        with DATA_TOML_PATH.open("rb") as f:
+            data_contents = tomllib.load(f)
+        out = DataTableRaw.model_validate(data_contents)
+
+        return out
+
+
 class DataTable(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
@@ -409,14 +1367,47 @@ class DataTable(BaseModel):
     isa_extensions: list[str]
     access_types: list[AccessType]
     instr_suffixes: list[InstrSuffix]
+    opcodes: Opcodes
+    operands: Operands
+    registers: Registers
 
     @staticmethod
     def parse_from_file() -> DataTable:
-        with DATA_TOML_PATH.open("rb") as f:
-            data_contents = tomllib.load(f)
-        out = DataTable.model_validate(data_contents)
+        raw = DataTableRaw.parse_from_file()
+        raw_dict = raw.model_dump(exclude_unset=True)
+        del raw_dict["register_types"]
+
+        # `core` is special. It isn't a real extension, just the way we refer
+        # to the built-in instructions.
+        extensions = ["core", *map(lambda x: x.lower(), raw.isa_extensions)]
+
+        opcodes = Opcodes.parse_from_file(extensions)
+        operands = Operands.parse_from_file(extensions)
+        registers = Registers.parse_from_file(raw.register_types)
+        raw_dict = {
+            **raw_dict,
+            "opcodes": opcodes.model_dump(exclude_unset=True),
+            "operands": operands.model_dump(exclude_unset=True),
+            "registers": registers.model_dump(exclude_unset=True),
+        }
+
+        out = DataTable.model_validate(raw_dict)
 
         return out
+
+    def process(self) -> None:
+        shutil.rmtree(GENERATED_PATH)
+        GENERATED_PATH.mkdir(parents=True, exist_ok=True)
+
+        self._write_file_abis()
+        self._write_file_isa_version()
+        self._write_file_isa_extension()
+        self._write_file_access_type()
+        self._write_file_instr_suffixe()
+        self.opcodes.process()
+        self.operands.process()
+        self.registers.process()
+
 
     def _write_file_abis(self) -> None:
         out_path = GENERATED_PATH / "enum_abi.rs"
@@ -716,13 +1707,6 @@ impl InstrSuffixDisplay<'_, '_> {{
 
             f.write(test_mod)
 
-    def process(self) -> None:
-        self._write_file_abis()
-        self._write_file_isa_version()
-        self._write_file_isa_extension()
-        self._write_file_access_type()
-        self._write_file_instr_suffixe()
-
 
 OPCODE_INVALID = OpcodeInfo(
     name="INVALID",
@@ -790,982 +1774,7 @@ def cfg_feature(
     return None
 
 
-def opcodes_parse() -> tuple[list[str], dict[str, OpcodeToml]]:
-    with OPCODES_MAIN_TOML.open("rb") as f:
-        opcodes_main_contents = tomllib.load(f)
-    opcodes_main = MainToml.model_validate(opcodes_main_contents)
-    # print(opcodes_main)
-
-    order: list[str] = []
-    groups: dict[str, OpcodeToml] = {}
-    for opcode_subpath in opcodes_main.paths:
-        order.append(opcode_subpath.stem)
-
-        opcode_path = OPCODES_MAIN_TOML.parent / opcode_subpath
-        # print(opcode_path)
-        with opcode_path.open("rb") as f:
-            extension_contents = tomllib.load(f)
-        # print(extension_contents)
-        extension = OpcodeToml.model_validate(extension_contents)
-        # for x, y in extension.opcodes.items():
-        #     print(x, y)
-        # print()
-
-        for cat in extension.categories:
-            # An extension may not have opcodes for a given category when it is
-            # only used for redirections.
-            if cat not in extension.opcodes:
-                extension.opcodes[cat] = []
-        groups[opcode_subpath.stem] = extension
-
-    # TODO: add redirection validation: check the extension and category fields
-    # reference existing stuff.
-    # TODO: add a check to ensure every category has a metadata entry listed
-
-    return order, groups
-
-
-def opcodes_generate_enum(
-    order: list[str],
-    groups: dict[str, OpcodeToml],
-) -> None:
-    out_path = GENERATED_PATH / "enum_opcode.rs"
-    with out_path.open("w") as f:
-        f.write(FILE_HEADER)
-        f.write(
-            """\
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord)]
-#[allow(non_camel_case_types)]
-pub enum Opcode {
-    ALL_INVALID,
-"""
-        )
-        for prefix in order:
-            extension_group = groups[prefix]
-            for category in extension_group.categories:
-                opcodes = extension_group.opcodes[category]
-                for info in opcodes:
-                    if info.removed:
-                        continue
-
-                    cfg_feat = info.cfg_feature(extension_group.isa_extension)
-                    if cfg_feat is not None:
-                        f.write(f"    {cfg_feat}\n")
-                    f.write(f"    {prefix}_{info.name_as_identifier()},\n")
-        f.write(
-            """\
-}
-"""
-        )
-
-
-def opcodes_generate_array(
-    order: list[str],
-    groups: dict[str, OpcodeToml],
-) -> None:
-    out_path = GENERATED_PATH / "array_opcodes.rs"
-    with out_path.open("w") as f:
-        f.write(FILE_HEADER)
-        f.write(
-            """\
-use crate::access_type::AccessType;
-use crate::instr::InstrType;
-#[cfg(feature = "R5900EE")]
-use crate::instr_suffixes::InstrSuffix;
-#[cfg(any(
-    feature = "RSP",
-    feature = "R3000GTE",
-    feature = "R4000ALLEGREX",
-    feature = "R5900EE",
-))]
-use crate::isa::IsaExtension;
-use crate::isa::IsaVersion;
-use crate::opcodes::{Opcode, OpcodeCategory, OpcodeDescriptor, OPCODE_COUNT};
-use crate::operands::Operand;
-
-pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
-    let mut table = [OpcodeDescriptor::default(); OPCODE_COUNT];
-"""
-        )
-
-        OPCODE_INVALID.emit_array_entry(f, "ALL", "CORE_NORMAL", None)
-
-        for prefix in order:
-            extension_group = groups[prefix]
-            for category in extension_group.categories:
-                opcodes = extension_group.opcodes[category]
-                for info in opcodes:
-                    info.emit_array_entry(f, prefix, category, extension_group.isa_extension)
-        f.write(
-            """\
-    table
-};
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn check_descriptor_valid() {
-        for x in OPCODES {
-            x.check_valid_entry();
-        }
-    }
-}
-"""
-        )
-
-
-def opcodes_generate_extension_decoder_method(
-    f: TextIO,
-    extension: str,
-    category: str,
-    opcodes: list[OpcodeInfo],
-    category_metadata: CategoryMetadata,
-) -> None:
-    extra_masks = ""
-    for extra_mask in category_metadata.extra_masks:
-        extra_masks += f"mandatory_bits = mandatory_bits.union(EncodedFieldMask::{extra_mask}.mask_value(word));\n"
-
-    match_body = ""
-
-    has_pseudos = False
-    has_fallback_case = False
-    has_opcodes = bool(len(opcodes))
-    has_redirections = bool(len(category_metadata.redirects))
-    has_extension_gate = False
-    is_base_isa = False
-    has_mips_i = False
-    for info in opcodes:
-        if info.extension_gate is not None:
-            has_extension_gate = True
-
-        if info.is_pseudo:
-            has_pseudos = True
-            continue
-
-        if info.case_bits == "_":
-            has_fallback_case = True
-
-        if info.isa_version is not None:
-            is_base_isa = True
-        if info.isa_version == "MIPS_I":
-            has_mips_i = True
-
-        entry = info.emit_decoder_case_entry(extension)
-        match_body += entry
-
-    match_body += "\n"
-
-    for redi in category_metadata.redirects:
-        if redi.case_bits == "_":
-            has_fallback_case = True
-
-        entry = f"""\
-            {redi.case_bits} => {{
-                return Self::decode_isa_extension_{redi.extension}_{redi.category}(
-                    word,
-                    mandatory_bits,
-                    flags,
-                    isa_version,
-                )
-            }}
-"""
-        match_body += entry
-
-    if not has_fallback_case:
-        match_body += """\
-            _ => Opcode::ALL_INVALID,
-"""
-
-    maybe_unused_args = ""
-    if has_redirections or has_pseudos:
-        maybe_unused_args += """        flags: &DecodingFlags,\n"""
-    else:
-        maybe_unused_args += """        _flags: &DecodingFlags,\n"""
-    avoid_unused_warning = ""
-    if has_redirections or has_pseudos or is_base_isa:
-        maybe_unused_args += """        isa_version: IsaVersion,\n"""
-        if not has_mips_i and extension == "core":
-            avoid_unused_warning = "        let _avoid_unused_warning = isa_version;\n"
-    else:
-        maybe_unused_args += """        _isa_version: IsaVersion,\n"""
-
-    let_gated_behind = ""
-    opcode_fixup = ""
-    opcode_object = ""
-    let_opcode_match = ""
-    unused_opcode_category = "_"
-
-    if has_opcodes or not has_fallback_case:
-        if has_pseudos:
-            opcode_fixup = f"\n        let opcode = Self::fixups_decode_isa_extension_{extension}_{category}(word, opcode, flags, isa_version);\n"
-
-        if has_extension_gate:
-            gated_behind = "gated_behind"
-            let_gated_behind = """\
-        #[allow(unused_mut)]
-        let mut gated_behind = None;
-"""
-        else:
-            gated_behind = "gated_behind: None"
-
-        unused_opcode_category = ""
-        let_opcode_match = "let opcode = "
-        opcode_object = f"""
-        Self {{
-            opcode,
-            opcode_category,
-            mandatory_bits,
-            {gated_behind},
-        }}
-"""
-        # HACK
-        if extension == "r5900ee" and category == "special":
-            opcode_object += "        .fixups_decode_isa_extension_r5900ee_special(word, flags, isa_version)"
-
-    f.write(
-        f"""\
-    #[must_use]
-    pub(crate) const fn decode_isa_extension_{extension}_{category}(
-        word: u32,
-        mut mandatory_bits: EncodedFieldMask,
-{maybe_unused_args}
-    ) -> Self {{
-        let mask = EncodedFieldMask::{category_metadata.mask};
-        let {unused_opcode_category}opcode_category = OpcodeCategory::{category_metadata.opcode_category};
-{avoid_unused_warning}\
-{let_gated_behind}\
-        mandatory_bits = mandatory_bits.union(mask.mask_value(word));
-{extra_masks}
-
-        {let_opcode_match}match mask.get_shifted(word) {{
-{match_body}
-        }};
-{opcode_fixup}
-{opcode_object}
-    }}
-"""
-    )
-
-
-def opcodes_generate_extension_decoder_file(
-    prefix: str,
-    extension_group: OpcodeToml,
-) -> None:
-    out_path = GENERATED_PATH / f"code_decode_isa_extension_{prefix}.rs"
-
-    extension_gate = next((op.extension_gate for opcodes in extension_group.opcodes.values() for op in opcodes if op.extension_gate is not None), None)
-    gate_include = ""
-    if extension_gate is not None:
-        gate_include = f"""\
-#[cfg(feature = "{extension_gate}")]
-use crate::opcodes::OpcodeValidityGate;
-"""
-
-    with out_path.open("w") as f:
-        f.write(FILE_HEADER)
-        f.write(
-            f"""\
-use crate::encoded_field_mask::EncodedFieldMask;
-use crate::isa::IsaVersion;
-use crate::opcodes::{{DecodingFlags, Opcode, OpcodeCategory, OpcodeDecoder}};
-{gate_include}\
-
-impl OpcodeDecoder {{
-"""
-        )
-        for category in extension_group.categories:
-            opcodes = extension_group.opcodes[category]
-            cat_metadata = extension_group.get_metadata(category)
-
-            opcodes_generate_extension_decoder_method(f, prefix, category, opcodes, cat_metadata)
-        f.write(
-            """\
-}
-"""
-        )
-
-
-def opcodes_generate_decoders(
-    order: list[str],
-    groups: dict[str, OpcodeToml],
-) -> None:
-    for prefix in order:
-        extension_group = groups[prefix]
-        opcodes_generate_extension_decoder_file(prefix, extension_group)
-
-
-def opcodes_categories_generate_enum(
-    f: TextIO,
-    order: list[str],
-    groups: dict[str, OpcodeToml],
-) -> None:
-    f.write(
-        """\
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[allow(non_camel_case_types)]
-pub enum OpcodeCategory {
-"""
-    )
-
-    for extension in order:
-        extension_group = groups[extension]
-        isa_extension = extension_group.isa_extension
-        for category in extension_group.categories:
-            cat_metadata = extension_group.get_metadata(category)
-            if isa_extension is not None:
-                f.write(f"    #[cfg(feature = {wrap(isa_extension, '"')})]\n")
-            f.write(f"    {cat_metadata.opcode_category},\n")
-
-    f.write("}\n")
-
-def opcodes_categories_generate_array(
-    f: TextIO,
-    order: list[str],
-    groups: dict[str, OpcodeToml],
-) -> None:
-    f.write(
-        """\
-pub static OPCODE_CATEGORIES: [OpcodeCategoryDescriptor; OPCODE_CATEGORY_COUNT] = {
-    let mut table = [OpcodeCategoryDescriptor::default(); OPCODE_CATEGORY_COUNT];
-
-"""
-    )
-
-    for extension in order:
-        extension_group = groups[extension]
-        isa_extension = extension_group.isa_extension
-        for category in extension_group.categories:
-            cat_metadata = extension_group.get_metadata(category)
-            extra_fields_dict = cat_metadata.extra_fields.model_dump(exclude_unset=True)
-
-            extra_fields = ""
-            for field_key, field_value in extra_fields_dict.items():
-                field_value = rustify_value(field_key, field_value)
-                extra_fields += f"            {field_key}: {field_value},\n"
-
-            if isa_extension is not None:
-                f.write(f"    #[cfg(feature = {wrap(isa_extension, '"')})]\n")
-                pass
-
-            f.write(
-                f"""\
-    {{
-        table[OpcodeCategory::{cat_metadata.opcode_category} as usize] = OpcodeCategoryDescriptor {{
-            {extra_fields}\
-            ..OpcodeCategoryDescriptor::new(
-                OpcodeCategory::{cat_metadata.opcode_category},
-                "{cat_metadata.opcode_category}",
-                EncodedFieldMask::{cat_metadata.mask},
-                0x{cat_metadata.trailing_bits:X},
-            )
-        }};
-    }}
-"""
-            )
-
-    f.write(
-        """\
-
-    table
-};
-"""
-    )
-
-
-def opcodes_categories_generate_all(
-    order: list[str],
-    groups: dict[str, OpcodeToml],
-) -> None:
-    out_path = GENERATED_PATH / "enum_opcode_category.rs"
-
-    with out_path.open("w") as f:
-        f.write(FILE_HEADER)
-        f.write(
-            """\
-use crate::encoded_field_mask::EncodedFieldMask;
-use crate::opcodes::{OpcodeCategoryDescriptor, OPCODE_CATEGORY_COUNT};
-
-"""
-        )
-
-        opcodes_categories_generate_enum(f, order, groups)
-        opcodes_categories_generate_array(f, order, groups)
-
-        f.write(
-            """\
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn check_descriptor_valid() {
-        for (index, x) in OPCODE_CATEGORIES.iter().enumerate() {
-            x.check_valid_entry(index);
-        }
-    }
-}
-"""
-        )
-
-
-def opcodes_process(
-    order: list[str],
-    groups: dict[str, OpcodeToml],
-) -> None:
-    print("Opcode generation")
-    print()
-
-    print("Generating Opcode enum")
-    opcodes_generate_enum(order, groups)
-    print("Generating Opcode arrays")
-    opcodes_generate_array(order, groups)
-    print("Generating Opcode decoders")
-    opcodes_generate_decoders(order, groups)
-    print("Generating OpcodeCategory enum and arrays")
-    opcodes_categories_generate_all(order, groups)
-
-    print()
-    print("Opcode generation: Done")
-    print()
-
-
-def operands_parse() -> tuple[list[str], dict[str, OperandToml]]:
-    with OPERANDS_MAIN_TOML.open("rb") as f:
-        operands_main_contents = tomllib.load(f)
-    operands_main = MainToml.model_validate(operands_main_contents)
-
-    order: list[str] = []
-    groups: dict[str, OperandToml] = {}
-    for opcode_subpath in operands_main.paths:
-        order.append(opcode_subpath.stem)
-
-        p = OPERANDS_MAIN_TOML.parent / opcode_subpath
-        with p.open("rb") as f:
-            extension_contents = tomllib.load(f)
-        extension = OperandToml.model_validate(extension_contents)
-
-        groups[opcode_subpath.stem] = extension
-
-    return order, groups
-
-
-def operands_emit_operand_enum(
-    operands_order: list[str],
-    operand_groups: dict[str, OperandToml],
-) -> str:
-    identifier = OPERAND_INVALID.identifier_name("ALL")
-    operands = f"    {identifier},\n"
-
-    for extension in operands_order:
-        extension_group = operand_groups[extension]
-        isa_extension = extension_group.isa_extension
-        ext = extension_group.extension
-        for operand_info in extension_group.operands:
-            cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
-            if cfg_feat is not None:
-                operands += f"    {cfg_feat}\n"
-
-            identifier = operand_info.identifier_name(ext)
-            operands += f"    {identifier},\n"
-
-    out = f"""\
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[allow(non_camel_case_types)]
-pub enum Operand {{
-{operands}\
-}}
-"""
-    return out
-
-
-def operands_emit_operand_array(
-    operands_order: list[str],
-    operand_groups: dict[str, OperandToml],
-) -> str:
-    identifier = OPERAND_INVALID.identifier_name("ALL")
-    mask = OPERAND_INVALID.union_masks()
-    operands = f"""\
-    {{
-        table[Operand::{identifier} as usize] =
-            OperandDescriptor::new({wrap(identifier, '"')}, {mask});
-    }}
-"""
-
-    for extension in operands_order:
-        extension_group = operand_groups[extension]
-        isa_extension = extension_group.isa_extension
-        ext = extension_group.extension
-        for operand_info in extension_group.operands:
-            cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
-            if cfg_feat is not None:
-                operands += f"    {cfg_feat}\n"
-
-            mask = operand_info.union_masks()
-
-            identifier = operand_info.identifier_name(ext)
-            operands += f"""\
-    {{
-        table[Operand::{identifier} as usize] =
-            OperandDescriptor::new({wrap(identifier, '"')}, {mask});
-    }}
-"""
-
-    out = f"""\
-pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {{
-    let mut table = [OperandDescriptor::default(); OPERAND_COUNT];
-
-{operands}\
-
-    table
-}};
-"""
-    return out
-
-
-def operands_emit_operand_display_method(
-    operands_order: list[str],
-    operand_groups: dict[str, OperandToml],
-) -> str:
-    identifier = OPERAND_INVALID.identifier_name("ALL")
-    operands = f"            Operand::{identifier} => OperandDisplay::display_{identifier}(self, f),\n"
-
-    for extension in operands_order:
-        extension_group = operand_groups[extension]
-        isa_extension = extension_group.isa_extension
-        ext = extension_group.extension
-        for operand_info in extension_group.operands:
-            cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
-            if cfg_feat is not None:
-                operands += f"            {cfg_feat}\n"
-
-            identifier = operand_info.identifier_name(ext)
-            operands += f"            Operand::{identifier} => OperandDisplay::display_{identifier}(self, f),\n"
-
-    out = f"""\
-impl<T> OperandDisplay<'_, '_, T>
-where
-    T: fmt::Display,
-{{
-    pub(crate) fn display_this_operand(
-        &self,
-        f: &mut fmt::Formatter<'_>,
-    ) -> fmt::Result {{
-        match self.operand() {{
-{operands}\
-        }}
-    }}
-}}
-"""
-    return out
-
-
-def operands_emit_valued_operand_enum(
-    operands_order: list[str],
-    operand_groups: dict[str, OperandToml],
-) -> str:
-    value_types = ", ".join(OPERAND_INVALID.value_types)
-    identifier = OPERAND_INVALID.identifier_name("ALL")
-    operands = f"    {identifier}({value_types}),\n"
-
-    for extension in operands_order:
-        extension_group = operand_groups[extension]
-        isa_extension = extension_group.isa_extension
-        ext = extension_group.extension
-        for operand_info in extension_group.operands:
-            cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
-            if cfg_feat is not None:
-                operands += f"    {cfg_feat}\n"
-
-            value_types = ", ".join(operand_info.value_types)
-
-            identifier = operand_info.identifier_name(ext)
-            operands += f"    {identifier}({value_types}),\n"
-
-    out = f"""\
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[allow(non_camel_case_types)]
-pub enum ValuedOperand {{
-{operands}\
-}}
-"""
-    return out
-
-
-def operands_emit_impl_block(
-    operands_order: list[str],
-    operand_groups: dict[str, OperandToml],
-) -> str:
-    identifier = OPERAND_INVALID.identifier_name("ALL")
-    operands = f"            ValuedOperand::{identifier}(..) => Self::{identifier},\n"
-
-    for extension in operands_order:
-        extension_group = operand_groups[extension]
-        isa_extension = extension_group.isa_extension
-        ext = extension_group.extension
-        for operand_info in extension_group.operands:
-            cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
-            if cfg_feat is not None:
-                operands += f"            {cfg_feat}\n"
-
-            identifier = operand_info.identifier_name(ext)
-            operands += f"            ValuedOperand::{identifier}(..) => Self::{identifier},\n"
-
-    out = f"""\
-impl Operand {{
-    #[must_use]
-    pub const fn from_valued_operand(value: ValuedOperand) -> Self {{
-        match value {{
-{operands}\
-        }}
-    }}
-}}
-"""
-    return out
-
-
-def operands_emit_test_block() -> str:
-    return """\
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn check_descriptor_valid() {
-        for x in OPERANDS {
-            x.check_valid_entry();
-        }
-    }
-}
-"""
-
-
-def operands_generate(
-    operands_order: list[str],
-    operand_groups: dict[str, OperandToml],
-) -> None:
-    out_path = GENERATED_PATH / "enum_operand.rs"
-    with out_path.open("w") as f:
-        f.write(FILE_HEADER)
-
-        operand_enum = operands_emit_operand_enum(operands_order, operand_groups)
-        operand_array = operands_emit_operand_array(operands_order, operand_groups)
-        operand_display_method = operands_emit_operand_display_method(operands_order, operand_groups)
-        valued_operand_enum = operands_emit_valued_operand_enum(operands_order, operand_groups)
-        impl_block = operands_emit_impl_block(operands_order, operand_groups)
-        test_block = operands_emit_test_block()
-
-        f.write(
-            """\
-use crate::encoded_field_mask::EncodedFieldMask;
-use crate::operands::{OperandDescriptor, OperandDisplay, OPERAND_COUNT};
-use crate::registers::*;
-use address_space::{Vram, VramOffset};
-use core::fmt;
-use core::num::NonZeroU16;
-#[cfg(feature = "R4000ALLEGREX")]
-use ordered_float::OrderedFloat;
-
-"""
-        )
-
-        f.write(
-            f"""\
-{operand_enum}
-{operand_array}
-{operand_display_method}
-{valued_operand_enum}
-{impl_block}
-{test_block}\
-"""
-        )
-
-
-def operands_process(
-    operands_order: list[str],
-    operand_groups: dict[str, OperandToml],
-) -> None:
-    print("Operand generation")
-    print()
-
-    print("Generating Opcode enum")
-    operands_generate(operands_order, operand_groups)
-
-    print()
-    print("Operand generation: Done")
-    print()
-
-
-def registers_parse() -> dict[str, RegisterToml]:
-    with REGISTERS_MAIN_TOML.open("rb") as f:
-        registers_main_contents = tomllib.load(f)
-    registers_main = MainToml.model_validate(registers_main_contents)
-
-    groups: dict[str, RegisterToml] = {}
-    for opcode_subpath in registers_main.paths:
-        p = REGISTERS_MAIN_TOML.parent / opcode_subpath
-        with p.open("rb") as f:
-            contents = tomllib.load(f)
-        registers = RegisterToml.model_validate(contents)
-
-        groups[opcode_subpath.stem] = registers
-
-    return groups
-
-
-def registers_generate_file(group_name: str, registers: RegisterToml) -> None:
-    out_path = GENERATED_PATH / f"enum_register_{group_name}.rs"
-
-    count = len(registers.registers)
-
-    enum_name = registers.enum_name
-    array_name = group_name.upper()
-
-    def enum_body_mapper(reg_info: RegisterInfo) -> str:
-        if registers.offset is not None:
-            value_str = f"{reg_info.value} - {registers.offset}"
-        else:
-            value_str = reg_info.value
-
-        return f"    {reg_info.identifier_name()} = {value_str},\n"
-
-    enum_body = "".join(map(enum_body_mapper, registers.registers))
-    enum = f"""\
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
-pub enum {enum_name} {{
-{enum_body}\
-}}
-"""
-
-    def array_body_mapper(reg_info: RegisterInfo) -> str:
-        if reg_info.dollar:
-            has_dollar = "true"
-        else:
-            has_dollar = "false"
-
-        if registers.float:
-            name_numeric = f"\"$f{reg_info.value}\""
-        else:
-            name_numeric = f"\"${reg_info.value}\""
-
-        if registers.offset is not None:
-            raw_value = f"{reg_info.value} - {registers.offset}"
-        else:
-            raw_value = f"{reg_info.value}"
-
-        extra_fields_dict = reg_info.extra_fields.model_dump(exclude_unset=True)
-
-        extra_fields = ""
-        for field_key, field_value in extra_fields_dict.items():
-            field_value = rustify_value(field_key, field_value)
-            extra_fields += f"        {field_key}: {field_value},\n"
-
-        out = f"""\
-    table[{enum_name}::{reg_info.identifier_name()} as usize] = RegisterDescriptor {{
-{extra_fields}\
-        ..RegisterDescriptor::new("{reg_info.dollar_name()}", {raw_value}, {name_numeric}, {has_dollar})
-    }};
-"""
-        return out
-
-    array_body = "".join(map(array_body_mapper, registers.registers))
-    array = f"""\
-pub static {array_name}: [RegisterDescriptor; {enum_name}::COUNT] = {{
-    let mut table = [RegisterDescriptor::default(); _];
-
-{array_body}\
-
-    table
-}};
-"""
-
-    def try_from_body_mapper(reg_info: RegisterInfo) -> str:
-        out = f"            {reg_info.value} => Ok(Self::{reg_info.identifier_name()}),\n"
-        return out
-
-    try_from_body = "".join(map(try_from_body_mapper, registers.registers))
-
-    if registers.offset is not None:
-        offset_value = f" + {registers.offset}"
-    else:
-        offset_value = ""
-
-    impl_block = f"""\
-impl {enum_name} {{
-    pub const COUNT: usize = {count};
-
-    pub const fn try_from_u32(value: u32) -> Result<Self, IntRegisterConversionError> {{
-        match value{offset_value} {{
-{try_from_body}
-            x => Err(IntRegisterConversionError::new_out_of_range(
-                x,
-                Self::COUNT as _,
-                "{enum_name}",
-            )),
-        }}
-    }}
-
-    #[must_use]
-    pub const fn count() -> usize {{
-        Self::COUNT
-    }}
-}}
-"""
-
-    traits = f"""\
-impl TryFrom<u32> for {enum_name} {{
-    type Error = IntRegisterConversionError;
-    fn try_from(value: u32) -> Result<Self, Self::Error> {{
-        Self::try_from_u32(value)
-    }}
-}}
-
-impl Default for {enum_name} {{
-    fn default() -> Self {{
-        Self::default()
-    }}
-}}
-
-impl Index<{enum_name}> for [RegisterDescriptor] {{
-    type Output = RegisterDescriptor;
-    fn index(&self, index: {enum_name}) -> &Self::Output {{
-        &self[index as usize]
-    }}
-}}
-"""
-
-    tests = f"""\
-#[cfg(test)]
-mod tests {{
-    use super::*;
-
-    #[test]
-    fn check_dollar() {{
-        for x in &{array_name} {{
-            if x.has_dollar {{
-                assert!(
-                    x.name.starts_with('$'),
-                    "Register {{}} is missing dollar sign",
-                    x.name
-                );
-                assert!(
-                    x.name_o32.is_none_or(|x| x.starts_with('$')),
-                    "Register {{:?}} is missing dollar sign",
-                    x.name_o32
-                );
-                assert!(
-                    x.name_o64.is_none_or(|x| x.starts_with('$')),
-                    "Register {{:?}} is missing dollar sign",
-                    x.name_o64
-                );
-                assert!(
-                    x.name_n32.is_none_or(|x| x.starts_with('$')),
-                    "Register {{:?}} is missing dollar sign",
-                    x.name_n32
-                );
-                assert!(
-                    x.name_n64.is_none_or(|x| x.starts_with('$')),
-                    "Register {{:?}} is missing dollar sign",
-                    x.name_n64
-                );
-                assert!(
-                    x.name_eabi32.is_none_or(|x| x.starts_with('$')),
-                    "Register {{:?}} is missing dollar sign",
-                    x.name_eabi32
-                );
-                assert!(
-                    x.name_eabi64.is_none_or(|x| x.starts_with('$')),
-                    "Register {{:?}} is missing dollar sign",
-                    x.name_eabi64
-                );
-            }} else {{
-                assert!(
-                    !x.name.starts_with('$'),
-                    "Register {{}} has dollar sign when it shouldn't",
-                    x.name
-                );
-                assert!(
-                    x.name_o32.is_none_or(|x| !x.starts_with('$')),
-                    "Register {{:?}} has dollar sign when it shouldn't",
-                    x.name_o32
-                );
-                assert!(
-                    x.name_o64.is_none_or(|x| !x.starts_with('$')),
-                    "Register {{:?}} has dollar sign when it shouldn't",
-                    x.name_o64
-                );
-                assert!(
-                    x.name_n32.is_none_or(|x| !x.starts_with('$')),
-                    "Register {{:?}} has dollar sign when it shouldn't",
-                    x.name_n32
-                );
-                assert!(
-                    x.name_n64.is_none_or(|x| !x.starts_with('$')),
-                    "Register {{:?}} has dollar sign when it shouldn't",
-                    x.name_n64
-                );
-                assert!(
-                    x.name_eabi32.is_none_or(|x| !x.starts_with('$')),
-                    "Register {{:?}} has dollar sign when it shouldn't",
-                    x.name_eabi32
-                );
-                assert!(
-                    x.name_eabi64.is_none_or(|x| !x.starts_with('$')),
-                    "Register {{:?}} has dollar sign when it shouldn't",
-                    x.name_eabi64
-                );
-            }}
-        }}
-    }}
-    #[test]
-    fn check_descriptor_valid() {{
-        for (i, x) in {array_name}.iter().enumerate() {{
-            assert!(x.value as usize == i, "Broken register index?");
-            x.check_valid_entry();
-        }}
-    }}
-}}
-"""
-
-    with out_path.open("w") as f:
-        f.write(FILE_HEADER)
-
-        f.write(
-            """\
-use crate::register_descriptors::RegisterDescriptor;
-use crate::registers_meta::IntRegisterConversionError;
-use core::ops::Index;
-
-"""
-        )
-        f.write(
-            f"""\
-{enum}
-{array}
-{impl_block}
-{traits}
-{tests}
-"""
-        )
-
-
-def registers_process(register_groups: dict[str, RegisterToml]) -> None:
-    for group_name, registers in register_groups.items():
-        registers_generate_file(group_name, registers)
-
-
 def main():
-    order, groups = opcodes_parse()
-    opcodes_process(order, groups)
-
-    operands_order, operand_groups = operands_parse()
-    operands_process(operands_order, operand_groups)
-
-    register_groups = registers_parse()
-    registers_process(register_groups)
-
     DataTable.parse_from_file().process()
 
     print("Formatting...")

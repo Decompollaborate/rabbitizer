@@ -53,3 +53,34 @@ access_types = [
 instr_suffixes = [
     { prefix = "r5900ee", name = "xyzw", isa_extension = "R5900EE" },
 ]
+
+register_types = [
+    "gpr",
+    "cop0",
+    "cop0_control",
+    "cop1",
+    "cop1_control",
+    "cop2",
+    "cop2_control",
+
+    "rsp_cop0",
+    "rsp_cop2",
+    "rsp_cop2_control",
+    "rsp_vector",
+
+    "r4000allegrex_m2x2",
+    "r4000allegrex_m3x3",
+    "r4000allegrex_m4x4",
+    "r4000allegrex_prefix_dst",
+    "r4000allegrex_prefix_src",
+    "r4000allegrex_s",
+    "r4000allegrex_v2d",
+    "r4000allegrex_v3d",
+    "r4000allegrex_v4d",
+    "r4000allegrex_vcond",
+    "r4000allegrex_vconstant",
+    "r4000allegrex_vfpucontrol",
+
+    "r5900ee_vf",
+    "r5900ee_vi",
+]

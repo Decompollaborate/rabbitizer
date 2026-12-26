@@ -3,7 +3,7 @@
 
 /* Automatically generated. DO NOT MODIFY */
 
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
 pub enum Opcode {
     ALL_INVALID,

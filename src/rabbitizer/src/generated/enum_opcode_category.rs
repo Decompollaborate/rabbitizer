@@ -181,8 +181,9 @@ pub enum OpcodeCategory {
     #[cfg(feature = "R5900EE")]
     R5900EE_MMI_PMTHL,
 }
+
 pub static OPCODE_CATEGORIES: [OpcodeCategoryDescriptor; OPCODE_CATEGORY_COUNT] = {
-    let mut table = [OpcodeCategoryDescriptor::default(); OPCODE_CATEGORY_COUNT];
+    let mut table = [OpcodeCategoryDescriptor::default(); _];
 
     {
         table[OpcodeCategory::CORE_NORMAL as usize] = OpcodeCategoryDescriptor {

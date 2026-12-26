@@ -19,7 +19,8 @@ use crate::opcodes::{Opcode, OpcodeCategory, OpcodeDescriptor, OPCODE_COUNT};
 use crate::operands::Operand;
 
 pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
-    let mut table = [OpcodeDescriptor::default(); OPCODE_COUNT];
+    let mut table = [OpcodeDescriptor::default(); _];
+
     {
         table[Opcode::ALL_INVALID as usize] = OpcodeDescriptor {
             is_invalid: true,
@@ -15756,12 +15757,14 @@ pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
             )
         };
     }
+
     table
 };
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
     #[test]
     fn check_descriptor_valid() {
         for x in OPCODES {
