@@ -333,7 +333,7 @@ jobs:
           {
             name: mac,
             target: aarch64-apple-darwin,
-            runner: macos-14, # ARM
+            runner: macos-15, # ARM
             cp_cmd: cp,
             extension: "",
           },
