@@ -9,7 +9,6 @@ use core::ops::Index;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
 pub enum RspVector {
     v0 = 0,
     v1 = 1,
@@ -48,102 +47,166 @@ pub enum RspVector {
 pub static RSP_VECTOR: [RegisterDescriptor; RspVector::COUNT] = {
     let mut table = [RegisterDescriptor::default(); _];
 
-    table[RspVector::v0 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v0", 0, "$0", true)
-    };
-    table[RspVector::v1 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v1", 1, "$1", true)
-    };
-    table[RspVector::v2 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v2", 2, "$2", true)
-    };
-    table[RspVector::v3 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v3", 3, "$3", true)
-    };
-    table[RspVector::v4 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v4", 4, "$4", true)
-    };
-    table[RspVector::v5 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v5", 5, "$5", true)
-    };
-    table[RspVector::v6 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v6", 6, "$6", true)
-    };
-    table[RspVector::v7 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v7", 7, "$7", true)
-    };
-    table[RspVector::v8 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v8", 8, "$8", true)
-    };
-    table[RspVector::v9 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v9", 9, "$9", true)
-    };
-    table[RspVector::v10 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v10", 10, "$10", true)
-    };
-    table[RspVector::v11 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v11", 11, "$11", true)
-    };
-    table[RspVector::v12 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v12", 12, "$12", true)
-    };
-    table[RspVector::v13 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v13", 13, "$13", true)
-    };
-    table[RspVector::v14 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v14", 14, "$14", true)
-    };
-    table[RspVector::v15 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v15", 15, "$15", true)
-    };
-    table[RspVector::v16 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v16", 16, "$16", true)
-    };
-    table[RspVector::v17 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v17", 17, "$17", true)
-    };
-    table[RspVector::v18 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v18", 18, "$18", true)
-    };
-    table[RspVector::v19 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v19", 19, "$19", true)
-    };
-    table[RspVector::v20 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v20", 20, "$20", true)
-    };
-    table[RspVector::v21 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v21", 21, "$21", true)
-    };
-    table[RspVector::v22 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v22", 22, "$22", true)
-    };
-    table[RspVector::v23 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v23", 23, "$23", true)
-    };
-    table[RspVector::v24 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v24", 24, "$24", true)
-    };
-    table[RspVector::v25 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v25", 25, "$25", true)
-    };
-    table[RspVector::v26 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v26", 26, "$26", true)
-    };
-    table[RspVector::v27 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v27", 27, "$27", true)
-    };
-    table[RspVector::v28 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v28", 28, "$28", true)
-    };
-    table[RspVector::v29 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v29", 29, "$29", true)
-    };
-    table[RspVector::v30 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v30", 30, "$30", true)
-    };
-    table[RspVector::v31 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$v31", 31, "$31", true)
-    };
+    {
+        table[RspVector::v0 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v0", 0, "$0", true)
+        };
+    }
+    {
+        table[RspVector::v1 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v1", 1, "$1", true)
+        };
+    }
+    {
+        table[RspVector::v2 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v2", 2, "$2", true)
+        };
+    }
+    {
+        table[RspVector::v3 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v3", 3, "$3", true)
+        };
+    }
+    {
+        table[RspVector::v4 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v4", 4, "$4", true)
+        };
+    }
+    {
+        table[RspVector::v5 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v5", 5, "$5", true)
+        };
+    }
+    {
+        table[RspVector::v6 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v6", 6, "$6", true)
+        };
+    }
+    {
+        table[RspVector::v7 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v7", 7, "$7", true)
+        };
+    }
+    {
+        table[RspVector::v8 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v8", 8, "$8", true)
+        };
+    }
+    {
+        table[RspVector::v9 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v9", 9, "$9", true)
+        };
+    }
+    {
+        table[RspVector::v10 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v10", 10, "$10", true)
+        };
+    }
+    {
+        table[RspVector::v11 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v11", 11, "$11", true)
+        };
+    }
+    {
+        table[RspVector::v12 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v12", 12, "$12", true)
+        };
+    }
+    {
+        table[RspVector::v13 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v13", 13, "$13", true)
+        };
+    }
+    {
+        table[RspVector::v14 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v14", 14, "$14", true)
+        };
+    }
+    {
+        table[RspVector::v15 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v15", 15, "$15", true)
+        };
+    }
+    {
+        table[RspVector::v16 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v16", 16, "$16", true)
+        };
+    }
+    {
+        table[RspVector::v17 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v17", 17, "$17", true)
+        };
+    }
+    {
+        table[RspVector::v18 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v18", 18, "$18", true)
+        };
+    }
+    {
+        table[RspVector::v19 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v19", 19, "$19", true)
+        };
+    }
+    {
+        table[RspVector::v20 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v20", 20, "$20", true)
+        };
+    }
+    {
+        table[RspVector::v21 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v21", 21, "$21", true)
+        };
+    }
+    {
+        table[RspVector::v22 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v22", 22, "$22", true)
+        };
+    }
+    {
+        table[RspVector::v23 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v23", 23, "$23", true)
+        };
+    }
+    {
+        table[RspVector::v24 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v24", 24, "$24", true)
+        };
+    }
+    {
+        table[RspVector::v25 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v25", 25, "$25", true)
+        };
+    }
+    {
+        table[RspVector::v26 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v26", 26, "$26", true)
+        };
+    }
+    {
+        table[RspVector::v27 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v27", 27, "$27", true)
+        };
+    }
+    {
+        table[RspVector::v28 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v28", 28, "$28", true)
+        };
+    }
+    {
+        table[RspVector::v29 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v29", 29, "$29", true)
+        };
+    }
+    {
+        table[RspVector::v30 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v30", 30, "$30", true)
+        };
+    }
+    {
+        table[RspVector::v31 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$v31", 31, "$31", true)
+        };
+    }
 
     table
 };

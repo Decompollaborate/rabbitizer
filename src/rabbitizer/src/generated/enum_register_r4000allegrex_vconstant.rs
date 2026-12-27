@@ -9,7 +9,6 @@ use core::ops::Index;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
 pub enum R4000AllegrexVConstant {
     INVALID_0 = 0,
     VFPU_HUGE = 1,
@@ -48,102 +47,166 @@ pub enum R4000AllegrexVConstant {
 pub static R4000ALLEGREX_VCONSTANT: [RegisterDescriptor; R4000AllegrexVConstant::COUNT] = {
     let mut table = [RegisterDescriptor::default(); _];
 
-    table[R4000AllegrexVConstant::INVALID_0 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("INVALID_0", 0, "$0", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_HUGE as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_HUGE", 1, "$1", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_SQRT2 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_SQRT2", 2, "$2", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_SQRT1_2 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_SQRT1_2", 3, "$3", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_2_SQRTPI as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_2_SQRTPI", 4, "$4", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_2_PI as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_2_PI", 5, "$5", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_1_PI as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_1_PI", 6, "$6", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_PI_4 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_PI_4", 7, "$7", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_PI_2 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_PI_2", 8, "$8", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_PI as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_PI", 9, "$9", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_E as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_E", 10, "$10", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_LOG2E as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_LOG2E", 11, "$11", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_LOG10E as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_LOG10E", 12, "$12", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_LN2 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_LN2", 13, "$13", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_LN10 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_LN10", 14, "$14", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_2PI as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_2PI", 15, "$15", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_PI_6 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_PI_6", 16, "$16", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_LOG10TWO as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_LOG10TWO", 17, "$17", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_LOG2TEN as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_LOG2TEN", 18, "$18", false)
-    };
-    table[R4000AllegrexVConstant::VFPU_SQRT3_2 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_SQRT3_2", 19, "$19", false)
-    };
-    table[R4000AllegrexVConstant::INVALID_20 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("INVALID_20", 20, "$20", false)
-    };
-    table[R4000AllegrexVConstant::INVALID_21 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("INVALID_21", 21, "$21", false)
-    };
-    table[R4000AllegrexVConstant::INVALID_22 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("INVALID_22", 22, "$22", false)
-    };
-    table[R4000AllegrexVConstant::INVALID_23 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("INVALID_23", 23, "$23", false)
-    };
-    table[R4000AllegrexVConstant::INVALID_24 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("INVALID_24", 24, "$24", false)
-    };
-    table[R4000AllegrexVConstant::INVALID_25 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("INVALID_25", 25, "$25", false)
-    };
-    table[R4000AllegrexVConstant::INVALID_26 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("INVALID_26", 26, "$26", false)
-    };
-    table[R4000AllegrexVConstant::INVALID_27 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("INVALID_27", 27, "$27", false)
-    };
-    table[R4000AllegrexVConstant::INVALID_28 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("INVALID_28", 28, "$28", false)
-    };
-    table[R4000AllegrexVConstant::INVALID_29 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("INVALID_29", 29, "$29", false)
-    };
-    table[R4000AllegrexVConstant::INVALID_30 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("INVALID_30", 30, "$30", false)
-    };
-    table[R4000AllegrexVConstant::INVALID_31 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("INVALID_31", 31, "$31", false)
-    };
+    {
+        table[R4000AllegrexVConstant::INVALID_0 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("INVALID_0", 0, "$0", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_HUGE as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_HUGE", 1, "$1", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_SQRT2 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_SQRT2", 2, "$2", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_SQRT1_2 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_SQRT1_2", 3, "$3", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_2_SQRTPI as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_2_SQRTPI", 4, "$4", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_2_PI as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_2_PI", 5, "$5", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_1_PI as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_1_PI", 6, "$6", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_PI_4 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_PI_4", 7, "$7", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_PI_2 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_PI_2", 8, "$8", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_PI as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_PI", 9, "$9", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_E as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_E", 10, "$10", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_LOG2E as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_LOG2E", 11, "$11", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_LOG10E as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_LOG10E", 12, "$12", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_LN2 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_LN2", 13, "$13", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_LN10 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_LN10", 14, "$14", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_2PI as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_2PI", 15, "$15", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_PI_6 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_PI_6", 16, "$16", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_LOG10TWO as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_LOG10TWO", 17, "$17", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_LOG2TEN as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_LOG2TEN", 18, "$18", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::VFPU_SQRT3_2 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_SQRT3_2", 19, "$19", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::INVALID_20 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("INVALID_20", 20, "$20", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::INVALID_21 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("INVALID_21", 21, "$21", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::INVALID_22 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("INVALID_22", 22, "$22", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::INVALID_23 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("INVALID_23", 23, "$23", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::INVALID_24 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("INVALID_24", 24, "$24", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::INVALID_25 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("INVALID_25", 25, "$25", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::INVALID_26 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("INVALID_26", 26, "$26", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::INVALID_27 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("INVALID_27", 27, "$27", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::INVALID_28 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("INVALID_28", 28, "$28", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::INVALID_29 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("INVALID_29", 29, "$29", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::INVALID_30 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("INVALID_30", 30, "$30", false)
+        };
+    }
+    {
+        table[R4000AllegrexVConstant::INVALID_31 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("INVALID_31", 31, "$31", false)
+        };
+    }
 
     table
 };

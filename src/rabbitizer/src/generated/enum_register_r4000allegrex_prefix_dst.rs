@@ -9,7 +9,6 @@ use core::ops::Index;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
 pub enum R4000AllegrexPrefixDst {
     none = 0,
     zero = 1,
@@ -24,41 +23,57 @@ pub enum R4000AllegrexPrefixDst {
 pub static R4000ALLEGREX_PREFIX_DST: [RegisterDescriptor; R4000AllegrexPrefixDst::COUNT] = {
     let mut table = [RegisterDescriptor::default(); _];
 
-    table[R4000AllegrexPrefixDst::none as usize] = RegisterDescriptor {
-        name: "",
-        name_numeric: "",
-        ..RegisterDescriptor::new("none", 0, "$0", false)
-    };
-    table[R4000AllegrexPrefixDst::zero as usize] = RegisterDescriptor {
-        name: "0",
-        name_numeric: "0",
-        ..RegisterDescriptor::new("zero", 1, "$1", false)
-    };
-    table[R4000AllegrexPrefixDst::INVALID_2 as usize] = RegisterDescriptor {
-        name_numeric: "INVALID_2",
-        ..RegisterDescriptor::new("INVALID_2", 2, "$2", false)
-    };
-    table[R4000AllegrexPrefixDst::one as usize] = RegisterDescriptor {
-        name: "1",
-        name_numeric: "1",
-        ..RegisterDescriptor::new("one", 3, "$3", false)
-    };
-    table[R4000AllegrexPrefixDst::M as usize] = RegisterDescriptor {
-        name_numeric: "M",
-        ..RegisterDescriptor::new("M", 4, "$4", false)
-    };
-    table[R4000AllegrexPrefixDst::INVALID_5 as usize] = RegisterDescriptor {
-        name_numeric: "INVALID_5",
-        ..RegisterDescriptor::new("INVALID_5", 5, "$5", false)
-    };
-    table[R4000AllegrexPrefixDst::INVALID_6 as usize] = RegisterDescriptor {
-        name_numeric: "INVALID_6",
-        ..RegisterDescriptor::new("INVALID_6", 6, "$6", false)
-    };
-    table[R4000AllegrexPrefixDst::INVALID_7 as usize] = RegisterDescriptor {
-        name_numeric: "INVALID_7",
-        ..RegisterDescriptor::new("INVALID_7", 7, "$7", false)
-    };
+    {
+        table[R4000AllegrexPrefixDst::none as usize] = RegisterDescriptor {
+            name: "",
+            name_numeric: "",
+            ..RegisterDescriptor::new("none", 0, "$0", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixDst::zero as usize] = RegisterDescriptor {
+            name: "0",
+            name_numeric: "0",
+            ..RegisterDescriptor::new("zero", 1, "$1", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixDst::INVALID_2 as usize] = RegisterDescriptor {
+            name_numeric: "INVALID_2",
+            ..RegisterDescriptor::new("INVALID_2", 2, "$2", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixDst::one as usize] = RegisterDescriptor {
+            name: "1",
+            name_numeric: "1",
+            ..RegisterDescriptor::new("one", 3, "$3", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixDst::M as usize] = RegisterDescriptor {
+            name_numeric: "M",
+            ..RegisterDescriptor::new("M", 4, "$4", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixDst::INVALID_5 as usize] = RegisterDescriptor {
+            name_numeric: "INVALID_5",
+            ..RegisterDescriptor::new("INVALID_5", 5, "$5", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixDst::INVALID_6 as usize] = RegisterDescriptor {
+            name_numeric: "INVALID_6",
+            ..RegisterDescriptor::new("INVALID_6", 6, "$6", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixDst::INVALID_7 as usize] = RegisterDescriptor {
+            name_numeric: "INVALID_7",
+            ..RegisterDescriptor::new("INVALID_7", 7, "$7", false)
+        };
+    }
 
     table
 };

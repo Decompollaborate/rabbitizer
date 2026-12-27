@@ -9,7 +9,6 @@ use core::ops::Index;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
 pub enum RspCop2 {
     r0 = 0,
     r1 = 1,
@@ -48,102 +47,166 @@ pub enum RspCop2 {
 pub static RSP_COP2: [RegisterDescriptor; RspCop2::COUNT] = {
     let mut table = [RegisterDescriptor::default(); _];
 
-    table[RspCop2::r0 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$0", 0, "$0", true)
-    };
-    table[RspCop2::r1 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$1", 1, "$1", true)
-    };
-    table[RspCop2::r2 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$2", 2, "$2", true)
-    };
-    table[RspCop2::r3 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$3", 3, "$3", true)
-    };
-    table[RspCop2::r4 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$4", 4, "$4", true)
-    };
-    table[RspCop2::r5 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$5", 5, "$5", true)
-    };
-    table[RspCop2::r6 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$6", 6, "$6", true)
-    };
-    table[RspCop2::r7 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$7", 7, "$7", true)
-    };
-    table[RspCop2::r8 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$8", 8, "$8", true)
-    };
-    table[RspCop2::r9 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$9", 9, "$9", true)
-    };
-    table[RspCop2::r10 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$10", 10, "$10", true)
-    };
-    table[RspCop2::r11 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$11", 11, "$11", true)
-    };
-    table[RspCop2::r12 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$12", 12, "$12", true)
-    };
-    table[RspCop2::r13 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$13", 13, "$13", true)
-    };
-    table[RspCop2::r14 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$14", 14, "$14", true)
-    };
-    table[RspCop2::r15 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$15", 15, "$15", true)
-    };
-    table[RspCop2::r16 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$16", 16, "$16", true)
-    };
-    table[RspCop2::r17 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$17", 17, "$17", true)
-    };
-    table[RspCop2::r18 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$18", 18, "$18", true)
-    };
-    table[RspCop2::r19 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$19", 19, "$19", true)
-    };
-    table[RspCop2::r20 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$20", 20, "$20", true)
-    };
-    table[RspCop2::r21 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$21", 21, "$21", true)
-    };
-    table[RspCop2::r22 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$22", 22, "$22", true)
-    };
-    table[RspCop2::r23 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$23", 23, "$23", true)
-    };
-    table[RspCop2::r24 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$24", 24, "$24", true)
-    };
-    table[RspCop2::r25 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$25", 25, "$25", true)
-    };
-    table[RspCop2::r26 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$26", 26, "$26", true)
-    };
-    table[RspCop2::r27 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$27", 27, "$27", true)
-    };
-    table[RspCop2::r28 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$28", 28, "$28", true)
-    };
-    table[RspCop2::r29 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$29", 29, "$29", true)
-    };
-    table[RspCop2::r30 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$30", 30, "$30", true)
-    };
-    table[RspCop2::r31 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$31", 31, "$31", true)
-    };
+    {
+        table[RspCop2::r0 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$0", 0, "$0", true)
+        };
+    }
+    {
+        table[RspCop2::r1 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$1", 1, "$1", true)
+        };
+    }
+    {
+        table[RspCop2::r2 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$2", 2, "$2", true)
+        };
+    }
+    {
+        table[RspCop2::r3 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$3", 3, "$3", true)
+        };
+    }
+    {
+        table[RspCop2::r4 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$4", 4, "$4", true)
+        };
+    }
+    {
+        table[RspCop2::r5 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$5", 5, "$5", true)
+        };
+    }
+    {
+        table[RspCop2::r6 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$6", 6, "$6", true)
+        };
+    }
+    {
+        table[RspCop2::r7 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$7", 7, "$7", true)
+        };
+    }
+    {
+        table[RspCop2::r8 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$8", 8, "$8", true)
+        };
+    }
+    {
+        table[RspCop2::r9 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$9", 9, "$9", true)
+        };
+    }
+    {
+        table[RspCop2::r10 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$10", 10, "$10", true)
+        };
+    }
+    {
+        table[RspCop2::r11 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$11", 11, "$11", true)
+        };
+    }
+    {
+        table[RspCop2::r12 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$12", 12, "$12", true)
+        };
+    }
+    {
+        table[RspCop2::r13 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$13", 13, "$13", true)
+        };
+    }
+    {
+        table[RspCop2::r14 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$14", 14, "$14", true)
+        };
+    }
+    {
+        table[RspCop2::r15 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$15", 15, "$15", true)
+        };
+    }
+    {
+        table[RspCop2::r16 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$16", 16, "$16", true)
+        };
+    }
+    {
+        table[RspCop2::r17 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$17", 17, "$17", true)
+        };
+    }
+    {
+        table[RspCop2::r18 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$18", 18, "$18", true)
+        };
+    }
+    {
+        table[RspCop2::r19 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$19", 19, "$19", true)
+        };
+    }
+    {
+        table[RspCop2::r20 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$20", 20, "$20", true)
+        };
+    }
+    {
+        table[RspCop2::r21 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$21", 21, "$21", true)
+        };
+    }
+    {
+        table[RspCop2::r22 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$22", 22, "$22", true)
+        };
+    }
+    {
+        table[RspCop2::r23 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$23", 23, "$23", true)
+        };
+    }
+    {
+        table[RspCop2::r24 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$24", 24, "$24", true)
+        };
+    }
+    {
+        table[RspCop2::r25 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$25", 25, "$25", true)
+        };
+    }
+    {
+        table[RspCop2::r26 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$26", 26, "$26", true)
+        };
+    }
+    {
+        table[RspCop2::r27 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$27", 27, "$27", true)
+        };
+    }
+    {
+        table[RspCop2::r28 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$28", 28, "$28", true)
+        };
+    }
+    {
+        table[RspCop2::r29 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$29", 29, "$29", true)
+        };
+    }
+    {
+        table[RspCop2::r30 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$30", 30, "$30", true)
+        };
+    }
+    {
+        table[RspCop2::r31 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$31", 31, "$31", true)
+        };
+    }
 
     table
 };

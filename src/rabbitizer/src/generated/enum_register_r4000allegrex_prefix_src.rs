@@ -9,7 +9,6 @@ use core::ops::Index;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
 pub enum R4000AllegrexPrefixSrc {
     x = 0,
     y = 1,
@@ -48,166 +47,230 @@ pub enum R4000AllegrexPrefixSrc {
 pub static R4000ALLEGREX_PREFIX_SRC: [RegisterDescriptor; R4000AllegrexPrefixSrc::COUNT] = {
     let mut table = [RegisterDescriptor::default(); _];
 
-    table[R4000AllegrexPrefixSrc::x as usize] = RegisterDescriptor {
-        name: "X",
-        name_numeric: "X",
-        ..RegisterDescriptor::new("x", 0, "$0", false)
-    };
-    table[R4000AllegrexPrefixSrc::y as usize] = RegisterDescriptor {
-        name: "Y",
-        name_numeric: "Y",
-        ..RegisterDescriptor::new("y", 1, "$1", false)
-    };
-    table[R4000AllegrexPrefixSrc::z as usize] = RegisterDescriptor {
-        name: "Z",
-        name_numeric: "Z",
-        ..RegisterDescriptor::new("z", 2, "$2", false)
-    };
-    table[R4000AllegrexPrefixSrc::w as usize] = RegisterDescriptor {
-        name: "W",
-        name_numeric: "W",
-        ..RegisterDescriptor::new("w", 3, "$3", false)
-    };
-    table[R4000AllegrexPrefixSrc::abs_x as usize] = RegisterDescriptor {
-        name: "|X|",
-        name_numeric: "|X|",
-        ..RegisterDescriptor::new("abs_x", 4, "$4", false)
-    };
-    table[R4000AllegrexPrefixSrc::abs_y as usize] = RegisterDescriptor {
-        name: "|Y|",
-        name_numeric: "|Y|",
-        ..RegisterDescriptor::new("abs_y", 5, "$5", false)
-    };
-    table[R4000AllegrexPrefixSrc::abs_z as usize] = RegisterDescriptor {
-        name: "|Z|",
-        name_numeric: "|Z|",
-        ..RegisterDescriptor::new("abs_z", 6, "$6", false)
-    };
-    table[R4000AllegrexPrefixSrc::abs_w as usize] = RegisterDescriptor {
-        name: "|W|",
-        name_numeric: "|W|",
-        ..RegisterDescriptor::new("abs_w", 7, "$7", false)
-    };
-    table[R4000AllegrexPrefixSrc::zero as usize] = RegisterDescriptor {
-        name: "0",
-        name_numeric: "0",
-        ..RegisterDescriptor::new("zero", 8, "$8", false)
-    };
-    table[R4000AllegrexPrefixSrc::one as usize] = RegisterDescriptor {
-        name: "1",
-        name_numeric: "1",
-        ..RegisterDescriptor::new("one", 9, "$9", false)
-    };
-    table[R4000AllegrexPrefixSrc::two as usize] = RegisterDescriptor {
-        name: "2",
-        name_numeric: "2",
-        ..RegisterDescriptor::new("two", 10, "$10", false)
-    };
-    table[R4000AllegrexPrefixSrc::one_half as usize] = RegisterDescriptor {
-        name: "1/2",
-        name_numeric: "1/2",
-        ..RegisterDescriptor::new("one_half", 11, "$11", false)
-    };
-    table[R4000AllegrexPrefixSrc::three as usize] = RegisterDescriptor {
-        name: "3",
-        name_numeric: "3",
-        ..RegisterDescriptor::new("three", 12, "$12", false)
-    };
-    table[R4000AllegrexPrefixSrc::one_third as usize] = RegisterDescriptor {
-        name: "1/3",
-        name_numeric: "1/3",
-        ..RegisterDescriptor::new("one_third", 13, "$13", false)
-    };
-    table[R4000AllegrexPrefixSrc::one_fourth as usize] = RegisterDescriptor {
-        name: "1/4",
-        name_numeric: "1/4",
-        ..RegisterDescriptor::new("one_fourth", 14, "$14", false)
-    };
-    table[R4000AllegrexPrefixSrc::one_sixth as usize] = RegisterDescriptor {
-        name: "1/6",
-        name_numeric: "1/6",
-        ..RegisterDescriptor::new("one_sixth", 15, "$15", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_x as usize] = RegisterDescriptor {
-        name: "-X",
-        name_numeric: "-X",
-        ..RegisterDescriptor::new("neg_x", 16, "$16", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_y as usize] = RegisterDescriptor {
-        name: "-Y",
-        name_numeric: "-Y",
-        ..RegisterDescriptor::new("neg_y", 17, "$17", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_z as usize] = RegisterDescriptor {
-        name: "-Z",
-        name_numeric: "-Z",
-        ..RegisterDescriptor::new("neg_z", 18, "$18", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_w as usize] = RegisterDescriptor {
-        name: "-W",
-        name_numeric: "-W",
-        ..RegisterDescriptor::new("neg_w", 19, "$19", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_abs_x as usize] = RegisterDescriptor {
-        name: "-|X|",
-        name_numeric: "-|X|",
-        ..RegisterDescriptor::new("neg_abs_x", 20, "$20", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_abs_y as usize] = RegisterDescriptor {
-        name: "-|Y|",
-        name_numeric: "-|Y|",
-        ..RegisterDescriptor::new("neg_abs_y", 21, "$21", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_abs_z as usize] = RegisterDescriptor {
-        name: "-|Z|",
-        name_numeric: "-|Z|",
-        ..RegisterDescriptor::new("neg_abs_z", 22, "$22", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_abs_w as usize] = RegisterDescriptor {
-        name: "-|W|",
-        name_numeric: "-|W|",
-        ..RegisterDescriptor::new("neg_abs_w", 23, "$23", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_zero as usize] = RegisterDescriptor {
-        name: "-0",
-        name_numeric: "-0",
-        ..RegisterDescriptor::new("neg_zero", 24, "$24", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_one as usize] = RegisterDescriptor {
-        name: "-1",
-        name_numeric: "-1",
-        ..RegisterDescriptor::new("neg_one", 25, "$25", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_two as usize] = RegisterDescriptor {
-        name: "-2",
-        name_numeric: "-2",
-        ..RegisterDescriptor::new("neg_two", 26, "$26", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_one_half as usize] = RegisterDescriptor {
-        name: "-1/2",
-        name_numeric: "-1/2",
-        ..RegisterDescriptor::new("neg_one_half", 27, "$27", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_three as usize] = RegisterDescriptor {
-        name: "-3",
-        name_numeric: "-3",
-        ..RegisterDescriptor::new("neg_three", 28, "$28", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_one_third as usize] = RegisterDescriptor {
-        name: "-1/3",
-        name_numeric: "-1/3",
-        ..RegisterDescriptor::new("neg_one_third", 29, "$29", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_one_fourth as usize] = RegisterDescriptor {
-        name: "-1/4",
-        name_numeric: "-1/4",
-        ..RegisterDescriptor::new("neg_one_fourth", 30, "$30", false)
-    };
-    table[R4000AllegrexPrefixSrc::neg_one_sixth as usize] = RegisterDescriptor {
-        name: "-1/6",
-        name_numeric: "-1/6",
-        ..RegisterDescriptor::new("neg_one_sixth", 31, "$31", false)
-    };
+    {
+        table[R4000AllegrexPrefixSrc::x as usize] = RegisterDescriptor {
+            name: "X",
+            name_numeric: "X",
+            ..RegisterDescriptor::new("x", 0, "$0", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::y as usize] = RegisterDescriptor {
+            name: "Y",
+            name_numeric: "Y",
+            ..RegisterDescriptor::new("y", 1, "$1", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::z as usize] = RegisterDescriptor {
+            name: "Z",
+            name_numeric: "Z",
+            ..RegisterDescriptor::new("z", 2, "$2", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::w as usize] = RegisterDescriptor {
+            name: "W",
+            name_numeric: "W",
+            ..RegisterDescriptor::new("w", 3, "$3", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::abs_x as usize] = RegisterDescriptor {
+            name: "|X|",
+            name_numeric: "|X|",
+            ..RegisterDescriptor::new("abs_x", 4, "$4", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::abs_y as usize] = RegisterDescriptor {
+            name: "|Y|",
+            name_numeric: "|Y|",
+            ..RegisterDescriptor::new("abs_y", 5, "$5", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::abs_z as usize] = RegisterDescriptor {
+            name: "|Z|",
+            name_numeric: "|Z|",
+            ..RegisterDescriptor::new("abs_z", 6, "$6", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::abs_w as usize] = RegisterDescriptor {
+            name: "|W|",
+            name_numeric: "|W|",
+            ..RegisterDescriptor::new("abs_w", 7, "$7", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::zero as usize] = RegisterDescriptor {
+            name: "0",
+            name_numeric: "0",
+            ..RegisterDescriptor::new("zero", 8, "$8", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::one as usize] = RegisterDescriptor {
+            name: "1",
+            name_numeric: "1",
+            ..RegisterDescriptor::new("one", 9, "$9", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::two as usize] = RegisterDescriptor {
+            name: "2",
+            name_numeric: "2",
+            ..RegisterDescriptor::new("two", 10, "$10", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::one_half as usize] = RegisterDescriptor {
+            name: "1/2",
+            name_numeric: "1/2",
+            ..RegisterDescriptor::new("one_half", 11, "$11", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::three as usize] = RegisterDescriptor {
+            name: "3",
+            name_numeric: "3",
+            ..RegisterDescriptor::new("three", 12, "$12", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::one_third as usize] = RegisterDescriptor {
+            name: "1/3",
+            name_numeric: "1/3",
+            ..RegisterDescriptor::new("one_third", 13, "$13", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::one_fourth as usize] = RegisterDescriptor {
+            name: "1/4",
+            name_numeric: "1/4",
+            ..RegisterDescriptor::new("one_fourth", 14, "$14", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::one_sixth as usize] = RegisterDescriptor {
+            name: "1/6",
+            name_numeric: "1/6",
+            ..RegisterDescriptor::new("one_sixth", 15, "$15", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_x as usize] = RegisterDescriptor {
+            name: "-X",
+            name_numeric: "-X",
+            ..RegisterDescriptor::new("neg_x", 16, "$16", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_y as usize] = RegisterDescriptor {
+            name: "-Y",
+            name_numeric: "-Y",
+            ..RegisterDescriptor::new("neg_y", 17, "$17", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_z as usize] = RegisterDescriptor {
+            name: "-Z",
+            name_numeric: "-Z",
+            ..RegisterDescriptor::new("neg_z", 18, "$18", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_w as usize] = RegisterDescriptor {
+            name: "-W",
+            name_numeric: "-W",
+            ..RegisterDescriptor::new("neg_w", 19, "$19", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_abs_x as usize] = RegisterDescriptor {
+            name: "-|X|",
+            name_numeric: "-|X|",
+            ..RegisterDescriptor::new("neg_abs_x", 20, "$20", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_abs_y as usize] = RegisterDescriptor {
+            name: "-|Y|",
+            name_numeric: "-|Y|",
+            ..RegisterDescriptor::new("neg_abs_y", 21, "$21", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_abs_z as usize] = RegisterDescriptor {
+            name: "-|Z|",
+            name_numeric: "-|Z|",
+            ..RegisterDescriptor::new("neg_abs_z", 22, "$22", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_abs_w as usize] = RegisterDescriptor {
+            name: "-|W|",
+            name_numeric: "-|W|",
+            ..RegisterDescriptor::new("neg_abs_w", 23, "$23", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_zero as usize] = RegisterDescriptor {
+            name: "-0",
+            name_numeric: "-0",
+            ..RegisterDescriptor::new("neg_zero", 24, "$24", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_one as usize] = RegisterDescriptor {
+            name: "-1",
+            name_numeric: "-1",
+            ..RegisterDescriptor::new("neg_one", 25, "$25", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_two as usize] = RegisterDescriptor {
+            name: "-2",
+            name_numeric: "-2",
+            ..RegisterDescriptor::new("neg_two", 26, "$26", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_one_half as usize] = RegisterDescriptor {
+            name: "-1/2",
+            name_numeric: "-1/2",
+            ..RegisterDescriptor::new("neg_one_half", 27, "$27", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_three as usize] = RegisterDescriptor {
+            name: "-3",
+            name_numeric: "-3",
+            ..RegisterDescriptor::new("neg_three", 28, "$28", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_one_third as usize] = RegisterDescriptor {
+            name: "-1/3",
+            name_numeric: "-1/3",
+            ..RegisterDescriptor::new("neg_one_third", 29, "$29", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_one_fourth as usize] = RegisterDescriptor {
+            name: "-1/4",
+            name_numeric: "-1/4",
+            ..RegisterDescriptor::new("neg_one_fourth", 30, "$30", false)
+        };
+    }
+    {
+        table[R4000AllegrexPrefixSrc::neg_one_sixth as usize] = RegisterDescriptor {
+            name: "-1/6",
+            name_numeric: "-1/6",
+            ..RegisterDescriptor::new("neg_one_sixth", 31, "$31", false)
+        };
+    }
 
     table
 };

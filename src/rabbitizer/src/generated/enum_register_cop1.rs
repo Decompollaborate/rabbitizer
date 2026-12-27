@@ -9,7 +9,6 @@ use core::ops::Index;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
 pub enum Cop1 {
     fv0 = 0,
     fv0f = 1,
@@ -48,262 +47,326 @@ pub enum Cop1 {
 pub static COP1: [RegisterDescriptor; Cop1::COUNT] = {
     let mut table = [RegisterDescriptor::default(); _];
 
-    table[Cop1::fv0 as usize] = RegisterDescriptor {
-        name_o64: Some("$fv0"),
-        name_n32: Some("$fv0"),
-        name_n64: Some("$fv0"),
-        name_eabi32: Some("$fv0"),
-        name_eabi64: Some("$fv0"),
-        ..RegisterDescriptor::new("$fv0", 0, "$f0", true)
-    };
-    table[Cop1::fv0f as usize] = RegisterDescriptor {
-        name_o64: Some("$fv1"),
-        name_n32: Some("$ft14"),
-        name_n64: Some("$ft12"),
-        name_eabi32: Some("$fv0f"),
-        name_eabi64: Some("$fv1"),
-        ..RegisterDescriptor::new("$fv0f", 1, "$f1", true)
-    };
-    table[Cop1::fv1 as usize] = RegisterDescriptor {
-        name_o64: Some("$ft0"),
-        name_n32: Some("$fv1"),
-        name_n64: Some("$fv1"),
-        name_eabi32: Some("$fv1"),
-        name_eabi64: Some("$ft0"),
-        ..RegisterDescriptor::new("$fv1", 2, "$f2", true)
-    };
-    table[Cop1::fv1f as usize] = RegisterDescriptor {
-        name_o64: Some("$ft1"),
-        name_n32: Some("$ft15"),
-        name_n64: Some("$ft13"),
-        name_eabi32: Some("$fv1f"),
-        name_eabi64: Some("$ft1"),
-        ..RegisterDescriptor::new("$fv1f", 3, "$f3", true)
-    };
-    table[Cop1::ft0 as usize] = RegisterDescriptor {
-        name_o64: Some("$ft2"),
-        name_n32: Some("$ft0"),
-        name_n64: Some("$ft0"),
-        name_eabi32: Some("$ft0"),
-        name_eabi64: Some("$ft2"),
-        ..RegisterDescriptor::new("$ft0", 4, "$f4", true)
-    };
-    table[Cop1::ft0f as usize] = RegisterDescriptor {
-        name_o64: Some("$ft3"),
-        name_n32: Some("$ft1"),
-        name_n64: Some("$ft1"),
-        name_eabi32: Some("$ft0f"),
-        name_eabi64: Some("$ft3"),
-        ..RegisterDescriptor::new("$ft0f", 5, "$f5", true)
-    };
-    table[Cop1::ft1 as usize] = RegisterDescriptor {
-        name_o64: Some("$ft4"),
-        name_n32: Some("$ft2"),
-        name_n64: Some("$ft2"),
-        name_eabi32: Some("$ft1"),
-        name_eabi64: Some("$ft4"),
-        ..RegisterDescriptor::new("$ft1", 6, "$f6", true)
-    };
-    table[Cop1::ft1f as usize] = RegisterDescriptor {
-        name_o64: Some("$ft5"),
-        name_n32: Some("$ft3"),
-        name_n64: Some("$ft3"),
-        name_eabi32: Some("$ft1f"),
-        name_eabi64: Some("$ft5"),
-        ..RegisterDescriptor::new("$ft1f", 7, "$f7", true)
-    };
-    table[Cop1::ft2 as usize] = RegisterDescriptor {
-        name_o64: Some("$ft6"),
-        name_n32: Some("$ft4"),
-        name_n64: Some("$ft4"),
-        name_eabi32: Some("$ft2"),
-        name_eabi64: Some("$ft6"),
-        ..RegisterDescriptor::new("$ft2", 8, "$f8", true)
-    };
-    table[Cop1::ft2f as usize] = RegisterDescriptor {
-        name_o64: Some("$ft7"),
-        name_n32: Some("$ft5"),
-        name_n64: Some("$ft5"),
-        name_eabi32: Some("$ft2f"),
-        name_eabi64: Some("$ft7"),
-        ..RegisterDescriptor::new("$ft2f", 9, "$f9", true)
-    };
-    table[Cop1::ft3 as usize] = RegisterDescriptor {
-        name_o64: Some("$ft8"),
-        name_n32: Some("$ft6"),
-        name_n64: Some("$ft6"),
-        name_eabi32: Some("$ft3"),
-        name_eabi64: Some("$ft8"),
-        ..RegisterDescriptor::new("$ft3", 10, "$f10", true)
-    };
-    table[Cop1::ft3f as usize] = RegisterDescriptor {
-        name_o64: Some("$ft9"),
-        name_n32: Some("$ft7"),
-        name_n64: Some("$ft7"),
-        name_eabi32: Some("$ft3f"),
-        name_eabi64: Some("$ft9"),
-        ..RegisterDescriptor::new("$ft3f", 11, "$f11", true)
-    };
-    table[Cop1::fa0 as usize] = RegisterDescriptor {
-        name_o64: Some("$fa0"),
-        name_n32: Some("$fa0"),
-        name_n64: Some("$fa0"),
-        name_eabi32: Some("$fa0"),
-        name_eabi64: Some("$fa0"),
-        ..RegisterDescriptor::new("$fa0", 12, "$f12", true)
-    };
-    table[Cop1::fa0f as usize] = RegisterDescriptor {
-        name_o64: Some("$fa1"),
-        name_n32: Some("$fa1"),
-        name_n64: Some("$fa1"),
-        name_eabi32: Some("$fa0f"),
-        name_eabi64: Some("$fa1"),
-        ..RegisterDescriptor::new("$fa0f", 13, "$f13", true)
-    };
-    table[Cop1::fa1 as usize] = RegisterDescriptor {
-        name_o64: Some("$ft10"),
-        name_n32: Some("$fa2"),
-        name_n64: Some("$fa2"),
-        name_eabi32: Some("$fa1"),
-        name_eabi64: Some("$fa2"),
-        ..RegisterDescriptor::new("$fa1", 14, "$f14", true)
-    };
-    table[Cop1::fa1f as usize] = RegisterDescriptor {
-        name_o64: Some("$ft11"),
-        name_n32: Some("$fa3"),
-        name_n64: Some("$fa3"),
-        name_eabi32: Some("$fa1f"),
-        name_eabi64: Some("$fa3"),
-        ..RegisterDescriptor::new("$fa1f", 15, "$f15", true)
-    };
-    table[Cop1::ft4 as usize] = RegisterDescriptor {
-        name_o64: Some("$ft12"),
-        name_n32: Some("$fa4"),
-        name_n64: Some("$fa4"),
-        name_eabi32: Some("$fa2"),
-        name_eabi64: Some("$fa4"),
-        ..RegisterDescriptor::new("$ft4", 16, "$f16", true)
-    };
-    table[Cop1::ft4f as usize] = RegisterDescriptor {
-        name_o64: Some("$ft13"),
-        name_n32: Some("$fa5"),
-        name_n64: Some("$fa5"),
-        name_eabi32: Some("$fa2f"),
-        name_eabi64: Some("$fa5"),
-        ..RegisterDescriptor::new("$ft4f", 17, "$f17", true)
-    };
-    table[Cop1::ft5 as usize] = RegisterDescriptor {
-        name_o64: Some("$ft14"),
-        name_n32: Some("$fa6"),
-        name_n64: Some("$fa6"),
-        name_eabi32: Some("$fa3"),
-        name_eabi64: Some("$fa6"),
-        ..RegisterDescriptor::new("$ft5", 18, "$f18", true)
-    };
-    table[Cop1::ft5f as usize] = RegisterDescriptor {
-        name_o64: Some("$ft15"),
-        name_n32: Some("$fa7"),
-        name_n64: Some("$fa7"),
-        name_eabi32: Some("$fa3f"),
-        name_eabi64: Some("$fa7"),
-        ..RegisterDescriptor::new("$ft5f", 19, "$f19", true)
-    };
-    table[Cop1::fs0 as usize] = RegisterDescriptor {
-        name_o64: Some("$fs0"),
-        name_n32: Some("$fs0"),
-        name_n64: Some("$ft8"),
-        name_eabi32: Some("$fs0"),
-        name_eabi64: Some("$fs0"),
-        ..RegisterDescriptor::new("$fs0", 20, "$f20", true)
-    };
-    table[Cop1::fs0f as usize] = RegisterDescriptor {
-        name_o64: Some("$fs1"),
-        name_n32: Some("$ft8"),
-        name_n64: Some("$ft9"),
-        name_eabi32: Some("$fs0f"),
-        name_eabi64: Some("$fs1"),
-        ..RegisterDescriptor::new("$fs0f", 21, "$f21", true)
-    };
-    table[Cop1::fs1 as usize] = RegisterDescriptor {
-        name_o64: Some("$fs2"),
-        name_n32: Some("$fs1"),
-        name_n64: Some("$ft10"),
-        name_eabi32: Some("$fs1"),
-        name_eabi64: Some("$fs2"),
-        ..RegisterDescriptor::new("$fs1", 22, "$f22", true)
-    };
-    table[Cop1::fs1f as usize] = RegisterDescriptor {
-        name_o64: Some("$fs3"),
-        name_n32: Some("$ft9"),
-        name_n64: Some("$ft11"),
-        name_eabi32: Some("$fs1f"),
-        name_eabi64: Some("$fs3"),
-        ..RegisterDescriptor::new("$fs1f", 23, "$f23", true)
-    };
-    table[Cop1::fs2 as usize] = RegisterDescriptor {
-        name_o64: Some("$fs4"),
-        name_n32: Some("$fs2"),
-        name_n64: Some("$fs0"),
-        name_eabi32: Some("$fs2"),
-        name_eabi64: Some("$fs4"),
-        ..RegisterDescriptor::new("$fs2", 24, "$f24", true)
-    };
-    table[Cop1::fs2f as usize] = RegisterDescriptor {
-        name_o64: Some("$fs5"),
-        name_n32: Some("$ft10"),
-        name_n64: Some("$fs1"),
-        name_eabi32: Some("$fs2f"),
-        name_eabi64: Some("$fs5"),
-        ..RegisterDescriptor::new("$fs2f", 25, "$f25", true)
-    };
-    table[Cop1::fs3 as usize] = RegisterDescriptor {
-        name_o64: Some("$fs6"),
-        name_n32: Some("$fs3"),
-        name_n64: Some("$fs2"),
-        name_eabi32: Some("$fs3"),
-        name_eabi64: Some("$fs6"),
-        ..RegisterDescriptor::new("$fs3", 26, "$f26", true)
-    };
-    table[Cop1::fs3f as usize] = RegisterDescriptor {
-        name_o64: Some("$fs7"),
-        name_n32: Some("$ft11"),
-        name_n64: Some("$fs3"),
-        name_eabi32: Some("$fs3f"),
-        name_eabi64: Some("$fs7"),
-        ..RegisterDescriptor::new("$fs3f", 27, "$f27", true)
-    };
-    table[Cop1::fs4 as usize] = RegisterDescriptor {
-        name_o64: Some("$fs8"),
-        name_n32: Some("$fs4"),
-        name_n64: Some("$fs4"),
-        name_eabi32: Some("$fs4"),
-        name_eabi64: Some("$fs8"),
-        ..RegisterDescriptor::new("$fs4", 28, "$f28", true)
-    };
-    table[Cop1::fs4f as usize] = RegisterDescriptor {
-        name_o64: Some("$fs9"),
-        name_n32: Some("$ft12"),
-        name_n64: Some("$fs5"),
-        name_eabi32: Some("$fs4f"),
-        name_eabi64: Some("$fs9"),
-        ..RegisterDescriptor::new("$fs4f", 29, "$f29", true)
-    };
-    table[Cop1::fs5 as usize] = RegisterDescriptor {
-        name_o64: Some("$fs10"),
-        name_n32: Some("$fs5"),
-        name_n64: Some("$fs6"),
-        name_eabi32: Some("$fs5"),
-        name_eabi64: Some("$fs10"),
-        ..RegisterDescriptor::new("$fs5", 30, "$f30", true)
-    };
-    table[Cop1::fs5f as usize] = RegisterDescriptor {
-        name_o64: Some("$fs11"),
-        name_n32: Some("$ft13"),
-        name_n64: Some("$fs7"),
-        name_eabi32: Some("$fs5f"),
-        name_eabi64: Some("$fs11"),
-        ..RegisterDescriptor::new("$fs5f", 31, "$f31", true)
-    };
+    {
+        table[Cop1::fv0 as usize] = RegisterDescriptor {
+            name_o64: Some("$fv0"),
+            name_n32: Some("$fv0"),
+            name_n64: Some("$fv0"),
+            name_eabi32: Some("$fv0"),
+            name_eabi64: Some("$fv0"),
+            ..RegisterDescriptor::new("$fv0", 0, "$f0", true)
+        };
+    }
+    {
+        table[Cop1::fv0f as usize] = RegisterDescriptor {
+            name_o64: Some("$fv1"),
+            name_n32: Some("$ft14"),
+            name_n64: Some("$ft12"),
+            name_eabi32: Some("$fv0f"),
+            name_eabi64: Some("$fv1"),
+            ..RegisterDescriptor::new("$fv0f", 1, "$f1", true)
+        };
+    }
+    {
+        table[Cop1::fv1 as usize] = RegisterDescriptor {
+            name_o64: Some("$ft0"),
+            name_n32: Some("$fv1"),
+            name_n64: Some("$fv1"),
+            name_eabi32: Some("$fv1"),
+            name_eabi64: Some("$ft0"),
+            ..RegisterDescriptor::new("$fv1", 2, "$f2", true)
+        };
+    }
+    {
+        table[Cop1::fv1f as usize] = RegisterDescriptor {
+            name_o64: Some("$ft1"),
+            name_n32: Some("$ft15"),
+            name_n64: Some("$ft13"),
+            name_eabi32: Some("$fv1f"),
+            name_eabi64: Some("$ft1"),
+            ..RegisterDescriptor::new("$fv1f", 3, "$f3", true)
+        };
+    }
+    {
+        table[Cop1::ft0 as usize] = RegisterDescriptor {
+            name_o64: Some("$ft2"),
+            name_n32: Some("$ft0"),
+            name_n64: Some("$ft0"),
+            name_eabi32: Some("$ft0"),
+            name_eabi64: Some("$ft2"),
+            ..RegisterDescriptor::new("$ft0", 4, "$f4", true)
+        };
+    }
+    {
+        table[Cop1::ft0f as usize] = RegisterDescriptor {
+            name_o64: Some("$ft3"),
+            name_n32: Some("$ft1"),
+            name_n64: Some("$ft1"),
+            name_eabi32: Some("$ft0f"),
+            name_eabi64: Some("$ft3"),
+            ..RegisterDescriptor::new("$ft0f", 5, "$f5", true)
+        };
+    }
+    {
+        table[Cop1::ft1 as usize] = RegisterDescriptor {
+            name_o64: Some("$ft4"),
+            name_n32: Some("$ft2"),
+            name_n64: Some("$ft2"),
+            name_eabi32: Some("$ft1"),
+            name_eabi64: Some("$ft4"),
+            ..RegisterDescriptor::new("$ft1", 6, "$f6", true)
+        };
+    }
+    {
+        table[Cop1::ft1f as usize] = RegisterDescriptor {
+            name_o64: Some("$ft5"),
+            name_n32: Some("$ft3"),
+            name_n64: Some("$ft3"),
+            name_eabi32: Some("$ft1f"),
+            name_eabi64: Some("$ft5"),
+            ..RegisterDescriptor::new("$ft1f", 7, "$f7", true)
+        };
+    }
+    {
+        table[Cop1::ft2 as usize] = RegisterDescriptor {
+            name_o64: Some("$ft6"),
+            name_n32: Some("$ft4"),
+            name_n64: Some("$ft4"),
+            name_eabi32: Some("$ft2"),
+            name_eabi64: Some("$ft6"),
+            ..RegisterDescriptor::new("$ft2", 8, "$f8", true)
+        };
+    }
+    {
+        table[Cop1::ft2f as usize] = RegisterDescriptor {
+            name_o64: Some("$ft7"),
+            name_n32: Some("$ft5"),
+            name_n64: Some("$ft5"),
+            name_eabi32: Some("$ft2f"),
+            name_eabi64: Some("$ft7"),
+            ..RegisterDescriptor::new("$ft2f", 9, "$f9", true)
+        };
+    }
+    {
+        table[Cop1::ft3 as usize] = RegisterDescriptor {
+            name_o64: Some("$ft8"),
+            name_n32: Some("$ft6"),
+            name_n64: Some("$ft6"),
+            name_eabi32: Some("$ft3"),
+            name_eabi64: Some("$ft8"),
+            ..RegisterDescriptor::new("$ft3", 10, "$f10", true)
+        };
+    }
+    {
+        table[Cop1::ft3f as usize] = RegisterDescriptor {
+            name_o64: Some("$ft9"),
+            name_n32: Some("$ft7"),
+            name_n64: Some("$ft7"),
+            name_eabi32: Some("$ft3f"),
+            name_eabi64: Some("$ft9"),
+            ..RegisterDescriptor::new("$ft3f", 11, "$f11", true)
+        };
+    }
+    {
+        table[Cop1::fa0 as usize] = RegisterDescriptor {
+            name_o64: Some("$fa0"),
+            name_n32: Some("$fa0"),
+            name_n64: Some("$fa0"),
+            name_eabi32: Some("$fa0"),
+            name_eabi64: Some("$fa0"),
+            ..RegisterDescriptor::new("$fa0", 12, "$f12", true)
+        };
+    }
+    {
+        table[Cop1::fa0f as usize] = RegisterDescriptor {
+            name_o64: Some("$fa1"),
+            name_n32: Some("$fa1"),
+            name_n64: Some("$fa1"),
+            name_eabi32: Some("$fa0f"),
+            name_eabi64: Some("$fa1"),
+            ..RegisterDescriptor::new("$fa0f", 13, "$f13", true)
+        };
+    }
+    {
+        table[Cop1::fa1 as usize] = RegisterDescriptor {
+            name_o64: Some("$ft10"),
+            name_n32: Some("$fa2"),
+            name_n64: Some("$fa2"),
+            name_eabi32: Some("$fa1"),
+            name_eabi64: Some("$fa2"),
+            ..RegisterDescriptor::new("$fa1", 14, "$f14", true)
+        };
+    }
+    {
+        table[Cop1::fa1f as usize] = RegisterDescriptor {
+            name_o64: Some("$ft11"),
+            name_n32: Some("$fa3"),
+            name_n64: Some("$fa3"),
+            name_eabi32: Some("$fa1f"),
+            name_eabi64: Some("$fa3"),
+            ..RegisterDescriptor::new("$fa1f", 15, "$f15", true)
+        };
+    }
+    {
+        table[Cop1::ft4 as usize] = RegisterDescriptor {
+            name_o64: Some("$ft12"),
+            name_n32: Some("$fa4"),
+            name_n64: Some("$fa4"),
+            name_eabi32: Some("$fa2"),
+            name_eabi64: Some("$fa4"),
+            ..RegisterDescriptor::new("$ft4", 16, "$f16", true)
+        };
+    }
+    {
+        table[Cop1::ft4f as usize] = RegisterDescriptor {
+            name_o64: Some("$ft13"),
+            name_n32: Some("$fa5"),
+            name_n64: Some("$fa5"),
+            name_eabi32: Some("$fa2f"),
+            name_eabi64: Some("$fa5"),
+            ..RegisterDescriptor::new("$ft4f", 17, "$f17", true)
+        };
+    }
+    {
+        table[Cop1::ft5 as usize] = RegisterDescriptor {
+            name_o64: Some("$ft14"),
+            name_n32: Some("$fa6"),
+            name_n64: Some("$fa6"),
+            name_eabi32: Some("$fa3"),
+            name_eabi64: Some("$fa6"),
+            ..RegisterDescriptor::new("$ft5", 18, "$f18", true)
+        };
+    }
+    {
+        table[Cop1::ft5f as usize] = RegisterDescriptor {
+            name_o64: Some("$ft15"),
+            name_n32: Some("$fa7"),
+            name_n64: Some("$fa7"),
+            name_eabi32: Some("$fa3f"),
+            name_eabi64: Some("$fa7"),
+            ..RegisterDescriptor::new("$ft5f", 19, "$f19", true)
+        };
+    }
+    {
+        table[Cop1::fs0 as usize] = RegisterDescriptor {
+            name_o64: Some("$fs0"),
+            name_n32: Some("$fs0"),
+            name_n64: Some("$ft8"),
+            name_eabi32: Some("$fs0"),
+            name_eabi64: Some("$fs0"),
+            ..RegisterDescriptor::new("$fs0", 20, "$f20", true)
+        };
+    }
+    {
+        table[Cop1::fs0f as usize] = RegisterDescriptor {
+            name_o64: Some("$fs1"),
+            name_n32: Some("$ft8"),
+            name_n64: Some("$ft9"),
+            name_eabi32: Some("$fs0f"),
+            name_eabi64: Some("$fs1"),
+            ..RegisterDescriptor::new("$fs0f", 21, "$f21", true)
+        };
+    }
+    {
+        table[Cop1::fs1 as usize] = RegisterDescriptor {
+            name_o64: Some("$fs2"),
+            name_n32: Some("$fs1"),
+            name_n64: Some("$ft10"),
+            name_eabi32: Some("$fs1"),
+            name_eabi64: Some("$fs2"),
+            ..RegisterDescriptor::new("$fs1", 22, "$f22", true)
+        };
+    }
+    {
+        table[Cop1::fs1f as usize] = RegisterDescriptor {
+            name_o64: Some("$fs3"),
+            name_n32: Some("$ft9"),
+            name_n64: Some("$ft11"),
+            name_eabi32: Some("$fs1f"),
+            name_eabi64: Some("$fs3"),
+            ..RegisterDescriptor::new("$fs1f", 23, "$f23", true)
+        };
+    }
+    {
+        table[Cop1::fs2 as usize] = RegisterDescriptor {
+            name_o64: Some("$fs4"),
+            name_n32: Some("$fs2"),
+            name_n64: Some("$fs0"),
+            name_eabi32: Some("$fs2"),
+            name_eabi64: Some("$fs4"),
+            ..RegisterDescriptor::new("$fs2", 24, "$f24", true)
+        };
+    }
+    {
+        table[Cop1::fs2f as usize] = RegisterDescriptor {
+            name_o64: Some("$fs5"),
+            name_n32: Some("$ft10"),
+            name_n64: Some("$fs1"),
+            name_eabi32: Some("$fs2f"),
+            name_eabi64: Some("$fs5"),
+            ..RegisterDescriptor::new("$fs2f", 25, "$f25", true)
+        };
+    }
+    {
+        table[Cop1::fs3 as usize] = RegisterDescriptor {
+            name_o64: Some("$fs6"),
+            name_n32: Some("$fs3"),
+            name_n64: Some("$fs2"),
+            name_eabi32: Some("$fs3"),
+            name_eabi64: Some("$fs6"),
+            ..RegisterDescriptor::new("$fs3", 26, "$f26", true)
+        };
+    }
+    {
+        table[Cop1::fs3f as usize] = RegisterDescriptor {
+            name_o64: Some("$fs7"),
+            name_n32: Some("$ft11"),
+            name_n64: Some("$fs3"),
+            name_eabi32: Some("$fs3f"),
+            name_eabi64: Some("$fs7"),
+            ..RegisterDescriptor::new("$fs3f", 27, "$f27", true)
+        };
+    }
+    {
+        table[Cop1::fs4 as usize] = RegisterDescriptor {
+            name_o64: Some("$fs8"),
+            name_n32: Some("$fs4"),
+            name_n64: Some("$fs4"),
+            name_eabi32: Some("$fs4"),
+            name_eabi64: Some("$fs8"),
+            ..RegisterDescriptor::new("$fs4", 28, "$f28", true)
+        };
+    }
+    {
+        table[Cop1::fs4f as usize] = RegisterDescriptor {
+            name_o64: Some("$fs9"),
+            name_n32: Some("$ft12"),
+            name_n64: Some("$fs5"),
+            name_eabi32: Some("$fs4f"),
+            name_eabi64: Some("$fs9"),
+            ..RegisterDescriptor::new("$fs4f", 29, "$f29", true)
+        };
+    }
+    {
+        table[Cop1::fs5 as usize] = RegisterDescriptor {
+            name_o64: Some("$fs10"),
+            name_n32: Some("$fs5"),
+            name_n64: Some("$fs6"),
+            name_eabi32: Some("$fs5"),
+            name_eabi64: Some("$fs10"),
+            ..RegisterDescriptor::new("$fs5", 30, "$f30", true)
+        };
+    }
+    {
+        table[Cop1::fs5f as usize] = RegisterDescriptor {
+            name_o64: Some("$fs11"),
+            name_n32: Some("$ft13"),
+            name_n64: Some("$fs7"),
+            name_eabi32: Some("$fs5f"),
+            name_eabi64: Some("$fs11"),
+            ..RegisterDescriptor::new("$fs5f", 31, "$f31", true)
+        };
+    }
 
     table
 };

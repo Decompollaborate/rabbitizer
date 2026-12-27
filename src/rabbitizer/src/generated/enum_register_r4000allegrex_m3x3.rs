@@ -9,7 +9,6 @@ use core::ops::Index;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
 pub enum R4000AllegrexM3x3 {
     M000 = 0,
     M010 = 1,
@@ -144,390 +143,646 @@ pub enum R4000AllegrexM3x3 {
 pub static R4000ALLEGREX_M3X3: [RegisterDescriptor; R4000AllegrexM3x3::COUNT] = {
     let mut table = [RegisterDescriptor::default(); _];
 
-    table[R4000AllegrexM3x3::M000 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M000", 0, "$0", false)
-    };
-    table[R4000AllegrexM3x3::M010 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M010", 1, "$1", false)
-    };
-    table[R4000AllegrexM3x3::M020 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M020", 2, "$2", false)
-    };
-    table[R4000AllegrexM3x3::M030 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M030", 3, "$3", false)
-    };
-    table[R4000AllegrexM3x3::M100 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M100", 4, "$4", false)
-    };
-    table[R4000AllegrexM3x3::M110 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M110", 5, "$5", false)
-    };
-    table[R4000AllegrexM3x3::M120 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M120", 6, "$6", false)
-    };
-    table[R4000AllegrexM3x3::M130 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M130", 7, "$7", false)
-    };
-    table[R4000AllegrexM3x3::M200 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M200", 8, "$8", false)
-    };
-    table[R4000AllegrexM3x3::M210 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M210", 9, "$9", false)
-    };
-    table[R4000AllegrexM3x3::M220 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M220", 10, "$10", false)
-    };
-    table[R4000AllegrexM3x3::M230 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M230", 11, "$11", false)
-    };
-    table[R4000AllegrexM3x3::M300 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M300", 12, "$12", false)
-    };
-    table[R4000AllegrexM3x3::M310 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M310", 13, "$13", false)
-    };
-    table[R4000AllegrexM3x3::M320 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M320", 14, "$14", false)
-    };
-    table[R4000AllegrexM3x3::M330 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M330", 15, "$15", false)
-    };
-    table[R4000AllegrexM3x3::M400 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M400", 16, "$16", false)
-    };
-    table[R4000AllegrexM3x3::M410 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M410", 17, "$17", false)
-    };
-    table[R4000AllegrexM3x3::M420 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M420", 18, "$18", false)
-    };
-    table[R4000AllegrexM3x3::M430 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M430", 19, "$19", false)
-    };
-    table[R4000AllegrexM3x3::M500 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M500", 20, "$20", false)
-    };
-    table[R4000AllegrexM3x3::M510 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M510", 21, "$21", false)
-    };
-    table[R4000AllegrexM3x3::M520 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M520", 22, "$22", false)
-    };
-    table[R4000AllegrexM3x3::M530 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M530", 23, "$23", false)
-    };
-    table[R4000AllegrexM3x3::M600 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M600", 24, "$24", false)
-    };
-    table[R4000AllegrexM3x3::M610 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M610", 25, "$25", false)
-    };
-    table[R4000AllegrexM3x3::M620 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M620", 26, "$26", false)
-    };
-    table[R4000AllegrexM3x3::M630 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M630", 27, "$27", false)
-    };
-    table[R4000AllegrexM3x3::M700 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M700", 28, "$28", false)
-    };
-    table[R4000AllegrexM3x3::M710 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M710", 29, "$29", false)
-    };
-    table[R4000AllegrexM3x3::M720 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M720", 30, "$30", false)
-    };
-    table[R4000AllegrexM3x3::M730 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M730", 31, "$31", false)
-    };
-    table[R4000AllegrexM3x3::E000 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E000", 32, "$32", false)
-    };
-    table[R4000AllegrexM3x3::E001 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E001", 33, "$33", false)
-    };
-    table[R4000AllegrexM3x3::E002 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E002", 34, "$34", false)
-    };
-    table[R4000AllegrexM3x3::E003 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E003", 35, "$35", false)
-    };
-    table[R4000AllegrexM3x3::E100 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E100", 36, "$36", false)
-    };
-    table[R4000AllegrexM3x3::E101 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E101", 37, "$37", false)
-    };
-    table[R4000AllegrexM3x3::E102 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E102", 38, "$38", false)
-    };
-    table[R4000AllegrexM3x3::E103 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E103", 39, "$39", false)
-    };
-    table[R4000AllegrexM3x3::E200 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E200", 40, "$40", false)
-    };
-    table[R4000AllegrexM3x3::E201 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E201", 41, "$41", false)
-    };
-    table[R4000AllegrexM3x3::E202 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E202", 42, "$42", false)
-    };
-    table[R4000AllegrexM3x3::E203 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E203", 43, "$43", false)
-    };
-    table[R4000AllegrexM3x3::E300 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E300", 44, "$44", false)
-    };
-    table[R4000AllegrexM3x3::E301 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E301", 45, "$45", false)
-    };
-    table[R4000AllegrexM3x3::E302 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E302", 46, "$46", false)
-    };
-    table[R4000AllegrexM3x3::E303 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E303", 47, "$47", false)
-    };
-    table[R4000AllegrexM3x3::E400 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E400", 48, "$48", false)
-    };
-    table[R4000AllegrexM3x3::E401 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E401", 49, "$49", false)
-    };
-    table[R4000AllegrexM3x3::E402 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E402", 50, "$50", false)
-    };
-    table[R4000AllegrexM3x3::E403 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E403", 51, "$51", false)
-    };
-    table[R4000AllegrexM3x3::E500 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E500", 52, "$52", false)
-    };
-    table[R4000AllegrexM3x3::E501 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E501", 53, "$53", false)
-    };
-    table[R4000AllegrexM3x3::E502 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E502", 54, "$54", false)
-    };
-    table[R4000AllegrexM3x3::E503 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E503", 55, "$55", false)
-    };
-    table[R4000AllegrexM3x3::E600 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E600", 56, "$56", false)
-    };
-    table[R4000AllegrexM3x3::E601 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E601", 57, "$57", false)
-    };
-    table[R4000AllegrexM3x3::E602 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E602", 58, "$58", false)
-    };
-    table[R4000AllegrexM3x3::E603 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E603", 59, "$59", false)
-    };
-    table[R4000AllegrexM3x3::E700 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E700", 60, "$60", false)
-    };
-    table[R4000AllegrexM3x3::E701 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E701", 61, "$61", false)
-    };
-    table[R4000AllegrexM3x3::E702 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E702", 62, "$62", false)
-    };
-    table[R4000AllegrexM3x3::E703 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E703", 63, "$63", false)
-    };
-    table[R4000AllegrexM3x3::M001 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M001", 64, "$64", false)
-    };
-    table[R4000AllegrexM3x3::M011 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M011", 65, "$65", false)
-    };
-    table[R4000AllegrexM3x3::M021 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M021", 66, "$66", false)
-    };
-    table[R4000AllegrexM3x3::M031 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M031", 67, "$67", false)
-    };
-    table[R4000AllegrexM3x3::M101 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M101", 68, "$68", false)
-    };
-    table[R4000AllegrexM3x3::M111 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M111", 69, "$69", false)
-    };
-    table[R4000AllegrexM3x3::M121 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M121", 70, "$70", false)
-    };
-    table[R4000AllegrexM3x3::M131 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M131", 71, "$71", false)
-    };
-    table[R4000AllegrexM3x3::M201 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M201", 72, "$72", false)
-    };
-    table[R4000AllegrexM3x3::M211 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M211", 73, "$73", false)
-    };
-    table[R4000AllegrexM3x3::M221 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M221", 74, "$74", false)
-    };
-    table[R4000AllegrexM3x3::M231 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M231", 75, "$75", false)
-    };
-    table[R4000AllegrexM3x3::M301 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M301", 76, "$76", false)
-    };
-    table[R4000AllegrexM3x3::M311 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M311", 77, "$77", false)
-    };
-    table[R4000AllegrexM3x3::M321 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M321", 78, "$78", false)
-    };
-    table[R4000AllegrexM3x3::M331 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M331", 79, "$79", false)
-    };
-    table[R4000AllegrexM3x3::M401 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M401", 80, "$80", false)
-    };
-    table[R4000AllegrexM3x3::M411 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M411", 81, "$81", false)
-    };
-    table[R4000AllegrexM3x3::M421 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M421", 82, "$82", false)
-    };
-    table[R4000AllegrexM3x3::M431 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M431", 83, "$83", false)
-    };
-    table[R4000AllegrexM3x3::M501 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M501", 84, "$84", false)
-    };
-    table[R4000AllegrexM3x3::M511 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M511", 85, "$85", false)
-    };
-    table[R4000AllegrexM3x3::M521 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M521", 86, "$86", false)
-    };
-    table[R4000AllegrexM3x3::M531 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M531", 87, "$87", false)
-    };
-    table[R4000AllegrexM3x3::M601 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M601", 88, "$88", false)
-    };
-    table[R4000AllegrexM3x3::M611 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M611", 89, "$89", false)
-    };
-    table[R4000AllegrexM3x3::M621 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M621", 90, "$90", false)
-    };
-    table[R4000AllegrexM3x3::M631 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M631", 91, "$91", false)
-    };
-    table[R4000AllegrexM3x3::M701 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M701", 92, "$92", false)
-    };
-    table[R4000AllegrexM3x3::M711 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M711", 93, "$93", false)
-    };
-    table[R4000AllegrexM3x3::M721 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M721", 94, "$94", false)
-    };
-    table[R4000AllegrexM3x3::M731 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("M731", 95, "$95", false)
-    };
-    table[R4000AllegrexM3x3::E010 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E010", 96, "$96", false)
-    };
-    table[R4000AllegrexM3x3::E011 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E011", 97, "$97", false)
-    };
-    table[R4000AllegrexM3x3::E012 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E012", 98, "$98", false)
-    };
-    table[R4000AllegrexM3x3::E013 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E013", 99, "$99", false)
-    };
-    table[R4000AllegrexM3x3::E110 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E110", 100, "$100", false)
-    };
-    table[R4000AllegrexM3x3::E111 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E111", 101, "$101", false)
-    };
-    table[R4000AllegrexM3x3::E112 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E112", 102, "$102", false)
-    };
-    table[R4000AllegrexM3x3::E113 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E113", 103, "$103", false)
-    };
-    table[R4000AllegrexM3x3::E210 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E210", 104, "$104", false)
-    };
-    table[R4000AllegrexM3x3::E211 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E211", 105, "$105", false)
-    };
-    table[R4000AllegrexM3x3::E212 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E212", 106, "$106", false)
-    };
-    table[R4000AllegrexM3x3::E213 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E213", 107, "$107", false)
-    };
-    table[R4000AllegrexM3x3::E310 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E310", 108, "$108", false)
-    };
-    table[R4000AllegrexM3x3::E311 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E311", 109, "$109", false)
-    };
-    table[R4000AllegrexM3x3::E312 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E312", 110, "$110", false)
-    };
-    table[R4000AllegrexM3x3::E313 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E313", 111, "$111", false)
-    };
-    table[R4000AllegrexM3x3::E410 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E410", 112, "$112", false)
-    };
-    table[R4000AllegrexM3x3::E411 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E411", 113, "$113", false)
-    };
-    table[R4000AllegrexM3x3::E412 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E412", 114, "$114", false)
-    };
-    table[R4000AllegrexM3x3::E413 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E413", 115, "$115", false)
-    };
-    table[R4000AllegrexM3x3::E510 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E510", 116, "$116", false)
-    };
-    table[R4000AllegrexM3x3::E511 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E511", 117, "$117", false)
-    };
-    table[R4000AllegrexM3x3::E512 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E512", 118, "$118", false)
-    };
-    table[R4000AllegrexM3x3::E513 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E513", 119, "$119", false)
-    };
-    table[R4000AllegrexM3x3::E610 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E610", 120, "$120", false)
-    };
-    table[R4000AllegrexM3x3::E611 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E611", 121, "$121", false)
-    };
-    table[R4000AllegrexM3x3::E612 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E612", 122, "$122", false)
-    };
-    table[R4000AllegrexM3x3::E613 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E613", 123, "$123", false)
-    };
-    table[R4000AllegrexM3x3::E710 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E710", 124, "$124", false)
-    };
-    table[R4000AllegrexM3x3::E711 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E711", 125, "$125", false)
-    };
-    table[R4000AllegrexM3x3::E712 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E712", 126, "$126", false)
-    };
-    table[R4000AllegrexM3x3::E713 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("E713", 127, "$127", false)
-    };
+    {
+        table[R4000AllegrexM3x3::M000 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M000", 0, "$0", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M010 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M010", 1, "$1", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M020 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M020", 2, "$2", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M030 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M030", 3, "$3", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M100 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M100", 4, "$4", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M110 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M110", 5, "$5", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M120 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M120", 6, "$6", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M130 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M130", 7, "$7", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M200 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M200", 8, "$8", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M210 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M210", 9, "$9", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M220 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M220", 10, "$10", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M230 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M230", 11, "$11", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M300 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M300", 12, "$12", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M310 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M310", 13, "$13", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M320 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M320", 14, "$14", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M330 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M330", 15, "$15", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M400 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M400", 16, "$16", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M410 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M410", 17, "$17", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M420 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M420", 18, "$18", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M430 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M430", 19, "$19", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M500 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M500", 20, "$20", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M510 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M510", 21, "$21", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M520 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M520", 22, "$22", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M530 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M530", 23, "$23", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M600 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M600", 24, "$24", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M610 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M610", 25, "$25", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M620 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M620", 26, "$26", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M630 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M630", 27, "$27", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M700 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M700", 28, "$28", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M710 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M710", 29, "$29", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M720 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M720", 30, "$30", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M730 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M730", 31, "$31", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E000 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E000", 32, "$32", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E001 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E001", 33, "$33", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E002 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E002", 34, "$34", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E003 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E003", 35, "$35", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E100 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E100", 36, "$36", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E101 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E101", 37, "$37", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E102 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E102", 38, "$38", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E103 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E103", 39, "$39", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E200 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E200", 40, "$40", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E201 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E201", 41, "$41", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E202 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E202", 42, "$42", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E203 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E203", 43, "$43", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E300 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E300", 44, "$44", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E301 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E301", 45, "$45", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E302 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E302", 46, "$46", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E303 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E303", 47, "$47", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E400 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E400", 48, "$48", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E401 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E401", 49, "$49", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E402 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E402", 50, "$50", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E403 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E403", 51, "$51", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E500 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E500", 52, "$52", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E501 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E501", 53, "$53", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E502 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E502", 54, "$54", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E503 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E503", 55, "$55", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E600 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E600", 56, "$56", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E601 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E601", 57, "$57", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E602 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E602", 58, "$58", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E603 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E603", 59, "$59", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E700 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E700", 60, "$60", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E701 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E701", 61, "$61", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E702 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E702", 62, "$62", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E703 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E703", 63, "$63", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M001 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M001", 64, "$64", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M011 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M011", 65, "$65", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M021 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M021", 66, "$66", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M031 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M031", 67, "$67", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M101 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M101", 68, "$68", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M111 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M111", 69, "$69", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M121 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M121", 70, "$70", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M131 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M131", 71, "$71", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M201 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M201", 72, "$72", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M211 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M211", 73, "$73", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M221 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M221", 74, "$74", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M231 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M231", 75, "$75", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M301 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M301", 76, "$76", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M311 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M311", 77, "$77", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M321 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M321", 78, "$78", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M331 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M331", 79, "$79", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M401 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M401", 80, "$80", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M411 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M411", 81, "$81", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M421 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M421", 82, "$82", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M431 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M431", 83, "$83", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M501 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M501", 84, "$84", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M511 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M511", 85, "$85", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M521 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M521", 86, "$86", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M531 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M531", 87, "$87", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M601 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M601", 88, "$88", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M611 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M611", 89, "$89", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M621 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M621", 90, "$90", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M631 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M631", 91, "$91", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M701 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M701", 92, "$92", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M711 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M711", 93, "$93", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M721 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M721", 94, "$94", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::M731 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("M731", 95, "$95", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E010 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E010", 96, "$96", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E011 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E011", 97, "$97", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E012 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E012", 98, "$98", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E013 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E013", 99, "$99", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E110 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E110", 100, "$100", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E111 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E111", 101, "$101", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E112 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E112", 102, "$102", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E113 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E113", 103, "$103", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E210 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E210", 104, "$104", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E211 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E211", 105, "$105", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E212 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E212", 106, "$106", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E213 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E213", 107, "$107", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E310 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E310", 108, "$108", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E311 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E311", 109, "$109", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E312 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E312", 110, "$110", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E313 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E313", 111, "$111", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E410 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E410", 112, "$112", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E411 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E411", 113, "$113", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E412 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E412", 114, "$114", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E413 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E413", 115, "$115", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E510 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E510", 116, "$116", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E511 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E511", 117, "$117", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E512 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E512", 118, "$118", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E513 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E513", 119, "$119", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E610 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E610", 120, "$120", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E611 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E611", 121, "$121", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E612 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E612", 122, "$122", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E613 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E613", 123, "$123", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E710 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E710", 124, "$124", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E711 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E711", 125, "$125", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E712 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E712", 126, "$126", false)
+        };
+    }
+    {
+        table[R4000AllegrexM3x3::E713 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("E713", 127, "$127", false)
+        };
+    }
 
     table
 };

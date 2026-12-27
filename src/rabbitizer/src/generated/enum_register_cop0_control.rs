@@ -9,7 +9,6 @@ use core::ops::Index;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
 pub enum Cop0Control {
     r0 = 0,
     r1 = 1,
@@ -48,102 +47,166 @@ pub enum Cop0Control {
 pub static COP0_CONTROL: [RegisterDescriptor; Cop0Control::COUNT] = {
     let mut table = [RegisterDescriptor::default(); _];
 
-    table[Cop0Control::r0 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$0", 0, "$0", true)
-    };
-    table[Cop0Control::r1 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$1", 1, "$1", true)
-    };
-    table[Cop0Control::r2 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$2", 2, "$2", true)
-    };
-    table[Cop0Control::r3 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$3", 3, "$3", true)
-    };
-    table[Cop0Control::r4 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$4", 4, "$4", true)
-    };
-    table[Cop0Control::r5 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$5", 5, "$5", true)
-    };
-    table[Cop0Control::r6 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$6", 6, "$6", true)
-    };
-    table[Cop0Control::r7 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$7", 7, "$7", true)
-    };
-    table[Cop0Control::r8 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$8", 8, "$8", true)
-    };
-    table[Cop0Control::r9 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$9", 9, "$9", true)
-    };
-    table[Cop0Control::r10 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$10", 10, "$10", true)
-    };
-    table[Cop0Control::r11 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$11", 11, "$11", true)
-    };
-    table[Cop0Control::r12 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$12", 12, "$12", true)
-    };
-    table[Cop0Control::r13 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$13", 13, "$13", true)
-    };
-    table[Cop0Control::r14 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$14", 14, "$14", true)
-    };
-    table[Cop0Control::r15 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$15", 15, "$15", true)
-    };
-    table[Cop0Control::r16 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$16", 16, "$16", true)
-    };
-    table[Cop0Control::r17 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$17", 17, "$17", true)
-    };
-    table[Cop0Control::r18 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$18", 18, "$18", true)
-    };
-    table[Cop0Control::r19 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$19", 19, "$19", true)
-    };
-    table[Cop0Control::r20 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$20", 20, "$20", true)
-    };
-    table[Cop0Control::r21 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$21", 21, "$21", true)
-    };
-    table[Cop0Control::r22 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$22", 22, "$22", true)
-    };
-    table[Cop0Control::r23 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$23", 23, "$23", true)
-    };
-    table[Cop0Control::r24 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$24", 24, "$24", true)
-    };
-    table[Cop0Control::r25 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$25", 25, "$25", true)
-    };
-    table[Cop0Control::r26 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$26", 26, "$26", true)
-    };
-    table[Cop0Control::r27 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$27", 27, "$27", true)
-    };
-    table[Cop0Control::r28 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$28", 28, "$28", true)
-    };
-    table[Cop0Control::r29 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$29", 29, "$29", true)
-    };
-    table[Cop0Control::r30 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$30", 30, "$30", true)
-    };
-    table[Cop0Control::r31 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$31", 31, "$31", true)
-    };
+    {
+        table[Cop0Control::r0 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$0", 0, "$0", true)
+        };
+    }
+    {
+        table[Cop0Control::r1 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$1", 1, "$1", true)
+        };
+    }
+    {
+        table[Cop0Control::r2 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$2", 2, "$2", true)
+        };
+    }
+    {
+        table[Cop0Control::r3 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$3", 3, "$3", true)
+        };
+    }
+    {
+        table[Cop0Control::r4 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$4", 4, "$4", true)
+        };
+    }
+    {
+        table[Cop0Control::r5 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$5", 5, "$5", true)
+        };
+    }
+    {
+        table[Cop0Control::r6 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$6", 6, "$6", true)
+        };
+    }
+    {
+        table[Cop0Control::r7 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$7", 7, "$7", true)
+        };
+    }
+    {
+        table[Cop0Control::r8 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$8", 8, "$8", true)
+        };
+    }
+    {
+        table[Cop0Control::r9 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$9", 9, "$9", true)
+        };
+    }
+    {
+        table[Cop0Control::r10 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$10", 10, "$10", true)
+        };
+    }
+    {
+        table[Cop0Control::r11 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$11", 11, "$11", true)
+        };
+    }
+    {
+        table[Cop0Control::r12 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$12", 12, "$12", true)
+        };
+    }
+    {
+        table[Cop0Control::r13 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$13", 13, "$13", true)
+        };
+    }
+    {
+        table[Cop0Control::r14 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$14", 14, "$14", true)
+        };
+    }
+    {
+        table[Cop0Control::r15 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$15", 15, "$15", true)
+        };
+    }
+    {
+        table[Cop0Control::r16 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$16", 16, "$16", true)
+        };
+    }
+    {
+        table[Cop0Control::r17 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$17", 17, "$17", true)
+        };
+    }
+    {
+        table[Cop0Control::r18 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$18", 18, "$18", true)
+        };
+    }
+    {
+        table[Cop0Control::r19 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$19", 19, "$19", true)
+        };
+    }
+    {
+        table[Cop0Control::r20 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$20", 20, "$20", true)
+        };
+    }
+    {
+        table[Cop0Control::r21 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$21", 21, "$21", true)
+        };
+    }
+    {
+        table[Cop0Control::r22 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$22", 22, "$22", true)
+        };
+    }
+    {
+        table[Cop0Control::r23 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$23", 23, "$23", true)
+        };
+    }
+    {
+        table[Cop0Control::r24 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$24", 24, "$24", true)
+        };
+    }
+    {
+        table[Cop0Control::r25 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$25", 25, "$25", true)
+        };
+    }
+    {
+        table[Cop0Control::r26 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$26", 26, "$26", true)
+        };
+    }
+    {
+        table[Cop0Control::r27 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$27", 27, "$27", true)
+        };
+    }
+    {
+        table[Cop0Control::r28 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$28", 28, "$28", true)
+        };
+    }
+    {
+        table[Cop0Control::r29 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$29", 29, "$29", true)
+        };
+    }
+    {
+        table[Cop0Control::r30 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$30", 30, "$30", true)
+        };
+    }
+    {
+        table[Cop0Control::r31 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$31", 31, "$31", true)
+        };
+    }
 
     table
 };

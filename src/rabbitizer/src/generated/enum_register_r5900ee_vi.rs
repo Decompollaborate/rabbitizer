@@ -9,7 +9,6 @@ use core::ops::Index;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
 pub enum R5900EEVI {
     vi0 = 0,
     vi1 = 1,
@@ -48,102 +47,166 @@ pub enum R5900EEVI {
 pub static R5900EE_VI: [RegisterDescriptor; R5900EEVI::COUNT] = {
     let mut table = [RegisterDescriptor::default(); _];
 
-    table[R5900EEVI::vi0 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi0", 0, "$0", true)
-    };
-    table[R5900EEVI::vi1 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi1", 1, "$1", true)
-    };
-    table[R5900EEVI::vi2 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi2", 2, "$2", true)
-    };
-    table[R5900EEVI::vi3 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi3", 3, "$3", true)
-    };
-    table[R5900EEVI::vi4 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi4", 4, "$4", true)
-    };
-    table[R5900EEVI::vi5 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi5", 5, "$5", true)
-    };
-    table[R5900EEVI::vi6 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi6", 6, "$6", true)
-    };
-    table[R5900EEVI::vi7 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi7", 7, "$7", true)
-    };
-    table[R5900EEVI::vi8 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi8", 8, "$8", true)
-    };
-    table[R5900EEVI::vi9 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi9", 9, "$9", true)
-    };
-    table[R5900EEVI::vi10 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi10", 10, "$10", true)
-    };
-    table[R5900EEVI::vi11 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi11", 11, "$11", true)
-    };
-    table[R5900EEVI::vi12 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi12", 12, "$12", true)
-    };
-    table[R5900EEVI::vi13 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi13", 13, "$13", true)
-    };
-    table[R5900EEVI::vi14 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi14", 14, "$14", true)
-    };
-    table[R5900EEVI::vi15 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi15", 15, "$15", true)
-    };
-    table[R5900EEVI::vi16 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi16", 16, "$16", true)
-    };
-    table[R5900EEVI::vi17 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi17", 17, "$17", true)
-    };
-    table[R5900EEVI::vi18 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi18", 18, "$18", true)
-    };
-    table[R5900EEVI::vi19 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi19", 19, "$19", true)
-    };
-    table[R5900EEVI::vi20 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi20", 20, "$20", true)
-    };
-    table[R5900EEVI::vi21 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi21", 21, "$21", true)
-    };
-    table[R5900EEVI::vi22 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi22", 22, "$22", true)
-    };
-    table[R5900EEVI::vi23 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi23", 23, "$23", true)
-    };
-    table[R5900EEVI::vi24 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi24", 24, "$24", true)
-    };
-    table[R5900EEVI::vi25 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi25", 25, "$25", true)
-    };
-    table[R5900EEVI::vi26 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi26", 26, "$26", true)
-    };
-    table[R5900EEVI::vi27 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi27", 27, "$27", true)
-    };
-    table[R5900EEVI::vi28 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi28", 28, "$28", true)
-    };
-    table[R5900EEVI::vi29 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi29", 29, "$29", true)
-    };
-    table[R5900EEVI::vi30 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi30", 30, "$30", true)
-    };
-    table[R5900EEVI::vi31 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vi31", 31, "$31", true)
-    };
+    {
+        table[R5900EEVI::vi0 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi0", 0, "$0", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi1 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi1", 1, "$1", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi2 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi2", 2, "$2", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi3 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi3", 3, "$3", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi4 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi4", 4, "$4", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi5 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi5", 5, "$5", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi6 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi6", 6, "$6", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi7 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi7", 7, "$7", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi8 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi8", 8, "$8", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi9 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi9", 9, "$9", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi10 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi10", 10, "$10", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi11 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi11", 11, "$11", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi12 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi12", 12, "$12", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi13 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi13", 13, "$13", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi14 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi14", 14, "$14", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi15 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi15", 15, "$15", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi16 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi16", 16, "$16", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi17 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi17", 17, "$17", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi18 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi18", 18, "$18", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi19 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi19", 19, "$19", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi20 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi20", 20, "$20", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi21 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi21", 21, "$21", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi22 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi22", 22, "$22", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi23 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi23", 23, "$23", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi24 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi24", 24, "$24", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi25 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi25", 25, "$25", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi26 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi26", 26, "$26", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi27 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi27", 27, "$27", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi28 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi28", 28, "$28", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi29 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi29", 29, "$29", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi30 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi30", 30, "$30", true)
+        };
+    }
+    {
+        table[R5900EEVI::vi31 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vi31", 31, "$31", true)
+        };
+    }
 
     table
 };

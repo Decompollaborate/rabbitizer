@@ -20,9 +20,7 @@ pub static INSTR_SUFFIXES: [InstrSuffixDescriptor; INSTR_SUFFIX_COUNT] = {
 
     #[cfg(feature = "R5900EE")]
     {
-        table[InstrSuffix::r5900ee_xyzw as usize] = InstrSuffixDescriptor {
-            ..InstrSuffixDescriptor::new("xyzw")
-        };
+        table[InstrSuffix::r5900ee_xyzw as usize] = InstrSuffixDescriptor::new("xyzw");
     }
 
     table

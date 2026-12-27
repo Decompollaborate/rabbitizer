@@ -23,6 +23,11 @@ FILE_HEADER = """\
 
 """
 
+PYO3_INCLUDE = """\
+#[cfg(feature = "pyo3")]
+use pyo3::prelude::*;
+"""
+
 ENUM_DERIVE = "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]"
 
 
@@ -54,12 +59,7 @@ class CategoryMetadata(BaseModel):
 
     def emit_enum_entry(self, isa_extension: str | None) -> str:
         cfg = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
-
-        out = ""
-        if cfg is not None:
-            out += f"    {cfg}\n"
-        out += f"    {self.opcode_category},\n"
-        return out
+        return cfg_expr(f"{self.opcode_category},", cfg, "    ")
 
     def emit_array_entry(self, isa_extension: str | None) -> str:
         extra_fields_dict = self.extra_fields.model_dump(exclude_unset=True)
@@ -69,13 +69,8 @@ class CategoryMetadata(BaseModel):
             field_value = rustify_value(field_key, field_value)
             extra_fields += f"            {field_key}: {field_value},\n"
 
-        out = ""
-        if isa_extension is not None:
-            out += f"    #[cfg(feature = {wrap(isa_extension, '"')})]\n"
 
-        out += f"""\
-    {{
-        table[OpcodeCategory::{self.opcode_category} as usize] = OpcodeCategoryDescriptor {{
+        out = f"""OpcodeCategoryDescriptor {{
             {extra_fields}\
             ..OpcodeCategoryDescriptor::new(
                 OpcodeCategory::{self.opcode_category},
@@ -83,10 +78,16 @@ class CategoryMetadata(BaseModel):
                 EncodedFieldMask::{self.mask},
                 0x{self.trailing_bits:X},
             )
-        }};
-    }}
+        }}
 """
-        return out
+        return emit_array_entry(
+            "OpcodeCategory",
+            self.opcode_category,
+            out,
+            None,
+            isa_extension,
+            None,
+        )
 
     def emit_extension_decoder_method(
         self,
@@ -321,14 +322,8 @@ class OpcodeInfo(BaseModel):
     def emit_enum_entry(self, extension: str, isa_extension: str|None) -> str:
         if self.removed:
             return ""
-
-        cfg_feat = cfg_feature(isa_version=self.isa_version, isa_extension=isa_extension, extension_gate=self.extension_gate)
-
-        out = ""
-        if cfg_feat is not None:
-            out = f"    {cfg_feat}\n"
-        out += f"    {extension}_{self.name_as_identifier()},\n"
-        return out
+        cfg = cfg_feature(isa_version=self.isa_version, isa_extension=isa_extension, extension_gate=self.extension_gate)
+        return cfg_expr(f"{extension}_{self.name_as_identifier()},", cfg, "    ")
 
     def emit_array_entry(
         self,
@@ -339,15 +334,7 @@ class OpcodeInfo(BaseModel):
         if self.removed:
             return ""
 
-        out = ""
-
-        cfg_feat = cfg_feature(isa_version=self.isa_version, isa_extension=isa_extension, extension_gate=self.extension_gate)
-        if cfg_feat is not None:
-            out += f"    {cfg_feat}\n"
-
-        template = """\
-    {{
-        table[Opcode::{prefix}_{name_identifier} as usize] = OpcodeDescriptor {{
+        template = """OpcodeDescriptor {{
             {operands}
 {extra_fields}            ..OpcodeDescriptor::new(
                 Opcode::{prefix}_{name_identifier},
@@ -358,7 +345,6 @@ class OpcodeInfo(BaseModel):
                 {isa_extension},
             )
         }};
-    }}
 """
 
         name_identifier = self.name_as_identifier()
@@ -385,38 +371,37 @@ class OpcodeInfo(BaseModel):
             category_aux = category.upper().replace("COP1_FPU_S", "COP1_FPUS").replace("COP1_FPU_L", "COP1_FPUL").replace("COP1_FPU_W", "COP1_FPUW").replace("COP1_FPU_D", "COP1_FPUD")
             opcode_category = f"{prefix.upper()}_{category_aux}"
         case_bits = self.case_bits
-        name = self.name
 
         if isa_extension is not None:
-            isa_version = "IsaVersion::EXTENSION"
-            isa_extension = f"Some(IsaExtension::{isa_extension})"
+            isa_version_expr = "IsaVersion::EXTENSION"
+            isa_extension_expr = f"Some(IsaExtension::{isa_extension})"
         else:
-            isa_version = f"IsaVersion::{self.isa_version}"
-            isa_extension = "None"
+            isa_version_expr = f"IsaVersion::{self.isa_version}"
+            isa_extension_expr = "None"
 
-        out += template.format(
+        out = template.format(
             prefix=prefix,
             operands=operands,
             extra_fields=extra_fields,
             name_identifier=name_identifier,
             opcode_category=opcode_category,
             case_bits=case_bits,
-            name=name,
-            isa_version=isa_version,
-            isa_extension=isa_extension,
+            name=self.name,
+            isa_version=isa_version_expr,
+            isa_extension=isa_extension_expr,
         )
-        return out
+        return emit_array_entry(
+            "Opcode",
+            f"{prefix}_{name_identifier}",
+            out,
+            self.isa_version,
+            isa_extension,
+            self.extension_gate,
+        )
 
     def emit_decoder_case_entry(self, extension: str) -> str:
         if self.removed:
-            out = f"            {self.case_bits} => Opcode::ALL_INVALID,\n"
-            return out
-
-        out = ""
-
-        cfg_feat = cfg_feature(isa_version=self.isa_version, isa_extension=None, extension_gate=self.extension_gate)
-        if cfg_feat is not None:
-            out += f"            {cfg_feat}\n"
+            return f"            {self.case_bits} => Opcode::ALL_INVALID,\n"
 
         name_identifier = self.name_as_identifier()
         if self.isa_version is not None:
@@ -432,10 +417,11 @@ class OpcodeInfo(BaseModel):
             }}\
 """
         else:
-            case_body = f"{opcode_identifier},\n"
+            case_body = f"{opcode_identifier},"
 
-        out += f"            {self.case_bits} {isa_check}=> {case_body}"
-        return out
+        cfg = cfg_feature(isa_version=self.isa_version, isa_extension=None, extension_gate=self.extension_gate)
+        out = f"{self.case_bits} {isa_check}=> {case_body}"
+        return cfg_expr(out, cfg, "            ")
 
 
 class OpcodeToml(BaseModel):
@@ -516,33 +502,25 @@ class Opcodes(BaseModel):
         out_path = GENERATED_PATH / "enum_opcode.rs"
 
         enum_body = OPCODE_INVALID.emit_enum_entry("ALL", None)
-
         for extension, extension_opcodes in self.iter():
             for category, metadata, opcodes in extension_opcodes.iter():
                 for opcode in opcodes:
                     enum_body += opcode.emit_enum_entry(extension, extension_opcodes.isa_extension)
+        enum_full = emit_enum_type("Opcode", enum_body)
 
         with out_path.open("w") as f:
             f.write(FILE_HEADER)
-            f.write(
-                f"""\
-{ENUM_DERIVE}
-#[allow(non_camel_case_types)]
-pub enum Opcode {{
-{enum_body}\
-}}
-"""
-            )
+            f.write(enum_full)
 
     def _generate_array(self) -> None:
         out_path = GENERATED_PATH / "array_opcodes.rs"
 
         array_body = OPCODE_INVALID.emit_array_entry("ALL", None, "CORE_NORMAL")
-
         for extension, extension_opcodes in self.iter():
             for category, metadata, opcodes in extension_opcodes.iter():
                 for opcode in opcodes:
                     array_body += opcode.emit_array_entry(extension, extension_opcodes.isa_extension, category)
+        array_full = emit_array("OPCODES", "OpcodeDescriptor", "OPCODE_COUNT", array_body)
 
         with out_path.open("w") as f:
             f.write(FILE_HEADER)
@@ -566,18 +544,8 @@ use crate::operands::Operand;
 """
             )
 
-            f.write(
-                f"""\
-pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {{
-    let mut table = [OpcodeDescriptor::default(); _];
-
-{array_body}\
-
-    table
-}};
-
-"""
-            )
+            f.write(array_full)
+            f.write("\n")
 
             f.write(
                 """\
@@ -661,49 +629,29 @@ use crate::opcodes::{OpcodeCategoryDescriptor, OPCODE_CATEGORY_COUNT};
             )
 
             f.write(enum_full)
+            f.write("\n")
             f.write(array_full)
             f.write(mod_tests)
-
 
     def _emit_categories_generate_enum(
         self,
     ) -> str:
         enum_body = ""
-
         for extension, extension_opcodes in self.iter():
             isa_extension = extension_opcodes.isa_extension
             for category, metadata, opcodes in extension_opcodes.iter():
                 enum_body += metadata.emit_enum_entry(isa_extension)
 
-        out = f"""\
-{ENUM_DERIVE}
-#[allow(non_camel_case_types)]
-pub enum OpcodeCategory {{
-{enum_body}\
-}}\n
-"""
-        return out
-
+        return emit_enum_type("OpcodeCategory", enum_body)
 
     def _emit_categories_generate_array(self) -> str:
         array_body = ""
-
         for extension, extension_opcodes in self.iter():
             isa_extension = extension_opcodes.isa_extension
             for category, metadata, opcodes in extension_opcodes.iter():
                 array_body += metadata.emit_array_entry(isa_extension)
 
-        out = f"""\
-pub static OPCODE_CATEGORIES: [OpcodeCategoryDescriptor; OPCODE_CATEGORY_COUNT] = {{
-    let mut table = [OpcodeCategoryDescriptor::default(); _];
-
-{array_body}
-
-    table
-}};
-"""
-        return out
-
+        return emit_array("OPCODE_CATEGORIES", "OpcodeCategoryDescriptor", "OPCODE_CATEGORY_COUNT", array_body)
 
 
 class OperandInfo(BaseModel):
@@ -730,68 +678,36 @@ class OperandInfo(BaseModel):
         return mask
 
     def emit_enum_entry(self, extension: str, isa_extension: str | None) -> str:
-        cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
-
-        out = ""
-        if cfg_feat is not None:
-            out += f"    {cfg_feat}\n"
-
-        identifier = self.identifier_name(extension)
-        out += f"    {identifier},\n"
-        return out
+        cfg = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+        return cfg_expr(f"{self.identifier_name(extension)},", cfg, "    ")
 
     def emit_array_entry(self, extension: str, isa_extension: str | None) -> str:
-        cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
-
-        out = ""
-        if cfg_feat is not None:
-            out += f"    {cfg_feat}\n"
-
         mask = self.union_masks()
 
         identifier = self.identifier_name(extension)
-        out += f"""\
-    {{
-        table[Operand::{identifier} as usize] =
-            OperandDescriptor::new({wrap(identifier, '"')}, {mask});
-    }}
-"""
-        return out
+        out = f"OperandDescriptor::new({wrap(identifier, '"')}, {mask})"
+        return emit_array_entry("Operand", identifier, out, isa_version=None, isa_extension=isa_extension, extension_gate=None)
 
     def emit_display_match_entry(self, extension: str, isa_extension: str | None) -> str:
-        cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
-
-        out = ""
-        if cfg_feat is not None:
-            out += f"            {cfg_feat}\n"
-
         identifier = self.identifier_name(extension)
-        out += f"            Operand::{identifier} => OperandDisplay::display_{identifier}(self, f),\n"
-        return out
+        out = f"            Operand::{identifier} => OperandDisplay::display_{identifier}(self, f),"
+
+        cfg = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+        return cfg_expr(out, cfg, "            ")
 
     def emit_valued_operand_enum_entry(self, extension: str, isa_extension: str | None) -> str:
-        cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
-
-        out = ""
-        if cfg_feat is not None:
-            out += f"    {cfg_feat}\n"
-
         value_types = ", ".join(self.value_types)
-
         identifier = self.identifier_name(extension)
-        out += f"    {identifier}({value_types}),\n"
-        return out
+
+        cfg = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+        return cfg_expr(f"{identifier}({value_types}),", cfg, "    ")
 
     def emit_valued_operand_conversion_match_entry(self, extension: str, isa_extension: str | None) -> str:
-        cfg_feat = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
-
-        out = ""
-        if cfg_feat is not None:
-            out += f"            {cfg_feat}\n"
-
         identifier = self.identifier_name(extension)
-        out += f"            ValuedOperand::{identifier}(..) => Self::{identifier},\n"
-        return out
+        out = f"ValuedOperand::{identifier}(..) => Self::{identifier},"
+
+        cfg = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+        return cfg_expr(out, cfg, "            ")
 
 
 class OperandToml(BaseModel):
@@ -891,33 +807,17 @@ use ordered_float::OrderedFloat;
             for operand in operands.operands:
                 enum_body += operand.emit_enum_entry(extension, isa_extension)
 
-        out = f"""\
-{ENUM_DERIVE}
-#[allow(non_camel_case_types)]
-pub enum Operand {{
-{enum_body}\
-}}
-"""
-        return out
+        return emit_enum_type("Operand", enum_body)
 
     def _emit_operand_array(self) -> str:
-        enum_body = OPERAND_INVALID.emit_array_entry("ALL", None)
+        array_body = OPERAND_INVALID.emit_array_entry("ALL", None)
 
         for extension, operands in self.iter():
             isa_extension = operands.isa_extension
             for operand in operands.operands:
-                enum_body += operand.emit_array_entry(extension, isa_extension)
+                array_body += operand.emit_array_entry(extension, isa_extension)
 
-        out = f"""\
-pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {{
-    let mut table = [OperandDescriptor::default(); _];
-
-{enum_body}\
-
-    table
-}};
-"""
-        return out
+        return emit_array("OPERANDS", "OperandDescriptor", "OPERAND_COUNT", array_body)
 
     def _emit_operand_display_method(self) -> str:
         match_body = OPERAND_INVALID.emit_display_match_entry("ALL", None)
@@ -951,15 +851,7 @@ where
             isa_extension = operands.isa_extension
             for operand in operands.operands:
                 enum_body += operand.emit_valued_operand_enum_entry(extension, isa_extension)
-
-        out = f"""\
-{ENUM_DERIVE}
-#[allow(non_camel_case_types)]
-pub enum ValuedOperand {{
-{enum_body}\
-}}
-"""
-        return out
+        return emit_enum_type("ValuedOperand", enum_body)
 
     def _emit_impl_block(self) -> str:
         match_body = OPERAND_INVALID.emit_valued_operand_conversion_match_entry("ALL", None)
@@ -1075,14 +967,7 @@ class RegisterToml(BaseModel):
             return f"    {reg_info.identifier_name()} = {value_str},\n"
 
         enum_body = "".join(map(enum_body_mapper, self.registers))
-        enum = f"""\
-{ENUM_DERIVE}
-#[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
-pub enum {enum_name} {{
-{enum_body}\
-}}
-    """
+        enum_full = emit_enum_type(enum_name, enum_body)
 
         def array_body_mapper(reg_info: RegisterInfo) -> str:
             if reg_info.dollar:
@@ -1107,24 +992,11 @@ pub enum {enum_name} {{
                 field_value = rustify_value(field_key, field_value)
                 extra_fields += f"        {field_key}: {field_value},\n"
 
-            out = f"""\
-    table[{enum_name}::{reg_info.identifier_name()} as usize] = RegisterDescriptor {{
-{extra_fields}\
-        ..RegisterDescriptor::new("{reg_info.dollar_name()}", {raw_value}, {name_numeric}, {has_dollar})
-    }};
-    """
-            return out
+            out = f"""RegisterDescriptor {{ {extra_fields} ..RegisterDescriptor::new("{reg_info.dollar_name()}", {raw_value}, {name_numeric}, {has_dollar}) }} """
+            return emit_array_entry(enum_name, reg_info.identifier_name(), out, None, None, None)
 
         array_body = "".join(map(array_body_mapper, self.registers))
-        array = f"""\
-pub static {array_name}: [RegisterDescriptor; {enum_name}::COUNT] = {{
-    let mut table = [RegisterDescriptor::default(); _];
-
-{array_body}\
-
-    table
-}};
-    """
+        array_full = emit_array(array_name, "RegisterDescriptor", f"{enum_name}::COUNT", array_body)
 
         def try_from_body_mapper(reg_info: RegisterInfo) -> str:
             out = f"            {reg_info.value} => Ok(Self::{reg_info.identifier_name()}),\n"
@@ -1286,8 +1158,8 @@ use core::ops::Index;
             )
             f.write(
                 f"""\
-{enum}
-{array}
+{enum_full}
+{array_full}
 {impl_block}
 {traits}
 {tests}
@@ -1403,7 +1275,7 @@ class DataTable(BaseModel):
         self._write_file_isa_version()
         self._write_file_isa_extension()
         self._write_file_access_type()
-        self._write_file_instr_suffixe()
+        self._write_file_instr_suffix()
         self.opcodes.process()
         self.operands.process()
         self.registers.process()
@@ -1413,118 +1285,52 @@ class DataTable(BaseModel):
         out_path = GENERATED_PATH / "enum_abi.rs"
 
         enum_body = "".join(map(lambda x: f"    {x},\n", self.abis))
+        enum_full = emit_enum_type("Abi", enum_body, pyo3=True)
 
         with out_path.open("w") as f:
             f.write(FILE_HEADER)
-            f.write(
-                """\
-#[cfg(feature = "pyo3")]
-use pyo3::prelude::*;
-"""
-            )
-
-            f.write(
-                f"""\
-{ENUM_DERIVE}
-#[allow(non_camel_case_types)]
-#[cfg_attr(feature = "pyo3", pyclass(module = "rabbitizer", eq, from_py_object))]
-pub enum Abi {{
-{enum_body}\
-}}
-"""
-            )
+            f.write(PYO3_INCLUDE)
+            f.write(enum_full)
 
     def _write_file_isa_version(self) -> None:
         out_path = GENERATED_PATH / "enum_isa_version.rs"
 
         def enum_body_mapper(isa: str) -> str:
-            out = ""
             cfg = cfg_feature(isa_version=isa, isa_extension=None, extension_gate=None)
-            if cfg is not None:
-                out = f"    {cfg}\n"
-            out += f"    {isa},\n"
-            return out
+            return cfg_expr(f"{isa},", cfg, "    ")
 
         enum_body = "".join(map(enum_body_mapper, self.isa_versions))
+        enum_body += "    #[doc(hidden)]\n    EXTENSION,"
+        enum_full = emit_enum_type("IsaVersion", enum_body, pyo3=True, serde=True)
 
         with out_path.open("w") as f:
             f.write(FILE_HEADER)
-            f.write(
-                """\
-#[cfg(feature = "pyo3")]
-use pyo3::prelude::*;
-"""
-            )
-
-            f.write(
-                f"""\
-{ENUM_DERIVE}
-#[allow(non_camel_case_types)]
-#[cfg_attr(feature = "pyo3", pyclass(module = "rabbitizer", eq, from_py_object))]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-pub enum IsaVersion {{
-{enum_body}\
-
-    #[doc(hidden)]
-    EXTENSION,
-}}
-"""
-            )
+            f.write(PYO3_INCLUDE)
+            f.write(enum_full)
 
     def _write_file_isa_extension(self) -> None:
         out_path = GENERATED_PATH / "enum_isa_extension.rs"
 
         def enum_body_mapper(ext: str) -> str:
             cfg = cfg_feature(isa_version=None, isa_extension=ext, extension_gate=None)
-
-            out = ""
-            if cfg is not None:
-                out = f"    {cfg}\n"
-
-            out += f"    {ext},\n"
-            return out
+            return cfg_expr(f"{ext},", cfg, "    ")
 
         enum_body = "".join(map(enum_body_mapper, self.isa_extensions))
+        enum_full = emit_enum_type("IsaExtension", enum_body, pyo3=True, serde=True)
 
         with out_path.open("w") as f:
             f.write(FILE_HEADER)
-            f.write(
-                """\
-#[cfg(feature = "pyo3")]
-use pyo3::prelude::*;
-"""
-            )
-
-            f.write(
-                f"""\
-{ENUM_DERIVE}
-#[allow(non_camel_case_types)]
-#[cfg_attr(feature = "pyo3", pyclass(module = "rabbitizer", eq, from_py_object))]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-pub enum IsaExtension {{
-{enum_body}\
-}}
-"""
-            )
+            f.write(PYO3_INCLUDE)
+            f.write(enum_full)
 
     def _write_file_access_type(self) -> None:
         out_path = GENERATED_PATH / "enum_access_type.rs"
 
         def enum_body_mapper(acc: AccessType) -> str:
-            out = ""
             cfg = cfg_feature(isa_version=acc.isa_version, isa_extension=acc.isa_extension, extension_gate=None)
-            if cfg is not None:
-                out = f"    {cfg}\n"
-            out += f"    {acc.name},\n"
-            return out
+            return cfg_expr(f"{acc.name},", cfg, "    ")
 
         def array_body_mapper(acc: AccessType) -> str:
-            cfg = cfg_feature(isa_version=acc.isa_version, isa_extension=acc.isa_extension, extension_gate=None)
-
-            out = ""
-            if cfg is not None:
-                out = f"    {cfg}\n"
-
             extra_fields_dict = acc.extra_fields.model_dump(exclude_unset=True)
 
             extra_fields = ""
@@ -1532,19 +1338,14 @@ pub enum IsaExtension {{
                 field_value = rustify_value(field_key, field_value)
                 extra_fields += f"            {field_key}: {field_value},\n"
 
-            out += f"""\
-    {{
-        table[AccessType::{acc.name} as usize] = AccessTypeDescriptor {{
-{extra_fields}\
-            ..AccessTypeDescriptor::new("{acc.name}")
-        }};
-    }}
-"""
-            return out
+            out = f"""AccessTypeDescriptor {{\n{extra_fields}..AccessTypeDescriptor::new("{acc.name}")}}"""
+            return emit_array_entry("AccessType", acc.name, out, acc.isa_version, acc.isa_extension, None)
 
         enum_body = "".join(map(enum_body_mapper, self.access_types))
+        enum_full = emit_enum_type("AccessType", enum_body)
 
         array_body = "".join(map(array_body_mapper, self.access_types))
+        array_full = emit_array("ACCESS_TYPES", "AccessTypeDescriptor", "ACCESS_TYPE_COUNT", array_body)
 
         test_mod = """\
 #[cfg(test)]
@@ -1569,74 +1370,35 @@ use crate::access_type_descriptor::AccessTypeDescriptor;
 """
             )
 
-            f.write(
-                f"""\
-{ENUM_DERIVE}
-#[allow(non_camel_case_types)]
-pub enum AccessType {{
-{enum_body}\
-}}
-
-"""
-            )
-
-            f.write(
-                f"""\
-pub static ACCESS_TYPES: [AccessTypeDescriptor; ACCESS_TYPE_COUNT] = {{
-    let mut table = [AccessTypeDescriptor::default(); _];
-
-{array_body}\
-
-    table
-}};
-
-"""
-            )
+            f.write(enum_full)
+            f.write("\n")
+            f.write(array_full)
+            f.write("\n")
 
             f.write(test_mod)
 
-    def _write_file_instr_suffixe(self) -> None:
+    def _write_file_instr_suffix(self) -> None:
         out_path = GENERATED_PATH / "enum_instr_suffix.rs"
 
         def enum_body_mapper(acc: InstrSuffix) -> str:
             cfg = cfg_feature(isa_version=None, isa_extension=acc.isa_extension, extension_gate=None)
-
-            out = ""
-            if cfg is not None:
-                out = f"    {cfg}\n"
-
-            out += f"    {acc.prefix}_{acc.name},\n"
-            return out
+            return cfg_expr(f"{acc.prefix}_{acc.name},", cfg, "    ")
 
         def array_body_mapper(acc: InstrSuffix) -> str:
-            cfg = cfg_feature(isa_version=None, isa_extension=acc.isa_extension, extension_gate=None)
-
-            out = ""
-            if cfg is not None:
-                out = f"    {cfg}\n"
-
-            out += f"""\
-    {{
-        table[InstrSuffix::{acc.prefix}_{acc.name} as usize] = InstrSuffixDescriptor {{
-            ..InstrSuffixDescriptor::new("{acc.name}")
-        }};
-    }}
-"""
-            return out
+            out = f"""InstrSuffixDescriptor::new("{acc.name}")"""
+            return emit_array_entry("InstrSuffix", f"{acc.prefix}_{acc.name}", out, None, acc.isa_extension, None)
 
         def display_body_mapper(acc: InstrSuffix) -> str:
+            out = f"InstrSuffix::{acc.prefix}_{acc.name} => InstrSuffixDisplay::display_{acc.prefix}_{acc.name}(self, _f),"
+
             cfg = cfg_feature(isa_version=None, isa_extension=acc.isa_extension, extension_gate=None)
-
-            out = ""
-            if cfg is not None:
-                out = f"            {cfg}\n"
-
-            out += f"            InstrSuffix::{acc.prefix}_{acc.name} => InstrSuffixDisplay::display_{acc.prefix}_{acc.name}(self, _f),\n"
-            return out
+            return cfg_expr(out, cfg, "            ")
 
         enum_body = "".join(map(enum_body_mapper, self.instr_suffixes))
+        enum_full = emit_enum_type("InstrSuffix", enum_body)
 
         array_body = "".join(map(array_body_mapper, self.instr_suffixes))
+        array_full = emit_array("INSTR_SUFFIXES", "InstrSuffixDescriptor", "INSTR_SUFFIX_COUNT", array_body, unused_mut=True)
 
         display_body = "".join(map(display_body_mapper, self.instr_suffixes))
 
@@ -1664,30 +1426,11 @@ use crate::instr_suffixes::{InstrSuffixDescriptor, InstrSuffixDisplay, INSTR_SUF
 """
             )
 
-            f.write(
-                f"""\
-{ENUM_DERIVE}
-#[allow(non_camel_case_types)]
-pub enum InstrSuffix {{
-{enum_body}\
-}}
+            f.write(enum_full)
+            f.write("\n")
 
-"""
-            )
-
-            f.write(
-                f"""\
-pub static INSTR_SUFFIXES: [InstrSuffixDescriptor; INSTR_SUFFIX_COUNT] = {{
-    #[allow(unused_mut)]
-    let mut table = [InstrSuffixDescriptor::default(); _];
-
-{array_body}\
-
-    table
-}};
-
-"""
-            )
+            f.write(array_full)
+            f.write("\n")
 
             f.write(
                 f"""\
@@ -1772,6 +1515,78 @@ def cfg_feature(
     elif isa_version is not None and isa_version != "MIPS_I":
         return f"#[cfg(feature = {wrap(isa_version, '"')})]"
     return None
+
+
+def cfg_expr(
+    expr: str,
+    cfg: str | None,
+    tabs: str,
+) -> str:
+    out = ""
+    if cfg is not None:
+        out += f"{tabs}{cfg}\n"
+    return f"{out}{tabs}{expr}\n"
+
+
+def emit_enum_type(
+    enum_name: str,
+    enum_body: str,
+    *,
+    pyo3: bool = False,
+    serde: bool = False,
+) -> str:
+    extra_attr = ""
+    if pyo3:
+        extra_attr += """#[cfg_attr(feature = "pyo3", pyclass(module = "rabbitizer", eq, from_py_object))]\n"""
+    if serde:
+        extra_attr += """#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]\n"""
+
+    out = f"""\
+{ENUM_DERIVE}
+#[allow(non_camel_case_types)]
+{extra_attr}\
+pub enum {enum_name} {{
+{enum_body}\
+}}
+"""
+    return out
+
+def emit_array(
+    array_name: str,
+    array_type: str,
+    array_count: str,
+    array_body: str,
+    *,
+    unused_mut: bool = False,
+) -> str:
+    table_attr = ""
+    if unused_mut:
+        table_attr += "    #[allow(unused_mut)]\n"
+
+    out = f"""\
+pub static {array_name}: [{array_type}; {array_count}] = {{
+{table_attr}\
+    let mut table = [{array_type}::default(); _];
+
+{array_body}\
+
+    table
+}};
+"""
+    return out
+
+
+def emit_array_entry(
+    enum_type: str,
+    enum_variant: str,
+    value: str,
+    isa_version: str | None,
+    isa_extension: str | None,
+    extension_gate: str | None,
+) -> str:
+    cfg = cfg_feature(isa_version=isa_version, isa_extension=isa_extension, extension_gate=extension_gate)
+    out = f"{{ table[{enum_type}::{enum_variant} as usize] = {value}; }} "
+    return cfg_expr(out, cfg, "    ")
 
 
 def main():

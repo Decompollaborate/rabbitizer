@@ -9,7 +9,6 @@ use core::ops::Index;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
 pub enum Gpr {
     zero = 0,
     at = 1,
@@ -48,178 +47,242 @@ pub enum Gpr {
 pub static GPR: [RegisterDescriptor; Gpr::COUNT] = {
     let mut table = [RegisterDescriptor::default(); _];
 
-    table[Gpr::zero as usize] = RegisterDescriptor {
-        name_numeric: "$zero",
-        is_zero: true,
-        ..RegisterDescriptor::new("$zero", 0, "$0", true)
-    };
-    table[Gpr::at as usize] = RegisterDescriptor {
-        is_clobbered_by_func_call: true,
-        is_assembler_temp: true,
-        ..RegisterDescriptor::new("$at", 1, "$1", true)
-    };
-    table[Gpr::v0 as usize] = RegisterDescriptor {
-        is_clobbered_by_func_call: true,
-        holds_return_value: true,
-        ..RegisterDescriptor::new("$v0", 2, "$2", true)
-    };
-    table[Gpr::v1 as usize] = RegisterDescriptor {
-        is_clobbered_by_func_call: true,
-        holds_return_value: true,
-        ..RegisterDescriptor::new("$v1", 3, "$3", true)
-    };
-    table[Gpr::a0 as usize] = RegisterDescriptor {
-        is_clobbered_by_func_call: true,
-        is_arg: true,
-        ..RegisterDescriptor::new("$a0", 4, "$4", true)
-    };
-    table[Gpr::a1 as usize] = RegisterDescriptor {
-        is_clobbered_by_func_call: true,
-        is_arg: true,
-        ..RegisterDescriptor::new("$a1", 5, "$5", true)
-    };
-    table[Gpr::a2 as usize] = RegisterDescriptor {
-        is_clobbered_by_func_call: true,
-        is_arg: true,
-        ..RegisterDescriptor::new("$a2", 6, "$6", true)
-    };
-    table[Gpr::a3 as usize] = RegisterDescriptor {
-        is_clobbered_by_func_call: true,
-        is_arg: true,
-        ..RegisterDescriptor::new("$a3", 7, "$7", true)
-    };
-    table[Gpr::t0 as usize] = RegisterDescriptor {
-        name_n32: Some("$a4"),
-        name_n64: Some("$a4"),
-        name_eabi32: Some("$a4"),
-        name_eabi64: Some("$a4"),
-        is_clobbered_by_func_call: true,
-        is_temp: true,
-        is_arg: true,
-        either_arg_or_temp: true,
-        ..RegisterDescriptor::new("$t0", 8, "$8", true)
-    };
-    table[Gpr::t1 as usize] = RegisterDescriptor {
-        name_n32: Some("$a5"),
-        name_n64: Some("$a5"),
-        name_eabi32: Some("$a5"),
-        name_eabi64: Some("$a5"),
-        is_clobbered_by_func_call: true,
-        is_temp: true,
-        is_arg: true,
-        either_arg_or_temp: true,
-        ..RegisterDescriptor::new("$t1", 9, "$9", true)
-    };
-    table[Gpr::t2 as usize] = RegisterDescriptor {
-        name_n32: Some("$a6"),
-        name_n64: Some("$a6"),
-        name_eabi32: Some("$a6"),
-        name_eabi64: Some("$a6"),
-        is_clobbered_by_func_call: true,
-        is_temp: true,
-        is_arg: true,
-        either_arg_or_temp: true,
-        ..RegisterDescriptor::new("$t2", 10, "$10", true)
-    };
-    table[Gpr::t3 as usize] = RegisterDescriptor {
-        name_n32: Some("$a7"),
-        name_n64: Some("$a7"),
-        name_eabi32: Some("$a7"),
-        name_eabi64: Some("$a7"),
-        is_clobbered_by_func_call: true,
-        is_temp: true,
-        is_arg: true,
-        either_arg_or_temp: true,
-        ..RegisterDescriptor::new("$t3", 11, "$11", true)
-    };
-    table[Gpr::t4 as usize] = RegisterDescriptor {
-        is_clobbered_by_func_call: true,
-        is_temp: true,
-        ..RegisterDescriptor::new("$t4", 12, "$12", true)
-    };
-    table[Gpr::t5 as usize] = RegisterDescriptor {
-        is_clobbered_by_func_call: true,
-        is_temp: true,
-        ..RegisterDescriptor::new("$t5", 13, "$13", true)
-    };
-    table[Gpr::t6 as usize] = RegisterDescriptor {
-        is_clobbered_by_func_call: true,
-        is_temp: true,
-        ..RegisterDescriptor::new("$t6", 14, "$14", true)
-    };
-    table[Gpr::t7 as usize] = RegisterDescriptor {
-        is_clobbered_by_func_call: true,
-        is_temp: true,
-        ..RegisterDescriptor::new("$t7", 15, "$15", true)
-    };
-    table[Gpr::s0 as usize] = RegisterDescriptor {
-        is_saved: true,
-        ..RegisterDescriptor::new("$s0", 16, "$16", true)
-    };
-    table[Gpr::s1 as usize] = RegisterDescriptor {
-        is_saved: true,
-        ..RegisterDescriptor::new("$s1", 17, "$17", true)
-    };
-    table[Gpr::s2 as usize] = RegisterDescriptor {
-        is_saved: true,
-        ..RegisterDescriptor::new("$s2", 18, "$18", true)
-    };
-    table[Gpr::s3 as usize] = RegisterDescriptor {
-        is_saved: true,
-        ..RegisterDescriptor::new("$s3", 19, "$19", true)
-    };
-    table[Gpr::s4 as usize] = RegisterDescriptor {
-        is_saved: true,
-        ..RegisterDescriptor::new("$s4", 20, "$20", true)
-    };
-    table[Gpr::s5 as usize] = RegisterDescriptor {
-        is_saved: true,
-        ..RegisterDescriptor::new("$s5", 21, "$21", true)
-    };
-    table[Gpr::s6 as usize] = RegisterDescriptor {
-        is_saved: true,
-        ..RegisterDescriptor::new("$s6", 22, "$22", true)
-    };
-    table[Gpr::s7 as usize] = RegisterDescriptor {
-        is_saved: true,
-        ..RegisterDescriptor::new("$s7", 23, "$23", true)
-    };
-    table[Gpr::t8 as usize] = RegisterDescriptor {
-        is_clobbered_by_func_call: true,
-        is_temp: true,
-        ..RegisterDescriptor::new("$t8", 24, "$24", true)
-    };
-    table[Gpr::t9 as usize] = RegisterDescriptor {
-        is_clobbered_by_func_call: true,
-        is_temp: true,
-        ..RegisterDescriptor::new("$t9", 25, "$25", true)
-    };
-    table[Gpr::k0 as usize] = RegisterDescriptor {
-        is_kernel: true,
-        ..RegisterDescriptor::new("$k0", 26, "$26", true)
-    };
-    table[Gpr::k1 as usize] = RegisterDescriptor {
-        is_kernel: true,
-        ..RegisterDescriptor::new("$k1", 27, "$27", true)
-    };
-    table[Gpr::gp as usize] = RegisterDescriptor {
-        is_global_pointer: true,
-        ..RegisterDescriptor::new("$gp", 28, "$28", true)
-    };
-    table[Gpr::sp as usize] = RegisterDescriptor {
-        is_stack_pointer: true,
-        ..RegisterDescriptor::new("$sp", 29, "$29", true)
-    };
-    table[Gpr::s8 as usize] = RegisterDescriptor {
-        is_saved: true,
-        ..RegisterDescriptor::new("$s8", 30, "$30", true)
-    };
-    table[Gpr::ra as usize] = RegisterDescriptor {
-        name_numeric: "$ra",
-        is_clobbered_by_func_call: true,
-        holds_return_address: true,
-        ..RegisterDescriptor::new("$ra", 31, "$31", true)
-    };
+    {
+        table[Gpr::zero as usize] = RegisterDescriptor {
+            name_numeric: "$zero",
+            is_zero: true,
+            ..RegisterDescriptor::new("$zero", 0, "$0", true)
+        };
+    }
+    {
+        table[Gpr::at as usize] = RegisterDescriptor {
+            is_clobbered_by_func_call: true,
+            is_assembler_temp: true,
+            ..RegisterDescriptor::new("$at", 1, "$1", true)
+        };
+    }
+    {
+        table[Gpr::v0 as usize] = RegisterDescriptor {
+            is_clobbered_by_func_call: true,
+            holds_return_value: true,
+            ..RegisterDescriptor::new("$v0", 2, "$2", true)
+        };
+    }
+    {
+        table[Gpr::v1 as usize] = RegisterDescriptor {
+            is_clobbered_by_func_call: true,
+            holds_return_value: true,
+            ..RegisterDescriptor::new("$v1", 3, "$3", true)
+        };
+    }
+    {
+        table[Gpr::a0 as usize] = RegisterDescriptor {
+            is_clobbered_by_func_call: true,
+            is_arg: true,
+            ..RegisterDescriptor::new("$a0", 4, "$4", true)
+        };
+    }
+    {
+        table[Gpr::a1 as usize] = RegisterDescriptor {
+            is_clobbered_by_func_call: true,
+            is_arg: true,
+            ..RegisterDescriptor::new("$a1", 5, "$5", true)
+        };
+    }
+    {
+        table[Gpr::a2 as usize] = RegisterDescriptor {
+            is_clobbered_by_func_call: true,
+            is_arg: true,
+            ..RegisterDescriptor::new("$a2", 6, "$6", true)
+        };
+    }
+    {
+        table[Gpr::a3 as usize] = RegisterDescriptor {
+            is_clobbered_by_func_call: true,
+            is_arg: true,
+            ..RegisterDescriptor::new("$a3", 7, "$7", true)
+        };
+    }
+    {
+        table[Gpr::t0 as usize] = RegisterDescriptor {
+            name_n32: Some("$a4"),
+            name_n64: Some("$a4"),
+            name_eabi32: Some("$a4"),
+            name_eabi64: Some("$a4"),
+            is_clobbered_by_func_call: true,
+            is_temp: true,
+            is_arg: true,
+            either_arg_or_temp: true,
+            ..RegisterDescriptor::new("$t0", 8, "$8", true)
+        };
+    }
+    {
+        table[Gpr::t1 as usize] = RegisterDescriptor {
+            name_n32: Some("$a5"),
+            name_n64: Some("$a5"),
+            name_eabi32: Some("$a5"),
+            name_eabi64: Some("$a5"),
+            is_clobbered_by_func_call: true,
+            is_temp: true,
+            is_arg: true,
+            either_arg_or_temp: true,
+            ..RegisterDescriptor::new("$t1", 9, "$9", true)
+        };
+    }
+    {
+        table[Gpr::t2 as usize] = RegisterDescriptor {
+            name_n32: Some("$a6"),
+            name_n64: Some("$a6"),
+            name_eabi32: Some("$a6"),
+            name_eabi64: Some("$a6"),
+            is_clobbered_by_func_call: true,
+            is_temp: true,
+            is_arg: true,
+            either_arg_or_temp: true,
+            ..RegisterDescriptor::new("$t2", 10, "$10", true)
+        };
+    }
+    {
+        table[Gpr::t3 as usize] = RegisterDescriptor {
+            name_n32: Some("$a7"),
+            name_n64: Some("$a7"),
+            name_eabi32: Some("$a7"),
+            name_eabi64: Some("$a7"),
+            is_clobbered_by_func_call: true,
+            is_temp: true,
+            is_arg: true,
+            either_arg_or_temp: true,
+            ..RegisterDescriptor::new("$t3", 11, "$11", true)
+        };
+    }
+    {
+        table[Gpr::t4 as usize] = RegisterDescriptor {
+            is_clobbered_by_func_call: true,
+            is_temp: true,
+            ..RegisterDescriptor::new("$t4", 12, "$12", true)
+        };
+    }
+    {
+        table[Gpr::t5 as usize] = RegisterDescriptor {
+            is_clobbered_by_func_call: true,
+            is_temp: true,
+            ..RegisterDescriptor::new("$t5", 13, "$13", true)
+        };
+    }
+    {
+        table[Gpr::t6 as usize] = RegisterDescriptor {
+            is_clobbered_by_func_call: true,
+            is_temp: true,
+            ..RegisterDescriptor::new("$t6", 14, "$14", true)
+        };
+    }
+    {
+        table[Gpr::t7 as usize] = RegisterDescriptor {
+            is_clobbered_by_func_call: true,
+            is_temp: true,
+            ..RegisterDescriptor::new("$t7", 15, "$15", true)
+        };
+    }
+    {
+        table[Gpr::s0 as usize] = RegisterDescriptor {
+            is_saved: true,
+            ..RegisterDescriptor::new("$s0", 16, "$16", true)
+        };
+    }
+    {
+        table[Gpr::s1 as usize] = RegisterDescriptor {
+            is_saved: true,
+            ..RegisterDescriptor::new("$s1", 17, "$17", true)
+        };
+    }
+    {
+        table[Gpr::s2 as usize] = RegisterDescriptor {
+            is_saved: true,
+            ..RegisterDescriptor::new("$s2", 18, "$18", true)
+        };
+    }
+    {
+        table[Gpr::s3 as usize] = RegisterDescriptor {
+            is_saved: true,
+            ..RegisterDescriptor::new("$s3", 19, "$19", true)
+        };
+    }
+    {
+        table[Gpr::s4 as usize] = RegisterDescriptor {
+            is_saved: true,
+            ..RegisterDescriptor::new("$s4", 20, "$20", true)
+        };
+    }
+    {
+        table[Gpr::s5 as usize] = RegisterDescriptor {
+            is_saved: true,
+            ..RegisterDescriptor::new("$s5", 21, "$21", true)
+        };
+    }
+    {
+        table[Gpr::s6 as usize] = RegisterDescriptor {
+            is_saved: true,
+            ..RegisterDescriptor::new("$s6", 22, "$22", true)
+        };
+    }
+    {
+        table[Gpr::s7 as usize] = RegisterDescriptor {
+            is_saved: true,
+            ..RegisterDescriptor::new("$s7", 23, "$23", true)
+        };
+    }
+    {
+        table[Gpr::t8 as usize] = RegisterDescriptor {
+            is_clobbered_by_func_call: true,
+            is_temp: true,
+            ..RegisterDescriptor::new("$t8", 24, "$24", true)
+        };
+    }
+    {
+        table[Gpr::t9 as usize] = RegisterDescriptor {
+            is_clobbered_by_func_call: true,
+            is_temp: true,
+            ..RegisterDescriptor::new("$t9", 25, "$25", true)
+        };
+    }
+    {
+        table[Gpr::k0 as usize] = RegisterDescriptor {
+            is_kernel: true,
+            ..RegisterDescriptor::new("$k0", 26, "$26", true)
+        };
+    }
+    {
+        table[Gpr::k1 as usize] = RegisterDescriptor {
+            is_kernel: true,
+            ..RegisterDescriptor::new("$k1", 27, "$27", true)
+        };
+    }
+    {
+        table[Gpr::gp as usize] = RegisterDescriptor {
+            is_global_pointer: true,
+            ..RegisterDescriptor::new("$gp", 28, "$28", true)
+        };
+    }
+    {
+        table[Gpr::sp as usize] = RegisterDescriptor {
+            is_stack_pointer: true,
+            ..RegisterDescriptor::new("$sp", 29, "$29", true)
+        };
+    }
+    {
+        table[Gpr::s8 as usize] = RegisterDescriptor {
+            is_saved: true,
+            ..RegisterDescriptor::new("$s8", 30, "$30", true)
+        };
+    }
+    {
+        table[Gpr::ra as usize] = RegisterDescriptor {
+            name_numeric: "$ra",
+            is_clobbered_by_func_call: true,
+            holds_return_address: true,
+            ..RegisterDescriptor::new("$ra", 31, "$31", true)
+        };
+    }
 
     table
 };

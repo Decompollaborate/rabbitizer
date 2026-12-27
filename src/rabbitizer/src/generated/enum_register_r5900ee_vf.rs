@@ -9,7 +9,6 @@ use core::ops::Index;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
 pub enum R5900EEVF {
     vf0 = 0,
     vf1 = 1,
@@ -48,102 +47,166 @@ pub enum R5900EEVF {
 pub static R5900EE_VF: [RegisterDescriptor; R5900EEVF::COUNT] = {
     let mut table = [RegisterDescriptor::default(); _];
 
-    table[R5900EEVF::vf0 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf0", 0, "$0", true)
-    };
-    table[R5900EEVF::vf1 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf1", 1, "$1", true)
-    };
-    table[R5900EEVF::vf2 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf2", 2, "$2", true)
-    };
-    table[R5900EEVF::vf3 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf3", 3, "$3", true)
-    };
-    table[R5900EEVF::vf4 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf4", 4, "$4", true)
-    };
-    table[R5900EEVF::vf5 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf5", 5, "$5", true)
-    };
-    table[R5900EEVF::vf6 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf6", 6, "$6", true)
-    };
-    table[R5900EEVF::vf7 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf7", 7, "$7", true)
-    };
-    table[R5900EEVF::vf8 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf8", 8, "$8", true)
-    };
-    table[R5900EEVF::vf9 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf9", 9, "$9", true)
-    };
-    table[R5900EEVF::vf10 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf10", 10, "$10", true)
-    };
-    table[R5900EEVF::vf11 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf11", 11, "$11", true)
-    };
-    table[R5900EEVF::vf12 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf12", 12, "$12", true)
-    };
-    table[R5900EEVF::vf13 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf13", 13, "$13", true)
-    };
-    table[R5900EEVF::vf14 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf14", 14, "$14", true)
-    };
-    table[R5900EEVF::vf15 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf15", 15, "$15", true)
-    };
-    table[R5900EEVF::vf16 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf16", 16, "$16", true)
-    };
-    table[R5900EEVF::vf17 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf17", 17, "$17", true)
-    };
-    table[R5900EEVF::vf18 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf18", 18, "$18", true)
-    };
-    table[R5900EEVF::vf19 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf19", 19, "$19", true)
-    };
-    table[R5900EEVF::vf20 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf20", 20, "$20", true)
-    };
-    table[R5900EEVF::vf21 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf21", 21, "$21", true)
-    };
-    table[R5900EEVF::vf22 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf22", 22, "$22", true)
-    };
-    table[R5900EEVF::vf23 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf23", 23, "$23", true)
-    };
-    table[R5900EEVF::vf24 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf24", 24, "$24", true)
-    };
-    table[R5900EEVF::vf25 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf25", 25, "$25", true)
-    };
-    table[R5900EEVF::vf26 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf26", 26, "$26", true)
-    };
-    table[R5900EEVF::vf27 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf27", 27, "$27", true)
-    };
-    table[R5900EEVF::vf28 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf28", 28, "$28", true)
-    };
-    table[R5900EEVF::vf29 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf29", 29, "$29", true)
-    };
-    table[R5900EEVF::vf30 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf30", 30, "$30", true)
-    };
-    table[R5900EEVF::vf31 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$vf31", 31, "$31", true)
-    };
+    {
+        table[R5900EEVF::vf0 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf0", 0, "$0", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf1 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf1", 1, "$1", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf2 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf2", 2, "$2", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf3 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf3", 3, "$3", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf4 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf4", 4, "$4", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf5 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf5", 5, "$5", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf6 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf6", 6, "$6", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf7 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf7", 7, "$7", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf8 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf8", 8, "$8", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf9 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf9", 9, "$9", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf10 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf10", 10, "$10", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf11 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf11", 11, "$11", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf12 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf12", 12, "$12", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf13 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf13", 13, "$13", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf14 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf14", 14, "$14", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf15 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf15", 15, "$15", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf16 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf16", 16, "$16", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf17 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf17", 17, "$17", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf18 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf18", 18, "$18", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf19 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf19", 19, "$19", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf20 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf20", 20, "$20", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf21 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf21", 21, "$21", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf22 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf22", 22, "$22", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf23 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf23", 23, "$23", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf24 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf24", 24, "$24", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf25 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf25", 25, "$25", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf26 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf26", 26, "$26", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf27 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf27", 27, "$27", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf28 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf28", 28, "$28", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf29 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf29", 29, "$29", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf30 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf30", 30, "$30", true)
+        };
+    }
+    {
+        table[R5900EEVF::vf31 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$vf31", 31, "$31", true)
+        };
+    }
 
     table
 };

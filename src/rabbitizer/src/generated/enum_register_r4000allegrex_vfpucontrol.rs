@@ -9,7 +9,6 @@ use core::ops::Index;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
 pub enum R4000AllegrexVfpuControl {
     VFPU_PFXS = 128 - 128,
     VFPU_PFXT = 129 - 128,
@@ -144,390 +143,646 @@ pub enum R4000AllegrexVfpuControl {
 pub static R4000ALLEGREX_VFPUCONTROL: [RegisterDescriptor; R4000AllegrexVfpuControl::COUNT] = {
     let mut table = [RegisterDescriptor::default(); _];
 
-    table[R4000AllegrexVfpuControl::VFPU_PFXS as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_PFXS", 128 - 128, "$128", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_PFXT as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_PFXT", 129 - 128, "$129", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_PFXD as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_PFXD", 130 - 128, "$130", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_CC as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_CC", 131 - 128, "$131", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_INF4 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_INF4", 132 - 128, "$132", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_RSV5 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_RSV5", 133 - 128, "$133", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_RSV6 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_RSV6", 134 - 128, "$134", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_REV as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_REV", 135 - 128, "$135", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_RCX0 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_RCX0", 136 - 128, "$136", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_RCX1 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_RCX1", 137 - 128, "$137", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_RCX2 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_RCX2", 138 - 128, "$138", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_RCX3 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_RCX3", 139 - 128, "$139", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_RCX4 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_RCX4", 140 - 128, "$140", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_RCX5 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_RCX5", 141 - 128, "$141", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_RCX6 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_RCX6", 142 - 128, "$142", false)
-    };
-    table[R4000AllegrexVfpuControl::VFPU_RCX7 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("VFPU_RCX7", 143 - 128, "$143", false)
-    };
-    table[R4000AllegrexVfpuControl::r144 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$144", 144 - 128, "$144", true)
-    };
-    table[R4000AllegrexVfpuControl::r145 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$145", 145 - 128, "$145", true)
-    };
-    table[R4000AllegrexVfpuControl::r146 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$146", 146 - 128, "$146", true)
-    };
-    table[R4000AllegrexVfpuControl::r147 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$147", 147 - 128, "$147", true)
-    };
-    table[R4000AllegrexVfpuControl::r148 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$148", 148 - 128, "$148", true)
-    };
-    table[R4000AllegrexVfpuControl::r149 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$149", 149 - 128, "$149", true)
-    };
-    table[R4000AllegrexVfpuControl::r150 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$150", 150 - 128, "$150", true)
-    };
-    table[R4000AllegrexVfpuControl::r151 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$151", 151 - 128, "$151", true)
-    };
-    table[R4000AllegrexVfpuControl::r152 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$152", 152 - 128, "$152", true)
-    };
-    table[R4000AllegrexVfpuControl::r153 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$153", 153 - 128, "$153", true)
-    };
-    table[R4000AllegrexVfpuControl::r154 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$154", 154 - 128, "$154", true)
-    };
-    table[R4000AllegrexVfpuControl::r155 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$155", 155 - 128, "$155", true)
-    };
-    table[R4000AllegrexVfpuControl::r156 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$156", 156 - 128, "$156", true)
-    };
-    table[R4000AllegrexVfpuControl::r157 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$157", 157 - 128, "$157", true)
-    };
-    table[R4000AllegrexVfpuControl::r158 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$158", 158 - 128, "$158", true)
-    };
-    table[R4000AllegrexVfpuControl::r159 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$159", 159 - 128, "$159", true)
-    };
-    table[R4000AllegrexVfpuControl::r160 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$160", 160 - 128, "$160", true)
-    };
-    table[R4000AllegrexVfpuControl::r161 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$161", 161 - 128, "$161", true)
-    };
-    table[R4000AllegrexVfpuControl::r162 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$162", 162 - 128, "$162", true)
-    };
-    table[R4000AllegrexVfpuControl::r163 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$163", 163 - 128, "$163", true)
-    };
-    table[R4000AllegrexVfpuControl::r164 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$164", 164 - 128, "$164", true)
-    };
-    table[R4000AllegrexVfpuControl::r165 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$165", 165 - 128, "$165", true)
-    };
-    table[R4000AllegrexVfpuControl::r166 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$166", 166 - 128, "$166", true)
-    };
-    table[R4000AllegrexVfpuControl::r167 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$167", 167 - 128, "$167", true)
-    };
-    table[R4000AllegrexVfpuControl::r168 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$168", 168 - 128, "$168", true)
-    };
-    table[R4000AllegrexVfpuControl::r169 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$169", 169 - 128, "$169", true)
-    };
-    table[R4000AllegrexVfpuControl::r170 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$170", 170 - 128, "$170", true)
-    };
-    table[R4000AllegrexVfpuControl::r171 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$171", 171 - 128, "$171", true)
-    };
-    table[R4000AllegrexVfpuControl::r172 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$172", 172 - 128, "$172", true)
-    };
-    table[R4000AllegrexVfpuControl::r173 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$173", 173 - 128, "$173", true)
-    };
-    table[R4000AllegrexVfpuControl::r174 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$174", 174 - 128, "$174", true)
-    };
-    table[R4000AllegrexVfpuControl::r175 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$175", 175 - 128, "$175", true)
-    };
-    table[R4000AllegrexVfpuControl::r176 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$176", 176 - 128, "$176", true)
-    };
-    table[R4000AllegrexVfpuControl::r177 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$177", 177 - 128, "$177", true)
-    };
-    table[R4000AllegrexVfpuControl::r178 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$178", 178 - 128, "$178", true)
-    };
-    table[R4000AllegrexVfpuControl::r179 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$179", 179 - 128, "$179", true)
-    };
-    table[R4000AllegrexVfpuControl::r180 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$180", 180 - 128, "$180", true)
-    };
-    table[R4000AllegrexVfpuControl::r181 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$181", 181 - 128, "$181", true)
-    };
-    table[R4000AllegrexVfpuControl::r182 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$182", 182 - 128, "$182", true)
-    };
-    table[R4000AllegrexVfpuControl::r183 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$183", 183 - 128, "$183", true)
-    };
-    table[R4000AllegrexVfpuControl::r184 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$184", 184 - 128, "$184", true)
-    };
-    table[R4000AllegrexVfpuControl::r185 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$185", 185 - 128, "$185", true)
-    };
-    table[R4000AllegrexVfpuControl::r186 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$186", 186 - 128, "$186", true)
-    };
-    table[R4000AllegrexVfpuControl::r187 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$187", 187 - 128, "$187", true)
-    };
-    table[R4000AllegrexVfpuControl::r188 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$188", 188 - 128, "$188", true)
-    };
-    table[R4000AllegrexVfpuControl::r189 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$189", 189 - 128, "$189", true)
-    };
-    table[R4000AllegrexVfpuControl::r190 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$190", 190 - 128, "$190", true)
-    };
-    table[R4000AllegrexVfpuControl::r191 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$191", 191 - 128, "$191", true)
-    };
-    table[R4000AllegrexVfpuControl::r192 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$192", 192 - 128, "$192", true)
-    };
-    table[R4000AllegrexVfpuControl::r193 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$193", 193 - 128, "$193", true)
-    };
-    table[R4000AllegrexVfpuControl::r194 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$194", 194 - 128, "$194", true)
-    };
-    table[R4000AllegrexVfpuControl::r195 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$195", 195 - 128, "$195", true)
-    };
-    table[R4000AllegrexVfpuControl::r196 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$196", 196 - 128, "$196", true)
-    };
-    table[R4000AllegrexVfpuControl::r197 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$197", 197 - 128, "$197", true)
-    };
-    table[R4000AllegrexVfpuControl::r198 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$198", 198 - 128, "$198", true)
-    };
-    table[R4000AllegrexVfpuControl::r199 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$199", 199 - 128, "$199", true)
-    };
-    table[R4000AllegrexVfpuControl::r200 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$200", 200 - 128, "$200", true)
-    };
-    table[R4000AllegrexVfpuControl::r201 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$201", 201 - 128, "$201", true)
-    };
-    table[R4000AllegrexVfpuControl::r202 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$202", 202 - 128, "$202", true)
-    };
-    table[R4000AllegrexVfpuControl::r203 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$203", 203 - 128, "$203", true)
-    };
-    table[R4000AllegrexVfpuControl::r204 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$204", 204 - 128, "$204", true)
-    };
-    table[R4000AllegrexVfpuControl::r205 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$205", 205 - 128, "$205", true)
-    };
-    table[R4000AllegrexVfpuControl::r206 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$206", 206 - 128, "$206", true)
-    };
-    table[R4000AllegrexVfpuControl::r207 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$207", 207 - 128, "$207", true)
-    };
-    table[R4000AllegrexVfpuControl::r208 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$208", 208 - 128, "$208", true)
-    };
-    table[R4000AllegrexVfpuControl::r209 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$209", 209 - 128, "$209", true)
-    };
-    table[R4000AllegrexVfpuControl::r210 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$210", 210 - 128, "$210", true)
-    };
-    table[R4000AllegrexVfpuControl::r211 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$211", 211 - 128, "$211", true)
-    };
-    table[R4000AllegrexVfpuControl::r212 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$212", 212 - 128, "$212", true)
-    };
-    table[R4000AllegrexVfpuControl::r213 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$213", 213 - 128, "$213", true)
-    };
-    table[R4000AllegrexVfpuControl::r214 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$214", 214 - 128, "$214", true)
-    };
-    table[R4000AllegrexVfpuControl::r215 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$215", 215 - 128, "$215", true)
-    };
-    table[R4000AllegrexVfpuControl::r216 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$216", 216 - 128, "$216", true)
-    };
-    table[R4000AllegrexVfpuControl::r217 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$217", 217 - 128, "$217", true)
-    };
-    table[R4000AllegrexVfpuControl::r218 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$218", 218 - 128, "$218", true)
-    };
-    table[R4000AllegrexVfpuControl::r219 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$219", 219 - 128, "$219", true)
-    };
-    table[R4000AllegrexVfpuControl::r220 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$220", 220 - 128, "$220", true)
-    };
-    table[R4000AllegrexVfpuControl::r221 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$221", 221 - 128, "$221", true)
-    };
-    table[R4000AllegrexVfpuControl::r222 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$222", 222 - 128, "$222", true)
-    };
-    table[R4000AllegrexVfpuControl::r223 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$223", 223 - 128, "$223", true)
-    };
-    table[R4000AllegrexVfpuControl::r224 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$224", 224 - 128, "$224", true)
-    };
-    table[R4000AllegrexVfpuControl::r225 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$225", 225 - 128, "$225", true)
-    };
-    table[R4000AllegrexVfpuControl::r226 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$226", 226 - 128, "$226", true)
-    };
-    table[R4000AllegrexVfpuControl::r227 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$227", 227 - 128, "$227", true)
-    };
-    table[R4000AllegrexVfpuControl::r228 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$228", 228 - 128, "$228", true)
-    };
-    table[R4000AllegrexVfpuControl::r229 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$229", 229 - 128, "$229", true)
-    };
-    table[R4000AllegrexVfpuControl::r230 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$230", 230 - 128, "$230", true)
-    };
-    table[R4000AllegrexVfpuControl::r231 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$231", 231 - 128, "$231", true)
-    };
-    table[R4000AllegrexVfpuControl::r232 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$232", 232 - 128, "$232", true)
-    };
-    table[R4000AllegrexVfpuControl::r233 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$233", 233 - 128, "$233", true)
-    };
-    table[R4000AllegrexVfpuControl::r234 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$234", 234 - 128, "$234", true)
-    };
-    table[R4000AllegrexVfpuControl::r235 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$235", 235 - 128, "$235", true)
-    };
-    table[R4000AllegrexVfpuControl::r236 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$236", 236 - 128, "$236", true)
-    };
-    table[R4000AllegrexVfpuControl::r237 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$237", 237 - 128, "$237", true)
-    };
-    table[R4000AllegrexVfpuControl::r238 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$238", 238 - 128, "$238", true)
-    };
-    table[R4000AllegrexVfpuControl::r239 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$239", 239 - 128, "$239", true)
-    };
-    table[R4000AllegrexVfpuControl::r240 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$240", 240 - 128, "$240", true)
-    };
-    table[R4000AllegrexVfpuControl::r241 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$241", 241 - 128, "$241", true)
-    };
-    table[R4000AllegrexVfpuControl::r242 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$242", 242 - 128, "$242", true)
-    };
-    table[R4000AllegrexVfpuControl::r243 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$243", 243 - 128, "$243", true)
-    };
-    table[R4000AllegrexVfpuControl::r244 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$244", 244 - 128, "$244", true)
-    };
-    table[R4000AllegrexVfpuControl::r245 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$245", 245 - 128, "$245", true)
-    };
-    table[R4000AllegrexVfpuControl::r246 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$246", 246 - 128, "$246", true)
-    };
-    table[R4000AllegrexVfpuControl::r247 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$247", 247 - 128, "$247", true)
-    };
-    table[R4000AllegrexVfpuControl::r248 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$248", 248 - 128, "$248", true)
-    };
-    table[R4000AllegrexVfpuControl::r249 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$249", 249 - 128, "$249", true)
-    };
-    table[R4000AllegrexVfpuControl::r250 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$250", 250 - 128, "$250", true)
-    };
-    table[R4000AllegrexVfpuControl::r251 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$251", 251 - 128, "$251", true)
-    };
-    table[R4000AllegrexVfpuControl::r252 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$252", 252 - 128, "$252", true)
-    };
-    table[R4000AllegrexVfpuControl::r253 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$253", 253 - 128, "$253", true)
-    };
-    table[R4000AllegrexVfpuControl::r254 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$254", 254 - 128, "$254", true)
-    };
-    table[R4000AllegrexVfpuControl::r255 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("$255", 255 - 128, "$255", true)
-    };
+    {
+        table[R4000AllegrexVfpuControl::VFPU_PFXS as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_PFXS", 128 - 128, "$128", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_PFXT as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_PFXT", 129 - 128, "$129", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_PFXD as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_PFXD", 130 - 128, "$130", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_CC as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_CC", 131 - 128, "$131", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_INF4 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_INF4", 132 - 128, "$132", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_RSV5 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_RSV5", 133 - 128, "$133", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_RSV6 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_RSV6", 134 - 128, "$134", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_REV as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_REV", 135 - 128, "$135", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_RCX0 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_RCX0", 136 - 128, "$136", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_RCX1 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_RCX1", 137 - 128, "$137", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_RCX2 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_RCX2", 138 - 128, "$138", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_RCX3 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_RCX3", 139 - 128, "$139", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_RCX4 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_RCX4", 140 - 128, "$140", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_RCX5 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_RCX5", 141 - 128, "$141", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_RCX6 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_RCX6", 142 - 128, "$142", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::VFPU_RCX7 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("VFPU_RCX7", 143 - 128, "$143", false)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r144 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$144", 144 - 128, "$144", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r145 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$145", 145 - 128, "$145", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r146 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$146", 146 - 128, "$146", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r147 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$147", 147 - 128, "$147", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r148 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$148", 148 - 128, "$148", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r149 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$149", 149 - 128, "$149", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r150 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$150", 150 - 128, "$150", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r151 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$151", 151 - 128, "$151", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r152 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$152", 152 - 128, "$152", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r153 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$153", 153 - 128, "$153", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r154 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$154", 154 - 128, "$154", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r155 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$155", 155 - 128, "$155", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r156 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$156", 156 - 128, "$156", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r157 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$157", 157 - 128, "$157", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r158 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$158", 158 - 128, "$158", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r159 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$159", 159 - 128, "$159", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r160 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$160", 160 - 128, "$160", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r161 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$161", 161 - 128, "$161", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r162 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$162", 162 - 128, "$162", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r163 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$163", 163 - 128, "$163", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r164 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$164", 164 - 128, "$164", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r165 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$165", 165 - 128, "$165", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r166 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$166", 166 - 128, "$166", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r167 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$167", 167 - 128, "$167", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r168 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$168", 168 - 128, "$168", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r169 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$169", 169 - 128, "$169", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r170 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$170", 170 - 128, "$170", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r171 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$171", 171 - 128, "$171", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r172 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$172", 172 - 128, "$172", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r173 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$173", 173 - 128, "$173", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r174 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$174", 174 - 128, "$174", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r175 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$175", 175 - 128, "$175", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r176 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$176", 176 - 128, "$176", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r177 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$177", 177 - 128, "$177", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r178 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$178", 178 - 128, "$178", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r179 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$179", 179 - 128, "$179", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r180 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$180", 180 - 128, "$180", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r181 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$181", 181 - 128, "$181", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r182 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$182", 182 - 128, "$182", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r183 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$183", 183 - 128, "$183", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r184 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$184", 184 - 128, "$184", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r185 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$185", 185 - 128, "$185", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r186 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$186", 186 - 128, "$186", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r187 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$187", 187 - 128, "$187", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r188 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$188", 188 - 128, "$188", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r189 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$189", 189 - 128, "$189", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r190 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$190", 190 - 128, "$190", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r191 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$191", 191 - 128, "$191", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r192 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$192", 192 - 128, "$192", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r193 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$193", 193 - 128, "$193", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r194 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$194", 194 - 128, "$194", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r195 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$195", 195 - 128, "$195", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r196 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$196", 196 - 128, "$196", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r197 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$197", 197 - 128, "$197", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r198 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$198", 198 - 128, "$198", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r199 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$199", 199 - 128, "$199", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r200 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$200", 200 - 128, "$200", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r201 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$201", 201 - 128, "$201", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r202 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$202", 202 - 128, "$202", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r203 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$203", 203 - 128, "$203", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r204 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$204", 204 - 128, "$204", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r205 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$205", 205 - 128, "$205", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r206 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$206", 206 - 128, "$206", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r207 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$207", 207 - 128, "$207", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r208 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$208", 208 - 128, "$208", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r209 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$209", 209 - 128, "$209", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r210 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$210", 210 - 128, "$210", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r211 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$211", 211 - 128, "$211", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r212 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$212", 212 - 128, "$212", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r213 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$213", 213 - 128, "$213", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r214 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$214", 214 - 128, "$214", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r215 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$215", 215 - 128, "$215", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r216 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$216", 216 - 128, "$216", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r217 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$217", 217 - 128, "$217", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r218 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$218", 218 - 128, "$218", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r219 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$219", 219 - 128, "$219", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r220 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$220", 220 - 128, "$220", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r221 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$221", 221 - 128, "$221", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r222 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$222", 222 - 128, "$222", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r223 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$223", 223 - 128, "$223", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r224 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$224", 224 - 128, "$224", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r225 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$225", 225 - 128, "$225", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r226 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$226", 226 - 128, "$226", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r227 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$227", 227 - 128, "$227", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r228 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$228", 228 - 128, "$228", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r229 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$229", 229 - 128, "$229", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r230 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$230", 230 - 128, "$230", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r231 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$231", 231 - 128, "$231", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r232 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$232", 232 - 128, "$232", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r233 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$233", 233 - 128, "$233", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r234 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$234", 234 - 128, "$234", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r235 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$235", 235 - 128, "$235", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r236 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$236", 236 - 128, "$236", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r237 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$237", 237 - 128, "$237", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r238 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$238", 238 - 128, "$238", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r239 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$239", 239 - 128, "$239", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r240 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$240", 240 - 128, "$240", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r241 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$241", 241 - 128, "$241", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r242 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$242", 242 - 128, "$242", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r243 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$243", 243 - 128, "$243", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r244 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$244", 244 - 128, "$244", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r245 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$245", 245 - 128, "$245", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r246 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$246", 246 - 128, "$246", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r247 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$247", 247 - 128, "$247", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r248 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$248", 248 - 128, "$248", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r249 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$249", 249 - 128, "$249", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r250 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$250", 250 - 128, "$250", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r251 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$251", 251 - 128, "$251", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r252 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$252", 252 - 128, "$252", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r253 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$253", 253 - 128, "$253", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r254 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$254", 254 - 128, "$254", true)
+        };
+    }
+    {
+        table[R4000AllegrexVfpuControl::r255 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("$255", 255 - 128, "$255", true)
+        };
+    }
 
     table
 };

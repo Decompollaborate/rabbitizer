@@ -17,7 +17,6 @@ pub enum IsaVersion {
     MIPS_III,
     #[cfg(feature = "MIPS_IV")]
     MIPS_IV,
-
     #[doc(hidden)]
     EXTENSION,
 }

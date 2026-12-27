@@ -544,6 +544,7 @@ impl OpcodeDecoder {
                 gated_behind = Some(OpcodeValidityGate::RspViceMsp);
                 Opcode::rsp_vnull
             }
+
             _ => Opcode::ALL_INVALID,
         };
 

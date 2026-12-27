@@ -9,7 +9,6 @@ use core::ops::Index;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
-#[allow(clippy::exhaustive_enums)]
 pub enum Cop0 {
     Index = 0,
     Random = 1,
@@ -48,109 +47,173 @@ pub enum Cop0 {
 pub static COP0: [RegisterDescriptor; Cop0::COUNT] = {
     let mut table = [RegisterDescriptor::default(); _];
 
-    table[Cop0::Index as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("Index", 0, "$0", false)
-    };
-    table[Cop0::Random as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("Random", 1, "$1", false)
-    };
-    table[Cop0::EntryLo0 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("EntryLo0", 2, "$2", false)
-    };
-    table[Cop0::EntryLo1 as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("EntryLo1", 3, "$3", false)
-    };
-    table[Cop0::Context as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("Context", 4, "$4", false)
-    };
-    table[Cop0::PageMask as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("PageMask", 5, "$5", false)
-    };
-    table[Cop0::Wired as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("Wired", 6, "$6", false)
-    };
-    table[Cop0::Reserved07 as usize] = RegisterDescriptor {
-        is_reserved: true,
-        ..RegisterDescriptor::new("Reserved07", 7, "$7", false)
-    };
-    table[Cop0::BadVaddr as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("BadVaddr", 8, "$8", false)
-    };
-    table[Cop0::Count as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("Count", 9, "$9", false)
-    };
-    table[Cop0::EntryHi as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("EntryHi", 10, "$10", false)
-    };
-    table[Cop0::Compare as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("Compare", 11, "$11", false)
-    };
-    table[Cop0::Status as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("Status", 12, "$12", false)
-    };
-    table[Cop0::Cause as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("Cause", 13, "$13", false)
-    };
-    table[Cop0::EPC as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("EPC", 14, "$14", false)
-    };
-    table[Cop0::PRevID as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("PRevID", 15, "$15", false)
-    };
-    table[Cop0::Config as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("Config", 16, "$16", false)
-    };
-    table[Cop0::LLAddr as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("LLAddr", 17, "$17", false)
-    };
-    table[Cop0::WatchLo as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("WatchLo", 18, "$18", false)
-    };
-    table[Cop0::WatchHi as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("WatchHi", 19, "$19", false)
-    };
-    table[Cop0::XContext as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("XContext", 20, "$20", false)
-    };
-    table[Cop0::Reserved21 as usize] = RegisterDescriptor {
-        is_reserved: true,
-        ..RegisterDescriptor::new("Reserved21", 21, "$21", false)
-    };
-    table[Cop0::Reserved22 as usize] = RegisterDescriptor {
-        is_reserved: true,
-        ..RegisterDescriptor::new("Reserved22", 22, "$22", false)
-    };
-    table[Cop0::Reserved23 as usize] = RegisterDescriptor {
-        is_reserved: true,
-        ..RegisterDescriptor::new("Reserved23", 23, "$23", false)
-    };
-    table[Cop0::Reserved24 as usize] = RegisterDescriptor {
-        is_reserved: true,
-        ..RegisterDescriptor::new("Reserved24", 24, "$24", false)
-    };
-    table[Cop0::Reserved25 as usize] = RegisterDescriptor {
-        is_reserved: true,
-        ..RegisterDescriptor::new("Reserved25", 25, "$25", false)
-    };
-    table[Cop0::PErr as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("PErr", 26, "$26", false)
-    };
-    table[Cop0::CacheErr as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("CacheErr", 27, "$27", false)
-    };
-    table[Cop0::TagLo as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("TagLo", 28, "$28", false)
-    };
-    table[Cop0::TagHi as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("TagHi", 29, "$29", false)
-    };
-    table[Cop0::ErrorEPC as usize] = RegisterDescriptor {
-        ..RegisterDescriptor::new("ErrorEPC", 30, "$30", false)
-    };
-    table[Cop0::Reserved31 as usize] = RegisterDescriptor {
-        is_reserved: true,
-        ..RegisterDescriptor::new("Reserved31", 31, "$31", false)
-    };
+    {
+        table[Cop0::Index as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("Index", 0, "$0", false)
+        };
+    }
+    {
+        table[Cop0::Random as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("Random", 1, "$1", false)
+        };
+    }
+    {
+        table[Cop0::EntryLo0 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("EntryLo0", 2, "$2", false)
+        };
+    }
+    {
+        table[Cop0::EntryLo1 as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("EntryLo1", 3, "$3", false)
+        };
+    }
+    {
+        table[Cop0::Context as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("Context", 4, "$4", false)
+        };
+    }
+    {
+        table[Cop0::PageMask as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("PageMask", 5, "$5", false)
+        };
+    }
+    {
+        table[Cop0::Wired as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("Wired", 6, "$6", false)
+        };
+    }
+    {
+        table[Cop0::Reserved07 as usize] = RegisterDescriptor {
+            is_reserved: true,
+            ..RegisterDescriptor::new("Reserved07", 7, "$7", false)
+        };
+    }
+    {
+        table[Cop0::BadVaddr as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("BadVaddr", 8, "$8", false)
+        };
+    }
+    {
+        table[Cop0::Count as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("Count", 9, "$9", false)
+        };
+    }
+    {
+        table[Cop0::EntryHi as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("EntryHi", 10, "$10", false)
+        };
+    }
+    {
+        table[Cop0::Compare as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("Compare", 11, "$11", false)
+        };
+    }
+    {
+        table[Cop0::Status as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("Status", 12, "$12", false)
+        };
+    }
+    {
+        table[Cop0::Cause as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("Cause", 13, "$13", false)
+        };
+    }
+    {
+        table[Cop0::EPC as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("EPC", 14, "$14", false)
+        };
+    }
+    {
+        table[Cop0::PRevID as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("PRevID", 15, "$15", false)
+        };
+    }
+    {
+        table[Cop0::Config as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("Config", 16, "$16", false)
+        };
+    }
+    {
+        table[Cop0::LLAddr as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("LLAddr", 17, "$17", false)
+        };
+    }
+    {
+        table[Cop0::WatchLo as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("WatchLo", 18, "$18", false)
+        };
+    }
+    {
+        table[Cop0::WatchHi as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("WatchHi", 19, "$19", false)
+        };
+    }
+    {
+        table[Cop0::XContext as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("XContext", 20, "$20", false)
+        };
+    }
+    {
+        table[Cop0::Reserved21 as usize] = RegisterDescriptor {
+            is_reserved: true,
+            ..RegisterDescriptor::new("Reserved21", 21, "$21", false)
+        };
+    }
+    {
+        table[Cop0::Reserved22 as usize] = RegisterDescriptor {
+            is_reserved: true,
+            ..RegisterDescriptor::new("Reserved22", 22, "$22", false)
+        };
+    }
+    {
+        table[Cop0::Reserved23 as usize] = RegisterDescriptor {
+            is_reserved: true,
+            ..RegisterDescriptor::new("Reserved23", 23, "$23", false)
+        };
+    }
+    {
+        table[Cop0::Reserved24 as usize] = RegisterDescriptor {
+            is_reserved: true,
+            ..RegisterDescriptor::new("Reserved24", 24, "$24", false)
+        };
+    }
+    {
+        table[Cop0::Reserved25 as usize] = RegisterDescriptor {
+            is_reserved: true,
+            ..RegisterDescriptor::new("Reserved25", 25, "$25", false)
+        };
+    }
+    {
+        table[Cop0::PErr as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("PErr", 26, "$26", false)
+        };
+    }
+    {
+        table[Cop0::CacheErr as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("CacheErr", 27, "$27", false)
+        };
+    }
+    {
+        table[Cop0::TagLo as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("TagLo", 28, "$28", false)
+        };
+    }
+    {
+        table[Cop0::TagHi as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("TagHi", 29, "$29", false)
+        };
+    }
+    {
+        table[Cop0::ErrorEPC as usize] = RegisterDescriptor {
+            ..RegisterDescriptor::new("ErrorEPC", 30, "$30", false)
+        };
+    }
+    {
+        table[Cop0::Reserved31 as usize] = RegisterDescriptor {
+            is_reserved: true,
+            ..RegisterDescriptor::new("Reserved31", 31, "$31", false)
+        };
+    }
 
     table
 };
