@@ -24,7 +24,7 @@ TABLES_PATH = Path("tables/tables/")
 DATA_TOML_PATH = TABLES_PATH / "data.toml"
 
 FILE_HEADER = """\
-/* SPDX-FileCopyrightText: © 2022-2025 Decompollaborate */
+/* SPDX-FileCopyrightText: © 2022-2026 Decompollaborate */
 /* SPDX-License-Identifier: MIT */
 
 /* Automatically generated. DO NOT MODIFY */
