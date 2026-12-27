@@ -96,7 +96,7 @@ impl Operand {
 impl Operand {
     #[must_use]
     pub(crate) fn to_valued_operand(self, instr: &Instruction) -> ValuedOperand {
-        ValuedOperand::from_operand(self, instr)
+        ValuedOperand::new(self, instr)
     }
 }
 

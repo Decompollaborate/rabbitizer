@@ -11,7 +11,7 @@ masks = [
     "rsp_cop0d",
 ]
 value_types = [
-    "RspCop0",
+    { typ = "RspCop0", conv_expr = "field.rsp_cop0d_impl()" },
 ]
 
 [[operands]]
@@ -21,7 +21,7 @@ masks = [
     "cop2cd",
 ]
 value_types = [
-    "RspCop2",
+    { typ = "RspCop2", conv_expr = "field.rsp_cop2cd_impl()" },
 ]
 
 [[operands]]
@@ -30,7 +30,7 @@ masks = [
     "rsp_vs",
 ]
 value_types = [
-    "RspVector",
+    { typ = "RspVector", conv_expr = "field.rsp_vs_impl()" },
 ]
 
 [[operands]]
@@ -39,7 +39,7 @@ masks = [
     "rsp_vd",
 ]
 value_types = [
-    "RspVector",
+    { typ = "RspVector", conv_expr = "field.rsp_vd_impl()" },
 ]
 
 
@@ -52,8 +52,8 @@ masks = [
     "rsp_elementhigh",
 ]
 value_types = [
-    "RspVector",
-    "u8",
+    { typ = "RspVector", conv_expr = "field.rsp_vt_impl()" },
+    { typ = "u8", conv_expr = "field.rsp_elementhigh_impl()" },
 ]
 composed = true
 
@@ -64,8 +64,8 @@ masks = [
     "rsp_elementlow",
 ]
 value_types = [
-    "RspVector",
-    "u8",
+    { typ = "RspVector", conv_expr = "field.rsp_vt_impl()" },
+    { typ = "u8", conv_expr = "field.rsp_elementlow_impl()" },
 ]
 composed = true
 
@@ -76,8 +76,8 @@ masks = [
     "rsp_de",
 ]
 value_types = [
-    "RspVector",
-    "u8",
+    { typ = "RspVector", conv_expr = "field.rsp_vd_impl()" },
+    { typ = "u8", conv_expr = "field.rsp_de_impl()" },
 ]
 composed = true
 
@@ -88,8 +88,8 @@ masks = [
     "rsp_index",
 ]
 value_types = [
-    "RspVector",
-    "u8",
+    { typ = "RspVector", conv_expr = "field.rsp_vs_impl()" },
+    { typ = "u8", conv_expr = "field.rsp_index_impl()" },
 ]
 composed = true
 
@@ -100,8 +100,8 @@ masks = [
     "rs",
 ]
 value_types = [
-    "u8",
-    "Gpr",
+    { typ = "u8", conv_expr = "field.rsp_offset7_impl()" },
+    { typ = "Gpr", conv_expr = "field.rs_impl()" },
 ]
 composed = true
 
@@ -112,8 +112,8 @@ masks = [
     "rs",
 ]
 value_types = [
-    "u8",
-    "Gpr",
+    { typ = "u8", conv_expr = "field.rsp_offset8_impl()" },
+    { typ = "Gpr", conv_expr = "field.rs_impl()" },
 ]
 composed = true
 
@@ -124,8 +124,8 @@ masks = [
     "rs",
 ]
 value_types = [
-    "u16",
-    "Gpr",
+    { typ = "u16", conv_expr = "field.rsp_offset9_impl()" },
+    { typ = "Gpr", conv_expr = "field.rs_impl()" },
 ]
 composed = true
 
@@ -136,8 +136,8 @@ masks = [
     "rs",
 ]
 value_types = [
-    "u16",
-    "Gpr",
+    { typ = "u16", conv_expr = "field.rsp_offset10_impl()" },
+    { typ = "Gpr", conv_expr = "field.rs_impl()" },
 ]
 composed = true
 
@@ -148,7 +148,7 @@ masks = [
     "rs",
 ]
 value_types = [
-    "u16",
-    "Gpr",
+    { typ = "u16", conv_expr = "field.rsp_offset11_impl()" },
+    { typ = "Gpr", conv_expr = "field.rs_impl()" },
 ]
 composed = true

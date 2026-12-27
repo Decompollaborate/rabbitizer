@@ -10,7 +10,7 @@ masks = [
     "rs",
 ]
 value_types = [
-    "Gpr",
+    { typ = "Gpr", conv_expr = "field.rs_impl()" },
 ]
 
 [[operands]]
@@ -19,7 +19,7 @@ masks = [
     "rt",
 ]
 value_types = [
-    "Gpr",
+    { typ = "Gpr", conv_expr = "field.rt_impl()" },
 ]
 
 [[operands]]
@@ -28,7 +28,7 @@ masks = [
     "rd",
 ]
 value_types = [
-    "Gpr",
+    { typ = "Gpr", conv_expr = "field.rd_impl()" },
 ]
 
 [[operands]]
@@ -37,7 +37,7 @@ masks = [
     "sa",
 ]
 value_types = [
-    "u8",
+    { typ = "u8", conv_expr = "field.sa_impl()" },
 ]
 
 [[operands]]
@@ -62,7 +62,7 @@ masks = [
     "cop0d",
 ]
 value_types = [
-    "Cop0",
+    { typ = "Cop0", conv_expr = "field.cop0d_impl()" },
 ]
 
 [[operands]]
@@ -72,7 +72,7 @@ masks = [
     "cop0cd",
 ]
 value_types = [
-    "Cop0Control",
+    { typ = "Cop0Control", conv_expr = "field.cop0cd_impl()" },
 ]
 
 [[operands]]
@@ -81,7 +81,7 @@ masks = [
     "fs",
 ]
 value_types = [
-    "Cop1",
+    { typ = "Cop1", conv_expr = "field.fs_impl()" },
 ]
 
 [[operands]]
@@ -90,7 +90,7 @@ masks = [
     "ft",
 ]
 value_types = [
-    "Cop1",
+    { typ = "Cop1", conv_expr = "field.ft_impl()" },
 ]
 
 [[operands]]
@@ -99,7 +99,7 @@ masks = [
     "fd",
 ]
 value_types = [
-    "Cop1",
+    { typ = "Cop1", conv_expr = "field.fd_impl()" },
 ]
 
 [[operands]]
@@ -109,7 +109,7 @@ masks = [
     "cop1cs",
 ]
 value_types = [
-    "Cop1Control",
+    { typ = "Cop1Control", conv_expr = "field.cop1cs_impl()" },
 ]
 
 [[operands]]
@@ -118,7 +118,7 @@ masks = [
     "cop2t",
 ]
 value_types = [
-    "Cop2",
+    { typ = "Cop2", conv_expr = "field.cop2t_impl()" },
 ]
 
 [[operands]]
@@ -127,7 +127,7 @@ masks = [
     "cop2d",
 ]
 value_types = [
-    "Cop2",
+    { typ = "Cop2", conv_expr = "field.cop2d_impl()" },
 ]
 
 [[operands]]
@@ -137,7 +137,7 @@ masks = [
     "cop2cd",
 ]
 value_types = [
-    "Cop2Control",
+    { typ = "Cop2Control", conv_expr = "field.cop2cd_impl()" },
 ]
 
 [[operands]]
@@ -147,7 +147,7 @@ masks = [
     "op",
 ]
 value_types = [
-    "u8",
+    { typ = "u8", conv_expr = "field.op_impl()" },
 ]
 
 [[operands]]
@@ -157,7 +157,7 @@ masks = [
     "hint",
 ]
 value_types = [
-    "u8",
+    { typ = "u8", conv_expr = "field.hint_impl()" },
 ]
 
 [[operands]]
@@ -166,8 +166,8 @@ masks = [
     "code",
 ]
 value_types = [
-    "u16",
-    "Option<NonZeroU16>",
+    { typ = "u16", conv_expr = "field.code_upper_impl()" },
+    { typ = "Option<NonZeroU16>", conv_expr = "NonZeroU16::new(field.code_lower_impl())" },
 ]
 
 [[operands]]
@@ -176,7 +176,7 @@ masks = [
     "code_lower",
 ]
 value_types = [
-    "u16",
+    { typ = "u16", conv_expr = "field.code_lower_impl()" },
 ]
 
 [[operands]]
@@ -186,7 +186,7 @@ masks = [
     "copraw",
 ]
 value_types = [
-    "u32",
+    { typ = "u32", conv_expr = "instr.word() & utils::bitmask(0, 25)" },
 ]
 
 [[operands]]
@@ -195,7 +195,7 @@ masks = [
     "instr_index",
 ]
 value_types = [
-    "Vram",
+    { typ = "Vram", conv_expr = "instr.get_instr_index_as_vram_impl()" },
 ]
 
 [[operands]]
@@ -204,7 +204,7 @@ masks = [
     "immediate",
 ]
 value_types = [
-    "i16",
+    { typ = "i16", conv_expr = "field.imm_i16_impl()" },
 ]
 
 [[operands]]
@@ -213,7 +213,7 @@ masks = [
     "immediate",
 ]
 value_types = [
-    "u16",
+    { typ = "u16", conv_expr = "field.imm_u16_impl()" },
 ]
 
 [[operands]]
@@ -222,7 +222,7 @@ masks = [
     "immediate",
 ]
 value_types = [
-    "VramOffset",
+    { typ = "VramOffset", conv_expr = "instr.get_branch_offset_impl()" },
 ]
 
 
@@ -235,8 +235,8 @@ masks = [
     "rs",
 ]
 value_types = [
-    "i16",
-    "Gpr",
+    { typ = "i16", conv_expr = "field.imm_i16_impl()" },
+    { typ = "Gpr", conv_expr = "field.rs_impl()" },
 ]
 composed = true
 
@@ -248,9 +248,13 @@ masks = [
 ]
 value_types = [
     # $rd is omitted if it is $ra
-    "Option<Gpr>",
-    "Gpr",
+    { typ = "Option<Gpr>", conv_expr = "reg" },
+    { typ = "Gpr", conv_expr = "field.rs_impl()" },
 ]
+conv_expr_prev = """
+let rd = field.rd_impl();
+let reg = if rd.holds_return_address(instr.abi()) { None } else { Some(rd) };
+"""
 composed = true
 
 [[operands]]
@@ -260,7 +264,7 @@ masks = [
     "rs",
 ]
 value_types = [
-    "()",
-    "Gpr",
+    { typ = "()", conv_expr = "()" },
+    { typ = "Gpr", conv_expr = "field.rs_impl()" },
 ]
 composed = true

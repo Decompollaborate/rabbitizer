@@ -40,7 +40,7 @@ masks = [
     "r5900ee_imm5",
 ]
 value_types = [
-    "i8",
+    { typ = "i8", conv_expr = "field.r5900ee_imm5_impl()" },
 ]
 
 [[operands]]
@@ -49,7 +49,7 @@ masks = [
     "r5900ee_imm15",
 ]
 value_types = [
-    "u16",
+    { typ = "u16", conv_expr = "field.r5900ee_imm15_impl()" },
 ]
 
 
@@ -59,7 +59,7 @@ masks = [
     "r5900ee_vfs",
 ]
 value_types = [
-    "R5900EEVF",
+    { typ = "R5900EEVF", conv_expr = "field.r5900ee_vfs_impl()" },
 ]
 
 [[operands]]
@@ -68,7 +68,7 @@ masks = [
     "r5900ee_vft",
 ]
 value_types = [
-    "R5900EEVF",
+    { typ = "R5900EEVF", conv_expr = "field.r5900ee_vft_impl()" },
 ]
 
 [[operands]]
@@ -77,7 +77,7 @@ masks = [
     "r5900ee_vfd",
 ]
 value_types = [
-    "R5900EEVF",
+    { typ = "R5900EEVF", conv_expr = "field.r5900ee_vfd_impl()" },
 ]
 
 
@@ -87,7 +87,7 @@ masks = [
     "r5900ee_vis",
 ]
 value_types = [
-    "R5900EEVI",
+    { typ = "R5900EEVI", conv_expr = "field.r5900ee_vis_impl()" },
 ]
 
 [[operands]]
@@ -96,7 +96,7 @@ masks = [
     "r5900ee_vit",
 ]
 value_types = [
-    "R5900EEVI",
+    { typ = "R5900EEVI", conv_expr = "field.r5900ee_vit_impl()" },
 ]
 
 [[operands]]
@@ -105,7 +105,7 @@ masks = [
     "r5900ee_vid",
 ]
 value_types = [
-    "R5900EEVI",
+    { typ = "R5900EEVI", conv_expr = "field.r5900ee_vid_impl()" },
 ]
 
 
@@ -115,10 +115,10 @@ masks = [
     "r5900ee_xyzw_xyzw",
 ]
 value_types = [
-    "bool",
-    "bool",
-    "bool",
-    "bool",
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_x_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_y_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_z_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_w_impl()" },
 ]
 
 
@@ -129,11 +129,11 @@ masks = [
     "r5900ee_xyzw_xyzw",
 ]
 value_types = [
-    "R5900EEVF",
-    "bool",
-    "bool",
-    "bool",
-    "bool",
+    { typ = "R5900EEVF", conv_expr = "field.r5900ee_vfs_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_x_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_y_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_z_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_w_impl()" },
 ]
 
 [[operands]]
@@ -143,11 +143,11 @@ masks = [
     "r5900ee_xyzw_xyzw",
 ]
 value_types = [
-    "R5900EEVF",
-    "bool",
-    "bool",
-    "bool",
-    "bool",
+    { typ = "R5900EEVF", conv_expr = "field.r5900ee_vft_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_x_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_y_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_z_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_w_impl()" },
 ]
 
 [[operands]]
@@ -157,11 +157,11 @@ masks = [
     "r5900ee_xyzw_xyzw",
 ]
 value_types = [
-    "R5900EEVF",
-    "bool",
-    "bool",
-    "bool",
-    "bool",
+    { typ = "R5900EEVF", conv_expr = "field.r5900ee_vfd_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_x_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_y_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_z_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_w_impl()" },
 ]
 
 
@@ -174,12 +174,12 @@ masks = [
     "r5900ee_vft",
 ]
 value_types = [
-    "R5900EEVF",
-    "R5900EEVF",
-    "bool",
-    "bool",
-    "bool",
-    "bool",
+    { typ = "R5900EEVF", conv_expr = "field.r5900ee_vfs_impl()" },
+    { typ = "R5900EEVF", conv_expr = "field.r5900ee_vft_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_x_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_y_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_z_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_w_impl()" },
 ]
 
 [[operands]]
@@ -190,12 +190,12 @@ masks = [
     "r5900ee_vfs",
 ]
 value_types = [
-    "R5900EEVF",
-    "R5900EEVF",
-    "bool",
-    "bool",
-    "bool",
-    "bool",
+    { typ = "R5900EEVF", conv_expr = "field.r5900ee_vft_impl()" },
+    { typ = "R5900EEVF", conv_expr = "field.r5900ee_vfs_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_x_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_y_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_z_impl()" },
+    { typ = "bool", conv_expr = "field.r5900ee_xyzw_w_impl()" },
 ]
 
 
@@ -206,8 +206,8 @@ masks = [
     "r5900ee_n",
 ]
 value_types = [
-    "R5900EEVF",
-    "u8",
+    { typ = "R5900EEVF", conv_expr = "field.r5900ee_vft_impl()" },
+    { typ = "u8", conv_expr = "field.r5900ee_n_impl()" },
 ]
 
 [[operands]]
@@ -217,8 +217,8 @@ masks = [
     "r5900ee_l",
 ]
 value_types = [
-    "R5900EEVF",
-    "u8",
+    { typ = "R5900EEVF", conv_expr = "field.r5900ee_vfs_impl()" },
+    { typ = "u8", conv_expr = "field.r5900ee_l_impl()" },
 ]
 
 [[operands]]
@@ -228,8 +228,8 @@ masks = [
     "r5900ee_m",
 ]
 value_types = [
-    "R5900EEVF",
-    "u8",
+    { typ = "R5900EEVF", conv_expr = "field.r5900ee_vft_impl()" },
+    { typ = "u8", conv_expr = "field.r5900ee_m_impl()" },
 ]
 
 
@@ -239,8 +239,8 @@ masks = [
     "r5900ee_vis",
 ]
 value_types = [
-    "()",
-    "R5900EEVI",
+    { typ = "()", conv_expr = "()" },
+    { typ = "R5900EEVI", conv_expr = "field.r5900ee_vis_impl()" },
 ]
 
 [[operands]]
@@ -249,8 +249,8 @@ masks = [
     "r5900ee_vit",
 ]
 value_types = [
-    "()",
-    "R5900EEVI",
+    { typ = "()", conv_expr = "()" },
+    { typ = "R5900EEVI", conv_expr = "field.r5900ee_vit_impl()" },
 ]
 
 [[operands]]
@@ -259,8 +259,8 @@ masks = [
     "r5900ee_vis",
 ]
 value_types = [
-    "R5900EEVI",
-    "()",
+    { typ = "R5900EEVI", conv_expr = "field.r5900ee_vis_impl()" },
+    { typ = "()", conv_expr = "()" },
 ]
 
 [[operands]]
@@ -269,8 +269,8 @@ masks = [
     "r5900ee_vit",
 ]
 value_types = [
-    "R5900EEVI",
-    "()",
+    { typ = "R5900EEVI", conv_expr = "field.r5900ee_vit_impl()" },
+    { typ = "()", conv_expr = "()" },
 ]
 
 [[operands]]
@@ -279,5 +279,5 @@ masks = [
     "r5900ee_vis",
 ]
 value_types = [
-    "R5900EEVI",
+    { typ = "R5900EEVI", conv_expr = "field.r5900ee_vis_impl()" },
 ]

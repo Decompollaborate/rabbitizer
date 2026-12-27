@@ -472,9 +472,9 @@ class OpcodeInfo(BaseModel):
                 operand = all_operands.get_by_name(operand_name)
 
                 if len(operand.value_types) == 1:
-                    op_type = operand.value_types[0]
+                    op_type = operand.value_types[0].typ
                 else:
-                    op_type = "(" + ", ".join(operand.value_types) + ")"
+                    op_type = "(" + ", ".join(x.typ for x in operand.value_types) + ")"
                 operands_body += f"{operand_name}: {op_type}, "
         operands_body += "}"
 
@@ -498,9 +498,9 @@ class OpcodeInfo(BaseModel):
         out = f"ValuedOpcode::{identifier}{{..}} => Self::{identifier},"
 
         cfg = cfg_feature(
-            isa_version=None,
+            isa_version=self.isa_version,
             isa_extension=isa_extension,
-            extension_gate=None,
+            extension_gate=self.extension_gate,
         )
         return cfg_expr(out, cfg, "            ")
 
@@ -818,12 +818,20 @@ use crate::registers::*;
             f.write(impl_block)
 
 
+class OperandValueType(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    typ: str
+    conv_expr: str
+
+
 class OperandInfo(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     name: str
     masks: list[str]
-    value_types: list[str]
+    value_types: list[OperandValueType]
+    conv_expr_prev: str | None = None
     composed: bool = False
 
     @model_validator(mode="after")
@@ -890,7 +898,7 @@ class OperandInfo(BaseModel):
         extension: str,
         isa_extension: str | None,
     ) -> str:
-        value_types = ", ".join(self.value_types)
+        value_types = ", ".join(x.typ for x in self.value_types)
         identifier = self.identifier_name(extension)
 
         cfg = cfg_feature(
@@ -899,6 +907,27 @@ class OperandInfo(BaseModel):
             extension_gate=None,
         )
         return cfg_expr(f"{identifier}({value_types}),", cfg, "    ")
+
+    def emit_valued_operand_new_match_entry(
+        self,
+        extension: str,
+        isa_extension: str | None,
+    ) -> str:
+        identifier = self.identifier_name(extension)
+
+        block = ""
+        if self.conv_expr_prev is not None:
+            block += self.conv_expr_prev
+        args = ", ".join(x.conv_expr for x in self.value_types)
+        block += f" Self::{identifier}({args})"
+        out = f"Operand::{identifier} => {{ {block} }},"
+
+        cfg = cfg_feature(
+            isa_version=None,
+            isa_extension=isa_extension,
+            extension_gate=None,
+        )
+        return cfg_expr(out, cfg, "            ")
 
     def emit_valued_operand_conversion_match_entry(
         self,
@@ -995,8 +1024,11 @@ use address_space::{Vram, VramOffset};
 use ordered_float::OrderedFloat;
 
 use crate::encoded_field_mask::EncodedFieldMask;
+use crate::instr::Instruction;
 use crate::operands::{OperandDescriptor, OperandDisplay, OPERAND_COUNT};
 use crate::registers::*;
+use crate::registers_meta::Register;
+use crate::utils;
 
 """
             )
@@ -1071,6 +1103,10 @@ where
         return emit_enum_type("ValuedOperand", enum_body)
 
     def _emit_impl_block(self) -> str:
+        match_new_body = OPERAND_INVALID.emit_valued_operand_new_match_entry(
+            "ALL",
+            None,
+        )
         match_body = OPERAND_INVALID.emit_valued_operand_conversion_match_entry(
             "ALL",
             None,
@@ -1079,12 +1115,27 @@ where
         for extension, operands in self.iter():
             isa_extension = operands.isa_extension
             for operand in operands.operands:
+                match_new_body += operand.emit_valued_operand_new_match_entry(
+                    extension,
+                    isa_extension,
+                )
                 match_body += operand.emit_valued_operand_conversion_match_entry(
                     extension,
                     isa_extension,
                 )
 
         out = f"""\
+impl ValuedOperand {{
+    #[must_use]
+    pub(crate) fn new(operand: Operand, instr: &Instruction) -> Self {{
+        let field = instr.field();
+
+        match operand {{
+{match_new_body}\
+        }}
+    }}
+}}
+
 impl Operand {{
     #[must_use]
     pub const fn from_valued_operand(value: ValuedOperand) -> Self {{
