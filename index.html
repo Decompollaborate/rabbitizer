@@ -12,18 +12,11 @@
     <link rel="stylesheet" href="/rabbitizer/themes-19f416b131d380e5.css" integrity="sha384-9BxNzyigsqM1rl4TG4zWQ2IcqYGuYDhmIZgYzPATAFnqzZiBX8e1/5DvRa5+Qhf4"/>
     
 <script type="module">
-import init, * as bindings from '/rabbitizer/rab-disasmdis-web-30b5f10f51b06275.js';
+import init, * as bindings from '/rabbitizer/rab-disasmdis-web-dde6533d3d7fa750.js';
+const wasm = await init({ module_or_path: '/rabbitizer/rab-disasmdis-web-dde6533d3d7fa750_bg.wasm' });
+
 
 window.wasmBindings = bindings;
-
-let wasm;
-try {
-
-    wasm = await init({ module_or_path: '/rabbitizer/rab-disasmdis-web-dac57cbdb066532c_bg.wasm' });
-} catch (error) {
-    dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
-    throw error;
-}
 
 
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
@@ -33,7 +26,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/default.min.css">
     <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/languages/mipsasm.min.js"></script>
-  <link rel="modulepreload" href="/rabbitizer/rab-disasmdis-web-30b5f10f51b06275.js" crossorigin="anonymous" integrity="sha384-nZ6njVoFkyUuJ2rjjFvKgaBpR77nlG85pAVZ+0FHUUBcH9Ku9KtqajL0T3e2Rx6B"><link rel="preload" href="/rabbitizer/rab-disasmdis-web-dac57cbdb066532c_bg.wasm" crossorigin="anonymous" integrity="sha384-0ocY0CrjAoicUuWQsLuNFiRrSlN+Ao+7zCsOX2/5SEJbiXGakuUlwk+7QZJ+Nkwe" as="fetch" type="application/wasm"></head>
+  <link rel="modulepreload" href="/rabbitizer/rab-disasmdis-web-dde6533d3d7fa750.js" crossorigin="anonymous" integrity="sha384-nZ6njVoFkyUuJ2rjjFvKgaBpR77nlG85pAVZ+0FHUUBcH9Ku9KtqajL0T3e2Rx6B"><link rel="preload" href="/rabbitizer/rab-disasmdis-web-dde6533d3d7fa750_bg.wasm" crossorigin="anonymous" integrity="sha384-7ZA/+qIg/FtiCqB/doGvoWtCOy68YLFQiJc2O6Wq5NPBQk4yVCa0s4GQESD13w8G" as="fetch" type="application/wasm"></head>
 
   <body>
   </body>
