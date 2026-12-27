@@ -1,6 +1,13 @@
 # SPDX-FileCopyrightText: © 2026 Decompollaborate
 # SPDX-License-Identifier: MIT
 
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#     "pydantic>=2,<3",
+# ]
+# ///
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -32,7 +39,7 @@ ENUM_DERIVE = "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash
 
 
 class OpcodeRedirects(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     case_bits: str
     extension: str
@@ -40,13 +47,13 @@ class OpcodeRedirects(BaseModel):
 
 
 class CategoryMetadataExtra(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     handwritten_category: bool = False
 
 
 class CategoryMetadata(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     category: str
     opcode_category: str
@@ -58,7 +65,11 @@ class CategoryMetadata(BaseModel):
     extra_fields: CategoryMetadataExtra = CategoryMetadataExtra()
 
     def emit_enum_entry(self, isa_extension: str | None) -> str:
-        cfg = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+        cfg = cfg_feature(
+            isa_version=None,
+            isa_extension=isa_extension,
+            extension_gate=None,
+        )
         return cfg_expr(f"{self.opcode_category},", cfg, "    ")
 
     def emit_array_entry(self, isa_extension: str | None) -> str:
@@ -68,7 +79,6 @@ class CategoryMetadata(BaseModel):
         for field_key, field_value in extra_fields_dict.items():
             field_value = rustify_value(field_key, field_value)
             extra_fields += f"            {field_key}: {field_value},\n"
-
 
         out = f"""OpcodeCategoryDescriptor {{
             {extra_fields}\
@@ -159,7 +169,9 @@ class CategoryMetadata(BaseModel):
         if has_redirections or has_pseudos or is_base_isa:
             maybe_unused_args += """        isa_version: IsaVersion,\n"""
             if not has_mips_i and extension == "core":
-                avoid_unused_warning = "        let _avoid_unused_warning = isa_version;\n"
+                avoid_unused_warning = (
+                    "        let _avoid_unused_warning = isa_version;\n"
+                )
         else:
             maybe_unused_args += """        _isa_version: IsaVersion,\n"""
 
@@ -221,7 +233,7 @@ class CategoryMetadata(BaseModel):
 
 
 class OpcodeInfoExtra(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     instr_type: str | None = None
     instr_suffix: str | None = None
@@ -270,29 +282,29 @@ class OpcodeInfoExtra(BaseModel):
 
 
 class OpcodeInfo(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     removed: bool = False
     name: str
-    identifier_name: str|None = None
-    human_name: str|None = None
+    identifier_name: str | None = None
+    human_name: str | None = None
     case_bits: str
-    isa_version: str|None = None
-    extension_gate: str|None = None
+    isa_version: str | None = None
+    extension_gate: str | None = None
     is_pseudo: bool = False
     is_invalid: bool = False
     operands: list[str] | None = None
 
     extra_fields: OpcodeInfoExtra = OpcodeInfoExtra()
 
-    @model_validator(mode='after')
+    @model_validator(mode="after")
     def check_operands(self) -> Self:
         if self.operands is None and (not self.removed and not self.is_invalid):
             raise ValueError("Missing operands list")
 
         return self
 
-    @model_validator(mode='after')
+    @model_validator(mode="after")
     def validate_removed(self) -> Self:
         # Removed must has pretty much nothing
         if self.removed:
@@ -319,16 +331,20 @@ class OpcodeInfo(BaseModel):
             return self.identifier_name
         return self.name.replace(".", "_")
 
-    def emit_enum_entry(self, extension: str, isa_extension: str|None) -> str:
+    def emit_enum_entry(self, extension: str, isa_extension: str | None) -> str:
         if self.removed:
             return ""
-        cfg = cfg_feature(isa_version=self.isa_version, isa_extension=isa_extension, extension_gate=self.extension_gate)
+        cfg = cfg_feature(
+            isa_version=self.isa_version,
+            isa_extension=isa_extension,
+            extension_gate=self.extension_gate,
+        )
         return cfg_expr(f"{extension}_{self.name_as_identifier()},", cfg, "    ")
 
     def emit_array_entry(
         self,
         prefix: str,
-        isa_extension: str|None,
+        isa_extension: str | None,
         category: str,
     ) -> str:
         if self.removed:
@@ -368,7 +384,14 @@ class OpcodeInfo(BaseModel):
         if self.is_invalid:
             opcode_category = category.upper()
         else:
-            category_aux = category.upper().replace("COP1_FPU_S", "COP1_FPUS").replace("COP1_FPU_L", "COP1_FPUL").replace("COP1_FPU_W", "COP1_FPUW").replace("COP1_FPU_D", "COP1_FPUD")
+            # HACK
+            category_aux = (
+                category.upper()
+                .replace("COP1_FPU_S", "COP1_FPUS")
+                .replace("COP1_FPU_L", "COP1_FPUL")
+                .replace("COP1_FPU_W", "COP1_FPUW")
+                .replace("COP1_FPU_D", "COP1_FPUD")
+            )
             opcode_category = f"{prefix.upper()}_{category_aux}"
         case_bits = self.case_bits
 
@@ -405,7 +428,9 @@ class OpcodeInfo(BaseModel):
 
         name_identifier = self.name_as_identifier()
         if self.isa_version is not None:
-            isa_check = f"if isa_version as u32 >= IsaVersion::{self.isa_version} as u32 "
+            isa_check = (
+                f"if isa_version as u32 >= IsaVersion::{self.isa_version} as u32 "
+            )
         else:
             isa_check = ""
 
@@ -419,13 +444,17 @@ class OpcodeInfo(BaseModel):
         else:
             case_body = f"{opcode_identifier},"
 
-        cfg = cfg_feature(isa_version=self.isa_version, isa_extension=None, extension_gate=self.extension_gate)
+        cfg = cfg_feature(
+            isa_version=self.isa_version,
+            isa_extension=None,
+            extension_gate=self.extension_gate,
+        )
         out = f"{self.case_bits} {isa_check}=> {case_body}"
         return cfg_expr(out, cfg, "            ")
 
 
 class OpcodeToml(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     extension: str
     isa_extension: str | None = None
@@ -461,7 +490,7 @@ class OpcodeToml(BaseModel):
 
 
 class Opcodes(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     extensions: list[str]
     by_extension: dict[str, OpcodeToml]
@@ -497,7 +526,6 @@ class Opcodes(BaseModel):
         print("Opcode generation: Done")
         print()
 
-
     def _generate_enum(self) -> None:
         out_path = GENERATED_PATH / "enum_opcode.rs"
 
@@ -505,7 +533,10 @@ class Opcodes(BaseModel):
         for extension, extension_opcodes in self.iter():
             for category, metadata, opcodes in extension_opcodes.iter():
                 for opcode in opcodes:
-                    enum_body += opcode.emit_enum_entry(extension, extension_opcodes.isa_extension)
+                    enum_body += opcode.emit_enum_entry(
+                        extension,
+                        extension_opcodes.isa_extension,
+                    )
         enum_full = emit_enum_type("Opcode", enum_body)
 
         with out_path.open("w") as f:
@@ -519,8 +550,17 @@ class Opcodes(BaseModel):
         for extension, extension_opcodes in self.iter():
             for category, metadata, opcodes in extension_opcodes.iter():
                 for opcode in opcodes:
-                    array_body += opcode.emit_array_entry(extension, extension_opcodes.isa_extension, category)
-        array_full = emit_array("OPCODES", "OpcodeDescriptor", "OPCODE_COUNT", array_body)
+                    array_body += opcode.emit_array_entry(
+                        extension,
+                        extension_opcodes.isa_extension,
+                        category,
+                    )
+        array_full = emit_array(
+            "OPCODES",
+            "OpcodeDescriptor",
+            "OPCODE_COUNT",
+            array_body,
+        )
 
         with out_path.open("w") as f:
             f.write(FILE_HEADER)
@@ -567,7 +607,15 @@ mod tests {
         for extension, extension_opcodes in self.iter():
             out_path = GENERATED_PATH / f"code_decode_isa_extension_{extension}.rs"
 
-            extension_gate = next((op.extension_gate for opcodes in extension_opcodes.opcodes.values() for op in opcodes if op.extension_gate is not None), None)
+            extension_gate = next(
+                (
+                    op.extension_gate
+                    for opcodes in extension_opcodes.opcodes.values()
+                    for op in opcodes
+                    if op.extension_gate is not None
+                ),
+                None,
+            )
             gate_include = ""
             if extension_gate is not None:
                 gate_include = f"""\
@@ -577,7 +625,11 @@ use crate::opcodes::OpcodeValidityGate;
             impl_block = ""
 
             for category, metadata, opcodes in extension_opcodes.iter():
-                impl_block += metadata.emit_extension_decoder_method(extension, category, opcodes)
+                impl_block += metadata.emit_extension_decoder_method(
+                    extension,
+                    category,
+                    opcodes,
+                )
 
             with out_path.open("w") as f:
                 f.write(FILE_HEADER)
@@ -651,11 +703,16 @@ use crate::opcodes::{OpcodeCategoryDescriptor, OPCODE_CATEGORY_COUNT};
             for category, metadata, opcodes in extension_opcodes.iter():
                 array_body += metadata.emit_array_entry(isa_extension)
 
-        return emit_array("OPCODE_CATEGORIES", "OpcodeCategoryDescriptor", "OPCODE_CATEGORY_COUNT", array_body)
+        return emit_array(
+            "OPCODE_CATEGORIES",
+            "OpcodeCategoryDescriptor",
+            "OPCODE_CATEGORY_COUNT",
+            array_body,
+        )
 
 
 class OperandInfo(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     name: str
     masks: list[str]
@@ -678,7 +735,11 @@ class OperandInfo(BaseModel):
         return mask
 
     def emit_enum_entry(self, extension: str, isa_extension: str | None) -> str:
-        cfg = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+        cfg = cfg_feature(
+            isa_version=None,
+            isa_extension=isa_extension,
+            extension_gate=None,
+        )
         return cfg_expr(f"{self.identifier_name(extension)},", cfg, "    ")
 
     def emit_array_entry(self, extension: str, isa_extension: str | None) -> str:
@@ -686,32 +747,63 @@ class OperandInfo(BaseModel):
 
         identifier = self.identifier_name(extension)
         out = f"OperandDescriptor::new({wrap(identifier, '"')}, {mask})"
-        return emit_array_entry("Operand", identifier, out, isa_version=None, isa_extension=isa_extension, extension_gate=None)
+        return emit_array_entry(
+            "Operand",
+            identifier,
+            out,
+            isa_version=None,
+            isa_extension=isa_extension,
+            extension_gate=None,
+        )
 
-    def emit_display_match_entry(self, extension: str, isa_extension: str | None) -> str:
+    def emit_display_match_entry(
+        self,
+        extension: str,
+        isa_extension: str | None,
+    ) -> str:
         identifier = self.identifier_name(extension)
         out = f"            Operand::{identifier} => OperandDisplay::display_{identifier}(self, f),"
 
-        cfg = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+        cfg = cfg_feature(
+            isa_version=None,
+            isa_extension=isa_extension,
+            extension_gate=None,
+        )
         return cfg_expr(out, cfg, "            ")
 
-    def emit_valued_operand_enum_entry(self, extension: str, isa_extension: str | None) -> str:
+    def emit_valued_operand_enum_entry(
+        self,
+        extension: str,
+        isa_extension: str | None,
+    ) -> str:
         value_types = ", ".join(self.value_types)
         identifier = self.identifier_name(extension)
 
-        cfg = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+        cfg = cfg_feature(
+            isa_version=None,
+            isa_extension=isa_extension,
+            extension_gate=None,
+        )
         return cfg_expr(f"{identifier}({value_types}),", cfg, "    ")
 
-    def emit_valued_operand_conversion_match_entry(self, extension: str, isa_extension: str | None) -> str:
+    def emit_valued_operand_conversion_match_entry(
+        self,
+        extension: str,
+        isa_extension: str | None,
+    ) -> str:
         identifier = self.identifier_name(extension)
         out = f"ValuedOperand::{identifier}(..) => Self::{identifier},"
 
-        cfg = cfg_feature(isa_version=None, isa_extension=isa_extension, extension_gate=None)
+        cfg = cfg_feature(
+            isa_version=None,
+            isa_extension=isa_extension,
+            extension_gate=None,
+        )
         return cfg_expr(out, cfg, "            ")
 
 
 class OperandToml(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     extension: str
     isa_extension: str | None = None
@@ -729,7 +821,7 @@ class OperandToml(BaseModel):
 
 
 class Operands(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     extensions: list[str]
     by_extension: dict[str, OperandToml]
@@ -747,7 +839,6 @@ class Operands(BaseModel):
         for extension in self.extensions:
             operands = self.by_extension[extension]
             yield (extension, operands)
-
 
     def process(self) -> None:
         print("Operand generation")
@@ -850,16 +941,25 @@ where
         for extension, operands in self.iter():
             isa_extension = operands.isa_extension
             for operand in operands.operands:
-                enum_body += operand.emit_valued_operand_enum_entry(extension, isa_extension)
+                enum_body += operand.emit_valued_operand_enum_entry(
+                    extension,
+                    isa_extension,
+                )
         return emit_enum_type("ValuedOperand", enum_body)
 
     def _emit_impl_block(self) -> str:
-        match_body = OPERAND_INVALID.emit_valued_operand_conversion_match_entry("ALL", None)
+        match_body = OPERAND_INVALID.emit_valued_operand_conversion_match_entry(
+            "ALL",
+            None,
+        )
 
         for extension, operands in self.iter():
             isa_extension = operands.isa_extension
             for operand in operands.operands:
-                match_body += operand.emit_valued_operand_conversion_match_entry(extension, isa_extension)
+                match_body += operand.emit_valued_operand_conversion_match_entry(
+                    extension,
+                    isa_extension,
+                )
 
         out = f"""\
 impl Operand {{
@@ -872,7 +972,6 @@ impl Operand {{
 }}
 """
         return out
-
 
     def _emit_test_block(self) -> str:
         return """\
@@ -891,7 +990,7 @@ mod tests {
 
 
 class RegisterInfoExtra(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     name: str | None = None
     name_numeric: str | None = None
@@ -918,7 +1017,7 @@ class RegisterInfoExtra(BaseModel):
 
 
 class RegisterInfo(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     name: str
     value: int
@@ -929,6 +1028,7 @@ class RegisterInfo(BaseModel):
         if self.name[0] in "0123456789":
             return f"r{self.name}"
         return self.name
+
     def dollar_name(self) -> str:
         if self.dollar:
             return f"${self.name}"
@@ -936,7 +1036,7 @@ class RegisterInfo(BaseModel):
 
 
 class RegisterToml(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     enum_name: str
     float: bool = False
@@ -976,9 +1076,9 @@ class RegisterToml(BaseModel):
                 has_dollar = "false"
 
             if self.float:
-                name_numeric = f"\"$f{reg_info.value}\""
+                name_numeric = f'"$f{reg_info.value}"'
             else:
-                name_numeric = f"\"${reg_info.value}\""
+                name_numeric = f'"${reg_info.value}"'
 
             if self.offset is not None:
                 raw_value = f"{reg_info.value} - {self.offset}"
@@ -993,10 +1093,22 @@ class RegisterToml(BaseModel):
                 extra_fields += f"        {field_key}: {field_value},\n"
 
             out = f"""RegisterDescriptor {{ {extra_fields} ..RegisterDescriptor::new("{reg_info.dollar_name()}", {raw_value}, {name_numeric}, {has_dollar}) }} """
-            return emit_array_entry(enum_name, reg_info.identifier_name(), out, None, None, None)
+            return emit_array_entry(
+                enum_name,
+                reg_info.identifier_name(),
+                out,
+                None,
+                None,
+                None,
+            )
 
         array_body = "".join(map(array_body_mapper, self.registers))
-        array_full = emit_array(array_name, "RegisterDescriptor", f"{enum_name}::COUNT", array_body)
+        array_full = emit_array(
+            array_name,
+            "RegisterDescriptor",
+            f"{enum_name}::COUNT",
+            array_body,
+        )
 
         def try_from_body_mapper(reg_info: RegisterInfo) -> str:
             out = f"            {reg_info.value} => Ok(Self::{reg_info.identifier_name()}),\n"
@@ -1168,7 +1280,7 @@ use core::ops::Index;
 
 
 class Registers(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     types: list[str]
     by_type: dict[str, RegisterToml]
@@ -1188,7 +1300,7 @@ class Registers(BaseModel):
 
 
 class AccessTypeExtra(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     min_size: int
     min_alignment: int | None = None
@@ -1196,7 +1308,7 @@ class AccessTypeExtra(BaseModel):
 
 
 class AccessType(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     name: str
     isa_version: str | None = None
@@ -1205,7 +1317,7 @@ class AccessType(BaseModel):
 
 
 class InstrSuffix(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     prefix: str
     name: str
@@ -1213,7 +1325,7 @@ class InstrSuffix(BaseModel):
 
 
 class DataTableRaw(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     abis: list[str]
     isa_versions: list[str]
@@ -1232,7 +1344,7 @@ class DataTableRaw(BaseModel):
 
 
 class DataTable(BaseModel):
-    model_config = ConfigDict(extra='forbid')
+    model_config = ConfigDict(extra="forbid")
 
     abis: list[str]
     isa_versions: list[str]
@@ -1280,7 +1392,6 @@ class DataTable(BaseModel):
         self.operands.process()
         self.registers.process()
 
-
     def _write_file_abis(self) -> None:
         out_path = GENERATED_PATH / "enum_abi.rs"
 
@@ -1327,7 +1438,11 @@ class DataTable(BaseModel):
         out_path = GENERATED_PATH / "enum_access_type.rs"
 
         def enum_body_mapper(acc: AccessType) -> str:
-            cfg = cfg_feature(isa_version=acc.isa_version, isa_extension=acc.isa_extension, extension_gate=None)
+            cfg = cfg_feature(
+                isa_version=acc.isa_version,
+                isa_extension=acc.isa_extension,
+                extension_gate=None,
+            )
             return cfg_expr(f"{acc.name},", cfg, "    ")
 
         def array_body_mapper(acc: AccessType) -> str:
@@ -1339,13 +1454,25 @@ class DataTable(BaseModel):
                 extra_fields += f"            {field_key}: {field_value},\n"
 
             out = f"""AccessTypeDescriptor {{\n{extra_fields}..AccessTypeDescriptor::new("{acc.name}")}}"""
-            return emit_array_entry("AccessType", acc.name, out, acc.isa_version, acc.isa_extension, None)
+            return emit_array_entry(
+                "AccessType",
+                acc.name,
+                out,
+                acc.isa_version,
+                acc.isa_extension,
+                None,
+            )
 
         enum_body = "".join(map(enum_body_mapper, self.access_types))
         enum_full = emit_enum_type("AccessType", enum_body)
 
         array_body = "".join(map(array_body_mapper, self.access_types))
-        array_full = emit_array("ACCESS_TYPES", "AccessTypeDescriptor", "ACCESS_TYPE_COUNT", array_body)
+        array_full = emit_array(
+            "ACCESS_TYPES",
+            "AccessTypeDescriptor",
+            "ACCESS_TYPE_COUNT",
+            array_body,
+        )
 
         test_mod = """\
 #[cfg(test)]
@@ -1381,24 +1508,45 @@ use crate::access_type_descriptor::AccessTypeDescriptor;
         out_path = GENERATED_PATH / "enum_instr_suffix.rs"
 
         def enum_body_mapper(acc: InstrSuffix) -> str:
-            cfg = cfg_feature(isa_version=None, isa_extension=acc.isa_extension, extension_gate=None)
+            cfg = cfg_feature(
+                isa_version=None,
+                isa_extension=acc.isa_extension,
+                extension_gate=None,
+            )
             return cfg_expr(f"{acc.prefix}_{acc.name},", cfg, "    ")
 
         def array_body_mapper(acc: InstrSuffix) -> str:
             out = f"""InstrSuffixDescriptor::new("{acc.name}")"""
-            return emit_array_entry("InstrSuffix", f"{acc.prefix}_{acc.name}", out, None, acc.isa_extension, None)
+            return emit_array_entry(
+                "InstrSuffix",
+                f"{acc.prefix}_{acc.name}",
+                out,
+                None,
+                acc.isa_extension,
+                None,
+            )
 
         def display_body_mapper(acc: InstrSuffix) -> str:
             out = f"InstrSuffix::{acc.prefix}_{acc.name} => InstrSuffixDisplay::display_{acc.prefix}_{acc.name}(self, _f),"
 
-            cfg = cfg_feature(isa_version=None, isa_extension=acc.isa_extension, extension_gate=None)
+            cfg = cfg_feature(
+                isa_version=None,
+                isa_extension=acc.isa_extension,
+                extension_gate=None,
+            )
             return cfg_expr(out, cfg, "            ")
 
         enum_body = "".join(map(enum_body_mapper, self.instr_suffixes))
         enum_full = emit_enum_type("InstrSuffix", enum_body)
 
         array_body = "".join(map(array_body_mapper, self.instr_suffixes))
-        array_full = emit_array("INSTR_SUFFIXES", "InstrSuffixDescriptor", "INSTR_SUFFIX_COUNT", array_body, unused_mut=True)
+        array_full = emit_array(
+            "INSTR_SUFFIXES",
+            "InstrSuffixDescriptor",
+            "INSTR_SUFFIX_COUNT",
+            array_body,
+            unused_mut=True,
+        )
 
         display_body = "".join(map(display_body_mapper, self.instr_suffixes))
 
@@ -1468,7 +1616,7 @@ OPERAND_INVALID = OperandInfo(
 def wrap(val: str, left: str, right: str | None = None) -> str:
     if right is None:
         right = left
-    return f'{left}{val}{right}'
+    return f"{left}{val}{right}"
 
 
 def rustify_value(field_key: str, field_value: Any) -> str:
@@ -1481,7 +1629,7 @@ def rustify_value(field_key: str, field_value: Any) -> str:
     elif field_key == "instr_suffix":
         field_value = f"Some(InstrSuffix::{field_value})"
     elif field_key in {"name_numeric", "name"}:
-        field_value = wrap(field_value, "\"")
+        field_value = wrap(field_value, '"')
     elif field_key in {
         "name_o32",
         "name_o64",
@@ -1490,23 +1638,25 @@ def rustify_value(field_key: str, field_value: Any) -> str:
         "name_eabi32",
         "name_eabi64",
     }:
-        field_value = f"Some({wrap(field_value, "\"")})"
+        field_value = f"Some({wrap(field_value, '"')})"
     elif field_key in {
         "min_size",
         "min_alignment",
     }:
         field_value = f"Some({field_value})"
     elif not isinstance(field_value, str):
-        raise RuntimeError(f"Unexpected type '{type(field_value)}' (value {field_value}) for key '{field_key}'")
+        raise RuntimeError(
+            f"Unexpected type '{type(field_value)}' (value {field_value}) for key '{field_key}'"
+        )
 
     return field_value
 
 
 def cfg_feature(
     *,
-    isa_version: str|None,
-    isa_extension: str|None,
-    extension_gate: str|None,
+    isa_version: str | None,
+    isa_extension: str | None,
+    extension_gate: str | None,
 ) -> str | None:
     if extension_gate is not None:
         return f"#[cfg(feature = {wrap(extension_gate, '"')})]"
@@ -1551,6 +1701,7 @@ pub enum {enum_name} {{
 """
     return out
 
+
 def emit_array(
     array_name: str,
     array_type: str,
@@ -1584,7 +1735,11 @@ def emit_array_entry(
     isa_extension: str | None,
     extension_gate: str | None,
 ) -> str:
-    cfg = cfg_feature(isa_version=isa_version, isa_extension=isa_extension, extension_gate=extension_gate)
+    cfg = cfg_feature(
+        isa_version=isa_version,
+        isa_extension=isa_extension,
+        extension_gate=extension_gate,
+    )
     out = f"{{ table[{enum_type}::{enum_variant} as usize] = {value}; }} "
     return cfg_expr(out, cfg, "    ")
 
@@ -1594,6 +1749,7 @@ def main():
 
     print("Formatting...")
     subprocess.run(["cargo", "fmt"])
+
 
 if __name__ == "__main__":
     main()
