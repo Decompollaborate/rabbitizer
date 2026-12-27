@@ -620,7 +620,7 @@ function __wbg_get_imports() {
         const ret = false;
         return ret;
     };
-    imports.wbg.__wbindgen_closure_wrapper534 = function(arg0, arg1, arg2) {
+    imports.wbg.__wbindgen_closure_wrapper533 = function(arg0, arg1, arg2) {
         const ret = makeClosure(arg0, arg1, 162, __wbg_adapter_22);
         return ret;
     };
