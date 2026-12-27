@@ -8,37 +8,29 @@ isa_extension = "R5900EE"
 [[operands]]
 name = "I"
 masks = [
-    "empty()",
 ]
 value_types = [
-    "",
 ]
 
 [[operands]]
 name = "Q"
 masks = [
-    "empty()",
 ]
 value_types = [
-    "",
 ]
 
 [[operands]]
 name = "R"
 masks = [
-    "empty()",
 ]
 value_types = [
-    "",
 ]
 
 [[operands]]
 name = "ACC"
 masks = [
-    "empty()",
 ]
 value_types = [
-    "",
 ]
 
 

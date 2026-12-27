@@ -46,7 +46,6 @@ name = "zero"
 masks = [
 ]
 value_types = [
-    "",
 ]
 
 # [[operands]]

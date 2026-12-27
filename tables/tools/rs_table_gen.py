@@ -302,6 +302,10 @@ class OpcodeInfo(BaseModel):
     def check_operands(self) -> Self:
         if self.operands is None and (not self.removed and not self.is_invalid):
             raise ValueError("Missing operands list")
+        if self.operands is not None:
+            for operand in self.operands:
+                if operand == "":
+                    raise ValueError(f"Opcode '{self.name}' has empty string on operand list")
 
         return self
 
@@ -453,6 +457,53 @@ class OpcodeInfo(BaseModel):
         out = f"{self.case_bits} {isa_check}=> {case_body}"
         return cfg_expr(out, cfg, "            ")
 
+    def emit_valued_opcode_enum_entry(
+        self,
+        extension: str,
+        isa_extension: str | None,
+        all_operands: Operands,
+    ) -> str:
+        if self.removed:
+            return ""
+
+        operands_body = "{"
+        if self.operands is not None:
+            for operand_name in self.operands:
+                operand = all_operands.get_by_name(operand_name)
+
+                if len(operand.value_types) == 1:
+                    op_type = operand.value_types[0]
+                else:
+                    op_type = "(" + ", ".join(operand.value_types) + ")"
+                operands_body += f"{operand_name}: {op_type}, "
+        operands_body += "}"
+
+        cfg = cfg_feature(
+            isa_version=self.isa_version,
+            isa_extension=isa_extension,
+            extension_gate=self.extension_gate,
+        )
+
+        return cfg_expr(f"{extension}_{self.name_as_identifier()} {operands_body},", cfg, "    ")
+
+    def emit_valued_opcode_conversion_match_entry(
+        self,
+        extension: str,
+        isa_extension: str | None,
+    ) -> str:
+        if self.removed:
+            return ""
+
+        identifier = f"{extension}_{self.name_as_identifier()}"
+        out = f"ValuedOpcode::{identifier}{{..}} => Self::{identifier},"
+
+        cfg = cfg_feature(
+            isa_version=None,
+            isa_extension=isa_extension,
+            extension_gate=None,
+        )
+        return cfg_expr(out, cfg, "            ")
+
 
 class OpcodeToml(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -510,7 +561,7 @@ class Opcodes(BaseModel):
             extension_opcodes = self.by_extension[extension]
             yield (extension, extension_opcodes)
 
-    def process(self) -> None:
+    def process(self, all_operands: Operands) -> None:
         print("Opcode generation")
         print()
 
@@ -522,6 +573,8 @@ class Opcodes(BaseModel):
         self._generate_decoders()
         print("Generating OpcodeCategory enum and arrays")
         self._categories_generate_all()
+        print("Generating ValuedOpcode")
+        self._generate_valued_opcodes(all_operands)
 
         print()
         print("Opcode generation: Done")
@@ -711,6 +764,59 @@ use crate::opcodes::{OpcodeCategoryDescriptor, OPCODE_CATEGORY_COUNT};
             array_body,
         )
 
+    def _generate_valued_opcodes(self, all_operands: Operands) -> None:
+        out_path = GENERATED_PATH / "enum_valued_opcode.rs"
+
+        enum_body = OPCODE_INVALID.emit_valued_opcode_enum_entry("ALL", None, all_operands)
+        match_body = OPCODE_INVALID.emit_valued_opcode_conversion_match_entry(
+            "ALL",
+            None,
+        )
+        for extension, extension_opcodes in self.iter():
+            for category, metadata, opcodes in extension_opcodes.iter():
+                for opcode in opcodes:
+                    enum_body += opcode.emit_valued_opcode_enum_entry(
+                        extension,
+                        extension_opcodes.isa_extension,
+                        all_operands,
+                    )
+                    match_body += opcode.emit_valued_opcode_conversion_match_entry(
+                        extension,
+                        extension_opcodes.isa_extension,
+                    )
+
+        enum_full = emit_enum_type("ValuedOpcode", enum_body, non_snake_case=True)
+
+        impl_block = f"""\
+impl Opcode {{
+    #[must_use]
+    pub const fn from_valued_opcode(value: ValuedOpcode) -> Self {{
+        match value {{
+{match_body}\
+        }}
+    }}
+}}
+"""
+
+        with out_path.open("w") as f:
+            f.write(FILE_HEADER)
+            f.write(
+                """\
+use core::num::NonZeroU16;
+
+use address_space::{Vram, VramOffset};
+#[cfg(feature = "R4000ALLEGREX")]
+use ordered_float::OrderedFloat;
+
+use crate::opcodes::Opcode;
+use crate::registers::*;
+
+"""
+            )
+            f.write(enum_full)
+            f.write("\n")
+            f.write(impl_block)
+
 
 class OperandInfo(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -719,6 +825,13 @@ class OperandInfo(BaseModel):
     masks: list[str]
     value_types: list[str]
     composed: bool = False
+
+    @model_validator(mode="after")
+    def check_value_types(self) -> Self:
+        for t in self.value_types:
+            if t == "":
+                raise ValueError(f"Operand '{self.name}' has empty string on operand list")
+        return self
 
     def identifier_name(self, extension: str) -> str:
         return f"{extension}_{self.name}"
@@ -841,6 +954,14 @@ class Operands(BaseModel):
             operands = self.by_extension[extension]
             yield (extension, operands)
 
+    def get_by_name(self, name: str) -> OperandInfo:
+        for extension, operands in self.iter():
+            for operand in operands.operands:
+                if name == operand.identifier_name(operands.extension):
+                    return operand
+
+        raise RuntimeError(f"Operand '{name}' not found")
+
     def process(self) -> None:
         print("Operand generation")
         print()
@@ -867,14 +988,15 @@ class Operands(BaseModel):
 
             f.write(
                 """\
+use core::{fmt, num::NonZeroU16};
+
+use address_space::{Vram, VramOffset};
+#[cfg(feature = "R4000ALLEGREX")]
+use ordered_float::OrderedFloat;
+
 use crate::encoded_field_mask::EncodedFieldMask;
 use crate::operands::{OperandDescriptor, OperandDisplay, OPERAND_COUNT};
 use crate::registers::*;
-use address_space::{Vram, VramOffset};
-use core::fmt;
-use core::num::NonZeroU16;
-#[cfg(feature = "R4000ALLEGREX")]
-use ordered_float::OrderedFloat;
 
 """
             )
@@ -1389,7 +1511,7 @@ class DataTable(BaseModel):
         self._write_file_isa_extension()
         self._write_file_access_type()
         self._write_file_instr_suffix()
-        self.opcodes.process()
+        self.opcodes.process(self.operands)
         self.operands.process()
         self.registers.process()
 
@@ -1683,10 +1805,13 @@ def emit_enum_type(
     enum_name: str,
     enum_body: str,
     *,
+    non_snake_case: bool = False,
     pyo3: bool = False,
     serde: bool = False,
 ) -> str:
     extra_attr = ""
+    if non_snake_case:
+        extra_attr += "#[allow(non_snake_case)]\n"
     if pyo3:
         extra_attr += """#[cfg_attr(feature = "pyo3", pyclass(module = "rabbitizer", eq, from_py_object))]\n"""
     if serde:

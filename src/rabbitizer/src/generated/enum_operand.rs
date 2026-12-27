@@ -3,14 +3,15 @@
 
 /* Automatically generated. DO NOT MODIFY */
 
+use core::{fmt, num::NonZeroU16};
+
+use address_space::{Vram, VramOffset};
+#[cfg(feature = "R4000ALLEGREX")]
+use ordered_float::OrderedFloat;
+
 use crate::encoded_field_mask::EncodedFieldMask;
 use crate::operands::{OperandDescriptor, OperandDisplay, OPERAND_COUNT};
 use crate::registers::*;
-use address_space::{Vram, VramOffset};
-use core::fmt;
-use core::num::NonZeroU16;
-#[cfg(feature = "R4000ALLEGREX")]
-use ordered_float::OrderedFloat;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]

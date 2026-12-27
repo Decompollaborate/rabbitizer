@@ -17,7 +17,7 @@ use crate::instr::{InstrField, InstructionDisplay, InstructionFlags, MnemonicDis
 ))]
 use crate::isa::IsaExtension;
 use crate::isa::IsaVersion;
-use crate::opcodes::{Opcode, OpcodeCategory, OpcodeDecoder};
+use crate::opcodes::{Opcode, OpcodeCategory, OpcodeDecoder, ValuedOpcode};
 use crate::operands::{Operand, OperandIterator, ValuedOperandIterator};
 use crate::registers::*;
 use crate::registers_meta::Register;
@@ -252,6 +252,11 @@ impl Instruction {
     #[must_use]
     pub const fn opcode(&self) -> Opcode {
         self.opcode_decoder.opcode()
+    }
+
+    #[must_use]
+    pub fn valued_opcode(&self) -> ValuedOpcode {
+        ValuedOpcode::new(self)
     }
 
     /// The category of the decoded [`Opcode`].

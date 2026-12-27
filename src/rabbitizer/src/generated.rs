@@ -35,6 +35,8 @@ mod enum_isa_version;
 mod enum_opcode;
 mod enum_opcode_category;
 mod enum_operand;
+mod enum_valued_opcode;
+
 mod enum_register_cop0;
 mod enum_register_cop0_control;
 mod enum_register_cop1;
@@ -90,6 +92,8 @@ pub use enum_opcode::Opcode;
 pub use enum_opcode_category::OpcodeCategory;
 pub use enum_opcode_category::OPCODE_CATEGORIES;
 pub use enum_operand::{Operand, ValuedOperand, OPERANDS};
+pub use enum_valued_opcode::ValuedOpcode;
+
 pub use enum_register_cop0::{Cop0, COP0};
 pub use enum_register_cop0_control::{Cop0Control, COP0_CONTROL};
 pub use enum_register_cop1::{Cop1, COP1};

@@ -8,11 +8,12 @@ mod opcode_category_descriptor;
 mod opcode_decoder;
 mod opcode_descriptor;
 mod opcode_validity_gate;
+mod valued_opcode;
 
 pub(crate) use decoding_flags::DecodingFlags;
 
 pub(crate) use crate::generated::OPCODE_CATEGORIES;
-pub use crate::generated::{Opcode, OpcodeCategory, OPCODES};
+pub use crate::generated::{Opcode, OpcodeCategory, ValuedOpcode, OPCODES};
 
 pub(crate) use opcode::OPCODE_COUNT;
 pub(crate) use opcode_category::OPCODE_CATEGORY_COUNT;
