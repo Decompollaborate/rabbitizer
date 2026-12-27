@@ -16,7 +16,7 @@ pub enum InstrSuffix {
 
 pub static INSTR_SUFFIXES: [InstrSuffixDescriptor; INSTR_SUFFIX_COUNT] = {
     #[allow(unused_mut)]
-    let mut table = [InstrSuffixDescriptor::default(); _];
+    let mut table = [InstrSuffixDescriptor::default(); INSTR_SUFFIX_COUNT];
 
     #[cfg(feature = "R5900EE")]
     {

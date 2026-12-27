@@ -183,7 +183,7 @@ pub enum OpcodeCategory {
 }
 
 pub static OPCODE_CATEGORIES: [OpcodeCategoryDescriptor; OPCODE_CATEGORY_COUNT] = {
-    let mut table = [OpcodeCategoryDescriptor::default(); _];
+    let mut table = [OpcodeCategoryDescriptor::default(); OPCODE_CATEGORY_COUNT];
 
     {
         table[OpcodeCategory::CORE_NORMAL as usize] = OpcodeCategoryDescriptor {

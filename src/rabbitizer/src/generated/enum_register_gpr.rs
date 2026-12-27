@@ -45,7 +45,7 @@ pub enum Gpr {
 }
 
 pub static GPR: [RegisterDescriptor; Gpr::COUNT] = {
-    let mut table = [RegisterDescriptor::default(); _];
+    let mut table = [RegisterDescriptor::default(); Gpr::COUNT];
 
     {
         table[Gpr::zero as usize] = RegisterDescriptor {

@@ -10,11 +10,12 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-import tomllib
 import shutil
 import subprocess
-from typing import Any, Generator, Self
+import tomllib
+from collections.abc import Generator
+from pathlib import Path
+from typing import Any, Self
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
@@ -366,7 +367,7 @@ class OpcodeInfo(BaseModel):
         name_identifier = self.name_as_identifier()
 
         if self.operands is not None:
-            operand_list = ", ".join(map(lambda x: f"Operand::{x}", self.operands))
+            operand_list = ", ".join(f"Operand::{x}" for x in self.operands)
             operands = f"operands: Operand::arr{len(self.operands)}({operand_list}),"
         else:
             operands = ""
@@ -1363,7 +1364,7 @@ class DataTable(BaseModel):
 
         # `core` is special. It isn't a real extension, just the way we refer
         # to the built-in instructions.
-        extensions = ["core", *map(lambda x: x.lower(), raw.isa_extensions)]
+        extensions = ["core", *(x.lower() for x in raw.isa_extensions)]
 
         opcodes = Opcodes.parse_from_file(extensions)
         operands = Operands.parse_from_file(extensions)
@@ -1395,7 +1396,7 @@ class DataTable(BaseModel):
     def _write_file_abis(self) -> None:
         out_path = GENERATED_PATH / "enum_abi.rs"
 
-        enum_body = "".join(map(lambda x: f"    {x},\n", self.abis))
+        enum_body = "".join(f"    {x},\n" for x in self.abis)
         enum_full = emit_enum_type("Abi", enum_body, pyo3=True)
 
         with out_path.open("w") as f:
@@ -1714,10 +1715,11 @@ def emit_array(
     if unused_mut:
         table_attr += "    #[allow(unused_mut)]\n"
 
+    # Can't use `_` in `let table = [Type; _];` due to the MSRV
     out = f"""\
 pub static {array_name}: [{array_type}; {array_count}] = {{
 {table_attr}\
-    let mut table = [{array_type}::default(); _];
+    let mut table = [{array_type}::default(); {array_count}];
 
 {array_body}\
 
@@ -1748,7 +1750,7 @@ def main():
     DataTable.parse_from_file().process()
 
     print("Formatting...")
-    subprocess.run(["cargo", "fmt"])
+    subprocess.run(["cargo", "fmt"], check=True)
 
 
 if __name__ == "__main__":

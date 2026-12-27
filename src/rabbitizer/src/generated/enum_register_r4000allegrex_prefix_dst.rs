@@ -21,7 +21,7 @@ pub enum R4000AllegrexPrefixDst {
 }
 
 pub static R4000ALLEGREX_PREFIX_DST: [RegisterDescriptor; R4000AllegrexPrefixDst::COUNT] = {
-    let mut table = [RegisterDescriptor::default(); _];
+    let mut table = [RegisterDescriptor::default(); R4000AllegrexPrefixDst::COUNT];
 
     {
         table[R4000AllegrexPrefixDst::none as usize] = RegisterDescriptor {

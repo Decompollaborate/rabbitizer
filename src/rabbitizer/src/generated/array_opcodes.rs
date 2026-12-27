@@ -19,7 +19,7 @@ use crate::opcodes::{Opcode, OpcodeCategory, OpcodeDescriptor, OPCODE_COUNT};
 use crate::operands::Operand;
 
 pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
-    let mut table = [OpcodeDescriptor::default(); _];
+    let mut table = [OpcodeDescriptor::default(); OPCODE_COUNT];
 
     {
         table[Opcode::ALL_INVALID as usize] = OpcodeDescriptor {

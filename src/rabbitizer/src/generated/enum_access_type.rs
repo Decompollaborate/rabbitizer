@@ -35,7 +35,7 @@ pub enum AccessType {
 }
 
 pub static ACCESS_TYPES: [AccessTypeDescriptor; ACCESS_TYPE_COUNT] = {
-    let mut table = [AccessTypeDescriptor::default(); _];
+    let mut table = [AccessTypeDescriptor::default(); ACCESS_TYPE_COUNT];
 
     {
         table[AccessType::BYTE as usize] = AccessTypeDescriptor {

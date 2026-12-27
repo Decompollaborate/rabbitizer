@@ -247,7 +247,7 @@ pub enum Operand {
 }
 
 pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {
-    let mut table = [OperandDescriptor::default(); _];
+    let mut table = [OperandDescriptor::default(); OPERAND_COUNT];
 
     {
         table[Operand::ALL_EMPTY as usize] =

@@ -45,7 +45,7 @@ pub enum R5900EEVF {
 }
 
 pub static R5900EE_VF: [RegisterDescriptor; R5900EEVF::COUNT] = {
-    let mut table = [RegisterDescriptor::default(); _];
+    let mut table = [RegisterDescriptor::default(); R5900EEVF::COUNT];
 
     {
         table[R5900EEVF::vf0 as usize] = RegisterDescriptor {

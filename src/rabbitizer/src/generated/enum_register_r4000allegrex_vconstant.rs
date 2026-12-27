@@ -45,7 +45,7 @@ pub enum R4000AllegrexVConstant {
 }
 
 pub static R4000ALLEGREX_VCONSTANT: [RegisterDescriptor; R4000AllegrexVConstant::COUNT] = {
-    let mut table = [RegisterDescriptor::default(); _];
+    let mut table = [RegisterDescriptor::default(); R4000AllegrexVConstant::COUNT];
 
     {
         table[R4000AllegrexVConstant::INVALID_0 as usize] = RegisterDescriptor {

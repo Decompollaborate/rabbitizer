@@ -141,7 +141,7 @@ pub enum R4000AllegrexVfpuControl {
 }
 
 pub static R4000ALLEGREX_VFPUCONTROL: [RegisterDescriptor; R4000AllegrexVfpuControl::COUNT] = {
-    let mut table = [RegisterDescriptor::default(); _];
+    let mut table = [RegisterDescriptor::default(); R4000AllegrexVfpuControl::COUNT];
 
     {
         table[R4000AllegrexVfpuControl::VFPU_PFXS as usize] = RegisterDescriptor {

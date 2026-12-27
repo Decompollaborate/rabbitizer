@@ -141,7 +141,7 @@ pub enum R4000AllegrexV2D {
 }
 
 pub static R4000ALLEGREX_V2D: [RegisterDescriptor; R4000AllegrexV2D::COUNT] = {
-    let mut table = [RegisterDescriptor::default(); _];
+    let mut table = [RegisterDescriptor::default(); R4000AllegrexV2D::COUNT];
 
     {
         table[R4000AllegrexV2D::C000 as usize] = RegisterDescriptor {

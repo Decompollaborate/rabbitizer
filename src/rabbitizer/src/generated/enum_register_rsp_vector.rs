@@ -45,7 +45,7 @@ pub enum RspVector {
 }
 
 pub static RSP_VECTOR: [RegisterDescriptor; RspVector::COUNT] = {
-    let mut table = [RegisterDescriptor::default(); _];
+    let mut table = [RegisterDescriptor::default(); RspVector::COUNT];
 
     {
         table[RspVector::v0 as usize] = RegisterDescriptor {

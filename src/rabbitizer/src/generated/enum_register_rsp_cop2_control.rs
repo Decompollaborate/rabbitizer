@@ -45,7 +45,7 @@ pub enum RspCop2Control {
 }
 
 pub static RSP_COP2_CONTROL: [RegisterDescriptor; RspCop2Control::COUNT] = {
-    let mut table = [RegisterDescriptor::default(); _];
+    let mut table = [RegisterDescriptor::default(); RspCop2Control::COUNT];
 
     {
         table[RspCop2Control::r0 as usize] = RegisterDescriptor {

@@ -45,7 +45,7 @@ pub enum Cop1 {
 }
 
 pub static COP1: [RegisterDescriptor; Cop1::COUNT] = {
-    let mut table = [RegisterDescriptor::default(); _];
+    let mut table = [RegisterDescriptor::default(); Cop1::COUNT];
 
     {
         table[Cop1::fv0 as usize] = RegisterDescriptor {

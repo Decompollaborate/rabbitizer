@@ -29,7 +29,7 @@ pub enum RspCop0 {
 }
 
 pub static RSP_COP0: [RegisterDescriptor; RspCop0::COUNT] = {
-    let mut table = [RegisterDescriptor::default(); _];
+    let mut table = [RegisterDescriptor::default(); RspCop0::COUNT];
 
     {
         table[RspCop0::SP_MEM_ADDR as usize] = RegisterDescriptor {

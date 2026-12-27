@@ -29,7 +29,7 @@ pub enum R4000AllegrexVCond {
 }
 
 pub static R4000ALLEGREX_VCOND: [RegisterDescriptor; R4000AllegrexVCond::COUNT] = {
-    let mut table = [RegisterDescriptor::default(); _];
+    let mut table = [RegisterDescriptor::default(); R4000AllegrexVCond::COUNT];
 
     {
         table[R4000AllegrexVCond::fl as usize] = RegisterDescriptor {

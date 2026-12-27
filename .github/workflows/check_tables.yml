@@ -30,6 +30,6 @@ jobs:
 
       - name: Format and lint rs_table_gen.py
         run: |
-          uvx ruff format tables/tools/rs_table_gen.py
-          uvx ruff check tables/tools/rs_table_gen.py
-          uvx ty check tables/tools/rs_table_gen.py
+          uv run ruff format tables/tools/rs_table_gen.py
+          uv run ruff check tables/tools/rs_table_gen.py
+          uv run ty check tables/tools/rs_table_gen.py
