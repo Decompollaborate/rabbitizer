@@ -48,8 +48,7 @@ mod tests {
             core_imm_i16,
         } = valued_opcode
         else {
-            assert!(false);
-            unreachable!()
+            panic!()
         };
 
         assert_eq!(core_rt, Gpr::a0);

@@ -13,6 +13,7 @@ use crate::instr::Instruction;
 use crate::opcodes::Opcode;
 use crate::registers::*;
 use crate::registers_meta::Register;
+#[cfg(feature = "R5900EE")]
 use crate::utils;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
