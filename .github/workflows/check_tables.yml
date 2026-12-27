@@ -30,6 +30,7 @@ jobs:
 
       - name: Format and lint rs_table_gen.py
         run: |
+          uv venv
           uv pip install -U ruff ty
           uv run ruff --version
           uv run ty --version
