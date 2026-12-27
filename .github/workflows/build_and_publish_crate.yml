@@ -333,7 +333,13 @@ jobs:
           {
             name: mac,
             target: aarch64-apple-darwin,
-            runner: macos-15, # ARM
+            # Github has been presenting issues on ARM macos runners for at
+            # least a month at the time of writting (2026-12-27).
+            # Funnily Intel macos runners seem to be working fine, so we build
+            # cross-compiled ARM binaries using the Intel runner.
+            # https://github.com/orgs/community/discussions/211885
+            # runner: macos-15, # ARM
+            runner: macos-15-intel,
             cp_cmd: cp,
             extension: "",
           },
