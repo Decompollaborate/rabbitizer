@@ -9,8 +9,11 @@ use address_space::{Vram, VramOffset};
 #[cfg(feature = "R4000ALLEGREX")]
 use ordered_float::OrderedFloat;
 
+use crate::instr::Instruction;
 use crate::opcodes::Opcode;
 use crate::registers::*;
+use crate::registers_meta::Register;
+use crate::utils;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
@@ -4658,6 +4661,5911 @@ pub enum ValuedOpcode {
     r5900ee_pmthl_lw {
         core_rs: Gpr,
     },
+}
+
+impl ValuedOpcode {
+    pub(crate) fn new(instr: &Instruction) -> Self {
+        let field = instr.field();
+        let opcode = instr.opcode();
+
+        match opcode {
+            Opcode::ALL_INVALID => Self::ALL_INVALID {},
+            Opcode::core_j => Self::core_j {
+                core_label: instr.get_instr_index_as_vram_impl(),
+            },
+            Opcode::core_jal => Self::core_jal {
+                core_label: instr.get_instr_index_as_vram_impl(),
+            },
+            Opcode::core_beq => Self::core_beq {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_bne => Self::core_bne {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_beql => Self::core_beql {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_bnel => Self::core_bnel {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_blez => Self::core_blez {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_blezl => Self::core_blezl {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_bgtz => Self::core_bgtz {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_bgtzl => Self::core_bgtzl {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_addi => Self::core_addi {
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            Opcode::core_addiu => Self::core_addiu {
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            Opcode::core_slti => Self::core_slti {
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            Opcode::core_sltiu => Self::core_sltiu {
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            Opcode::core_andi => Self::core_andi {
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+                core_imm_u16: field.imm_u16_impl(),
+            },
+            Opcode::core_ori => Self::core_ori {
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+                core_imm_u16: field.imm_u16_impl(),
+            },
+            Opcode::core_xori => Self::core_xori {
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+                core_imm_u16: field.imm_u16_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_daddi => Self::core_daddi {
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_daddiu => Self::core_daddiu {
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            Opcode::core_lui => Self::core_lui {
+                core_rt: field.rt_impl(),
+                core_imm_u16: field.imm_u16_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_ldl => Self::core_ldl {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_ldr => Self::core_ldr {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_lb => Self::core_lb {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_lh => Self::core_lh {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_lwl => Self::core_lwl {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_lw => Self::core_lw {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_lbu => Self::core_lbu {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_lhu => Self::core_lhu {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_lwr => Self::core_lwr {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_lwu => Self::core_lwu {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_sb => Self::core_sb {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_sh => Self::core_sh {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_swl => Self::core_swl {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_sw => Self::core_sw {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_sdl => Self::core_sdl {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_sdr => Self::core_sdr {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_swr => Self::core_swr {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_ll => Self::core_ll {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_IV")]
+            Opcode::core_pref => Self::core_pref {
+                core_hint: field.hint_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_lld => Self::core_lld {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_ld => Self::core_ld {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_sc => Self::core_sc {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_scd => Self::core_scd {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_sd => Self::core_sd {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_cache => Self::core_cache {
+                core_op: field.op_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_lwc1 => Self::core_lwc1 {
+                core_ft: field.ft_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_ldc1 => Self::core_ldc1 {
+                core_ft: field.ft_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_swc1 => Self::core_swc1 {
+                core_ft: field.ft_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_sdc1 => Self::core_sdc1 {
+                core_ft: field.ft_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_lwc2 => Self::core_lwc2 {
+                core_cop2t: field.cop2t_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_ldc2 => Self::core_ldc2 {
+                core_cop2t: field.cop2t_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_swc2 => Self::core_swc2 {
+                core_cop2t: field.cop2t_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_sdc2 => Self::core_sdc2 {
+                core_cop2t: field.cop2t_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            Opcode::core_b => Self::core_b {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_beqz => Self::core_beqz {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_bnez => Self::core_bnez {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_beqzl => Self::core_beqzl {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_bnezl => Self::core_bnezl {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_sll => Self::core_sll {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            Opcode::core_srl => Self::core_srl {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            Opcode::core_sra => Self::core_sra {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dsll => Self::core_dsll {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dsrl => Self::core_dsrl {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dsra => Self::core_dsra {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dsll32 => Self::core_dsll32 {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dsrl32 => Self::core_dsrl32 {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dsra32 => Self::core_dsra32 {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dsllv => Self::core_dsllv {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dsrlv => Self::core_dsrlv {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dsrav => Self::core_dsrav {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+            },
+            Opcode::core_sllv => Self::core_sllv {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+            },
+            Opcode::core_srlv => Self::core_srlv {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+            },
+            Opcode::core_srav => Self::core_srav {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+            },
+            Opcode::core_mthi => Self::core_mthi {
+                core_rs: field.rs_impl(),
+            },
+            Opcode::core_mtlo => Self::core_mtlo {
+                core_rs: field.rs_impl(),
+            },
+            Opcode::core_jr => Self::core_jr {
+                core_rs: field.rs_impl(),
+            },
+            Opcode::core_jalr => {
+                let rd = field.rd_impl();
+                let reg = if rd.holds_return_address(instr.abi()) {
+                    None
+                } else {
+                    Some(rd)
+                };
+                Self::core_jalr {
+                    core_maybe_rd_rs: (reg, field.rs_impl()),
+                }
+            }
+            Opcode::core_mfhi => Self::core_mfhi {
+                core_rd: field.rd_impl(),
+            },
+            Opcode::core_mflo => Self::core_mflo {
+                core_rd: field.rd_impl(),
+            },
+            #[cfg(feature = "MIPS_IV")]
+            Opcode::core_movz => Self::core_movz {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "MIPS_IV")]
+            Opcode::core_movn => Self::core_movn {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_div => Self::core_div {
+                core_maybe_zero_rs: ((), field.rs_impl()),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_divu => Self::core_divu {
+                core_maybe_zero_rs: ((), field.rs_impl()),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_ddiv => Self::core_ddiv {
+                core_maybe_zero_rs: ((), field.rs_impl()),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_ddivu => Self::core_ddivu {
+                core_maybe_zero_rs: ((), field.rs_impl()),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_add => Self::core_add {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_addu => Self::core_addu {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_sub => Self::core_sub {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_subu => Self::core_subu {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_and => Self::core_and {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_or => Self::core_or {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_xor => Self::core_xor {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_nor => Self::core_nor {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_slt => Self::core_slt {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_sltu => Self::core_sltu {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dadd => Self::core_dadd {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_daddu => Self::core_daddu {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dsub => Self::core_dsub {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dsubu => Self::core_dsubu {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_syscall => Self::core_syscall {
+                core_code_lower: field.code_lower_impl(),
+            },
+            Opcode::core_break => Self::core_break {
+                core_code: (
+                    field.code_upper_impl(),
+                    NonZeroU16::new(field.code_lower_impl()),
+                ),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_sync => Self::core_sync {},
+            Opcode::core_mult => Self::core_mult {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_multu => Self::core_multu {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dmult => Self::core_dmult {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dmultu => Self::core_dmultu {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_tge => Self::core_tge {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+                core_code_lower: field.code_lower_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_tgeu => Self::core_tgeu {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+                core_code_lower: field.code_lower_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_tlt => Self::core_tlt {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+                core_code_lower: field.code_lower_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_tltu => Self::core_tltu {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+                core_code_lower: field.code_lower_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_teq => Self::core_teq {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+                core_code_lower: field.code_lower_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_tne => Self::core_tne {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+                core_code_lower: field.code_lower_impl(),
+            },
+            Opcode::core_nop => Self::core_nop {},
+            Opcode::core_not => Self::core_not {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+            },
+            Opcode::core_neg => Self::core_neg {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_negu => Self::core_negu {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            Opcode::core_bltz => Self::core_bltz {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_bgez => Self::core_bgez {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_bltzl => Self::core_bltzl {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_bgezl => Self::core_bgezl {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_tgei => Self::core_tgei {
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_tgeiu => Self::core_tgeiu {
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_tlti => Self::core_tlti {
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_tltiu => Self::core_tltiu {
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_teqi => Self::core_teqi {
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_tnei => Self::core_tnei {
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            Opcode::core_bltzal => Self::core_bltzal {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_bgezal => Self::core_bgezal {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_bltzall => Self::core_bltzall {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_bgezall => Self::core_bgezall {
+                core_rs: field.rs_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_bal => Self::core_bal {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_mfc0 => Self::core_mfc0 {
+                core_rt: field.rt_impl(),
+                core_cop0d: field.cop0d_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dmfc0 => Self::core_dmfc0 {
+                core_rt: field.rt_impl(),
+                core_cop0d: field.cop0d_impl(),
+            },
+            Opcode::core_cfc0 => Self::core_cfc0 {
+                core_rt: field.rt_impl(),
+                core_cop0cd: field.cop0cd_impl(),
+            },
+            Opcode::core_mtc0 => Self::core_mtc0 {
+                core_rt: field.rt_impl(),
+                core_cop0d: field.cop0d_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dmtc0 => Self::core_dmtc0 {
+                core_rt: field.rt_impl(),
+                core_cop0d: field.cop0d_impl(),
+            },
+            Opcode::core_ctc0 => Self::core_ctc0 {
+                core_rt: field.rt_impl(),
+                core_cop0cd: field.cop0cd_impl(),
+            },
+            Opcode::core_bc0f => Self::core_bc0f {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_bc0t => Self::core_bc0t {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_bc0fl => Self::core_bc0fl {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_bc0tl => Self::core_bc0tl {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_tlbr => Self::core_tlbr {},
+            Opcode::core_tlbwi => Self::core_tlbwi {},
+            Opcode::core_tlbwr => Self::core_tlbwr {},
+            Opcode::core_tlbp => Self::core_tlbp {},
+            Opcode::core_rfe => Self::core_rfe {},
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_eret => Self::core_eret {},
+            Opcode::core_mfc1 => Self::core_mfc1 {
+                core_rt: field.rt_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dmfc1 => Self::core_dmfc1 {
+                core_rt: field.rt_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_mtc1 => Self::core_mtc1 {
+                core_rt: field.rt_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_dmtc1 => Self::core_dmtc1 {
+                core_rt: field.rt_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_cfc1 => Self::core_cfc1 {
+                core_rt: field.rt_impl(),
+                core_cop1cs: field.cop1cs_impl(),
+            },
+            Opcode::core_ctc1 => Self::core_ctc1 {
+                core_rt: field.rt_impl(),
+                core_cop1cs: field.cop1cs_impl(),
+            },
+            Opcode::core_bc1f => Self::core_bc1f {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_bc1t => Self::core_bc1t {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_bc1fl => Self::core_bc1fl {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_bc1tl => Self::core_bc1tl {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            Opcode::core_add_s => Self::core_add_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_sub_s => Self::core_sub_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_mul_s => Self::core_mul_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_div_s => Self::core_div_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_sqrt_s => Self::core_sqrt_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_abs_s => Self::core_abs_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_mov_s => Self::core_mov_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_neg_s => Self::core_neg_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_round_l_s => Self::core_round_l_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_trunc_l_s => Self::core_trunc_l_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_ceil_l_s => Self::core_ceil_l_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_floor_l_s => Self::core_floor_l_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_round_w_s => Self::core_round_w_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_trunc_w_s => Self::core_trunc_w_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_ceil_w_s => Self::core_ceil_w_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_floor_w_s => Self::core_floor_w_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_cvt_d_s => Self::core_cvt_d_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_cvt_w_s => Self::core_cvt_w_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_cvt_l_s => Self::core_cvt_l_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_c_f_s => Self::core_c_f_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_un_s => Self::core_c_un_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_eq_s => Self::core_c_eq_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ueq_s => Self::core_c_ueq_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_olt_s => Self::core_c_olt_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ult_s => Self::core_c_ult_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ole_s => Self::core_c_ole_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ule_s => Self::core_c_ule_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_sf_s => Self::core_c_sf_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ngle_s => Self::core_c_ngle_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_seq_s => Self::core_c_seq_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ngl_s => Self::core_c_ngl_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_lt_s => Self::core_c_lt_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_nge_s => Self::core_c_nge_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_le_s => Self::core_c_le_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ngt_s => Self::core_c_ngt_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_add_d => Self::core_add_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_sub_d => Self::core_sub_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_mul_d => Self::core_mul_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_div_d => Self::core_div_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_sqrt_d => Self::core_sqrt_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_abs_d => Self::core_abs_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_mov_d => Self::core_mov_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_neg_d => Self::core_neg_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_round_l_d => Self::core_round_l_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_trunc_l_d => Self::core_trunc_l_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_ceil_l_d => Self::core_ceil_l_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_floor_l_d => Self::core_floor_l_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_round_w_d => Self::core_round_w_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_trunc_w_d => Self::core_trunc_w_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_ceil_w_d => Self::core_ceil_w_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_II")]
+            Opcode::core_floor_w_d => Self::core_floor_w_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_cvt_s_d => Self::core_cvt_s_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_cvt_w_d => Self::core_cvt_w_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_cvt_l_d => Self::core_cvt_l_d {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_c_f_d => Self::core_c_f_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_un_d => Self::core_c_un_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_eq_d => Self::core_c_eq_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ueq_d => Self::core_c_ueq_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_olt_d => Self::core_c_olt_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ult_d => Self::core_c_ult_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ole_d => Self::core_c_ole_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ule_d => Self::core_c_ule_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_df_d => Self::core_c_df_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ngle_d => Self::core_c_ngle_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_seq_d => Self::core_c_seq_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ngl_d => Self::core_c_ngl_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_lt_d => Self::core_c_lt_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_nge_d => Self::core_c_nge_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_le_d => Self::core_c_le_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_c_ngt_d => Self::core_c_ngt_d {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            Opcode::core_cvt_s_w => Self::core_cvt_s_w {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_cvt_d_w => Self::core_cvt_d_w {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_cvt_s_l => Self::core_cvt_s_l {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            #[cfg(feature = "MIPS_III")]
+            Opcode::core_cvt_d_l => Self::core_cvt_d_l {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+            },
+            Opcode::core_mfc2 => Self::core_mfc2 {
+                core_rt: field.rt_impl(),
+                core_cop2d: field.cop2d_impl(),
+            },
+            Opcode::core_mtc2 => Self::core_mtc2 {
+                core_rt: field.rt_impl(),
+                core_cop2d: field.cop2d_impl(),
+            },
+            Opcode::core_cfc2 => Self::core_cfc2 {
+                core_rt: field.rt_impl(),
+                core_cop2cd: field.cop2cd_impl(),
+            },
+            Opcode::core_ctc2 => Self::core_ctc2 {
+                core_rt: field.rt_impl(),
+                core_cop2cd: field.cop2cd_impl(),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_lbv => Self::rsp_lbv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset7_rs: (field.rsp_offset7_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_lsv => Self::rsp_lsv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset8_rs: (field.rsp_offset8_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_llv => Self::rsp_llv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset9_rs: (field.rsp_offset9_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_ldv => Self::rsp_ldv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset10_rs: (field.rsp_offset10_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_lqv => Self::rsp_lqv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset11_rs: (field.rsp_offset11_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_lrv => Self::rsp_lrv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset11_rs: (field.rsp_offset11_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_lpv => Self::rsp_lpv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset10_rs: (field.rsp_offset10_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_luv => Self::rsp_luv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset10_rs: (field.rsp_offset10_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_lhv => Self::rsp_lhv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset11_rs: (field.rsp_offset11_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_lfv => Self::rsp_lfv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset11_rs: (field.rsp_offset11_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_lwv => Self::rsp_lwv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset11_rs: (field.rsp_offset11_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_ltv => Self::rsp_ltv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset11_rs: (field.rsp_offset11_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_sbv => Self::rsp_sbv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset7_rs: (field.rsp_offset7_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_ssv => Self::rsp_ssv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset8_rs: (field.rsp_offset8_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_slv => Self::rsp_slv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset9_rs: (field.rsp_offset9_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_sdv => Self::rsp_sdv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset10_rs: (field.rsp_offset10_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_sqv => Self::rsp_sqv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset11_rs: (field.rsp_offset11_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_srv => Self::rsp_srv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset11_rs: (field.rsp_offset11_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_spv => Self::rsp_spv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset10_rs: (field.rsp_offset10_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_suv => Self::rsp_suv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset10_rs: (field.rsp_offset10_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_shv => Self::rsp_shv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset11_rs: (field.rsp_offset11_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_sfv => Self::rsp_sfv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset11_rs: (field.rsp_offset11_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_swv => Self::rsp_swv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset11_rs: (field.rsp_offset11_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_stv => Self::rsp_stv {
+                rsp_vt_elementlow: (field.rsp_vt_impl(), field.rsp_elementlow_impl()),
+                rsp_offset11_rs: (field.rsp_offset11_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_mfc0 => Self::rsp_mfc0 {
+                core_rt: field.rt_impl(),
+                rsp_cop0d: field.rsp_cop0d_impl(),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_mtc0 => Self::rsp_mtc0 {
+                core_rt: field.rt_impl(),
+                rsp_cop0d: field.rsp_cop0d_impl(),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_mfc2 => Self::rsp_mfc2 {
+                core_rt: field.rt_impl(),
+                rsp_vs_index: (field.rsp_vs_impl(), field.rsp_index_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_mtc2 => Self::rsp_mtc2 {
+                core_rt: field.rt_impl(),
+                rsp_vs_index: (field.rsp_vs_impl(), field.rsp_index_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_cfc2 => Self::rsp_cfc2 {
+                core_rt: field.rt_impl(),
+                rsp_cop2cd: field.rsp_cop2cd_impl(),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_ctc2 => Self::rsp_ctc2 {
+                core_rt: field.rt_impl(),
+                rsp_cop2cd: field.rsp_cop2cd_impl(),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmulf => Self::rsp_vmulf {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmulu => Self::rsp_vmulu {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vrndp => Self::rsp_vrndp {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmulq => Self::rsp_vmulq {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmudl => Self::rsp_vmudl {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmudm => Self::rsp_vmudm {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmudn => Self::rsp_vmudn {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmudh => Self::rsp_vmudh {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmacf => Self::rsp_vmacf {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmacu => Self::rsp_vmacu {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vrndn => Self::rsp_vrndn {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmacq => Self::rsp_vmacq {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmadl => Self::rsp_vmadl {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmadm => Self::rsp_vmadm {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmadn => Self::rsp_vmadn {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmadh => Self::rsp_vmadh {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vadd => Self::rsp_vadd {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vsub => Self::rsp_vsub {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vsut => Self::rsp_vsut {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vabs => Self::rsp_vabs {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vaddc => Self::rsp_vaddc {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vsubc => Self::rsp_vsubc {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vaddb => Self::rsp_vaddb {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vsubb => Self::rsp_vsubb {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vaccb => Self::rsp_vaccb {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vsucb => Self::rsp_vsucb {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vsad => Self::rsp_vsad {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vsac => Self::rsp_vsac {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vsum => Self::rsp_vsum {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vsar => Self::rsp_vsar {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vacc => Self::rsp_vacc {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vsuc => Self::rsp_vsuc {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vlt => Self::rsp_vlt {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_veq => Self::rsp_veq {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vne => Self::rsp_vne {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vge => Self::rsp_vge {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vcl => Self::rsp_vcl {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vch => Self::rsp_vch {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vcr => Self::rsp_vcr {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmrg => Self::rsp_vmrg {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vand => Self::rsp_vand {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vnand => Self::rsp_vnand {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vor => Self::rsp_vor {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vnor => Self::rsp_vnor {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vxor => Self::rsp_vxor {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vnxor => Self::rsp_vnxor {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_v056 => Self::rsp_v056 {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_v057 => Self::rsp_v057 {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vrcp => Self::rsp_vrcp {
+                rsp_vd_de: (field.rsp_vd_impl(), field.rsp_de_impl()),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vrcpl => Self::rsp_vrcpl {
+                rsp_vd_de: (field.rsp_vd_impl(), field.rsp_de_impl()),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vrcph => Self::rsp_vrcph {
+                rsp_vd_de: (field.rsp_vd_impl(), field.rsp_de_impl()),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vmov => Self::rsp_vmov {
+                rsp_vd_de: (field.rsp_vd_impl(), field.rsp_de_impl()),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vrsq => Self::rsp_vrsq {
+                rsp_vd_de: (field.rsp_vd_impl(), field.rsp_de_impl()),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vrsql => Self::rsp_vrsql {
+                rsp_vd_de: (field.rsp_vd_impl(), field.rsp_de_impl()),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vrsqh => Self::rsp_vrsqh {
+                rsp_vd_de: (field.rsp_vd_impl(), field.rsp_de_impl()),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RSP")]
+            Opcode::rsp_vnop => Self::rsp_vnop {},
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vextt => Self::rsp_vextt {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vextq => Self::rsp_vextq {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vextn => Self::rsp_vextn {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_v073 => Self::rsp_v073 {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vinst => Self::rsp_vinst {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vinsq => Self::rsp_vinsq {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vinsn => Self::rsp_vinsn {
+                rsp_vd: field.rsp_vd_impl(),
+                rsp_vs: field.rsp_vs_impl(),
+                rsp_vt_elementhigh: (field.rsp_vt_impl(), field.rsp_elementhigh_impl()),
+            },
+            #[cfg(feature = "RspViceMsp")]
+            Opcode::rsp_vnull => Self::rsp_vnull {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_rtps => Self::r3000gte_rtps {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_rtpt => Self::r3000gte_rtpt {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_dpcl => Self::r3000gte_dpcl {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_dpcs => Self::r3000gte_dpcs {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_dpct => Self::r3000gte_dpct {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_intpl => Self::r3000gte_intpl {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_ncs => Self::r3000gte_ncs {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_nct => Self::r3000gte_nct {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_ncds => Self::r3000gte_ncds {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_ncdt => Self::r3000gte_ncdt {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_nccs => Self::r3000gte_nccs {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_ncct => Self::r3000gte_ncct {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_cdp => Self::r3000gte_cdp {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_cc => Self::r3000gte_cc {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_nclip => Self::r3000gte_nclip {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_avsz3 => Self::r3000gte_avsz3 {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_avsz4 => Self::r3000gte_avsz4 {},
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_mvmva => Self::r3000gte_mvmva {
+                r3000gte_sf: field.r3000gte_sf_impl(),
+                r3000gte_mx: field.r3000gte_mx_impl(),
+                r3000gte_v: field.r3000gte_v_impl(),
+                r3000gte_cv: field.r3000gte_cv_impl(),
+                r3000gte_lm: field.r3000gte_lm_impl(),
+            },
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_sqr => Self::r3000gte_sqr {
+                r3000gte_sf: field.r3000gte_sf_impl(),
+            },
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_op => Self::r3000gte_op {
+                r3000gte_sf: field.r3000gte_sf_impl(),
+            },
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_gpf => Self::r3000gte_gpf {
+                r3000gte_sf: field.r3000gte_sf_impl(),
+            },
+            #[cfg(feature = "R3000GTE")]
+            Opcode::r3000gte_gpl => Self::r3000gte_gpl {
+                r3000gte_sf: field.r3000gte_sf_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_lv_s => Self::r4000allegrex_lv_s {
+                r4000allegrex_s_vt_imm: field.r4000allegrex_s_vt_imm_impl(),
+                r4000allegrex_offset14_rs: (field.r4000allegrex_offset14_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_sv_s => Self::r4000allegrex_sv_s {
+                r4000allegrex_s_vt_imm: field.r4000allegrex_s_vt_imm_impl(),
+                r4000allegrex_offset14_rs: (field.r4000allegrex_offset14_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_lv_q => Self::r4000allegrex_lv_q {
+                r4000allegrex_q_vt_imm: field.r4000allegrex_q_vt_imm_impl(),
+                r4000allegrex_offset14_rs: (field.r4000allegrex_offset14_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_sv_q => Self::r4000allegrex_sv_q {
+                r4000allegrex_q_vt_imm: field.r4000allegrex_q_vt_imm_impl(),
+                r4000allegrex_offset14_rs_maybe_wb: (
+                    field.r4000allegrex_offset14_impl(),
+                    field.rs_impl(),
+                    field.r4000allegrex_wb_impl(),
+                ),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_clz => Self::r4000allegrex_clz {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_clo => Self::r4000allegrex_clo {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_madd => Self::r4000allegrex_madd {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_maddu => Self::r4000allegrex_maddu {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_msub => Self::r4000allegrex_msub {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_msubu => Self::r4000allegrex_msubu {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_movz => Self::r4000allegrex_movz {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_movn => Self::r4000allegrex_movn {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_max => Self::r4000allegrex_max {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_min => Self::r4000allegrex_min {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_srl => Self::r4000allegrex_srl {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_rotr => Self::r4000allegrex_rotr {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_srlv => Self::r4000allegrex_srlv {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_rotrv => Self::r4000allegrex_rotrv {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_sleep => Self::r4000allegrex_sleep {},
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_mfie => Self::r4000allegrex_mfie {
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_mtie => Self::r4000allegrex_mtie {
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_ext => Self::r4000allegrex_ext {
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+                r4000allegrex_pos: field.r4000allegrex_pos_impl(),
+                r4000allegrex_size: field.r4000allegrex_size_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_ins => Self::r4000allegrex_ins {
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+                r4000allegrex_pos: field.r4000allegrex_pos_impl(),
+                r4000allegrex_size_plus_pos: field.r4000allegrex_size_plus_pos_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_wsbh => Self::r4000allegrex_wsbh {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_wsbw => Self::r4000allegrex_wsbw {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_seb => Self::r4000allegrex_seb {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_seh => Self::r4000allegrex_seh {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_bitrev => Self::r4000allegrex_bitrev {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_bvf => Self::r4000allegrex_bvf {
+                r4000allegrex_imm3: field.r4000allegrex_imm3_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_bvt => Self::r4000allegrex_bvt {
+                r4000allegrex_imm3: field.r4000allegrex_imm3_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_bvfl => Self::r4000allegrex_bvfl {
+                r4000allegrex_imm3: field.r4000allegrex_imm3_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_bvtl => Self::r4000allegrex_bvtl {
+                r4000allegrex_imm3: field.r4000allegrex_imm3_impl(),
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_mfv => Self::r4000allegrex_mfv {
+                core_rt: field.rt_impl(),
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_mfvc => Self::r4000allegrex_mfvc {
+                core_rt: field.rt_impl(),
+                r4000allegrex_cop2cd: field.r4000allegrex_cop2cd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsync2 => Self::r4000allegrex_vsync2 {},
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_mtv => Self::r4000allegrex_mtv {
+                core_rt: field.rt_impl(),
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_mtvc => Self::r4000allegrex_mtvc {
+                core_rt: field.rt_impl(),
+                r4000allegrex_cop2cd: field.r4000allegrex_cop2cd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vadd_s => Self::r4000allegrex_vadd_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vadd_p => Self::r4000allegrex_vadd_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vadd_t => Self::r4000allegrex_vadd_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vadd_q => Self::r4000allegrex_vadd_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsub_s => Self::r4000allegrex_vsub_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsub_p => Self::r4000allegrex_vsub_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsub_t => Self::r4000allegrex_vsub_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsub_q => Self::r4000allegrex_vsub_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsbn_s => Self::r4000allegrex_vsbn_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vdiv_s => Self::r4000allegrex_vdiv_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vdiv_p => Self::r4000allegrex_vdiv_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vdiv_t => Self::r4000allegrex_vdiv_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vdiv_q => Self::r4000allegrex_vdiv_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmul_s => Self::r4000allegrex_vmul_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmul_p => Self::r4000allegrex_vmul_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmul_t => Self::r4000allegrex_vmul_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmul_q => Self::r4000allegrex_vmul_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vdot_p => Self::r4000allegrex_vdot_p {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vdot_t => Self::r4000allegrex_vdot_t {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vdot_q => Self::r4000allegrex_vdot_q {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vscl_p => Self::r4000allegrex_vscl_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vscl_t => Self::r4000allegrex_vscl_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vscl_q => Self::r4000allegrex_vscl_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vhdp_p => Self::r4000allegrex_vhdp_p {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vhdp_t => Self::r4000allegrex_vhdp_t {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vhdp_q => Self::r4000allegrex_vhdp_q {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcrs_t => Self::r4000allegrex_vcrs_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vdet_p => Self::r4000allegrex_vdet_p {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcmp_s => {
+                let (cond, vs, vt) = field.r4000allegrex_vcmp_s_args_impl();
+                Self::r4000allegrex_vcmp_s {
+                    r4000allegrex_vcmp_cond_s_maybe_vs_maybe_vt: (cond, vs, vt),
+                }
+            }
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcmp_p => {
+                let (cond, vs, vt) = field.r4000allegrex_vcmp_p_args_impl();
+                Self::r4000allegrex_vcmp_p {
+                    r4000allegrex_vcmp_cond_p_maybe_vs_maybe_vt: (cond, vs, vt),
+                }
+            }
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcmp_t => {
+                let (cond, vs, vt) = field.r4000allegrex_vcmp_t_args_impl();
+                Self::r4000allegrex_vcmp_t {
+                    r4000allegrex_vcmp_cond_t_maybe_vs_maybe_vt: (cond, vs, vt),
+                }
+            }
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcmp_q => {
+                let (cond, vs, vt) = field.r4000allegrex_vcmp_q_args_impl();
+                Self::r4000allegrex_vcmp_q {
+                    r4000allegrex_vcmp_cond_q_maybe_vs_maybe_vt: (cond, vs, vt),
+                }
+            }
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmin_s => Self::r4000allegrex_vmin_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmin_p => Self::r4000allegrex_vmin_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmin_t => Self::r4000allegrex_vmin_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmin_q => Self::r4000allegrex_vmin_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmax_s => Self::r4000allegrex_vmax_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmax_p => Self::r4000allegrex_vmax_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmax_t => Self::r4000allegrex_vmax_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmax_q => Self::r4000allegrex_vmax_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vscmp_s => Self::r4000allegrex_vscmp_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vscmp_p => Self::r4000allegrex_vscmp_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vscmp_t => Self::r4000allegrex_vscmp_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vscmp_q => Self::r4000allegrex_vscmp_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsge_s => Self::r4000allegrex_vsge_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsge_p => Self::r4000allegrex_vsge_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsge_t => Self::r4000allegrex_vsge_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsge_q => Self::r4000allegrex_vsge_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vslt_s => Self::r4000allegrex_vslt_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vslt_p => Self::r4000allegrex_vslt_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vslt_t => Self::r4000allegrex_vslt_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vslt_q => Self::r4000allegrex_vslt_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vwbn_s => Self::r4000allegrex_vwbn_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_bn: field.r4000allegrex_bn_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmov_s => Self::r4000allegrex_vmov_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmov_p => Self::r4000allegrex_vmov_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmov_t => Self::r4000allegrex_vmov_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmov_q => Self::r4000allegrex_vmov_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vabs_s => Self::r4000allegrex_vabs_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vabs_p => Self::r4000allegrex_vabs_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vabs_t => Self::r4000allegrex_vabs_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vabs_q => Self::r4000allegrex_vabs_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vneg_s => Self::r4000allegrex_vneg_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vneg_p => Self::r4000allegrex_vneg_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vneg_t => Self::r4000allegrex_vneg_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vneg_q => Self::r4000allegrex_vneg_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vidt_p => Self::r4000allegrex_vidt_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vidt_q => Self::r4000allegrex_vidt_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsat0_s => Self::r4000allegrex_vsat0_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsat0_p => Self::r4000allegrex_vsat0_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsat0_t => Self::r4000allegrex_vsat0_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsat0_q => Self::r4000allegrex_vsat0_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsat1_s => Self::r4000allegrex_vsat1_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsat1_p => Self::r4000allegrex_vsat1_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsat1_t => Self::r4000allegrex_vsat1_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsat1_q => Self::r4000allegrex_vsat1_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vzero_s => Self::r4000allegrex_vzero_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vzero_p => Self::r4000allegrex_vzero_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vzero_t => Self::r4000allegrex_vzero_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vzero_q => Self::r4000allegrex_vzero_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vone_s => Self::r4000allegrex_vone_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vone_p => Self::r4000allegrex_vone_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vone_t => Self::r4000allegrex_vone_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vone_q => Self::r4000allegrex_vone_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrcp_s => Self::r4000allegrex_vrcp_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrcp_p => Self::r4000allegrex_vrcp_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrcp_t => Self::r4000allegrex_vrcp_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrcp_q => Self::r4000allegrex_vrcp_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrsq_s => Self::r4000allegrex_vrsq_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrsq_p => Self::r4000allegrex_vrsq_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrsq_t => Self::r4000allegrex_vrsq_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrsq_q => Self::r4000allegrex_vrsq_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsin_s => Self::r4000allegrex_vsin_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsin_p => Self::r4000allegrex_vsin_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsin_t => Self::r4000allegrex_vsin_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsin_q => Self::r4000allegrex_vsin_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcos_s => Self::r4000allegrex_vcos_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcos_p => Self::r4000allegrex_vcos_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcos_t => Self::r4000allegrex_vcos_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcos_q => Self::r4000allegrex_vcos_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vexp2_s => Self::r4000allegrex_vexp2_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vexp2_p => Self::r4000allegrex_vexp2_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vexp2_t => Self::r4000allegrex_vexp2_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vexp2_q => Self::r4000allegrex_vexp2_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vlog2_s => Self::r4000allegrex_vlog2_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vlog2_p => Self::r4000allegrex_vlog2_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vlog2_t => Self::r4000allegrex_vlog2_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vlog2_q => Self::r4000allegrex_vlog2_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsqrt_s => Self::r4000allegrex_vsqrt_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsqrt_p => Self::r4000allegrex_vsqrt_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsqrt_t => Self::r4000allegrex_vsqrt_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsqrt_q => Self::r4000allegrex_vsqrt_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vasin_s => Self::r4000allegrex_vasin_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vasin_p => Self::r4000allegrex_vasin_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vasin_t => Self::r4000allegrex_vasin_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vasin_q => Self::r4000allegrex_vasin_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vnrcp_s => Self::r4000allegrex_vnrcp_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vnrcp_p => Self::r4000allegrex_vnrcp_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vnrcp_t => Self::r4000allegrex_vnrcp_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vnrcp_q => Self::r4000allegrex_vnrcp_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vnsin_s => Self::r4000allegrex_vnsin_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vnsin_p => Self::r4000allegrex_vnsin_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vnsin_t => Self::r4000allegrex_vnsin_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vnsin_q => Self::r4000allegrex_vnsin_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrexp2_s => Self::r4000allegrex_vrexp2_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrexp2_p => Self::r4000allegrex_vrexp2_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrexp2_t => Self::r4000allegrex_vrexp2_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrexp2_q => Self::r4000allegrex_vrexp2_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrnds_s => Self::r4000allegrex_vrnds_s {
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrndi_s => Self::r4000allegrex_vrndi_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrndi_p => Self::r4000allegrex_vrndi_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrndi_t => Self::r4000allegrex_vrndi_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrndi_q => Self::r4000allegrex_vrndi_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrndf1_s => Self::r4000allegrex_vrndf1_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrndf1_p => Self::r4000allegrex_vrndf1_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrndf1_t => Self::r4000allegrex_vrndf1_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrndf1_q => Self::r4000allegrex_vrndf1_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrndf2_s => Self::r4000allegrex_vrndf2_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrndf2_p => Self::r4000allegrex_vrndf2_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrndf2_t => Self::r4000allegrex_vrndf2_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrndf2_q => Self::r4000allegrex_vrndf2_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2h_p => Self::r4000allegrex_vf2h_p {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2h_q => Self::r4000allegrex_vf2h_q {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vh2f_s => Self::r4000allegrex_vh2f_s {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vh2f_p => Self::r4000allegrex_vh2f_p {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsbz_s => Self::r4000allegrex_vsbz_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vlgb_s => Self::r4000allegrex_vlgb_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vuc2ifs_s => Self::r4000allegrex_vuc2ifs_s {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vc2i_s => Self::r4000allegrex_vc2i_s {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vus2i_s => Self::r4000allegrex_vus2i_s {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vus2i_p => Self::r4000allegrex_vus2i_p {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vs2i_s => Self::r4000allegrex_vs2i_s {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vs2i_p => Self::r4000allegrex_vs2i_p {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vi2uc_q => Self::r4000allegrex_vi2uc_q {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vi2c_q => Self::r4000allegrex_vi2c_q {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vi2us_p => Self::r4000allegrex_vi2us_p {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vi2us_q => Self::r4000allegrex_vi2us_q {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vi2s_p => Self::r4000allegrex_vi2s_p {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vi2s_q => Self::r4000allegrex_vi2s_q {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsrt1_q => Self::r4000allegrex_vsrt1_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsrt2_q => Self::r4000allegrex_vsrt2_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vbfy1_p => Self::r4000allegrex_vbfy1_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vbfy1_q => Self::r4000allegrex_vbfy1_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vbfy2_q => Self::r4000allegrex_vbfy2_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vocp_s => Self::r4000allegrex_vocp_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vocp_p => Self::r4000allegrex_vocp_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vocp_t => Self::r4000allegrex_vocp_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vocp_q => Self::r4000allegrex_vocp_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsocp_s => Self::r4000allegrex_vsocp_s {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsocp_p => Self::r4000allegrex_vsocp_p {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vfad_p => Self::r4000allegrex_vfad_p {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vfad_t => Self::r4000allegrex_vfad_t {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vfad_q => Self::r4000allegrex_vfad_q {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vavg_p => Self::r4000allegrex_vavg_p {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vavg_t => Self::r4000allegrex_vavg_t {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vavg_q => Self::r4000allegrex_vavg_q {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsrt3_q => Self::r4000allegrex_vsrt3_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsrt4_q => Self::r4000allegrex_vsrt4_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsgn_s => Self::r4000allegrex_vsgn_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsgn_p => Self::r4000allegrex_vsgn_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsgn_t => Self::r4000allegrex_vsgn_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsgn_q => Self::r4000allegrex_vsgn_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmfvc => Self::r4000allegrex_vmfvc {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_cop2cs: field.r4000allegrex_cop2cs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmtvc => Self::r4000allegrex_vmtvc {
+                r4000allegrex_cop2cd: field.r4000allegrex_cop2cd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vt4444_q => Self::r4000allegrex_vt4444_q {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vt5551_q => Self::r4000allegrex_vt5551_q {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vt5650_q => Self::r4000allegrex_vt5650_q {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcst_s => Self::r4000allegrex_vcst_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_vconstant: field.r4000allegrex_vconstant_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcst_p => Self::r4000allegrex_vcst_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_vconstant: field.r4000allegrex_vconstant_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcst_t => Self::r4000allegrex_vcst_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_vconstant: field.r4000allegrex_vconstant_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcst_q => Self::r4000allegrex_vcst_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_vconstant: field.r4000allegrex_vconstant_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2in_s => Self::r4000allegrex_vf2in_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2in_p => Self::r4000allegrex_vf2in_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2in_t => Self::r4000allegrex_vf2in_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2in_q => Self::r4000allegrex_vf2in_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2iz_s => Self::r4000allegrex_vf2iz_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2iz_p => Self::r4000allegrex_vf2iz_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2iz_t => Self::r4000allegrex_vf2iz_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2iz_q => Self::r4000allegrex_vf2iz_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2iu_s => Self::r4000allegrex_vf2iu_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2iu_p => Self::r4000allegrex_vf2iu_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2iu_t => Self::r4000allegrex_vf2iu_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2iu_q => Self::r4000allegrex_vf2iu_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2id_s => Self::r4000allegrex_vf2id_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2id_p => Self::r4000allegrex_vf2id_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2id_t => Self::r4000allegrex_vf2id_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vf2id_q => Self::r4000allegrex_vf2id_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vi2f_s => Self::r4000allegrex_vi2f_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vi2f_p => Self::r4000allegrex_vi2f_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vi2f_t => Self::r4000allegrex_vi2f_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vi2f_q => Self::r4000allegrex_vi2f_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_power_of_two: field.r4000allegrex_power_of_two_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcmovt_s => Self::r4000allegrex_vcmovt_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_vfpu_cc_bit: field.r4000allegrex_vfpu_cc_bit_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcmovt_p => Self::r4000allegrex_vcmovt_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_vfpu_cc_bit: field.r4000allegrex_vfpu_cc_bit_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcmovt_t => Self::r4000allegrex_vcmovt_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_vfpu_cc_bit: field.r4000allegrex_vfpu_cc_bit_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcmovt_q => Self::r4000allegrex_vcmovt_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_vfpu_cc_bit: field.r4000allegrex_vfpu_cc_bit_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcmovf_s => Self::r4000allegrex_vcmovf_s {
+                r4000allegrex_s_vd: field.r4000allegrex_s_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_vfpu_cc_bit: field.r4000allegrex_vfpu_cc_bit_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcmovf_p => Self::r4000allegrex_vcmovf_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_p_vs: field.r4000allegrex_p_vs_impl(),
+                r4000allegrex_vfpu_cc_bit: field.r4000allegrex_vfpu_cc_bit_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcmovf_t => Self::r4000allegrex_vcmovf_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_vfpu_cc_bit: field.r4000allegrex_vfpu_cc_bit_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcmovf_q => Self::r4000allegrex_vcmovf_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_vfpu_cc_bit: field.r4000allegrex_vfpu_cc_bit_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_lvl_q => Self::r4000allegrex_lvl_q {
+                r4000allegrex_q_vt_imm: field.r4000allegrex_q_vt_imm_impl(),
+                r4000allegrex_offset14_rs: (field.r4000allegrex_offset14_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_lvr_q => Self::r4000allegrex_lvr_q {
+                r4000allegrex_q_vt_imm: field.r4000allegrex_q_vt_imm_impl(),
+                r4000allegrex_offset14_rs: (field.r4000allegrex_offset14_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vpfxs => Self::r4000allegrex_vpfxs {
+                r4000allegrex_rpx: field.r4000allegrex_rpx_impl(),
+                r4000allegrex_rpy: field.r4000allegrex_rpy_impl(),
+                r4000allegrex_rpz: field.r4000allegrex_rpz_impl(),
+                r4000allegrex_rpw: field.r4000allegrex_rpw_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vpfxt => Self::r4000allegrex_vpfxt {
+                r4000allegrex_rpx: field.r4000allegrex_rpx_impl(),
+                r4000allegrex_rpy: field.r4000allegrex_rpy_impl(),
+                r4000allegrex_rpz: field.r4000allegrex_rpz_impl(),
+                r4000allegrex_rpw: field.r4000allegrex_rpw_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vpfxd => Self::r4000allegrex_vpfxd {
+                r4000allegrex_wpx: field.r4000allegrex_wpx_impl(),
+                r4000allegrex_wpy: field.r4000allegrex_wpy_impl(),
+                r4000allegrex_wpz: field.r4000allegrex_wpz_impl(),
+                r4000allegrex_wpw: field.r4000allegrex_wpw_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_viim_s => Self::r4000allegrex_viim_s {
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+                r4000allegrex_int16: field.r4000allegrex_int16_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vfim_s => Self::r4000allegrex_vfim_s {
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+                r4000allegrex_float16: ordered_float::OrderedFloat(
+                    field.r4000allegrex_float16_impl(),
+                ),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmmul_p => Self::r4000allegrex_vmmul_p {
+                r4000allegrex_mp_vd: field.r4000allegrex_mp_vd_impl(),
+                r4000allegrex_mp_vs_transpose: field.r4000allegrex_mp_vs_transpose_impl(),
+                r4000allegrex_mp_vt: field.r4000allegrex_mp_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmmul_t => Self::r4000allegrex_vmmul_t {
+                r4000allegrex_mt_vd: field.r4000allegrex_mt_vd_impl(),
+                r4000allegrex_mt_vs_transpose: field.r4000allegrex_mt_vs_transpose_impl(),
+                r4000allegrex_mt_vt: field.r4000allegrex_mt_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmmul_q => Self::r4000allegrex_vmmul_q {
+                r4000allegrex_mq_vd: field.r4000allegrex_mq_vd_impl(),
+                r4000allegrex_mq_vs_transpose: field.r4000allegrex_mq_vs_transpose_impl(),
+                r4000allegrex_mq_vt: field.r4000allegrex_mq_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vhtfm2_p => Self::r4000allegrex_vhtfm2_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_mp_vs: field.r4000allegrex_mp_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vtfm2_p => Self::r4000allegrex_vtfm2_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_mp_vs: field.r4000allegrex_mp_vs_impl(),
+                r4000allegrex_p_vt: field.r4000allegrex_p_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vhtfm3_t => Self::r4000allegrex_vhtfm3_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_mt_vs: field.r4000allegrex_mt_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vtfm3_t => Self::r4000allegrex_vtfm3_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_mt_vs: field.r4000allegrex_mt_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vhtfm4_q => Self::r4000allegrex_vhtfm4_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_mq_vs: field.r4000allegrex_mq_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vtfm4_q => Self::r4000allegrex_vtfm4_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_mq_vs: field.r4000allegrex_mq_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmscl_p => Self::r4000allegrex_vmscl_p {
+                r4000allegrex_mp_vd: field.r4000allegrex_mp_vd_impl(),
+                r4000allegrex_mp_vs: field.r4000allegrex_mp_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmscl_t => Self::r4000allegrex_vmscl_t {
+                r4000allegrex_mt_vd: field.r4000allegrex_mt_vd_impl(),
+                r4000allegrex_mt_vs: field.r4000allegrex_mt_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmscl_q => Self::r4000allegrex_vmscl_q {
+                r4000allegrex_mq_vd: field.r4000allegrex_mq_vd_impl(),
+                r4000allegrex_mq_vs: field.r4000allegrex_mq_vs_impl(),
+                r4000allegrex_s_vt: field.r4000allegrex_s_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vcrsp_t => Self::r4000allegrex_vcrsp_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_t_vs: field.r4000allegrex_t_vs_impl(),
+                r4000allegrex_t_vt: field.r4000allegrex_t_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vqmul_q => Self::r4000allegrex_vqmul_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_q_vs: field.r4000allegrex_q_vs_impl(),
+                r4000allegrex_q_vt: field.r4000allegrex_q_vt_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrot_p => Self::r4000allegrex_vrot_p {
+                r4000allegrex_p_vd: field.r4000allegrex_p_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_p_vrot_code: field.r4000allegrex_vrot_code_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrot_t => Self::r4000allegrex_vrot_t {
+                r4000allegrex_t_vd: field.r4000allegrex_t_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_t_vrot_code: field.r4000allegrex_vrot_code_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vrot_q => Self::r4000allegrex_vrot_q {
+                r4000allegrex_q_vd: field.r4000allegrex_q_vd_impl(),
+                r4000allegrex_s_vs: field.r4000allegrex_s_vs_impl(),
+                r4000allegrex_q_vrot_code: field.r4000allegrex_vrot_code_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmmov_p => Self::r4000allegrex_vmmov_p {
+                r4000allegrex_mp_vd: field.r4000allegrex_mp_vd_impl(),
+                r4000allegrex_mp_vs: field.r4000allegrex_mp_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmmov_t => Self::r4000allegrex_vmmov_t {
+                r4000allegrex_mt_vd: field.r4000allegrex_mt_vd_impl(),
+                r4000allegrex_mt_vs: field.r4000allegrex_mt_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmmov_q => Self::r4000allegrex_vmmov_q {
+                r4000allegrex_mq_vd: field.r4000allegrex_mq_vd_impl(),
+                r4000allegrex_mq_vs: field.r4000allegrex_mq_vs_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmidt_p => Self::r4000allegrex_vmidt_p {
+                r4000allegrex_mp_vd: field.r4000allegrex_mp_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmidt_t => Self::r4000allegrex_vmidt_t {
+                r4000allegrex_mt_vd: field.r4000allegrex_mt_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmidt_q => Self::r4000allegrex_vmidt_q {
+                r4000allegrex_mq_vd: field.r4000allegrex_mq_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmzero_p => Self::r4000allegrex_vmzero_p {
+                r4000allegrex_mp_vd: field.r4000allegrex_mp_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmzero_t => Self::r4000allegrex_vmzero_t {
+                r4000allegrex_mt_vd: field.r4000allegrex_mt_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmzero_q => Self::r4000allegrex_vmzero_q {
+                r4000allegrex_mq_vd: field.r4000allegrex_mq_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmone_p => Self::r4000allegrex_vmone_p {
+                r4000allegrex_mp_vd: field.r4000allegrex_mp_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmone_t => Self::r4000allegrex_vmone_t {
+                r4000allegrex_mt_vd: field.r4000allegrex_mt_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vmone_q => Self::r4000allegrex_vmone_q {
+                r4000allegrex_mq_vd: field.r4000allegrex_mq_vd_impl(),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_svl_q => Self::r4000allegrex_svl_q {
+                r4000allegrex_q_vt_imm: field.r4000allegrex_q_vt_imm_impl(),
+                r4000allegrex_offset14_rs: (field.r4000allegrex_offset14_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_svr_q => Self::r4000allegrex_svr_q {
+                r4000allegrex_q_vt_imm: field.r4000allegrex_q_vt_imm_impl(),
+                r4000allegrex_offset14_rs: (field.r4000allegrex_offset14_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vnop => Self::r4000allegrex_vnop {},
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vsync => Self::r4000allegrex_vsync {},
+            #[cfg(feature = "R4000ALLEGREX")]
+            Opcode::r4000allegrex_vflush => Self::r4000allegrex_vflush {},
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_lq => Self::r5900ee_lq {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_sq => Self::r5900ee_sq {
+                core_rt: field.rt_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_lqc2 => Self::r5900ee_lqc2 {
+                r5900ee_vft: field.r5900ee_vft_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_sqc2 => Self::r5900ee_sqc2 {
+                r5900ee_vft: field.r5900ee_vft_impl(),
+                core_imm_rs: (field.imm_i16_impl(), field.rs_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_sync_p => Self::r5900ee_sync_p {},
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_mult => Self::r5900ee_mult {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_mfsa => Self::r5900ee_mfsa {
+                core_rd: field.rd_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_mtsa => Self::r5900ee_mtsa {
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_mtsab => Self::r5900ee_mtsab {
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_mtsah => Self::r5900ee_mtsah {
+                core_rs: field.rs_impl(),
+                core_imm_i16: field.imm_i16_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_ei => Self::r5900ee_ei {},
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_di => Self::r5900ee_di {},
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_c1__sqrt_s => Self::r5900ee_c1__sqrt_s {
+                core_copraw: instr.word() & utils::bitmask(0, 25),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_rsqrt_s => Self::r5900ee_rsqrt_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_adda_s => Self::r5900ee_adda_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_suba_s => Self::r5900ee_suba_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_mula_s => Self::r5900ee_mula_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_madd_s => Self::r5900ee_madd_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_msub_s => Self::r5900ee_msub_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_madda_s => Self::r5900ee_madda_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_msuba_s => Self::r5900ee_msuba_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_max_s => Self::r5900ee_max_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_min_s => Self::r5900ee_min_s {
+                core_fd: field.fd_impl(),
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_c_lt_s => Self::r5900ee_c_lt_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_c_le_s => Self::r5900ee_c_le_s {
+                core_fs: field.fs_impl(),
+                core_ft: field.ft_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_qmfc2_ni => Self::r5900ee_qmfc2_ni {
+                core_rt: field.rt_impl(),
+                r5900ee_vfs: field.r5900ee_vfs_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_cfc2_ni => Self::r5900ee_cfc2_ni {
+                core_rt: field.rt_impl(),
+                r5900ee_vis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_qmtc2_ni => Self::r5900ee_qmtc2_ni {
+                core_rt: field.rt_impl(),
+                r5900ee_vfs: field.r5900ee_vfs_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_ctc2_ni => Self::r5900ee_ctc2_ni {
+                core_rt: field.rt_impl(),
+                r5900ee_vis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_qmfc2_i => Self::r5900ee_qmfc2_i {
+                core_rt: field.rt_impl(),
+                r5900ee_vfs: field.r5900ee_vfs_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_cfc2_i => Self::r5900ee_cfc2_i {
+                core_rt: field.rt_impl(),
+                r5900ee_vis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_qmtc2_i => Self::r5900ee_qmtc2_i {
+                core_rt: field.rt_impl(),
+                r5900ee_vfs: field.r5900ee_vfs_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_ctc2_i => Self::r5900ee_ctc2_i {
+                core_rt: field.rt_impl(),
+                r5900ee_vis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_bc2f => Self::r5900ee_bc2f {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_bc2t => Self::r5900ee_bc2t {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_bc2fl => Self::r5900ee_bc2fl {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_bc2tl => Self::r5900ee_bc2tl {
+                core_branch_target_label: instr.get_branch_offset_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vaddx => Self::r5900ee_vaddx {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vaddy => Self::r5900ee_vaddy {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vaddz => Self::r5900ee_vaddz {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vaddw => Self::r5900ee_vaddw {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsubx => Self::r5900ee_vsubx {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsuby => Self::r5900ee_vsuby {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsubz => Self::r5900ee_vsubz {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsubw => Self::r5900ee_vsubw {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaddx => Self::r5900ee_vmaddx {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaddy => Self::r5900ee_vmaddy {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaddz => Self::r5900ee_vmaddz {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaddw => Self::r5900ee_vmaddw {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsubx => Self::r5900ee_vmsubx {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsuby => Self::r5900ee_vmsuby {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsubz => Self::r5900ee_vmsubz {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsubw => Self::r5900ee_vmsubw {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaxx => Self::r5900ee_vmaxx {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaxy => Self::r5900ee_vmaxy {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaxz => Self::r5900ee_vmaxz {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaxw => Self::r5900ee_vmaxw {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vminix => Self::r5900ee_vminix {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vminiy => Self::r5900ee_vminiy {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vminiz => Self::r5900ee_vminiz {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vminiw => Self::r5900ee_vminiw {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmulx => Self::r5900ee_vmulx {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmuly => Self::r5900ee_vmuly {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmulz => Self::r5900ee_vmulz {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmulw => Self::r5900ee_vmulw {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmulq => Self::r5900ee_vmulq {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_Q: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaxi => Self::r5900ee_vmaxi {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_I: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmuli => Self::r5900ee_vmuli {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_I: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vminii => Self::r5900ee_vminii {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_I: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vaddq => Self::r5900ee_vaddq {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_Q: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaddq => Self::r5900ee_vmaddq {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_Q: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vaddi => Self::r5900ee_vaddi {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_I: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaddi => Self::r5900ee_vmaddi {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_I: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsubq => Self::r5900ee_vsubq {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_Q: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsubq => Self::r5900ee_vmsubq {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_Q: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsubi => Self::r5900ee_vsubi {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_I: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsubi => Self::r5900ee_vmsubi {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_I: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vadd => Self::r5900ee_vadd {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmadd => Self::r5900ee_vmadd {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmul => Self::r5900ee_vmul {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmax => Self::r5900ee_vmax {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsub => Self::r5900ee_vsub {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsub => Self::r5900ee_vmsub {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vopmsub => Self::r5900ee_vopmsub {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmini => Self::r5900ee_vmini {
+                r5900ee_vfdxyzw: (
+                    field.r5900ee_vfd_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_viadd => Self::r5900ee_viadd {
+                r5900ee_vid: field.r5900ee_vid_impl(),
+                r5900ee_vis: field.r5900ee_vis_impl(),
+                r5900ee_vit: field.r5900ee_vit_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_visub => Self::r5900ee_visub {
+                r5900ee_vid: field.r5900ee_vid_impl(),
+                r5900ee_vis: field.r5900ee_vis_impl(),
+                r5900ee_vit: field.r5900ee_vit_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_viaddi => Self::r5900ee_viaddi {
+                r5900ee_vit: field.r5900ee_vit_impl(),
+                r5900ee_vis: field.r5900ee_vis_impl(),
+                r5900ee_imm5: field.r5900ee_imm5_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_viand => Self::r5900ee_viand {
+                r5900ee_vid: field.r5900ee_vid_impl(),
+                r5900ee_vis: field.r5900ee_vis_impl(),
+                r5900ee_vit: field.r5900ee_vit_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vior => Self::r5900ee_vior {
+                r5900ee_vid: field.r5900ee_vid_impl(),
+                r5900ee_vis: field.r5900ee_vis_impl(),
+                r5900ee_vit: field.r5900ee_vit_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vcallms => Self::r5900ee_vcallms {
+                r5900ee_imm15: field.r5900ee_imm15_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vcallmsr => Self::r5900ee_vcallmsr {
+                r5900ee_vis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vaddax => Self::r5900ee_vaddax {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vadday => Self::r5900ee_vadday {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vaddaz => Self::r5900ee_vaddaz {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vaddaw => Self::r5900ee_vaddaw {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsubax => Self::r5900ee_vsubax {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsubay => Self::r5900ee_vsubay {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsubaz => Self::r5900ee_vsubaz {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsubaw => Self::r5900ee_vsubaw {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaddax => Self::r5900ee_vmaddax {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmadday => Self::r5900ee_vmadday {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaddaz => Self::r5900ee_vmaddaz {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaddaw => Self::r5900ee_vmaddaw {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsubax => Self::r5900ee_vmsubax {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsubay => Self::r5900ee_vmsubay {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsubaz => Self::r5900ee_vmsubaz {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsubaw => Self::r5900ee_vmsubaw {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vitof0 => Self::r5900ee_vitof0 {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vitof4 => Self::r5900ee_vitof4 {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vitof12 => Self::r5900ee_vitof12 {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vitof15 => Self::r5900ee_vitof15 {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vftoi0 => Self::r5900ee_vftoi0 {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vftoi4 => Self::r5900ee_vftoi4 {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vftoi12 => Self::r5900ee_vftoi12 {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vftoi15 => Self::r5900ee_vftoi15 {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmulax => Self::r5900ee_vmulax {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmulay => Self::r5900ee_vmulay {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmulaz => Self::r5900ee_vmulaz {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmulaw => Self::r5900ee_vmulaw {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmulaq => Self::r5900ee_vmulaq {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_Q: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vabs => Self::r5900ee_vabs {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmulai => Self::r5900ee_vmulai {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_I: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vclipw => Self::r5900ee_vclipw {
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftn: (field.r5900ee_vft_impl(), field.r5900ee_n_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vaddaq => Self::r5900ee_vaddaq {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_Q: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaddaq => Self::r5900ee_vmaddaq {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_Q: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vaddai => Self::r5900ee_vaddai {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_I: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmaddai => Self::r5900ee_vmaddai {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_I: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsubaq => Self::r5900ee_vsubaq {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_Q: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsubaq => Self::r5900ee_vmsubaq {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_Q: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsubai => Self::r5900ee_vsubai {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_I: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsubai => Self::r5900ee_vmsubai {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_I: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vadda => Self::r5900ee_vadda {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw_inv_vfs: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw_inv_vft: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmadda => Self::r5900ee_vmadda {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmula => Self::r5900ee_vmula {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsuba => Self::r5900ee_vsuba {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmsuba => Self::r5900ee_vmsuba {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw_inv_vfs: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw_inv_vft: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vopmula => Self::r5900ee_vopmula {
+                r5900ee_ACCxyzw: (
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vnop => Self::r5900ee_vnop {},
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmove => Self::r5900ee_vmove {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmr32 => Self::r5900ee_vmr32 {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vlqi => Self::r5900ee_vlqi {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vis_postincr: (field.r5900ee_vis_impl(), ()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsqi => Self::r5900ee_vsqi {
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vit_postincr: (field.r5900ee_vit_impl(), ()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vlqd => Self::r5900ee_vlqd {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vis_predecr: ((), field.r5900ee_vis_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsqd => Self::r5900ee_vsqd {
+                r5900ee_vfsxyzw: (
+                    field.r5900ee_vfs_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vit_predecr: ((), field.r5900ee_vit_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vdiv => Self::r5900ee_vdiv {
+                r5900ee_Q: (),
+                r5900ee_vfsl: (field.r5900ee_vfs_impl(), field.r5900ee_l_impl()),
+                r5900ee_vftm: (field.r5900ee_vft_impl(), field.r5900ee_m_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vsqrt => Self::r5900ee_vsqrt {
+                r5900ee_Q: (),
+                r5900ee_vftm: (field.r5900ee_vft_impl(), field.r5900ee_m_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vrsqrt => Self::r5900ee_vrsqrt {
+                r5900ee_Q: (),
+                r5900ee_vfsl: (field.r5900ee_vfs_impl(), field.r5900ee_l_impl()),
+                r5900ee_vftm: (field.r5900ee_vft_impl(), field.r5900ee_m_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vwaitq => Self::r5900ee_vwaitq {},
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmtir => Self::r5900ee_vmtir {
+                r5900ee_vit: field.r5900ee_vit_impl(),
+                r5900ee_vfsl: (field.r5900ee_vfs_impl(), field.r5900ee_l_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vmfir => Self::r5900ee_vmfir {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_vis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vrnext => Self::r5900ee_vrnext {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_R: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vrget => Self::r5900ee_vrget {
+                r5900ee_vftxyzw: (
+                    field.r5900ee_vft_impl(),
+                    field.r5900ee_xyzw_x_impl(),
+                    field.r5900ee_xyzw_y_impl(),
+                    field.r5900ee_xyzw_z_impl(),
+                    field.r5900ee_xyzw_w_impl(),
+                ),
+                r5900ee_R: (),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vrinit => Self::r5900ee_vrinit {
+                r5900ee_R: (),
+                r5900ee_vfsl: (field.r5900ee_vfs_impl(), field.r5900ee_l_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vrxor => Self::r5900ee_vrxor {
+                r5900ee_R: (),
+                r5900ee_vfsl: (field.r5900ee_vfs_impl(), field.r5900ee_l_impl()),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vilwr_w => Self::r5900ee_vilwr_w {
+                r5900ee_vit: field.r5900ee_vit_impl(),
+                r5900ee_vis_parenthesis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vilwr_z => Self::r5900ee_vilwr_z {
+                r5900ee_vit: field.r5900ee_vit_impl(),
+                r5900ee_vis_parenthesis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vilwr_y => Self::r5900ee_vilwr_y {
+                r5900ee_vit: field.r5900ee_vit_impl(),
+                r5900ee_vis_parenthesis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_vilwr_x => Self::r5900ee_vilwr_x {
+                r5900ee_vit: field.r5900ee_vit_impl(),
+                r5900ee_vis_parenthesis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_viswr_w => Self::r5900ee_viswr_w {
+                r5900ee_vit: field.r5900ee_vit_impl(),
+                r5900ee_vis_parenthesis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_viswr_z => Self::r5900ee_viswr_z {
+                r5900ee_vit: field.r5900ee_vit_impl(),
+                r5900ee_vis_parenthesis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_viswr_y => Self::r5900ee_viswr_y {
+                r5900ee_vit: field.r5900ee_vit_impl(),
+                r5900ee_vis_parenthesis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_viswr_x => Self::r5900ee_viswr_x {
+                r5900ee_vit: field.r5900ee_vit_impl(),
+                r5900ee_vis_parenthesis: field.r5900ee_vis_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_madd => Self::r5900ee_madd {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_maddu => Self::r5900ee_maddu {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_plzcw => Self::r5900ee_plzcw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_mfhi1 => Self::r5900ee_mfhi1 {
+                core_rd: field.rd_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_mthi1 => Self::r5900ee_mthi1 {
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_mflo1 => Self::r5900ee_mflo1 {
+                core_rd: field.rd_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_mtlo1 => Self::r5900ee_mtlo1 {
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_mult1 => Self::r5900ee_mult1 {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_multu1 => Self::r5900ee_multu1 {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_div1 => Self::r5900ee_div1 {
+                core_zero: (),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_divu1 => Self::r5900ee_divu1 {
+                core_zero: (),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_madd1 => Self::r5900ee_madd1 {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_maddu1 => Self::r5900ee_maddu1 {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psllh => Self::r5900ee_psllh {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psrlh => Self::r5900ee_psrlh {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psrah => Self::r5900ee_psrah {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psllw => Self::r5900ee_psllw {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psrlw => Self::r5900ee_psrlw {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psraw => Self::r5900ee_psraw {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_sa: field.sa_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_paddw => Self::r5900ee_paddw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psubw => Self::r5900ee_psubw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pcgtw => Self::r5900ee_pcgtw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmaxw => Self::r5900ee_pmaxw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_paddh => Self::r5900ee_paddh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psubh => Self::r5900ee_psubh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pcgth => Self::r5900ee_pcgth {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmaxh => Self::r5900ee_pmaxh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_paddb => Self::r5900ee_paddb {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psubb => Self::r5900ee_psubb {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pcgtb => Self::r5900ee_pcgtb {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_paddsw => Self::r5900ee_paddsw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psubsw => Self::r5900ee_psubsw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pextlw => Self::r5900ee_pextlw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_ppacw => Self::r5900ee_ppacw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_paddsh => Self::r5900ee_paddsh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psubsh => Self::r5900ee_psubsh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pextlh => Self::r5900ee_pextlh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_ppach => Self::r5900ee_ppach {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_paddsb => Self::r5900ee_paddsb {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psubsb => Self::r5900ee_psubsb {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pextlb => Self::r5900ee_pextlb {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_ppacb => Self::r5900ee_ppacb {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pext5 => Self::r5900ee_pext5 {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_ppac5 => Self::r5900ee_ppac5 {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pabsw => Self::r5900ee_pabsw {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pceqw => Self::r5900ee_pceqw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pminw => Self::r5900ee_pminw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_padsbh => Self::r5900ee_padsbh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pabsh => Self::r5900ee_pabsh {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pceqh => Self::r5900ee_pceqh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pminh => Self::r5900ee_pminh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pceqb => Self::r5900ee_pceqb {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_padduw => Self::r5900ee_padduw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psubuw => Self::r5900ee_psubuw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pextuw => Self::r5900ee_pextuw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_padduh => Self::r5900ee_padduh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psubuh => Self::r5900ee_psubuh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pextuh => Self::r5900ee_pextuh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_paddub => Self::r5900ee_paddub {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psubub => Self::r5900ee_psubub {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pextub => Self::r5900ee_pextub {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_qfsrv => Self::r5900ee_qfsrv {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmaddw => Self::r5900ee_pmaddw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psllvw => Self::r5900ee_psllvw {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psrlvw => Self::r5900ee_psrlvw {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmsubw => Self::r5900ee_pmsubw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmfhi => Self::r5900ee_pmfhi {
+                core_rd: field.rd_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmflo => Self::r5900ee_pmflo {
+                core_rd: field.rd_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pinth => Self::r5900ee_pinth {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmultw => Self::r5900ee_pmultw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pdivw => Self::r5900ee_pdivw {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pcpyld => Self::r5900ee_pcpyld {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmaddh => Self::r5900ee_pmaddh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_phmadh => Self::r5900ee_phmadh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pand => Self::r5900ee_pand {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pxor => Self::r5900ee_pxor {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmsubh => Self::r5900ee_pmsubh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_phmsbh => Self::r5900ee_phmsbh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pexeh => Self::r5900ee_pexeh {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_prevh => Self::r5900ee_prevh {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmulth => Self::r5900ee_pmulth {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pdivbw => Self::r5900ee_pdivbw {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pexew => Self::r5900ee_pexew {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_prot3w => Self::r5900ee_prot3w {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmadduw => Self::r5900ee_pmadduw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_psravw => Self::r5900ee_psravw {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmthi => Self::r5900ee_pmthi {
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmtlo => Self::r5900ee_pmtlo {
+                core_rs: field.rs_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pinteh => Self::r5900ee_pinteh {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmultuw => Self::r5900ee_pmultuw {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pdivuw => Self::r5900ee_pdivuw {
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pcpyud => Self::r5900ee_pcpyud {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_por => Self::r5900ee_por {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pnor => Self::r5900ee_pnor {
+                core_rd: field.rd_impl(),
+                core_rs: field.rs_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pexch => Self::r5900ee_pexch {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pcpyh => Self::r5900ee_pcpyh {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pexcw => Self::r5900ee_pexcw {
+                core_rd: field.rd_impl(),
+                core_rt: field.rt_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmfhl_lw => Self::r5900ee_pmfhl_lw {
+                core_rd: field.rd_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmfhl_uw => Self::r5900ee_pmfhl_uw {
+                core_rd: field.rd_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmfhl_slw => Self::r5900ee_pmfhl_slw {
+                core_rd: field.rd_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmfhl_lh => Self::r5900ee_pmfhl_lh {
+                core_rd: field.rd_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmfhl_sh => Self::r5900ee_pmfhl_sh {
+                core_rd: field.rd_impl(),
+            },
+            #[cfg(feature = "R5900EE")]
+            Opcode::r5900ee_pmthl_lw => Self::r5900ee_pmthl_lw {
+                core_rs: field.rs_impl(),
+            },
+        }
+    }
 }
 
 impl Opcode {
