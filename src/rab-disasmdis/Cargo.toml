@@ -4,15 +4,23 @@
 [package]
 name = "rab-disasmdis"
 version.workspace = true
-edition.workspace = true
-rust-version.workspace = true
-authors.workspace = true
-license.workspace = true
+edition = "2021"
+authors = [
+    "Anghelo Carvajal <angheloalf95@gmail.com>",
+]
+license = "MIT"
 repository.workspace = true
 description = "Disassemble MIPS instructions directly in your terminal, using the power of rabbitizer."
 readme = "README.md"
 keywords = ["MIPS", "decoder", "cli"]
 categories = ["command-line-utilities"]
+
+# Use https://github.com/foresterre/cargo-msrv to check the MSRV
+# ```
+# cargo install cargo-msrv --locked --force
+# cargo msrv find -- cargo check -p rab-disasmdis
+# ```
+rust-version = "1.82.0"
 
 [[bin]]
 # Just for testing

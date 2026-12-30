@@ -4,19 +4,23 @@
 [package]
 name = "rabbitizer"
 version.workspace = true
-edition.workspace = true
-rust-version.workspace = true
-authors.workspace = true
-license.workspace = true
+edition = "2021"
+authors = [
+    "Anghelo Carvajal <angheloalf95@gmail.com>",
+]
+license = "MIT"
 repository.workspace = true
 description = "MIPS instruction decoder"
 readme = "README.md"
 keywords = ["MIPS", "decoder"]
 categories = ["no-std", "no-std::no-alloc"]
-# build = "rust/build.rs"
-# include = ["/rust/src", "/rust/build.rs", "/src", "/include", "/tables"]
 
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+# Use https://github.com/foresterre/cargo-msrv to check the MSRV
+# ```
+# cargo install cargo-msrv --locked --force
+# cargo msrv find -- cargo check -p rabbitizer -F doc
+# ```
+rust-version = "1.82.0"
 
 [lib]
 path = "src/lib.rs"

@@ -4,10 +4,11 @@
 [package]
 name = "rab-disasmdis-web"
 version.workspace = true
-edition.workspace = true
-rust-version.workspace = true
-authors.workspace = true
-license.workspace = true
+edition = "2021"
+authors = [
+    "Anghelo Carvajal <angheloalf95@gmail.com>",
+]
+license = "MIT"
 repository.workspace = true
 description = "Disassemble MIPS instructions directly in your browser, using the power of rabbitizer."
 readme = "README.md"
@@ -15,6 +16,13 @@ readme = "README.md"
 # categories = ["command-line-utilities"]
 build = "build.rs"
 publish = false
+
+# Use https://github.com/foresterre/cargo-msrv to check the MSRV
+# ```
+# cargo install cargo-msrv --locked --force
+# cargo msrv find -- cargo check -p rab-disasmdis-web
+# ```
+rust-version = "1.82.0"
 
 [[bin]]
 name = "rab-disasmdis-web"
