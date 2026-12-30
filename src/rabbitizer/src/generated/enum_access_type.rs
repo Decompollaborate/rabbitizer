@@ -3,7 +3,6 @@
 
 /* Automatically generated. DO NOT MODIFY */
 
-use crate::access_type::ACCESS_TYPE_COUNT;
 use crate::access_type_descriptor::AccessTypeDescriptor;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -34,8 +33,39 @@ pub enum AccessType {
     LINKED_WORD_DOUBLEWORD,
 }
 
-pub static ACCESS_TYPES: [AccessTypeDescriptor; ACCESS_TYPE_COUNT] = {
-    let mut table = [AccessTypeDescriptor::default(); ACCESS_TYPE_COUNT];
+impl AccessType {
+    pub const COUNT: usize = {
+        let mut count = 7;
+
+        if cfg!(feature = "MIPS_II") {
+            count += 3;
+        }
+        if cfg!(feature = "MIPS_III") {
+            count += 4;
+        }
+        if cfg!(feature = "MIPS_IV") {
+            count += 0;
+        }
+
+        if cfg!(feature = "RSP") {
+            count += 0;
+        }
+        if cfg!(feature = "R3000GTE") {
+            count += 0;
+        }
+        if cfg!(feature = "R4000ALLEGREX") {
+            count += 0;
+        }
+        if cfg!(feature = "R5900EE") {
+            count += 1;
+        }
+
+        count
+    };
+}
+
+pub static ACCESS_TYPES: [AccessTypeDescriptor; AccessType::COUNT] = {
+    let mut table = [AccessTypeDescriptor::default(); AccessType::COUNT];
 
     {
         table[AccessType::BYTE as usize] = AccessTypeDescriptor {

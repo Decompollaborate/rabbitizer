@@ -4,7 +4,7 @@
 /* Automatically generated. DO NOT MODIFY */
 
 use crate::encoded_field_mask::EncodedFieldMask;
-use crate::opcodes::{OpcodeCategoryDescriptor, OPCODE_CATEGORY_COUNT};
+use crate::opcodes::OpcodeCategoryDescriptor;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
@@ -182,8 +182,39 @@ pub enum OpcodeCategory {
     R5900EE_MMI_PMTHL,
 }
 
-pub static OPCODE_CATEGORIES: [OpcodeCategoryDescriptor; OPCODE_CATEGORY_COUNT] = {
-    let mut table = [OpcodeCategoryDescriptor::default(); OPCODE_CATEGORY_COUNT];
+impl OpcodeCategory {
+    pub const COUNT: usize = {
+        let mut count = 13;
+
+        if cfg!(feature = "MIPS_II") {
+            count += 0;
+        }
+        if cfg!(feature = "MIPS_III") {
+            count += 0;
+        }
+        if cfg!(feature = "MIPS_IV") {
+            count += 0;
+        }
+
+        if cfg!(feature = "RSP") {
+            count += 9;
+        }
+        if cfg!(feature = "R3000GTE") {
+            count += 3;
+        }
+        if cfg!(feature = "R4000ALLEGREX") {
+            count += 46;
+        }
+        if cfg!(feature = "R5900EE") {
+            count += 21;
+        }
+
+        count
+    };
+}
+
+pub static OPCODE_CATEGORIES: [OpcodeCategoryDescriptor; OpcodeCategory::COUNT] = {
+    let mut table = [OpcodeCategoryDescriptor::default(); OpcodeCategory::COUNT];
 
     {
         table[OpcodeCategory::CORE_NORMAL as usize] = OpcodeCategoryDescriptor {

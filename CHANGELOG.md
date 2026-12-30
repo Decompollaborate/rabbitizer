@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Add `BIT_WIDTH` and `BYTE_WIDTH` associated constants for `Instruction`.
 - Add `COUNT` associated constant for every register type.
+- Add `Opcode::COUNT`, `Operand::COUNT`, `OpcodeCategory::COUNT`,
+  `AccessType::COUNT` and `InstrSuffix::COUNT`.
+
+### Removed
+
+- Remove `OPCODE_CATEGORY_COUNT` in favor of `OpcodeCategory::COUNT`.
 
 ## [2.0.0-alpha.9] - 2026-05-19
 

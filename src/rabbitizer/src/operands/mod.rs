@@ -10,7 +10,6 @@ pub use crate::generated::Operand;
 pub use crate::generated::ValuedOperand;
 pub use crate::generated::OPERANDS;
 
-pub(crate) use operand::OPERAND_COUNT;
 pub use operand::{OperandIterator, OPERAND_COUNT_MAX};
 pub use operand_descriptor::OperandDescriptor;
 pub use operand_display::{DefaultLabelDisplay, OperandDisplay};

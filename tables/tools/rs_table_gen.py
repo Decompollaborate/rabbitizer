@@ -13,7 +13,7 @@ from __future__ import annotations
 import shutil
 import subprocess
 import tomllib
-from collections.abc import Generator
+from collections.abc import Callable, Generator
 from pathlib import Path
 from typing import Any, Self
 
@@ -602,18 +602,47 @@ class Opcodes(BaseModel):
             extension_opcodes = self.by_extension[extension]
             yield (extension, extension_opcodes)
 
-    def process(self, all_operands: Operands) -> None:
+    def iter_opcodes(
+        self,
+    ) -> Generator[tuple[OpcodeInfo, tuple[CategoryMetadata, str, str, str | None]]]:
+        extension, extension_opcodes = next(self.iter())
+        category, metadata, opcodes = next(extension_opcodes.iter())
+        yield OPCODE_INVALID, (metadata, "ALL", "CORE_NORMAL", None)
+
+        for extension, extension_opcodes in self.iter():
+            for category, metadata, opcodes in extension_opcodes.iter():
+                for opcode in opcodes:
+                    yield (
+                        opcode,
+                        (
+                            metadata,
+                            extension,
+                            category,
+                            extension_opcodes.isa_extension,
+                        ),
+                    )
+
+    def iter_metadata(self) -> Generator[tuple[CategoryMetadata, str | None]]:
+        for extension, extension_opcodes in self.iter():
+            for category, metadata, opcodes in extension_opcodes.iter():
+                yield metadata, extension_opcodes.isa_extension
+
+    def process(
+        self,
+        isas: tuple[list[str], list[str]],
+        all_operands: Operands,
+    ) -> None:
         print("Opcode generation")
         print()
 
         print("Generating Opcode enum")
-        self._generate_enum()
+        self._generate_enum(isas)
         print("Generating Opcode arrays")
         self._generate_array()
         print("Generating Opcode decoders")
         self._generate_decoders()
         print("Generating OpcodeCategory enum and arrays")
-        self._categories_generate_all()
+        self._categories_generate_all(isas)
         print("Generating ValuedOpcode")
         self._generate_valued_opcodes(all_operands)
 
@@ -621,39 +650,63 @@ class Opcodes(BaseModel):
         print("Opcode generation: Done")
         print()
 
-    def _generate_enum(self) -> None:
+    def _generate_enum(
+        self,
+        isas: tuple[list[str], list[str]],
+    ) -> None:
         out_path = GENERATED_PATH / "enum_opcode.rs"
 
-        enum_body = OPCODE_INVALID.emit_enum_entry("ALL", None)
-        for extension, extension_opcodes in self.iter():
-            for category, metadata, opcodes in extension_opcodes.iter():
-                for opcode in opcodes:
-                    enum_body += opcode.emit_enum_entry(
-                        extension,
-                        extension_opcodes.isa_extension,
-                    )
-        enum_full = emit_enum_type("Opcode", enum_body)
+        def enum_entry(
+            opcode: OpcodeInfo,
+            info: tuple[CategoryMetadata, str, str, str | None],
+        ) -> str:
+            _metadata, extension, _category, isa_extension = info
+            return opcode.emit_enum_entry(extension, isa_extension)
+
+        def count_entry(
+            opcode: OpcodeInfo,
+            info: tuple[CategoryMetadata, str, str, str | None],
+        ) -> tuple[str | None, int]:
+            _metadata, _extension, _category, isa_extension = info
+            if opcode.removed:
+                return None, 0
+            if opcode.extension_gate is not None:
+                return opcode.extension_gate, 1
+            if isa_extension is not None:
+                return isa_extension, 1
+            return opcode.isa_version, 1
+
+        full = emit_enum_type_and_impl(
+            "Opcode",
+            isas,
+            self.iter_opcodes(),
+            enum_entry,
+            count_entry,
+        )
 
         with out_path.open("w") as f:
             f.write(FILE_HEADER)
-            f.write(enum_full)
+            f.write(full)
 
     def _generate_array(self) -> None:
         out_path = GENERATED_PATH / "array_opcodes.rs"
 
-        array_body = OPCODE_INVALID.emit_array_entry("ALL", None, "CORE_NORMAL")
-        for extension, extension_opcodes in self.iter():
-            for category, metadata, opcodes in extension_opcodes.iter():
-                for opcode in opcodes:
-                    array_body += opcode.emit_array_entry(
-                        extension,
-                        extension_opcodes.isa_extension,
-                        category,
-                    )
+        array_body = ""
+        for opcode, (
+            _metadata,
+            extension,
+            category,
+            isa_extension,
+        ) in self.iter_opcodes():
+            array_body += opcode.emit_array_entry(
+                extension,
+                isa_extension,
+                category,
+            )
         array_full = emit_array(
             "OPCODES",
             "OpcodeDescriptor",
-            "OPCODE_COUNT",
+            "Opcode",
             array_body,
         )
 
@@ -673,7 +726,7 @@ use crate::instr_suffixes::InstrSuffix;
 ))]
 use crate::isa::IsaExtension;
 use crate::isa::IsaVersion;
-use crate::opcodes::{Opcode, OpcodeCategory, OpcodeDescriptor, OPCODE_COUNT};
+use crate::opcodes::{Opcode, OpcodeCategory, OpcodeDescriptor};
 use crate::operands::Operand;
 
 """
@@ -746,10 +799,13 @@ impl OpcodeDecoder {{
 """
                 )
 
-    def _categories_generate_all(self) -> None:
+    def _categories_generate_all(
+        self,
+        isas: tuple[list[str], list[str]],
+    ) -> None:
         out_path = GENERATED_PATH / "enum_opcode_category.rs"
 
-        enum_full = self._emit_categories_generate_enum()
+        enum_full = self._emit_categories_generate_enum(isas)
         array_full = self._emit_categories_generate_array()
 
         mod_tests = """\
@@ -770,7 +826,7 @@ mod tests {
             f.write(
                 """\
 use crate::encoded_field_mask::EncodedFieldMask;
-use crate::opcodes::{OpcodeCategoryDescriptor, OPCODE_CATEGORY_COUNT};
+use crate::opcodes::OpcodeCategoryDescriptor;
 
 """
             )
@@ -782,61 +838,65 @@ use crate::opcodes::{OpcodeCategoryDescriptor, OPCODE_CATEGORY_COUNT};
 
     def _emit_categories_generate_enum(
         self,
+        isas: tuple[list[str], list[str]],
     ) -> str:
-        enum_body = ""
-        for extension, extension_opcodes in self.iter():
-            isa_extension = extension_opcodes.isa_extension
-            for category, metadata, opcodes in extension_opcodes.iter():
-                enum_body += metadata.emit_enum_entry(isa_extension)
+        def enum_entry(metadata: CategoryMetadata, isa_extension: str | None) -> str:
+            return metadata.emit_enum_entry(isa_extension)
 
-        return emit_enum_type("OpcodeCategory", enum_body)
+        def count_entry(
+            metadata: CategoryMetadata,
+            isa_extension: str | None,
+        ) -> tuple[str | None, int]:
+            if isa_extension is not None:
+                return isa_extension, 1
+            return None, 1
+
+        return emit_enum_type_and_impl(
+            "OpcodeCategory",
+            isas,
+            self.iter_metadata(),
+            enum_entry,
+            count_entry,
+        )
 
     def _emit_categories_generate_array(self) -> str:
         array_body = ""
-        for extension, extension_opcodes in self.iter():
-            isa_extension = extension_opcodes.isa_extension
-            for category, metadata, opcodes in extension_opcodes.iter():
-                array_body += metadata.emit_array_entry(isa_extension)
+        for metadata, isa_extension in self.iter_metadata():
+            array_body += metadata.emit_array_entry(isa_extension)
 
         return emit_array(
             "OPCODE_CATEGORIES",
             "OpcodeCategoryDescriptor",
-            "OPCODE_CATEGORY_COUNT",
+            "OpcodeCategory",
             array_body,
         )
 
     def _generate_valued_opcodes(self, all_operands: Operands) -> None:
         out_path = GENERATED_PATH / "enum_valued_opcode.rs"
 
-        enum_body = OPCODE_INVALID.emit_valued_opcode_enum_entry(
-            "ALL", None, all_operands
-        )
-        match_new_body = OPCODE_INVALID.emit_valued_opcode_new_match_entry(
-            "ALL",
-            None,
-            all_operands,
-        )
-        match_body = OPCODE_INVALID.emit_valued_opcode_conversion_match_entry(
-            "ALL",
-            None,
-        )
-        for extension, extension_opcodes in self.iter():
-            for category, metadata, opcodes in extension_opcodes.iter():
-                for opcode in opcodes:
-                    enum_body += opcode.emit_valued_opcode_enum_entry(
-                        extension,
-                        extension_opcodes.isa_extension,
-                        all_operands,
-                    )
-                    match_new_body += opcode.emit_valued_opcode_new_match_entry(
-                        extension,
-                        extension_opcodes.isa_extension,
-                        all_operands,
-                    )
-                    match_body += opcode.emit_valued_opcode_conversion_match_entry(
-                        extension,
-                        extension_opcodes.isa_extension,
-                    )
+        enum_body = ""
+        match_new_body = ""
+        match_body = ""
+        for opcode, (
+            metadata,
+            extension,
+            category,
+            isa_extension,
+        ) in self.iter_opcodes():
+            enum_body += opcode.emit_valued_opcode_enum_entry(
+                extension,
+                isa_extension,
+                all_operands,
+            )
+            match_new_body += opcode.emit_valued_opcode_new_match_entry(
+                extension,
+                isa_extension,
+                all_operands,
+            )
+            match_body += opcode.emit_valued_opcode_conversion_match_entry(
+                extension,
+                isa_extension,
+            )
 
         enum_full = emit_enum_type("ValuedOpcode", enum_body, non_snake_case=True)
 
@@ -1053,6 +1113,16 @@ class Operands(BaseModel):
             operands = self.by_extension[extension]
             yield (extension, operands)
 
+    def iter_operands(
+        self,
+    ) -> Generator[tuple[OperandInfo, tuple[str, str | None]]]:
+        yield OPERAND_INVALID, ("ALL", None)
+
+        for extension, operands in self.iter():
+            isa_extension = operands.isa_extension
+            for operand in operands.operands:
+                yield operand, (extension, isa_extension)
+
     def get_by_name(self, name: str) -> OperandInfo:
         for extension, operands in self.iter():
             for operand in operands.operands:
@@ -1061,21 +1131,27 @@ class Operands(BaseModel):
 
         raise RuntimeError(f"Operand '{name}' not found")
 
-    def process(self) -> None:
+    def process(
+        self,
+        isas: tuple[list[str], list[str]],
+    ) -> None:
         print("Operand generation")
         print()
 
         print("Generating Opcode enum")
-        self._generate_file()
+        self._generate_file(isas)
 
         print()
         print("Operand generation: Done")
         print()
 
-    def _generate_file(self) -> None:
+    def _generate_file(
+        self,
+        isas: tuple[list[str], list[str]],
+    ) -> None:
         out_path = GENERATED_PATH / "enum_operand.rs"
 
-        operand_enum = self._emit_operand_enum()
+        operand_enum = self._emit_operand_enum(isas)
         operand_array = self._emit_operand_array()
         operand_display_method = self._emit_operand_display_method()
         valued_operand_enum = self._emit_valued_operand_enum()
@@ -1095,7 +1171,7 @@ use ordered_float::OrderedFloat;
 
 use crate::encoded_field_mask::EncodedFieldMask;
 use crate::instr::Instruction;
-use crate::operands::{OperandDescriptor, OperandDisplay, OPERAND_COUNT};
+use crate::operands::{OperandDescriptor, OperandDisplay};
 use crate::registers::*;
 use crate::registers_meta::Register;
 use crate::utils;
@@ -1114,34 +1190,42 @@ use crate::utils;
 """
             )
 
-    def _emit_operand_enum(self) -> str:
-        identifier = OPERAND_INVALID.identifier_name("ALL")
-        enum_body = f"    {identifier},\n"
+    def _emit_operand_enum(
+        self,
+        isas: tuple[list[str], list[str]],
+    ) -> str:
+        def enum_entry(operand: OperandInfo, info: tuple[str, str | None]) -> str:
+            extension, isa_extension = info
+            return operand.emit_enum_entry(extension, isa_extension)
 
-        for extension, operands in self.iter():
-            isa_extension = operands.isa_extension
-            for operand in operands.operands:
-                enum_body += operand.emit_enum_entry(extension, isa_extension)
+        def count_entry(
+            operand: OperandInfo,
+            info: tuple[str, str | None],
+        ) -> tuple[str | None, int]:
+            _extension, isa_extension = info
+            if isa_extension is not None:
+                return isa_extension, 1
+            return None, 1
 
-        return emit_enum_type("Operand", enum_body)
+        return emit_enum_type_and_impl(
+            "Operand",
+            isas,
+            self.iter_operands(),
+            enum_entry,
+            count_entry,
+        )
 
     def _emit_operand_array(self) -> str:
-        array_body = OPERAND_INVALID.emit_array_entry("ALL", None)
+        array_body = ""
+        for operand, (extension, isa_extension) in self.iter_operands():
+            array_body += operand.emit_array_entry(extension, isa_extension)
 
-        for extension, operands in self.iter():
-            isa_extension = operands.isa_extension
-            for operand in operands.operands:
-                array_body += operand.emit_array_entry(extension, isa_extension)
-
-        return emit_array("OPERANDS", "OperandDescriptor", "OPERAND_COUNT", array_body)
+        return emit_array("OPERANDS", "OperandDescriptor", "Operand", array_body)
 
     def _emit_operand_display_method(self) -> str:
-        match_body = OPERAND_INVALID.emit_display_match_entry("ALL", None)
-
-        for extension, operands in self.iter():
-            isa_extension = operands.isa_extension
-            for operand in operands.operands:
-                match_body += operand.emit_display_match_entry(extension, isa_extension)
+        match_body = ""
+        for operand, (extension, isa_extension) in self.iter_operands():
+            match_body += operand.emit_display_match_entry(extension, isa_extension)
 
         out = f"""\
 impl<T> OperandDisplay<'_, '_, T>
@@ -1161,38 +1245,28 @@ where
         return out
 
     def _emit_valued_operand_enum(self) -> str:
-        enum_body = OPERAND_INVALID.emit_valued_operand_enum_entry("ALL", None)
+        enum_body = ""
 
-        for extension, operands in self.iter():
-            isa_extension = operands.isa_extension
-            for operand in operands.operands:
-                enum_body += operand.emit_valued_operand_enum_entry(
-                    extension,
-                    isa_extension,
-                )
+        for operand, (extension, isa_extension) in self.iter_operands():
+            enum_body += operand.emit_valued_operand_enum_entry(
+                extension,
+                isa_extension,
+            )
         return emit_enum_type("ValuedOperand", enum_body)
 
     def _emit_impl_block(self) -> str:
-        match_new_body = OPERAND_INVALID.emit_valued_operand_new_match_entry(
-            "ALL",
-            None,
-        )
-        match_body = OPERAND_INVALID.emit_valued_operand_conversion_match_entry(
-            "ALL",
-            None,
-        )
+        match_new_body = ""
+        match_body = ""
 
-        for extension, operands in self.iter():
-            isa_extension = operands.isa_extension
-            for operand in operands.operands:
-                match_new_body += operand.emit_valued_operand_new_match_entry(
-                    extension,
-                    isa_extension,
-                )
-                match_body += operand.emit_valued_operand_conversion_match_entry(
-                    extension,
-                    isa_extension,
-                )
+        for operand, (extension, isa_extension) in self.iter_operands():
+            match_new_body += operand.emit_valued_operand_new_match_entry(
+                extension,
+                isa_extension,
+            )
+            match_body += operand.emit_valued_operand_conversion_match_entry(
+                extension,
+                isa_extension,
+            )
 
         out = f"""\
 impl ValuedOperand {{
@@ -1350,7 +1424,7 @@ class RegisterToml(BaseModel):
         array_full = emit_array(
             array_name,
             "RegisterDescriptor",
-            f"{enum_name}::COUNT",
+            enum_name,
             array_body,
         )
 
@@ -1627,13 +1701,15 @@ class DataTable(BaseModel):
         shutil.rmtree(GENERATED_PATH)
         GENERATED_PATH.mkdir(parents=True, exist_ok=True)
 
+        isas = (self.isa_versions, self.isa_extensions)
+
         self._write_file_abis()
         self._write_file_isa_version()
         self._write_file_isa_extension()
-        self._write_file_access_type()
-        self._write_file_instr_suffix()
-        self.opcodes.process(self.operands)
-        self.operands.process()
+        self._write_file_access_type(isas)
+        self._write_file_instr_suffix(isas)
+        self.opcodes.process(isas, self.operands)
+        self.operands.process(isas)
         self.registers.process()
 
     def _write_file_abis(self) -> None:
@@ -1678,16 +1754,26 @@ class DataTable(BaseModel):
             f.write(PYO3_INCLUDE)
             f.write(enum_full)
 
-    def _write_file_access_type(self) -> None:
+    def _write_file_access_type(
+        self,
+        isas: tuple[list[str], list[str]],
+    ) -> None:
         out_path = GENERATED_PATH / "enum_access_type.rs"
 
-        def enum_body_mapper(acc: AccessType) -> str:
+        def enum_entry(acc: AccessType, _: None) -> str:
             cfg = cfg_feature(
                 isa_version=acc.isa_version,
                 isa_extension=acc.isa_extension,
                 extension_gate=None,
             )
             return cfg_expr(f"{acc.name},", cfg, "    ")
+
+        def conut_entry(acc: AccessType, _: None) -> tuple[str | None, int]:
+            if acc.isa_extension is not None:
+                return acc.isa_extension, 1
+            if acc.isa_version is not None:
+                return acc.isa_version, 1
+            return None, 1
 
         def array_body_mapper(acc: AccessType) -> str:
             extra_fields_dict = acc.extra_fields.model_dump(exclude_unset=True)
@@ -1707,14 +1793,19 @@ class DataTable(BaseModel):
                 None,
             )
 
-        enum_body = "".join(map(enum_body_mapper, self.access_types))
-        enum_full = emit_enum_type("AccessType", enum_body)
+        enum_full = emit_enum_type_and_impl(
+            "AccessType",
+            isas,
+            ((acc, None) for acc in self.access_types),
+            enum_entry,
+            conut_entry,
+        )
 
         array_body = "".join(map(array_body_mapper, self.access_types))
         array_full = emit_array(
             "ACCESS_TYPES",
             "AccessTypeDescriptor",
-            "ACCESS_TYPE_COUNT",
+            "AccessType",
             array_body,
         )
 
@@ -1735,7 +1826,6 @@ mod tests {
             f.write(FILE_HEADER)
             f.write(
                 """\
-use crate::access_type::ACCESS_TYPE_COUNT;
 use crate::access_type_descriptor::AccessTypeDescriptor;
 
 """
@@ -1748,16 +1838,21 @@ use crate::access_type_descriptor::AccessTypeDescriptor;
 
             f.write(test_mod)
 
-    def _write_file_instr_suffix(self) -> None:
+    def _write_file_instr_suffix(self, isas: tuple[list[str], list[str]]) -> None:
         out_path = GENERATED_PATH / "enum_instr_suffix.rs"
 
-        def enum_body_mapper(acc: InstrSuffix) -> str:
+        def enum_entry(acc: InstrSuffix, _: None) -> str:
             cfg = cfg_feature(
                 isa_version=None,
                 isa_extension=acc.isa_extension,
                 extension_gate=None,
             )
             return cfg_expr(f"{acc.prefix}_{acc.name},", cfg, "    ")
+
+        def count_entry(acc: InstrSuffix, _: None) -> tuple[str | None, int]:
+            if acc.isa_extension is not None:
+                return acc.isa_extension, 1
+            return None, 1
 
         def array_body_mapper(acc: InstrSuffix) -> str:
             out = f"""InstrSuffixDescriptor::new("{acc.name}")"""
@@ -1780,14 +1875,19 @@ use crate::access_type_descriptor::AccessTypeDescriptor;
             )
             return cfg_expr(out, cfg, "            ")
 
-        enum_body = "".join(map(enum_body_mapper, self.instr_suffixes))
-        enum_full = emit_enum_type("InstrSuffix", enum_body)
+        enum_full = emit_enum_type_and_impl(
+            "InstrSuffix",
+            isas,
+            ((suf, None) for suf in self.instr_suffixes),
+            enum_entry,
+            count_entry,
+        )
 
         array_body = "".join(map(array_body_mapper, self.instr_suffixes))
         array_full = emit_array(
             "INSTR_SUFFIXES",
             "InstrSuffixDescriptor",
-            "INSTR_SUFFIX_COUNT",
+            "InstrSuffix",
             array_body,
             unused_mut=True,
         )
@@ -1813,7 +1913,7 @@ mod tests {
                 """\
 use core::fmt;
 
-use crate::instr_suffixes::{InstrSuffixDescriptor, InstrSuffixDisplay, INSTR_SUFFIX_COUNT};
+use crate::instr_suffixes::{InstrSuffixDescriptor, InstrSuffixDisplay};
 
 """
             )
@@ -1949,10 +2049,67 @@ pub enum {enum_name} {{
     return out
 
 
+def emit_enum_type_and_impl[T, I](
+    enum_name: str,
+    isas: tuple[list[str], list[str]],
+    gen: Generator[tuple[T, I]],
+    enum_entry: Callable[[T, I], str],
+    count_entry: Callable[[T, I], tuple[str | None, int]],
+    *,
+    non_snake_case: bool = False,
+    pyo3: bool = False,
+    serde: bool = False,
+) -> str:
+    enum_body = ""
+    counts_per_feature: dict[str | None, int] = {}
+
+    for t, i in gen:
+        enum_body += enum_entry(t, i)
+        isa_gate, count = count_entry(t, i)
+        if isa_gate not in counts_per_feature:
+            counts_per_feature[isa_gate] = 0
+        counts_per_feature[isa_gate] += count
+
+    enum_full = emit_enum_type(
+        enum_name,
+        enum_body,
+        non_snake_case=non_snake_case,
+        pyo3=pyo3,
+        serde=serde,
+    )
+
+    base_amount = counts_per_feature.get(None, 0) + counts_per_feature.get("MIPS_I", 0)
+    count_body = f"{{\n    let mut count = {base_amount};\n\n"
+
+    processed_gates: set[str | None] = {None}
+    for isa_gates in isas:
+        for isa_gate in isa_gates:
+            processed_gates.add(isa_gate)
+            if "MIPS_I" == isa_gate:
+                continue
+            count = counts_per_feature.get(isa_gate, 0)
+            count_body += f'if cfg!(feature = "{isa_gate}") {{ count += {count}; }}\n'
+        count_body += "\n"
+
+    for isa_gate, count in counts_per_feature.items():
+        if isa_gate not in processed_gates:
+            count_body += f'if cfg!(feature = "{isa_gate}") {{ count += {count}; }}'
+
+    count_body += "\n\n count }"
+
+    enum_impl = f"""\
+impl {enum_name} {{
+    pub const COUNT: usize = {count_body};
+}}
+"""
+
+    return f"{enum_full}\n{enum_impl}"
+
+
 def emit_array(
     array_name: str,
     array_type: str,
-    array_count: str,
+    base_type: str,
     array_body: str,
     *,
     unused_mut: bool = False,
@@ -1963,9 +2120,9 @@ def emit_array(
 
     # Can't use `_` in `let table = [Type; _];` due to the MSRV
     out = f"""\
-pub static {array_name}: [{array_type}; {array_count}] = {{
+pub static {array_name}: [{array_type}; {base_type}::COUNT] = {{
 {table_attr}\
-    let mut table = [{array_type}::default(); {array_count}];
+    let mut table = [{array_type}::default(); {base_type}::COUNT];
 
 {array_body}\
 

@@ -11,7 +11,7 @@ use ordered_float::OrderedFloat;
 
 use crate::encoded_field_mask::EncodedFieldMask;
 use crate::instr::Instruction;
-use crate::operands::{OperandDescriptor, OperandDisplay, OPERAND_COUNT};
+use crate::operands::{OperandDescriptor, OperandDisplay};
 use crate::registers::*;
 use crate::registers_meta::Register;
 use crate::utils;
@@ -250,8 +250,39 @@ pub enum Operand {
     r5900ee_vis_parenthesis,
 }
 
-pub static OPERANDS: [OperandDescriptor; OPERAND_COUNT] = {
-    let mut table = [OperandDescriptor::default(); OPERAND_COUNT];
+impl Operand {
+    pub const COUNT: usize = {
+        let mut count = 27;
+
+        if cfg!(feature = "MIPS_II") {
+            count += 0;
+        }
+        if cfg!(feature = "MIPS_III") {
+            count += 0;
+        }
+        if cfg!(feature = "MIPS_IV") {
+            count += 0;
+        }
+
+        if cfg!(feature = "RSP") {
+            count += 13;
+        }
+        if cfg!(feature = "R3000GTE") {
+            count += 6;
+        }
+        if cfg!(feature = "R4000ALLEGREX") {
+            count += 56;
+        }
+        if cfg!(feature = "R5900EE") {
+            count += 26;
+        }
+
+        count
+    };
+}
+
+pub static OPERANDS: [OperandDescriptor; Operand::COUNT] = {
+    let mut table = [OperandDescriptor::default(); Operand::COUNT];
 
     {
         table[Operand::ALL_EMPTY as usize] =

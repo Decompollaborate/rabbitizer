@@ -5,7 +5,7 @@
 
 use core::fmt;
 
-use crate::instr_suffixes::{InstrSuffixDescriptor, InstrSuffixDisplay, INSTR_SUFFIX_COUNT};
+use crate::instr_suffixes::{InstrSuffixDescriptor, InstrSuffixDisplay};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(non_camel_case_types)]
@@ -14,9 +14,40 @@ pub enum InstrSuffix {
     r5900ee_xyzw,
 }
 
-pub static INSTR_SUFFIXES: [InstrSuffixDescriptor; INSTR_SUFFIX_COUNT] = {
+impl InstrSuffix {
+    pub const COUNT: usize = {
+        let mut count = 0;
+
+        if cfg!(feature = "MIPS_II") {
+            count += 0;
+        }
+        if cfg!(feature = "MIPS_III") {
+            count += 0;
+        }
+        if cfg!(feature = "MIPS_IV") {
+            count += 0;
+        }
+
+        if cfg!(feature = "RSP") {
+            count += 0;
+        }
+        if cfg!(feature = "R3000GTE") {
+            count += 0;
+        }
+        if cfg!(feature = "R4000ALLEGREX") {
+            count += 0;
+        }
+        if cfg!(feature = "R5900EE") {
+            count += 1;
+        }
+
+        count
+    };
+}
+
+pub static INSTR_SUFFIXES: [InstrSuffixDescriptor; InstrSuffix::COUNT] = {
     #[allow(unused_mut)]
-    let mut table = [InstrSuffixDescriptor::default(); INSTR_SUFFIX_COUNT];
+    let mut table = [InstrSuffixDescriptor::default(); InstrSuffix::COUNT];
 
     #[cfg(feature = "R5900EE")]
     {

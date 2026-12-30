@@ -1,12 +1,8 @@
 /* SPDX-FileCopyrightText: © 2024-2025 Decompollaborate */
 /* SPDX-License-Identifier: MIT */
 
-use core::fmt;
-
-#[cfg(not(feature = "std"))]
 use core::error;
-#[cfg(feature = "std")]
-use std::error;
+use core::fmt;
 
 /// An error which can be returned when parsing a register from an integer.
 ///

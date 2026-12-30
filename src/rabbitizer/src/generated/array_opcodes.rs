@@ -15,11 +15,11 @@ use crate::instr_suffixes::InstrSuffix;
 ))]
 use crate::isa::IsaExtension;
 use crate::isa::IsaVersion;
-use crate::opcodes::{Opcode, OpcodeCategory, OpcodeDescriptor, OPCODE_COUNT};
+use crate::opcodes::{Opcode, OpcodeCategory, OpcodeDescriptor};
 use crate::operands::Operand;
 
-pub static OPCODES: [OpcodeDescriptor; OPCODE_COUNT] = {
-    let mut table = [OpcodeDescriptor::default(); OPCODE_COUNT];
+pub static OPCODES: [OpcodeDescriptor; Opcode::COUNT] = {
+    let mut table = [OpcodeDescriptor::default(); Opcode::COUNT];
 
     {
         table[Opcode::ALL_INVALID as usize] = OpcodeDescriptor {

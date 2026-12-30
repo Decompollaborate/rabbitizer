@@ -16,43 +16,6 @@ use crate::isa::IsaVersion;
 use crate::opcodes::{Opcode, OpcodeCategory, OpcodeDescriptor, OPCODES};
 use crate::operands::{Operand, OperandIterator, OPERAND_COUNT_MAX};
 
-// Rust doesn't have a way to automatically get the larger value of an enum and
-// I didn't want to have a `Opcode::MAX` value, so instead we manually maintain
-// this constant.
-pub(crate) const OPCODE_COUNT: usize = {
-    let mut count = 1;
-    count += 143;
-
-    if cfg!(feature = "MIPS_II") {
-        count += 44;
-    }
-    if cfg!(feature = "MIPS_III") {
-        count += 45;
-    }
-    if cfg!(feature = "MIPS_IV") {
-        count += 3;
-    }
-
-    if cfg!(feature = "RSP") {
-        count += 73;
-    }
-    if cfg!(feature = "R3000GTE") {
-        count += 22;
-    }
-    if cfg!(feature = "R4000ALLEGREX") {
-        count += 296;
-    }
-    if cfg!(feature = "R5900EE") {
-        count += 266;
-    }
-
-    if cfg!(feature = "RspViceMsp") {
-        count += 21;
-    }
-
-    count
-};
-
 impl Opcode {
     #[must_use]
     pub fn get_descriptor(&self) -> &'static OpcodeDescriptor {

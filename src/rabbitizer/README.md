@@ -154,8 +154,7 @@ default.
     `all_extensions` and `RspViceMsp` features.
 - Misc:
   - `std`: Turns on `std` (or turn off `no_std`, depending on how you prefer it).
-    This currently doesn't do much besides internally using `std::error` instead
-    of `core::error`, which may lower the MSRV.
+    This currently doesn't do much.
   - `encoder`: Exposes the encoder api.
     - NOT FULLY IMPLEMENTED YET.
     - The encoder api parses assemblable MIPS instructions back into an

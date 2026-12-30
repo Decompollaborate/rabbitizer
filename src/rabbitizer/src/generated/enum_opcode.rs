@@ -1691,3 +1691,38 @@ pub enum Opcode {
     #[cfg(feature = "R5900EE")]
     r5900ee_pmthl_lw,
 }
+
+impl Opcode {
+    pub const COUNT: usize = {
+        let mut count = 144;
+
+        if cfg!(feature = "MIPS_II") {
+            count += 44;
+        }
+        if cfg!(feature = "MIPS_III") {
+            count += 45;
+        }
+        if cfg!(feature = "MIPS_IV") {
+            count += 3;
+        }
+
+        if cfg!(feature = "RSP") {
+            count += 73;
+        }
+        if cfg!(feature = "R3000GTE") {
+            count += 22;
+        }
+        if cfg!(feature = "R4000ALLEGREX") {
+            count += 296;
+        }
+        if cfg!(feature = "R5900EE") {
+            count += 266;
+        }
+
+        if cfg!(feature = "RspViceMsp") {
+            count += 21;
+        }
+
+        count
+    };
+}
