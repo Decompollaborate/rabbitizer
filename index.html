@@ -19,7 +19,7 @@ window.wasmBindings = bindings;
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: '/rabbitizer/rab-disasmdis-web-e58e2cd793cd007e_bg.wasm' });
+    wasm = await init({ module_or_path: '/rabbitizer/rab-disasmdis-web-d0432a625be28156_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -33,7 +33,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/default.min.css">
     <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/languages/mipsasm.min.js"></script>
-  <link rel="modulepreload" href="/rabbitizer/rab-disasmdis-web-30b5f10f51b06275.js" crossorigin="anonymous" integrity="sha384-nZ6njVoFkyUuJ2rjjFvKgaBpR77nlG85pAVZ+0FHUUBcH9Ku9KtqajL0T3e2Rx6B"><link rel="preload" href="/rabbitizer/rab-disasmdis-web-e58e2cd793cd007e_bg.wasm" crossorigin="anonymous" integrity="sha384-7jybi2Dbb0mjmmKxnXB7QYf/8BUKC9T72X11or5moMBBbc95A8NT+0ZRJPuhYIxl" as="fetch" type="application/wasm"></head>
+  <link rel="modulepreload" href="/rabbitizer/rab-disasmdis-web-30b5f10f51b06275.js" crossorigin="anonymous" integrity="sha384-nZ6njVoFkyUuJ2rjjFvKgaBpR77nlG85pAVZ+0FHUUBcH9Ku9KtqajL0T3e2Rx6B"><link rel="preload" href="/rabbitizer/rab-disasmdis-web-d0432a625be28156_bg.wasm" crossorigin="anonymous" integrity="sha384-11Zaf6ev10/Mp9j1LHTUY0GdWtIDd9i6KrkKS33C3+mt6WUPWejpQkwq5JKz7gnw" as="fetch" type="application/wasm"></head>
 
   <body>
   </body>
