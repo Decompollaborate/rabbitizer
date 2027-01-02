@@ -16,3 +16,4 @@ jobs:
         uses: articulate/actions-markdownlint@v1.1.0
         with:
           config: .markdownlint.jsonc
+          ignore: docs/references/

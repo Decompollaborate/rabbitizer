@@ -1,0 +1,160 @@
+<HTML><HEAD>
+  <STYLE>
+    body,h2{font-size:12px}
+    pre,h3{font-size:11px}
+    h1,h2,h3{margin:0;display:inline;padding:0}
+    h1{font-weight:normal}
+    h2,h3{font-weight:bold}
+    body,h1,h2{font-family:Arial, Helvetica, sans-serif}
+    pre,h3{font-family:monospace, "Courier New", Courier}
+    body{max-width:50em}
+  </STYLE>
+  <TITLE>PSXSPX GTE Opcode Summary</TITLE>
+  <META NAME="GENERATOR" CONTENT="nocash help engine">
+</HEAD><BODY bgcolor="#ffffff" text="#000000" link="#0033cc" vlink="#0033cc" alink="#0033cc">
+<img src="https://vg04.met.vgwort.de/na/4f38bbf9bad64379b955bb3dd5da52aa" width="1" height="1" alt="">
+<!--------------------------------------->
+<TABLE WIDTH=100% BORDER=0 CELLSPACING=0 CELLPADDING=2><TR bgcolor="#cccccc"><TD WIDTH=100%><FONT SIZE=+2>
+  GTE Opcode Summary
+</FONT></TD><TD VALIGN=TOP><A HREF="psxspx-contents.htm">Contents</A><BR><A HREF="psxspx-index.htm">Index</A></TD><TD VALIGN=TOP><A HREF="psxspx-gte-saturation.htm">Prev</A><BR><A HREF="psxspx-gte-coordinate-calculation-commands.htm">Next</A></TD></TR></TABLE><BR>
+<B>GTE Command Summary (sorted by Real Opcode bits) (bit0-5)</B><BR>
+<TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0><TR><TD><PRE>
+  Opc  Name      Clk Expl.
+  00h  -             N/A (modifies similar registers than RTPS...)
+  01h  RTPS      15  Perspective Transformation single
+  0xh  -             N/A
+  06h  NCLIP     8   Normal clipping
+  0xh  -             N/A
+  0Ch  OP(sf)    6   Outer product of 2 vectors
+  0xh  -             N/A
+  10h  DPCS      8   Depth Cueing single
+  11h  INTPL     8   Interpolation of a vector and far color vector
+  12h  MVMVA(..) 8   Multiply vector by matrix and add vector (see below)
+  13h  NCDS      19  Normal color depth cue single vector
+  14h  CDP       13  Color Depth Que
+  15h  -             N/A
+  16h  NCDT      44  Normal color depth cue triple vectors
+  1xh  -             N/A
+  1Bh  NCCS      17  Normal Color Color single vector
+  1Ch  CC        11  Color Color
+  1Dh  -             N/A
+  1Eh  NCS       14  Normal color single
+  1Fh  -             N/A
+  20h  NCT       30  Normal color triple
+  2xh  -             N/A
+  28h  SQR(sf)   5   Square of vector IR
+  29h  DCPL      8   Depth Cue Color light
+  2Ah  DPCT      17  Depth Cueing triple (should be fake=08h, but isn't)
+  2xh  -             N/A
+  2Dh  AVSZ3     5   Average of three Z values
+  2Eh  AVSZ4     6   Average of four Z values
+  2Fh  -             N/A
+  30h  RTPT      23  Perspective Transformation triple
+  3xh  -             N/A
+  3Dh  GPF(sf)   5   General purpose interpolation
+  3Eh  GPL(sf)   5   General purpose interpolation with base
+  3Fh  NCCT      39  Normal Color Color triple vector
+</TD></TR></TABLE>
+Unknown if/what happens when using the "N/A" opcodes?<BR>
+<BR>
+<B>GTE Command Summary (sorted by Fake Opcode bits) (bit20-24)</B><BR>
+The fake opcode number in bit20-24 has absolutely no effect on the hardware, it
+seems to be solely used to (or not to) confuse developers. Having the opcodes
+sorted by their fake numbers gives a more or less well arranged list:<BR>
+<TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0><TR><TD><PRE>
+  Fake Name      Clk Expl.
+  00h  -             N/A
+  01h  RTPS      15  Perspective Transformation single
+  02h  RTPT      23  Perspective Transformation triple
+  03h  -             N/A
+  04h  MVMVA(..) 8   Multiply vector by matrix and add vector (see below)
+  05h  -             N/A
+  06h  DCPL      8   Depth Cue Color light
+  07h  DPCS      8   Depth Cueing single
+  08h  DPCT      17  Depth Cueing triple (should be fake=08h, but isn't)
+  09h  INTPL     8   Interpolation of a vector and far color vector
+  0Ah  SQR(sf)   5   Square of vector IR
+  0Bh  -             N/A
+  0Ch  NCS       14  Normal color single
+  0Dh  NCT       30  Normal color triple
+  0Eh  NCDS      19  Normal color depth cue single vector
+  0Fh  NCDT      44  Normal color depth cue triple vectors
+  10h  NCCS      17  Normal Color Color single vector
+  11h  NCCT      39  Normal Color Color triple vector
+  12h  CDP       13  Color Depth Que
+  13h  CC        11  Color Color
+  14h  NCLIP     8   Normal clipping
+  15h  AVSZ3     5   Average of three Z values
+  16h  AVSZ4     6   Average of four Z values
+  17h  OP(sf)    6   Outer product of 2 vectors
+  18h  -             N/A
+  19h  GPF(sf)   5   General purpose interpolation
+  1Ah  GPL(sf)   5   General purpose interpolation with base
+  1Bh  -             N/A
+  1Ch  -             N/A
+  1Dh  -             N/A
+  1Eh  -             N/A
+  1Fh  -             N/A
+</TD></TR></TABLE>
+For the sort-effect, DCPT should use fake=08h, but Sony seems to have
+accidently numbered it fake=0Fh in their devkit (giving it the same fake number
+as for NCDT). Also, "Wipeout 2097" accidently uses 0140006h (fake=01h and
+distorted bit18) instead of 1400006h (fake=14h) for NCLIP.<BR>
+<BR>
+<B>GTE nonsense SDK command numbers (as from SDK file INLINE_A.H)</B><BR>
+<TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0><TR><TD><PRE>
+  RTPS   macro               dw   $0000007f              (01x40)
+  RTPT   macro               dw   $000000bf              (02x40)
+  DCPL   macro               dw   $00000dff              (37x40)
+  DPCS   macro               dw   $00000e3f              (38x40)
+  DPCT   macro               dw   $00000e7f              (39x40)
+  INTPL  macro               dw   $00000ebf              (3Ax40)
+  NCS    macro               dw   $00000f7f              (3Dx40)
+  NCT    macro               dw   $00000fbf              (3Ex40)
+  NCDS   macro               dw   $00000fff              (3Fx40)
+  NCDT   macro               dw   $0000103f              (40x40)
+  NCCS   macro               dw   $0000107f              (41x40)
+  NCCT   macro               dw   $000010bf              (42x40)
+  CDP    macro               dw   $000010ff              (43x40)
+  CC     macro               dw   $0000113f              (44x40)
+  NCLIP  macro               dw   $0000117f              (45x40)
+  AVSZ3  macro               dw   $000011bf              (46x40)
+  AVSZ4  macro               dw   $000011ff              (47x40)
+  MVMVA  macro sf,mx,v,cv,lm dw   $000013bf|sf&lt;&lt;25|mx&lt;&lt;23|v&lt;&lt;21|cv&lt;&lt;19|lm&lt;&lt;18
+  SQR    macro sf            dw   $000013ff|sf&lt;&lt;25       (4Fx40)
+  OP     macro sf            dw   $0000143f|sf&lt;&lt;25       (50x40)
+  GPF    macro sf            dw   $0000147f|sf&lt;&lt;25       (51x40)
+  GPL    macro sf            dw   $000014bf|sf&lt;&lt;25       (52x40)
+</TD></TR></TABLE>
+"Be warned that the DWORD codes are actually not GTE cop2 instructions. The way
+you deal with them in the official SDK is that you'd run the compiled object
+file of your assembly source that uses said macros through DMPSX which
+translates those DWORD codes into the correct GTE cop2 instructions. I don't
+know why Sony made it this way."<BR>
+<BR>
+<B>GTE Clock Cycles</B><BR>
+The overall command execution time is shown in the above tables. The MIPS CPU
+will be automatically halted when trying to read a cop2 register (or executiong
+another cop2 command) when the GTE command is still busy.<BR>
+The CPU isn't halted when writing cop2 registers or when trying to use the
+conditional cop2 jump opcodes.<BR>
+For whatever reason, trying to read the IRGB/ORGB registers (cop2r28/cop2r29)
+will add an extra clock cycle (if a GTE command is busy).<BR>
+<BR>
+<B>Additional Functions</B><BR>
+The LZCS/LZCR registers offer a Count-Leading-Zeroes/Leading-Ones function.<BR>
+The IRGB/ORGB registers allow to convert between 48bit and 15bit RGB colors.<BR>
+These registers work without needing to send any COP2 commands. However, unlike
+for commands (which do automatically halt the CPU when needed), one must insert
+dummy opcodes between writing and reading the registers.<BR>
+<BR>
+<BR>
+<TABLE WIDTH=100% BORDER=0 CELLSPACING=0 CELLPADDING=2><TR bgcolor="#eeeeee"><TD><FONT SIZE=-1>
+extracted from no$psx v2.3 - <A HREF="http://problemkaputt.de">homepage</A>
+ - <A HREF="https://www.patreon.com/martin_korth">patreon</A>
+ - whole doc <A HREF="http://www.problemkaputt.de/psxspx.htm">htm</A>/<A HREF="http://www.problemkaputt.de/psxspx.txt">txt</A>
+ - copyright 2026 martin korth (nocash)
+</TD></TR></TABLE>
+<IFRAME src="footer.htm" width="100%" height="80" style="border:none;"></IFRAME>
+<BR>
+</BODY></HTML>
