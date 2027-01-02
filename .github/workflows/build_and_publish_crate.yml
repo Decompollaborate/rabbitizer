@@ -380,7 +380,7 @@ jobs:
         run: |
           mkdir -p package/
           ${{ matrix.builder.cp_cmd }} target/${{ matrix.builder.target }}/release/${{ matrix.binaries.package }}${{ matrix.builder.extension }} package/
-          ${{ matrix.builder.cp_cmd }} LICENSE package/${{ matrix.binaries.package }}.LICENSE
+          ${{ matrix.builder.cp_cmd }} LICENSES/MIT.txt package/${{ matrix.binaries.package }}.LICENSE-MIT
           ${{ matrix.builder.cp_cmd }} src/${{ matrix.binaries.package }}/README.md package/${{ matrix.binaries.package }}.README.md
           ${{ matrix.builder.cp_cmd }} README.md package/rabbitizer.README.md
           ${{ matrix.builder.cp_cmd }} CHANGELOG.md package/rabbitizer.CHANGELOG.md
